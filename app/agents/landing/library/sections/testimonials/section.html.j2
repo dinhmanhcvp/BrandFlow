@@ -1,0 +1,10 @@
+<div class="torn"></div>
+<div class="ls-mat" data-layer="material" aria-hidden="true"></div>
+<div class="lab-row mono" data-layer="type"><span>{{ c.label }}</span>{% if c.label_right %}<span>{{ c.label_right }}</span>{% endif %}</div>
+<h2 class="gs-h" data-layer="type" data-box="Tiêu đề H2"><span data-split>{{ c.title }}</span> <em>{{ c.title_em }}</em></h2>
+<div class="gs-row" data-scroll-x data-layer="layout" data-box="Thẻ lời khách">
+  {% set rot = ["-3deg", "2deg", "-1.5deg", "3deg"] %}{% set dl = ["0s", "-2s", "-4s", "-1s"] %}
+  {% for i in [1, 2, 3, 4] %}{% if c["note_%d_quote" % i] %}<figure class="note" style="--r:{{ rot[i - 1] }};--d:{{ dl[i - 1] }}"><blockquote class="hand">{{ c["note_%d_quote" % i] }}</blockquote><figcaption class="mono">{{ c["note_%d_who" % i] }}</figcaption></figure>{% endif %}{% endfor %}
+</div>
+{% if c.hint %}<span class="gs-hint mono" aria-hidden="true">{{ c.hint }}</span>{% endif %}
+<span class="need" data-layer="type">{{ c.sample_note }}</span>

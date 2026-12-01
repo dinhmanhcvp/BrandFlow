@@ -1,0 +1,25 @@
+/* cta-footer: lời mời cuối, nút mở phiếu giữ chỗ, chân trang; vật thể ghé vào .e-spot */
+.s-cta-footer{min-height:100vh;color:var(--c-light);padding:18vh 4vw 0;overflow:hidden;background:radial-gradient(70% 60% at 12% 0%,color-mix(in srgb,var(--c-accent-light) 20%,transparent),transparent 65%),linear-gradient(180deg,color-mix(in srgb,var(--c-accent) 78%,var(--c-night)),color-mix(in srgb,var(--c-accent) 55%,var(--c-night)))}
+.s-cta-footer>.ls-mat{position:absolute;inset:0;pointer-events:none;z-index:0}
+.s-cta-footer>*{position:relative;z-index:1}
+.e-main{display:grid;grid-template-columns:1.3fr .7fr;gap:3vw;align-items:end}
+.e-spot{position:relative;height:50vh;pointer-events:none}
+.e-h{margin-top:3vh;font-family:var(--f-display);font-weight:500;font-size:clamp(52px,min(8vw,15vh),168px);line-height:1.02;letter-spacing:-.02em}
+.e-h em{font-style:italic;font-weight:300;color:var(--c-accent-light)}
+.e-row{display:flex;align-items:center;gap:28px;margin-top:5vh;position:relative;z-index:10}
+.e-row p{max-width:320px;font-size:14.5px;line-height:1.6;opacity:.92}
+.e-row .btn{white-space:nowrap;background:var(--c-light);color:var(--c-dark)}
+.e-row .btn::before{background:var(--c-dark)}.e-row .btn:hover{color:var(--c-light)}
+.sig{display:block;margin-top:10px;font-size:26px;color:var(--c-accent-light)}
+.e-foot{display:block;margin-top:9vh;padding:30px 0 0;border-top:.5px solid color-mix(in srgb,var(--c-light) 45%,transparent);z-index:10}
+.f-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.f-cols p{font-size:15px;line-height:1.6}
+.f-h{display:block;margin-bottom:12px}
+.f-word{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:min(12.6vw,calc(180vw / var(--n,11)));line-height:1.1;letter-spacing:-.02em;white-space:nowrap;margin:7vh -.6vw 0;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--c-light) 55%,transparent)}
+.f-base{display:flex;justify-content:space-between;gap:16px;padding:16px 0 22px;border-top:.5px solid color-mix(in srgb,var(--c-light) 30%,transparent);font-size:13.5px;opacity:.85}
+@media (max-width:820px){
+ .s-cta-footer{padding-bottom:84px}
+ .e-main{grid-template-columns:1fr}.e-spot{height:30vh;margin-top:2vh}
+ .e-row{flex-wrap:wrap}
+ .f-cols{grid-template-columns:1fr 1fr}.f-base{flex-direction:column}
+}

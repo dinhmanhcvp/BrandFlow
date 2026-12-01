@@ -1,0 +1,17 @@
+<div class="torn"></div>
+<div class="ls-mat" data-layer="material" aria-hidden="true"></div>
+<div class="lab-row mono" data-layer="type"><span>{{ c.label }}</span>{% if c.label_right %}<span>{{ c.label_right }}</span>{% endif %}</div>
+<div class="e-main" data-layer="layout" data-box="Lời mời · nút giữ chỗ">
+  <div data-layer="type">
+    <h2 class="e-h"><span data-split>{{ c.title_a }}</span> <em>{{ c.title_em }}</em><br><span data-split>{{ c.title_b }}</span></h2>
+    <div class="e-row"><a class="btn" href="#book" data-book data-cur="{{ c.cta | lower }}" data-layer="motion">{{ c.cta }} <i>→</i></a><p>{{ c.invite }}{% if c.signature %}<span class="hand sig">{{ c.signature }}</span>{% endif %}</p></div>
+  </div>
+  <div class="e-spot" aria-hidden="true"></div>
+</div>
+<footer class="e-foot" data-layer="type" data-box="Chân trang">
+  <div class="f-cols">
+    {% for i in [1, 2, 3, 4] %}<div><span class="mono f-h">{{ c["footer_%d_head" % i] }}</span>{% if c["footer_%d_body" % i] %}<p>{{ c["footer_%d_body" % i] }}</p>{% else %}<span class="need">{{ c["footer_%d_head" % i] }}: chờ bổ sung</span>{% endif %}</div>{% endfor %}
+  </div>
+  <div class="f-word deco" aria-hidden="true"><span data-split>{{ c.wordmark }}</span></div>
+  <div class="f-base"><span>© {{ c.wordmark }}</span>{% if c.base_tagline %}<span>{{ c.base_tagline }}</span>{% endif %}<span>Bản xem trước · BrandFlow</span></div>
+</footer>

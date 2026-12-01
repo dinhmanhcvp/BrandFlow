@@ -1,0 +1,116 @@
+{
+  "type": "interactive-picker",
+  "variants": [
+    "tray"
+  ],
+  "fields": {
+    "label": {
+      "max_chars": 24
+    },
+    "label_right": {
+      "max_chars": 24,
+      "required": false
+    },
+    "title": {
+      "max_chars": 12
+    },
+    "title_em": {
+      "max_chars": 20
+    },
+    "count_label": {
+      "max_chars": 20
+    },
+    "status_empty": {
+      "max_chars": 80
+    },
+    "status_more": {
+      "max_chars": 40
+    },
+    "status_full": {
+      "max_chars": 40
+    },
+    "cta": {
+      "max_chars": 28
+    },
+    "option_1_name": {
+      "max_chars": 14,
+      "required": true
+    },
+    "option_2_name": {
+      "max_chars": 14,
+      "required": true
+    },
+    "option_3_name": {
+      "max_chars": 14,
+      "required": true
+    },
+    "option_4_name": {
+      "max_chars": 14,
+      "required": true
+    },
+    "option_5_name": {
+      "max_chars": 14,
+      "required": false
+    },
+    "option_6_name": {
+      "max_chars": 14,
+      "required": false
+    },
+    "option_7_name": {
+      "max_chars": 14,
+      "required": false
+    },
+    "option_8_name": {
+      "max_chars": 14,
+      "required": false
+    }
+  },
+  "slots": {
+    "pick-1": "1:1",
+    "pick-2": "1:1",
+    "pick-3": "1:1",
+    "pick-4": "1:1",
+    "pick-5": "1:1",
+    "pick-6": "1:1",
+    "pick-7": "1:1",
+    "pick-8": "1:1"
+  },
+  "layers": [
+    "layout",
+    "material",
+    "type",
+    "media",
+    "motion"
+  ],
+  "industries": [
+    "F&B",
+    "quà tặng",
+    "mỹ phẩm",
+    "combo dịch vụ"
+  ],
+  "archetypes": [
+    "Creator",
+    "Caregiver",
+    "Jester"
+  ],
+  "perf_cost": "mid",
+  "example": {
+    "copy": {
+      "label": "Nº 06 — Bày mâm",
+      "label_right": "Bấm món quanh mâm",
+      "title": "Bày mâm",
+      "title_em": "cơm của bạn.",
+      "count_label": "món trên mâm",
+      "status_empty": "Mâm còn trống. Bạn cứ chọn thong thả, món sẽ tự về mâm.",
+      "status_more": "Thêm món nữa không?",
+      "status_full": "Đủ một mâm cơm nhà rồi.",
+      "cta": "Giữ chỗ cho mâm này",
+      "option_1_name": "Món kho",
+      "option_2_name": "Đậu sốt cà",
+      "option_3_name": "Rau luộc",
+      "option_4_name": "Canh nóng",
+      "option_5_name": "Thịt rim",
+      "option_6_name": "Cơm nhà"
+    }
+  }
+}

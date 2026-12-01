@@ -55,11 +55,12 @@ def test_section_assets_use_color_tokens_only(stype):
   assert not hexes, hexes
 
 
-def test_slots_render_placeholders_with_ratio():
+def test_slots_render_placeholders_with_declared_ratio():
   for meta in LIB.sections.values():
     html = render_chapter(DS_BNM, spec_for(meta.type), LIB)
-    for slot, ratio in meta.slots.items():
-      assert f'data-slot="{slot}" data-ratio="{ratio}"' in html, (meta.type, slot)
+    rendered = dict(re.findall(r'data-slot="([^"]+)" data-ratio="([^"]+)"', html))
+    assert set(rendered) <= set(meta.slots) and all(meta.slots[k] == v for k, v in rendered.items()), meta.type
+    assert bool(rendered) == bool(meta.slots), meta.type
 
 
 def test_page_with_all_sections_loads_their_assets_once():
@@ -68,3 +69,28 @@ def test_page_with_all_sections_loads_their_assets_once():
   assert html.count("data-chapter=") == len(chapters)
   if "hero-object" in LIB.sections:
     assert html.count("three@0.160.0/build/three.module.js") == 1
+
+
+def test_testimonials_always_render_sample_note():
+  meta = LIB.sections["testimonials"]
+  copy = dict(meta.example["copy"]); copy.pop("sample_note", None)
+  errs = check_chapters([ChapterSpec(id="08", section="testimonials", variant=meta.variants[0], copy=copy, images={}, material="limewash", motion="calm")], LIB)
+  assert any("sample_note" in e for e in errs)
+
+
+def test_testimonials_sample_note_must_say_sample():
+  meta = LIB.sections["testimonials"]
+  copy = dict(meta.example["copy"], sample_note="Khách nói thật lòng")
+  errs = check_chapters([ChapterSpec(id="08", section="testimonials", variant=meta.variants[0], copy=copy, images={}, material="limewash", motion="calm")], LIB)
+  assert any("nhãn mẫu" in e for e in errs)
+
+
+def test_cta_footer_marks_missing_contact_as_pending():
+  meta = LIB.sections["cta-footer"]
+  copy = {k: v for k, v in meta.example["copy"].items() if not k.endswith("_body")}
+  html = render_chapter(DS_BNM, ChapterSpec(id="09", section="cta-footer", variant=meta.variants[0], copy=copy, images={}, material="dusk-leaves", motion="calm"), LIB)
+  assert html.count("chờ bổ sung") >= 3
+
+
+def test_nine_sections_in_library():
+  assert len(LIB.sections) == 9

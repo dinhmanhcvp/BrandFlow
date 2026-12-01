@@ -1,0 +1,16 @@
+{% set opts = [] %}{% for i in range(1, 9) %}{% if c["option_%d_name" % i] %}{% set _ = opts.append(i) %}{% endif %}{% endfor %}
+<div class="torn"></div>
+<div class="ls-mat" data-layer="material" aria-hidden="true"></div>
+<div class="t-copy" data-layer="type" data-box="Tiêu đề H2 · trạng thái · nút">
+  <div class="lab-row mono"><span>{{ c.label }}</span>{% if c.label_right %}<span>{{ c.label_right }}</span>{% endif %}</div>
+  <h2 class="t-h"><span data-split>{{ c.title }}</span><em>{{ c.title_em }}</em></h2>
+  <div class="t-count" data-layer="motion"><b class="t-num">00</b><span class="mono">{{ c.count_label }}</span></div>
+  <p class="t-status" data-empty="{{ c.status_empty }}" data-more="{{ c.status_more }}" data-full="{{ c.status_full }}">{{ c.status_empty }}</p>
+  <a class="btn t-btn" href="#book" data-book data-cur="{{ c.cta | lower }}"><span>{{ c.cta }}</span> <i>→</i></a>
+</div>
+<div class="t-stage" data-layer="layout" data-box="Mâm · lựa chọn xếp vòng quanh">
+  <div class="mam"></div><span class="chop" aria-hidden="true"></span><span class="chop b" aria-hidden="true"></span>
+  <div class="ring" data-layer="media">
+    {% for i in opts %}{% set a = -1.5708 + loop.index0 * 6.28318 / (opts|length) %}<button class="dish" type="button" data-cur="chọn" aria-label="Chọn {{ c["option_%d_name" % i] }}" data-name="{{ c["option_%d_name" % i] }}" style="left:{{ '%.2f' % (50 + 44 * cos(a)) }}%;top:{{ '%.2f' % (50 + 44 * sin(a)) }}%"><span class="in">{{ slot("pick-%d" % i, "1:1", "") }}<em>{{ c["option_%d_name" % i] }}</em></span></button>{% endfor %}
+  </div>
+</div>

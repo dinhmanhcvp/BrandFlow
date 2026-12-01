@@ -1,5 +1,6 @@
 """Ráp trang HTML độc lập từ thư viện: khung trang + runtime + CSS/JS của section và chất liệu được dùng."""
 import json
+import math
 from base64 import b64encode
 from html import escape
 from pathlib import Path
@@ -34,7 +35,7 @@ def _slot(name: str, ratio: str = "4:5", alt: str = "", cls: str = "", **attrs) 
 
 
 _env = Environment(loader=FileSystemLoader(str(LIB_ROOT)), autoescape=select_autoescape(["html", "j2"]), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-_env.globals["slot"] = _slot
+_env.globals.update(slot=_slot, cos=math.cos, sin=math.sin)
 
 
 def _read(p: Path) -> str:

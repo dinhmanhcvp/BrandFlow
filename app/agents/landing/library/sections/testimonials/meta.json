@@ -1,0 +1,92 @@
+{
+  "type": "testimonials",
+  "variants": [
+    "notes"
+  ],
+  "fields": {
+    "label": {
+      "max_chars": 24
+    },
+    "label_right": {
+      "max_chars": 24,
+      "required": false
+    },
+    "title": {
+      "max_chars": 18
+    },
+    "title_em": {
+      "max_chars": 20
+    },
+    "note_1_quote": {
+      "max_chars": 70,
+      "required": true
+    },
+    "note_1_who": {
+      "max_chars": 24,
+      "required": true
+    },
+    "note_2_quote": {
+      "max_chars": 70,
+      "required": true
+    },
+    "note_2_who": {
+      "max_chars": 24,
+      "required": true
+    },
+    "note_3_quote": {
+      "max_chars": 70,
+      "required": true
+    },
+    "note_3_who": {
+      "max_chars": 24,
+      "required": true
+    },
+    "note_4_quote": {
+      "max_chars": 70,
+      "required": false
+    },
+    "note_4_who": {
+      "max_chars": 24,
+      "required": false
+    },
+    "hint": {
+      "max_chars": 24,
+      "required": false
+    },
+    "sample_note": {
+      "max_chars": 90,
+      "sample_label": true
+    }
+  },
+  "slots": {},
+  "layers": [
+    "layout",
+    "material",
+    "type"
+  ],
+  "industries": [
+    "*"
+  ],
+  "archetypes": [
+    "*"
+  ],
+  "perf_cost": "low",
+  "example": {
+    "copy": {
+      "label": "Nº 07 — Sổ lưu bút",
+      "label_right": "Khách viết lại",
+      "title": "Khách về rồi,",
+      "title_em": "còn để lại chữ.",
+      "note_1_quote": "“Ăn xong không muốn về, như được ăn cơm mẹ nấu.”",
+      "note_1_who": "Khách bữa trưa",
+      "note_2_quote": "“Ngồi cạnh cửa sổ gỗ, tự nhiên nói nhỏ lại.”",
+      "note_2_who": "Khách đi một mình",
+      "note_3_quote": "“Cá kho đậm mà không gắt, cơm niêu cháy giòn.”",
+      "note_3_who": "Khách bữa tối",
+      "note_4_quote": "“Lần đầu thấy một bữa cơm làm mình thở chậm.”",
+      "note_4_who": "Khách ghé cuối tuần",
+      "hint": "Vuốt để đọc tiếp →",
+      "sample_note": "Lời khách mẫu · thay bằng đánh giá thật trước khi đăng"
+    }
+  }
+}
