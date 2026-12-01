@@ -1,0 +1,218 @@
+"""Pipeline 7 bước của Landing Studio: Gemini đưa ra quyết định, trang được ráp từ thư viện đã kiểm chứng."""
+import json
+import time
+from collections.abc import Iterator
+from typing import Literal
+
+from pydantic import BaseModel
+
+from app.agents.landing.assembler import assemble, render_chapter, render_shell
+from app.agents.landing.dna import normalize_dna
+from app.agents.landing.gates import check_chapters, check_decisions, check_design_system, check_directions, contrast_ratio
+from app.agents.landing.library import Library
+from app.agents.landing.llm import StructuredLLM
+from app.agents.landing.prompts import system_for
+from app.agents.landing.schemas import (LAYERS, BuildEvent, ChapterSpec, ColorRole, DecisionMap, DesignSystem, Direction, DirectionSet,
+                                        DnaBrief, FontPick, ImagePlan, ImageSlot, QaIssue)
+
+NO_TEXT = "no text, no letters, no logos, no watermark"
+NEUTRAL = ("plain-grain", "soft-light")
+FALLBACK_FONTS = {"display": "Brygada 1918", "text": "Be Vietnam Pro"}
+MIN_EDGE = {"16:9": 1600, "4:5": 1200, "1:1": 1000, "1200x630": 1200}
+
+
+# Gemini không nhận trường dict tự do trong structured output: trợ lý điền danh sách khoá/giá trị, pipeline đổi sang schema chuẩn
+class KV(BaseModel):
+  key: str
+  value: str
+
+
+class SystemDraft(BaseModel):
+  fonts: list[FontPick]
+  colors: list[ColorRole]
+  motion: Literal["slow", "calm", "lively"]
+  cta: list[KV]
+  materials: list[KV]  # id chương → tên chất liệu
+
+
+class ChapterDraft(BaseModel):
+  variant: str
+  texts: list[KV]  # trường chữ → câu chữ
+
+
+def _cut(text: str, n: int) -> str:
+  """Cắt ở ranh giới từ, không để lại từ cụt."""
+  if len(text) <= n:
+    return text
+  head = text[:n + 1].rsplit(" ", 1)[0] if " " in text[:n + 1] else text[:n]
+  return head[:n].rstrip(" ,;:·—-")
+
+
+class LandingPipeline:
+  def __init__(self, llm: StructuredLLM, lib: Library):
+    self.llm, self.lib = llm, lib
+
+  # ── tiện ích ──
+  def _user(self, b: DnaBrief, /, **parts) -> str:
+    body = "\n\n".join(f"{k}:\n{json.dumps(v, ensure_ascii=False, indent=1) if not isinstance(v, str) else v}" for k, v in parts.items())
+    return f"{body}\n\nViết tiếng Việt có dấu, câu ngắn, theo giọng: {b.tone or 'gần gũi, rõ ràng'}."
+
+  def _gated(self, step: int, user: str, schema, gate):
+    """Gọi một lần; chưa qua cổng thì gọi lại một lần kèm danh sách lỗi. Trả (kết quả, lỗi còn lại)."""
+    system = system_for(step, self.lib)
+    out = self.llm.call(system, user, schema)
+    errs = gate(out)
+    if errs:
+      out = self.llm.call(system, user + "\n\nLần trước chưa đạt cổng kiểm tra. Sửa đúng các lỗi sau:\n- " + "\n- ".join(errs), schema)
+      errs = gate(out)
+    return out, errs
+
+  # ── bước 1–2 ──
+  def brief(self, dna: dict) -> tuple[DnaBrief, DecisionMap]:
+    b = normalize_dna(dna)  # không qua LLM: trường thiếu là thiếu, không bịa
+    dm, _ = self._gated(2, self._user(b, brief=b.model_dump()), DecisionMap, check_decisions)
+    return b, dm
+
+  # ── bước 3 ──
+  def directions(self, brief: DnaBrief, decisions: DecisionMap) -> list[Direction]:
+    ds, _ = self._gated(3, self._user(brief, brief=brief.model_dump(), decisions=decisions.model_dump()), DirectionSet, lambda d: check_directions(d.directions))
+    return ds.directions
+
+  # ── bước 5 ──
+  def _slots(self, direction: Direction) -> dict[str, str]:
+    # shortcut: một section dùng hai lần thì dùng chung ô ảnh; tách tên ô khi thư viện có section lặp
+    slots = {s: r for c in direction.chapters for s, r in self.lib.sections[c.section].slots.items()}
+    return slots | {"og-image": "1200x630"}
+
+  def image_plan(self, brief: DnaBrief, direction: Direction) -> ImagePlan:
+    need = self._slots(direction)
+    asked = [{"slot": s, "ratio": r, "chapter": next((c.purpose for c in direction.chapters if s in self.lib.sections[c.section].slots), "ảnh chia sẻ")} for s, r in need.items()]
+    plan = self.llm.call(system_for(5), self._user(brief, brief=brief.model_dump(), direction=direction.model_dump(), slots=asked), ImagePlan)
+    got = {s.slot: s for s in plan.slots}
+    slots = []
+    for s, r in need.items():  # ô ảnh lấy từ thư viện, không theo trợ lý: tỉ lệ và tên phải khớp template
+      g = got.get(s)
+      prompt = g.prompt if g and g.prompt else f"{s}, {plan.style_block}"
+      if NO_TEXT not in prompt:
+        prompt = f"{prompt.rstrip('. ')}, {NO_TEXT}"
+      slots.append(ImageSlot(slot=s, ratio=r, min_edge=MIN_EDGE[r], description=g.description if g else s, prompt=prompt))
+    return ImagePlan(style_block=plan.style_block, guide=plan.guide, slots=slots)
+
+  # ── bước 4 ──
+  def _system_gate(self, direction: Direction):
+    ids = [c.id for c in direction.chapters]
+
+    def gate(d: SystemDraft) -> list[str]:
+      ds = self._to_system(d)
+      errs = check_design_system(ds, self.lib.verified_fonts())
+      errs += [f"Chất liệu {m} không có trong thư viện" for m in ds.materials.values() if m not in self.lib.materials]
+      errs += [f"Chương {i} chưa có chất liệu" for i in ids if i not in ds.materials]
+      return errs
+    return gate
+
+  @staticmethod
+  def _to_system(d: SystemDraft) -> DesignSystem:
+    return DesignSystem(fonts=d.fonts, colors=d.colors, motion=d.motion, cta={k.key: k.value for k in d.cta}, materials={k.key: k.value for k in d.materials})
+
+  def _repair_system(self, ds: DesignSystem, direction: Direction) -> DesignSystem:
+    """Sửa tối thiểu để trang vẫn đọc được khi trợ lý hai lần chưa đạt cổng."""
+    verified = self.lib.verified_fonts()
+    fonts = [f if f.family in verified and not (f.role == "display" and f.family in ("Inter", "Poppins", "Montserrat", "Roboto")) else FontPick(role=f.role, family=FALLBACK_FONTS.get(f.role, "Dancing Script")) for f in ds.fonts]
+    colors = list(ds.colors)
+    bg = next((c.hex for c in colors if c.role == "background"), None)
+    if bg is None:
+      bg = "#F2EADC"
+      colors.append(ColorRole(name="Nền", hex=bg, role="background", share=60))
+    ink = next((c.hex for c in colors if c.role == "ink"), None)
+    if ink is None or contrast_ratio(ink, bg) < 4.5:
+      dark = "#1E160E" if contrast_ratio("#1E160E", bg) >= contrast_ratio("#F7F3EC", bg) else "#F7F3EC"
+      colors = [c for c in colors if c.role != "ink"] + [ColorRole(name="Mực", hex=dark, role="ink", share=20)]
+    mats, prev = {}, None
+    for i, c in enumerate(direction.chapters):
+      m = ds.materials.get(c.id)
+      if m not in self.lib.materials or m == prev:
+        m = next(n for n in (NEUTRAL[i % 2], NEUTRAL[(i + 1) % 2]) if n != prev)
+      mats[c.id], prev = m, m
+    return ds.model_copy(update={"fonts": fonts, "colors": colors, "materials": mats})
+
+  def design_system(self, brief: DnaBrief, decisions: DecisionMap, direction: Direction) -> tuple[DesignSystem, list[str]]:
+    user = self._user(brief, brief=brief.model_dump(), decisions=decisions.model_dump(), direction=direction.model_dump(),
+                      chapter_ids=[c.id for c in direction.chapters])
+    draft, errs = self._gated(4, user, SystemDraft, self._system_gate(direction))
+    ds = self._to_system(draft)
+    return (self._repair_system(ds, direction), errs) if errs else (ds, [])
+
+  # ── bước 6 ──
+  def _chapter_user(self, brief: DnaBrief, system: DesignSystem, direction: Direction, plan, extra: str = "") -> str:
+    meta = self.lib.sections[plan.section]
+    fields = {k: {"tối_đa_ký_tự": f.max_chars, "bắt_buộc": f.required, "phải_gắn_nhãn_mẫu": f.sample_label} for k, f in meta.fields.items()}
+    return self._user(brief, brief=brief.model_dump(), direction={"name": direction.name, "idea": direction.idea}, chapter=plan.model_dump(),
+                      section=plan.section, variants=meta.variants, fields=fields,
+                      example_shape="Ví dụ hình dạng (không chép câu chữ): " + json.dumps(meta.example.get("copy", {}), ensure_ascii=False),
+                      cta=system.cta) + extra
+
+  def _to_spec(self, d: ChapterDraft, plan, system: DesignSystem, image_slots: list[str]) -> ChapterSpec:
+    meta = self.lib.sections[plan.section]
+    copy = {k.key: k.value.strip() for k in d.texts if k.key in meta.fields}
+    return ChapterSpec(id=plan.id, section=plan.section, variant=d.variant if d.variant in meta.variants else meta.variants[0], copy=copy,
+                       images={s: s for s in meta.slots if s in image_slots}, material=system.materials.get(plan.id, NEUTRAL[0]), motion=system.motion)
+
+  def _repair_chapter(self, spec: ChapterSpec) -> ChapterSpec:
+    meta, copy = self.lib.sections[spec.section], dict(spec.copy)
+    for k, f in meta.fields.items():
+      v = copy.get(k, "")
+      if f.required and not v:
+        v = "chờ bổ sung"
+      if f.sample_label and v and not any(m in v.lower() for m in ("mẫu", "chờ bổ sung", "tạm")):
+        v = _cut(v, f.max_chars - 6) + " · mẫu"
+      copy[k] = _cut(v, f.max_chars)
+    return spec.model_copy(update={"copy": copy})
+
+  def chapter(self, brief: DnaBrief, system: DesignSystem, direction: Direction, plan, image_slots: list[str], extra: str = "") -> tuple[ChapterSpec, list[str]]:
+    user = self._chapter_user(brief, system, direction, plan, extra)
+    spec, errs = self._gated(6, user, ChapterDraft, lambda d: check_chapters([self._to_spec(d, plan, system, image_slots)], self.lib))
+    spec = self._to_spec(spec, plan, system, image_slots)
+    if errs:
+      spec = self._repair_chapter(spec)
+      errs = check_chapters([spec], self.lib) or errs  # còn lỗi (vd. từ cấm) thì báo; đã sửa được thì vẫn báo cảnh báo
+    return spec, errs
+
+  def _layer_detail(self, layer: str, spec: ChapterSpec, system: DesignSystem) -> str:
+    font = next((f.family for f in system.fonts if f.role == "display"), "")
+    meta = self.lib.sections[spec.section]
+    return {"layout": f"{spec.section} · {spec.variant}", "material": spec.material, "type": f"{font} · {len(spec.copy)} trường chữ",
+            "media": f"{len(meta.slots)} ô ảnh" if meta.slots else "không có ảnh", "motion": {"slow": "nhịp chậm", "calm": "nhịp thong thả", "lively": "nhịp sinh động"}[system.motion]}[layer]
+
+  def build(self, brief: DnaBrief, decisions: DecisionMap, direction: Direction, image_slots: list[str]) -> Iterator[BuildEvent]:
+    t0 = time.monotonic()
+    ev = lambda **k: BuildEvent(t=round(time.monotonic() - t0, 2), **k)  # noqa: E731
+    yield ev(type="stage", stage=4, status="start", title="Hệ thống thiết kế")
+    system, errs = self.design_system(brief, decisions, direction)
+    for f in system.fonts:
+      yield ev(type="decision", stage=4, status="ok", title=f"Chữ {f.role}: {f.family}")
+    for c in system.colors:
+      yield ev(type="decision", stage=4, status="ok", title=f"Màu {c.name} · {c.role}", detail=f"{c.hex} · {c.share}%")
+    for cid, m in system.materials.items():
+      yield ev(type="decision", stage=4, status="ok", title=f"Chương {cid}: chất liệu {m}")
+    yield ev(type="stage", stage=4, status="warn" if errs else "ok", title="Hệ thống thiết kế", detail="; ".join(errs), data={"system": system.model_dump()})
+
+    shell = render_shell(brief, system, {c.section for c in direction.chapters}, set(system.materials.values()), self.lib, build_mode=True)
+    yield ev(type="stage", stage=6, status="start", title="Dựng chương", data={"shell": shell})
+    specs = []
+    # shortcut: gọi tuần tự từng chương để sự kiện ra đúng thứ tự; nếu quá 2 phút thì gọi trước song song rồi phát theo thứ tự
+    for plan in direction.chapters:
+      yield ev(type="chapter", stage=6, chapter=plan.id, status="start", title=plan.purpose)
+      spec, errs = self.chapter(brief, system, direction, plan, image_slots)
+      html = render_chapter(system, spec, self.lib)
+      for layer in LAYERS:
+        yield ev(type="layer", stage=6, chapter=plan.id, layer=layer, status="ok", title=layer, detail=self._layer_detail(layer, spec, system))
+      specs.append(spec)
+      yield ev(type="chapter", stage=6, chapter=plan.id, status="warn" if errs else "ok", title=plan.purpose, detail="; ".join(errs),
+               data={"html": html, "spec": spec.model_dump()})
+    yield ev(type="done", status="ok", title="Xong", data={"html": assemble(brief, system, specs, self.lib)})
+
+  def regenerate_chapter(self, brief: DnaBrief, system: DesignSystem, direction: Direction, chapter_id: str, issues: list[QaIssue]) -> tuple[ChapterSpec, str]:
+    plan = next(c for c in direction.chapters if c.id == chapter_id)
+    extra = "\n\nBản trước bị kiểm tra báo lỗi, sửa cho hết:\n- " + "\n- ".join(f"{i.kind}: {i.detail}" for i in issues) if issues else ""
+    spec, _ = self.chapter(brief, system, direction, plan, [], extra)
+    return spec, render_chapter(system, spec, self.lib)
