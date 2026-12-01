@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cfg = window.LS_CONFIG || {};
-  const registry = {}, slots = {}, mounted = new WeakSet();
+  const registry = {}, materials = {}, slots = {}, mounted = new WeakSet();
   let lenis = null, picked = [], started = false, refreshT = 0;
 
   // ngẫu nhiên có hạt cố định: lần tải nào cũng ra cùng một hình
@@ -37,6 +37,31 @@
     gsap.to(el, { opacity: 0, y: 6, duration: .35, ease: 'power1.in', onComplete() { el.textContent = text; gsap.to(el, { opacity: 1, y: 0, duration: dur, ease: 'power2.out' }); } });
   }
 
+  // lá chuối: gân giữa cong rũ, mép rách dọc theo gân phụ. Trả svg (gốc cuống ở fx, fy tính theo tỉ lệ khung)
+  function leaf(rnd, { L = 1000, W, nt, bend, gap = .006, fill = 'currentColor', real = null }) {
+    const f1 = n => n.toFixed(1), P = pts => 'M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L');
+    const mid = t => [bend * L * t * t, -L * t], nrm = t => { const tx = 2 * bend * L * t, m = Math.hypot(tx, L); return [L / m, tx / m]; };
+    const half = t => W * Math.pow(Math.sin(Math.PI * Math.min(t, 1)), .62);
+    const edge = (t, s) => { const m = mid(t), n = nrm(t), h = half(t) * s; return [m[0] + n[0] * h, m[1] + n[1] * h]; };
+    const side = s => { const tr = [...Array(nt)].map(() => .14 + rnd() * .78).sort((a, b) => a - b), pts = []; let k = 0;
+      for (let i = 0; i <= 72; i++) { const t = i / 72;
+        while (k < tr.length && tr[k] <= t) { const tv = tr[k++], a = edge(tv, s), b = mid(Math.max(0, tv - .05)), d = .3 + rnd() * .66; pts.push(a, [a[0] + (b[0] - a[0]) * d, a[1] + (b[1] - a[1]) * d], edge(tv + gap, s)); }
+        pts.push(edge(t, s)); }
+      return pts; };
+    const o = P(side(1).concat(side(-1).reverse())) + 'Z', x0 = Math.min(-W * 1.15, bend * L - W * 1.15), y0 = -L * 1.02, x1 = Math.max(W * 1.15, bend * L + W * 1.15), y1 = L * .14;
+    const stem = `<path d="M0 0L0 ${f1(L * .13)}" stroke="${real ? real[0] : fill}" stroke-width="${f1(W * .09)}" stroke-linecap="round"/>`;
+    let body = `<path d="${o}" fill="${real ? real[1] : fill}"/>`;
+    if (real) body += `<path d="${P([...Array(31)].map((_, i) => mid(i / 30)))}" fill="none" stroke="${real[2]}" stroke-width="${f1(W * .05)}" stroke-linecap="round"/>`;
+    return { svg: `<svg class="lf" viewBox="${f1(x0)} ${f1(y0)} ${f1(x1 - x0)} ${f1(y1 - y0)}">${stem}${body}</svg>`, fx: -x0 / (x1 - x0), fy: -y0 / (y1 - y0) };
+  }
+  // đặt lá vào lớp: gốc cuống ở (x%, y%), cao h% khung, nghiêng a độ
+  function placeLeaf(layer, rnd, opts, { x, y, h, a, vars = {} }) {
+    const { svg, fx, fy } = leaf(rnd, opts), t = document.createElement('template'); t.innerHTML = svg; const s = t.content.firstChild;
+    Object.assign(s.style, { left: x + '%', top: y + '%', height: h + '%', translate: `${(-fx * 100).toFixed(1)}% ${(-fy * 100).toFixed(1)}%`, transformOrigin: `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%` });
+    s.style.setProperty('--a', a + 'deg'); for (const k in vars) s.style.setProperty('--' + k, vars[k]);
+    layer.appendChild(s); return s;
+  }
+
   function applySlots(root) { $$('img[data-slot]', root).forEach(img => { const u = slots[img.dataset.slot]; if (u && img.src !== u) { img.removeAttribute('srcset'); img.src = u; } }); }
   function setSlot(slot, url) { slots[slot] = url; applySlots(document); }
 
@@ -62,8 +87,20 @@
     split(el); torn(el); applySlots(el); bindLinks(el); magnet(el);
     const fn = registry[el.dataset.section];
     if (fn) { el.dataset.fx = 1; try { fn(el, ctx); } catch (err) { console.error(err); window.dispatchEvent(new CustomEvent('ls:error', { detail: String(err && err.message || err) })); } }
+    applyMaterial(el);
     refresh();
   }
+
+  // chất liệu: một lớp nền riêng (.m-layer) trong khung ghim nếu có; hoạt ảnh dừng khi chương khuất
+  function applyMaterial(el) {
+    const fn = materials[el.dataset.material]; if (!fn || el.querySelector('.m-layer')) return;
+    const host = el.querySelector('[data-mat-host]') || el.querySelector('.pin') || el, layer = document.createElement('div');
+    layer.className = `m-layer m-${el.dataset.material} deco`; layer.dataset.layer = 'material'; layer.setAttribute('aria-hidden', 'true');
+    host.prepend(layer);
+    try { fn(layer, ctx, el); } catch (err) { console.error(err); window.dispatchEvent(new CustomEvent('ls:error', { detail: String(err && err.message || err) })); }
+    if (window.ScrollTrigger) ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: s => layer.classList.toggle('off', !s.isActive) });
+  }
+  function material(name, fn) { materials[name] = fn; $$(`[data-material="${name}"]`).forEach(el => { if (mounted.has(el)) applyMaterial(el); }); }
   function register(type, fn) { registry[type] = fn; $$(`[data-section="${type}"]`).forEach(el => { if (mounted.has(el) && !el.dataset.fx) { el.dataset.fx = 1; fn(el, ctx); } }); }
 
   /* ── phiếu giữ chỗ (bản xem trước, không gửi đi đâu) ── */
@@ -157,7 +194,7 @@
     addEventListener('load', refresh);
   }
 
-  const ctx = { $, $$, reduce, chars, seededRandom, ink, get lenis() { return lenis; }, cfg };
-  window.LS = { mount, register, setSlot, booking, seededRandom, chars, ctx, reduce };
+  const ctx = { $, $$, reduce, chars, seededRandom, ink, placeLeaf, get lenis() { return lenis; }, cfg };
+  window.LS = { mount, register, material, setSlot, booking, seededRandom, chars, ctx, reduce };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

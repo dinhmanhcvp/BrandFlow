@@ -1,0 +1,11 @@
+{
+  "name": "wood-rings",
+  "industries": [
+    "F&B",
+    "nội thất",
+    "thủ công",
+    "trà"
+  ],
+  "perf_cost": "low",
+  "example_colors": {}
+}

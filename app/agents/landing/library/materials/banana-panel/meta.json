@@ -1,0 +1,10 @@
+{
+  "name": "banana-panel",
+  "industries": [
+    "F&B",
+    "nhiệt đới",
+    "nông sản"
+  ],
+  "perf_cost": "low",
+  "example_colors": {}
+}

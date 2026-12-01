@@ -40,7 +40,7 @@ DS_BNM = DesignSystem(
   ],
   motion="slow",
   cta={"primary": "Giữ cho tôi một chỗ", "nav": "Giữ chỗ", "submit": "Ghi tên vào sổ"},
-  materials={"01": "paper", "02": "film-rails", "03": "botanical", "04": "wood-rings", "05": "roof-eave", "06": "linen", "07": "straw-mat", "08": "limewash", "09": "dusk-leaves"},
+  materials={"01": "leaf-shadow", "02": "film-rails", "03": "botanical", "04": "paper", "05": "roof-eave", "06": "linen", "07": "straw-mat", "08": "limewash", "09": "dusk-leaves"},
 )
 DS = DS_BNM
 

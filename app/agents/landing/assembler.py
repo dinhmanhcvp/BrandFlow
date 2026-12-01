@@ -77,7 +77,9 @@ def _jsonld(brief: DnaBrief) -> Markup:
 
 
 def _ctx(system: DesignSystem) -> dict:
-  return {"colors": _colors(system), "motion": system.motion}
+  c = _colors(system)
+  # u: màu đã mã hoá cho SVG trong data URI (CSS var không vào được bên trong ảnh)
+  return {"colors": c, "u": {k: v.replace("#", "%23") for k, v in c.items()}, "motion": system.motion}
 
 
 def render_chapter(system: DesignSystem, spec: ChapterSpec, lib: Library) -> str:

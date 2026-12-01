@@ -1,0 +1,11 @@
+{
+  "name": "paper",
+  "industries": [
+    "F&B",
+    "thủ công",
+    "trà",
+    "văn hoá"
+  ],
+  "perf_cost": "low",
+  "example_colors": {}
+}

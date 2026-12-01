@@ -1,0 +1,7 @@
+/* chất liệu dusk-leaves */
+.m-dusk-leaves::before{content:'';position:absolute;right:-12%;top:12%;width:72%;height:72%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c-highlight) 20%,transparent),color-mix(in srgb,var(--c-highlight) 6%,transparent) 60%,transparent)}
+.m-dusk-leaves .lf{position:absolute;width:auto;color:color-mix(in srgb,var(--c-night) 78%,var(--c-accent));rotate:var(--a);animation:m-dsway var(--t,8s) ease-in-out var(--dl,0s) infinite alternate;will-change:transform}
+@keyframes m-dsway{from{rotate:calc(var(--a) - var(--sw,2deg))}to{rotate:calc(var(--a) + var(--sw,2deg))}}
+.m-dusk-leaves .ff{position:absolute;width:5px;height:5px;border-radius:50%;opacity:0;background:color-mix(in srgb,var(--c-highlight) 60%,#fff);box-shadow:0 0 10px 4px color-mix(in srgb,var(--c-highlight) 45%,transparent);animation:m-fly var(--t) ease-in-out var(--dl) infinite}
+@keyframes m-fly{0%{transform:translate(0,0);opacity:0}20%,80%{opacity:var(--o)}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@media (prefers-reduced-motion:reduce){.m-dusk-leaves .lf,.m-dusk-leaves .ff{animation:none}.m-dusk-leaves .ff{opacity:var(--o)}}

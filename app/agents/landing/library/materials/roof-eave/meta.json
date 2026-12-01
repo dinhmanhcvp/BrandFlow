@@ -1,0 +1,11 @@
+{
+  "name": "roof-eave",
+  "industries": [
+    "F&B",
+    "homestay",
+    "kiến trúc",
+    "văn hoá"
+  ],
+  "perf_cost": "low",
+  "example_colors": {}
+}

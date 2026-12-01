@@ -1,0 +1,10 @@
+{
+  "name": "straw-mat",
+  "industries": [
+    "F&B",
+    "văn hoá",
+    "thủ công"
+  ],
+  "perf_cost": "low",
+  "example_colors": {}
+}

@@ -1,0 +1,11 @@
+{
+  "name": "wood-wall",
+  "industries": [
+    "F&B",
+    "homestay",
+    "nội thất",
+    "spa"
+  ],
+  "perf_cost": "mid",
+  "example_colors": {}
+}

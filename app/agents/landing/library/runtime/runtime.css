@@ -29,6 +29,12 @@ section{position:relative;z-index:1}
 .lab-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-bottom:10px;border-bottom:.5px solid currentColor}
 img[data-slot]{object-fit:cover;background:var(--c-paper2)}
 
+/* lớp chất liệu: trong khung ghim nằm dưới các lớp định vị; ngoài khung thì dưới nội dung thường */
+.m-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+section>.m-layer,.pin>.m-layer{position:absolute;inset:0}
+section>.m-layer{z-index:-1}
+.m-layer.off,.m-layer.off *{animation-play-state:paused!important}
+
 /* chuyển cảnh giữa chương */
 .torn{position:absolute;left:0;right:0;top:-23px;height:24px;z-index:2;pointer-events:none}
 .torn svg{display:block;width:100%;height:100%}

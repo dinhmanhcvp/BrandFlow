@@ -1,0 +1,11 @@
+{
+  "name": "film-rails",
+  "industries": [
+    "F&B",
+    "gia truyền",
+    "nhiếp ảnh",
+    "hoài niệm"
+  ],
+  "perf_cost": "mid",
+  "example_colors": {}
+}

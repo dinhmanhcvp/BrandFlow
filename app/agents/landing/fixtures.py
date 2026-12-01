@@ -1,0 +1,129 @@
+"""Bộ dữ liệu mẫu Bếp Nhà Mộc dựng đúng trang mẫu từ thư viện, và xuất JSON cho test giao diện.
+
+Chạy: python -m app.agents.landing.fixtures <đường-dẫn.json>
+"""
+import json
+import sys
+from pathlib import Path
+
+from app.agents.landing.assembler import assemble
+from app.agents.landing.dna import normalize_dna
+from app.agents.landing.library import load_library
+from app.agents.landing.schemas import (BuildEvent, ChapterPlan, ChapterSpec, ColorRole, Decision, DecisionMap, DesignSystem, Direction,
+                                        FontPick, ImagePlan, ImageSlot, LAYERS)
+
+BNM_DNA = {
+  "brandDNA": {
+    "brand_name": "Bếp Nhà Mộc",
+    "positioning": "Mindful Dining, ẩm thực chữa lành",
+    "core_usps": ["Công thức gia truyền ba đời", "Rau củ hữu cơ chuẩn VietGAP", "Gian nhà gỗ cổ giữa phố"],
+    "tone_of_voice": "Gần gũi, ân cần, chất thơ",
+    "brand_archetype": "Caregiver + Innocent",
+    "color_palette": ["#4A5D23", "#8B4513", "#F5DEB3"],
+    "strict_rules": ["Không dùng từ khoa trương"],
+  },
+  "intakeAnalysis": {
+    "industry": "F&B",
+    "target_audience": "Dân văn phòng 28–45 tuổi ở Hà Nội, muốn bữa cơm nhà thong thả",
+    "visual_brand_dna": {
+      "primary_colors": ["#4A5D23", "#8B4513"],
+      "typography_style": "Classic Serif + Minimalist Sans",
+      "visual_archetype": "Mộc mạc, hoài niệm",
+      "moodboard_keywords": ["mộc mạc", "hoài niệm", "chậm", "ấm"],
+    },
+  },
+}
+
+BNM_BRIEF = normalize_dna(BNM_DNA)
+
+BNM_DECISIONS = DecisionMap(decisions=[
+  Decision(source="brand_archetype", quote="Caregiver + Innocent", decision="Giọng ân cần, gọi khách là “bạn”, bếp xưng “bếp”", applies_to="copy"),
+  Decision(source="typography_style", quote="Classic Serif + Minimalist Sans", decision="Tiêu đề Brygada 1918, chữ thường Phudu, chữ tay Dancing Script", applies_to="type"),
+  Decision(source="color_palette", quote="#4A5D23 #8B4513 #F5DEB3", decision="Nền giấy dó, mực nâu đen, lá chuối làm điểm nhấn", applies_to="color"),
+  Decision(source="positioning", quote="Mindful Dining, ẩm thực chữa lành", decision="Nhịp chậm: cuộn mượt, chữ trồi lên từ từ, lớp thở 8 giây", applies_to="motion"),
+  Decision(source="core_usps", quote="Công thức gia truyền ba đời", decision="Vật thể đặc trưng là nồi đất đứng vào chữ Ô của MỘC", applies_to="object"),
+  Decision(source="target_audience", quote="muốn bữa cơm nhà thong thả", decision="Tương tác bày mâm: chọn món rồi giữ chỗ cho đúng mâm đó", applies_to="interaction"),
+  Decision(source="moodboard_keywords", quote="mộc mạc, hoài niệm", decision="Mỗi chương một chất liệu nhà Việt: giấy dó, phim cũ, mái ngói, chiếu cói", applies_to="material"),
+])
+
+BNM_SYSTEM = DesignSystem(
+  fonts=[FontPick(role="display", family="Brygada 1918"), FontPick(role="text", family="Phudu"), FontPick(role="hand", family="Dancing Script")],
+  colors=[
+    ColorRole(name="Giấy dó", hex="#F2EADC", role="background", share=60),
+    ColorRole(name="Mực", hex="#1E160E", role="ink", share=20),
+    ColorRole(name="Lá chuối", hex="#4A5D23", role="accent", share=10),
+    ColorRole(name="Trầm", hex="#8B4513", role="secondary", share=6),
+    ColorRole(name="Lúa mì", hex="#F5DEB3", role="highlight", share=4),
+  ],
+  motion="slow",
+  cta={"primary": "Giữ cho tôi một chỗ", "nav": "Giữ chỗ", "submit": "Ghi tên vào sổ", "form_label": "Phiếu giữ chỗ", "form_title": "Để bếp dành cho bạn một chỗ ngồi.", "tagline": "Về nhà ăn cơm"},
+  materials={"01": "leaf-shadow", "02": "film-rails", "03": "botanical", "04": "paper", "05": "roof-eave", "06": "linen", "07": "straw-mat", "08": "limewash", "09": "dusk-leaves"},
+)
+
+# thứ tự chương, biến thể và mục đích của trang mẫu
+_PLAN = [
+  ("hero-object", "vessel", "Mở nắp là thấy nhà"),
+  ("timeline-stages", "film", "Ba đời giữ một công thức"),
+  ("split-stats", "botanical", "Từ vườn đến mâm"),
+  ("manifesto", "rings", "Nấu chậm, ăn chậm"),
+  ("space-gallery", "frame", "Gian nhà gỗ giữa phố"),
+  ("offer-list", "handwritten", "Thực đơn viết tay"),
+  ("interactive-picker", "tray", "Bày mâm cơm của bạn"),
+  ("testimonials", "notes", "Sổ lưu bút"),
+  ("cta-footer", "invite", "Còn một chỗ bên mâm cơm"),
+]
+
+
+def _chapters() -> list[ChapterSpec]:
+  lib = load_library()
+  return [ChapterSpec(id=f"{i:02d}", section=s, variant=v, copy=dict(lib.sections[s].example["copy"]), images={},
+                      material=BNM_SYSTEM.materials[f"{i:02d}"], motion=BNM_SYSTEM.motion) for i, (s, v, _) in enumerate(_PLAN, 1)]
+
+
+BNM_CHAPTERS = _chapters()
+
+BNM_DIRECTION = Direction(
+  id="A", name="Về nhà ăn cơm", idea="Mở nắp nồi đất là bước vào nhà: ba đời, gian nhà gỗ, rồi tự tay bày mâm và giữ chỗ.",
+  chapters=[ChapterPlan(id=f"{i:02d}", section=s, purpose=p, headline=p) for i, (s, _, p) in enumerate(_PLAN, 1)],
+  signature_object="Nồi đất đứng vào chữ Ô của MỘC", signature_interaction="Bày mâm rồi giữ chỗ cho đúng mâm đó", material="Giấy dó và các chất liệu nhà Việt",
+)
+
+BNM_IMAGE_PLAN = ImagePlan(
+  style_block="Ảnh phim ấm, ánh sáng tự nhiên xiên qua song cửa, gỗ cũ, gốm nâu, không người nhìn thẳng ống kính.",
+  guide="Mỗi ảnh cắt đúng tỉ lệ ô; món ăn đặt giữa khung vì sẽ bị cắt tròn.",
+  slots=[ImageSlot(slot=slot, ratio=ratio, min_edge=1200 if ratio == "16:9" else 900, description=f"Ảnh {slot} cho chương {s}", prompt=f"{slot}, phong cách phim ấm")
+         for s in [p[0] for p in _PLAN] for slot, ratio in load_library().sections[s].slots.items()],
+)
+
+
+def build_events() -> list[BuildEvent]:
+  """Chuỗi sự kiện như một lần dựng thật: stage → chapter → layer × 5 → qa → done."""
+  ev, t = [], 0.0
+  for stage, title in [(1, "Đọc Brand DNA"), (2, "Quyết định thiết kế"), (3, "Hướng kể chuyện"), (4, "Hệ thống thiết kế"), (5, "Ảnh thương hiệu")]:
+    ev += [BuildEvent(type="stage", stage=stage, status="start", title=title, t=t), BuildEvent(type="stage", stage=stage, status="ok", title=title, t=t + 1.5)]
+    t += 2
+  for d in BNM_DECISIONS.decisions:
+    ev.append(BuildEvent(type="decision", stage=2, status="ok", title=d.decision, detail=d.quote, t=t))
+  for c in BNM_CHAPTERS:
+    ev.append(BuildEvent(type="chapter", stage=6, chapter=c.id, status="start", title=c.section, t=t))
+    for layer in LAYERS:
+      t += .6
+      ev.append(BuildEvent(type="layer", stage=6, chapter=c.id, layer=layer, status="ok", title=layer, t=t))
+    ev.append(BuildEvent(type="chapter", stage=6, chapter=c.id, status="ok", title=c.section, t=t))
+  ev += [BuildEvent(type="qa", stage=7, status="ok", title="Kiểm tra 3 cỡ màn", t=t + 1), BuildEvent(type="done", status="ok", title="Xong", t=t + 2)]
+  return ev
+
+
+def write_fixture(path: Path) -> None:
+  lib = load_library()
+  data = {
+    "brief": BNM_BRIEF.model_dump(), "decisions": BNM_DECISIONS.model_dump(), "directions": [BNM_DIRECTION.model_dump()],
+    "image_plan": BNM_IMAGE_PLAN.model_dump(), "system": BNM_SYSTEM.model_dump(), "chapters": [c.model_dump() for c in BNM_CHAPTERS],
+    "events": [e.model_dump() for e in build_events()], "html": assemble(BNM_BRIEF, BNM_SYSTEM, BNM_CHAPTERS, lib),
+  }
+  path.parent.mkdir(parents=True, exist_ok=True)
+  path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+  write_fixture(Path(sys.argv[1]))

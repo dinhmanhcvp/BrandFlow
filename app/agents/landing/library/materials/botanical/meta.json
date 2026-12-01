@@ -1,0 +1,11 @@
+{
+  "name": "botanical",
+  "industries": [
+    "F&B",
+    "nông sản",
+    "mỹ phẩm thiên nhiên",
+    "dược liệu"
+  ],
+  "perf_cost": "low",
+  "example_colors": {}
+}
