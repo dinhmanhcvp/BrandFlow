@@ -1,0 +1,70 @@
+"""Mọi section trong thư viện phải render sạch với hai bảng màu khác hẳn nhau."""
+import re
+
+import pytest
+
+from app.agents.landing.assembler import assemble, render_chapter
+from app.agents.landing.gates import check_chapters
+from app.agents.landing.library import LIB_ROOT, load_library
+from app.agents.landing.schemas import ChapterSpec
+from tests.fixtures.landing_common import BRIEF, DS_BNM, DS_COOL
+
+LIB = load_library()
+
+
+def spec_for(stype, cid="03"):
+  meta = LIB.sections[stype]
+  return ChapterSpec(id=cid, section=stype, variant=meta.variants[0], copy=meta.example["copy"], images={}, material="paper", motion="calm")
+
+
+@pytest.mark.parametrize("stype", sorted(LIB.sections))
+@pytest.mark.parametrize("ds", [DS_BNM, DS_COOL], ids=["bnm", "cool"])
+def test_every_section_renders_clean(stype, ds):
+  html = render_chapter(ds, spec_for(stype), LIB)
+  assert "{{" not in html and "{%" not in html and 'data-chapter="03"' in html
+  for layer in LIB.sections[stype].layers:
+    assert f'data-layer="{layer}"' in html
+  assert "data-box=" in html
+
+
+def test_example_copy_respects_limits():
+  for meta in LIB.sections.values():
+    for k, f in meta.fields.items():
+      v = meta.example["copy"].get(k, "")
+      assert len(v) <= f.max_chars, (meta.type, k)
+
+
+@pytest.mark.parametrize("stype", sorted(LIB.sections))
+def test_example_copy_passes_gates(stype):
+  assert not check_chapters([spec_for(stype)], LIB)
+
+
+@pytest.mark.parametrize("stype", sorted(LIB.sections))
+def test_every_variant_renders(stype):
+  for v in LIB.sections[stype].variants:
+    html = render_chapter(DS_COOL, spec_for(stype).model_copy(update={"variant": v}), LIB)
+    assert f'data-variant="{v}"' in html
+
+
+@pytest.mark.parametrize("stype", sorted(LIB.sections))
+def test_section_assets_use_color_tokens_only(stype):
+  # màu viết cứng làm hỏng bảng màu thứ hai: chỉ cho phép trắng/đen thuần và rgba trung tính
+  d = LIB_ROOT / "sections" / stype
+  text = "".join(p.read_text("utf-8") for p in [d / "section.css", d / "section.html.j2"] if p.exists())
+  hexes = {h.upper() for h in re.findall(r"#[0-9A-Fa-f]{6}\b", text)} - {"#FFFFFF", "#000000"}
+  assert not hexes, hexes
+
+
+def test_slots_render_placeholders_with_ratio():
+  for meta in LIB.sections.values():
+    html = render_chapter(DS_BNM, spec_for(meta.type), LIB)
+    for slot, ratio in meta.slots.items():
+      assert f'data-slot="{slot}" data-ratio="{ratio}"' in html, (meta.type, slot)
+
+
+def test_page_with_all_sections_loads_their_assets_once():
+  chapters = [spec_for(t, f"{i + 1:02d}") for i, t in enumerate(sorted(LIB.sections))]
+  html = assemble(BRIEF, DS_BNM, chapters, LIB)
+  assert html.count("data-chapter=") == len(chapters)
+  if "hero-object" in LIB.sections:
+    assert html.count("three@0.160.0/build/three.module.js") == 1

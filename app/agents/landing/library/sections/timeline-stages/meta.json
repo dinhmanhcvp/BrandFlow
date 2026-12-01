@@ -1,0 +1,45 @@
+{
+  "type": "timeline-stages",
+  "variants": ["film"],
+  "fields": {
+    "label_left": {"max_chars": 24},
+    "label_right": {"max_chars": 24, "required": false},
+    "title_a": {"max_chars": 18},
+    "title_b": {"max_chars": 18},
+    "stage_1_label": {"max_chars": 20},
+    "stage_1_caption": {"max_chars": 80},
+    "stage_1_fig": {"max_chars": 36, "required": false},
+    "stage_2_label": {"max_chars": 20},
+    "stage_2_caption": {"max_chars": 80},
+    "stage_2_fig": {"max_chars": 36, "required": false},
+    "stage_3_label": {"max_chars": 20},
+    "stage_3_caption": {"max_chars": 80},
+    "stage_3_fig": {"max_chars": 36, "required": false},
+    "note": {"max_chars": 60, "required": false},
+    "counter_label": {"max_chars": 8}
+  },
+  "slots": {"stage-1": "16:9", "stage-2": "16:9", "stage-3": "16:9"},
+  "layers": ["layout", "material", "type", "media", "motion"],
+  "industries": ["F&B", "thủ công", "gia truyền", "sản xuất"],
+  "archetypes": ["Caregiver", "Sage", "Everyman"],
+  "perf_cost": "mid",
+  "example": {
+    "copy": {
+      "label_left": "Nº 01 — Ba đời",
+      "label_right": "Thời gian · màu ảnh",
+      "title_a": "Một công thức.",
+      "title_b": "ba đôi tay.",
+      "stage_1_label": "Đời thứ nhất",
+      "stage_1_caption": "Lửa than, nồi đất, và những bữa cơm đợi người đi làm về.",
+      "stage_1_fig": "Hình 01 · Bếp than, nồi đất",
+      "stage_2_label": "Đời thứ hai",
+      "stage_2_caption": "Công thức không ghi vào sổ. Nó được nhớ bằng tay.",
+      "stage_2_fig": "Hình 02 · Bà đứng bếp",
+      "stage_3_label": "Đời thứ ba",
+      "stage_3_caption": "Mở cánh cửa gỗ, mời người lạ vào ăn như người nhà.",
+      "stage_3_fig": "Hình 03 · Đôi tay hôm nay",
+      "note": "“Lửa nhỏ thôi con, nấu chậm thì mới ngọt.”",
+      "counter_label": "Đời"
+    }
+  }
+}

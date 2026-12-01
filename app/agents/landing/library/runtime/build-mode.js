@@ -28,7 +28,7 @@ html.ls-build [data-chapter].ls-done [data-box]{outline:0}html.ls-build [data-ch
         const el = t.content.firstElementChild, old = el && document.querySelector(`[data-chapter="${el.dataset.chapter}"]`);
         old ? old.replaceWith(el) : host.appendChild(el);
         // script trong chương gắn bằng innerHTML không chạy: tạo lại để trình duyệt thực thi
-        el.querySelectorAll('script').forEach(s => { const n = document.createElement('script'); n.textContent = s.textContent; s.replaceWith(n); });
+        el.querySelectorAll('script').forEach(s => { if (s.type && !/^(module|text\/javascript)$/.test(s.type)) return; const n = document.createElement('script'); if (s.type) n.type = s.type; n.textContent = s.textContent; s.replaceWith(n); });
         LS.mount(el);
         if (m.scroll) el.scrollIntoView({ block: 'start' });
       } else if (m.type === 'ls:reveal') reveal(m.chapter, m.layer);

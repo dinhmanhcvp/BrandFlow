@@ -1,0 +1,17 @@
+<div class="pin" data-layer="layout" data-box="Khung ba giai đoạn · ghim cuộn">
+  <div class="g-ph" data-layer="media" data-box="Ảnh 16:9 · đổi theo giai đoạn">
+    {% for i in [1, 2, 3] %}{{ slot("stage-%d" % i, "16:9", c["stage_%d_label" % i], "i%d" % (i - 1), sizes="100vw") }}{% endfor %}
+    <div class="halftone"></div>
+  </div>
+  <div class="ls-mat" data-layer="material"></div>
+  <div class="g-left" data-layer="type" data-box="Tiêu đề H2 · chú thích">
+    <div class="lab-row mono"><span>{{ c.label_left }}</span><span>{{ c.label_right }}</span></div>
+    <h2><span class="a" data-split>{{ c.title_a }}</span><span class="b">{{ c.title_b }}</span></h2>
+    <div class="g-cap"><b class="mono">{{ c.stage_1_label }}</b><span>{{ c.stage_1_caption }}</span></div>
+    {% if c.note %}<p class="g-note hand">{{ c.note }}</p>{% endif %}
+  </div>
+  <div class="g-count" data-layer="motion" data-box="Bộ đếm"><div class="mono">{{ c.counter_label }}</div><div class="odo"><span>0</span><span class="col"><span class="g-odo"><i>0</i><i>1</i><i>2</i><i>3</i></span></span><small>/03</small></div></div>
+  {% if c.stage_1_fig %}<div class="g-fig mono" data-layer="type">{{ c.stage_1_fig }}</div>{% endif %}
+  <div class="g-line" data-layer="motion"><div class="f"></div><div class="t" style="left:0"><span class="mono">I</span></div><div class="t" style="left:50%"><span class="mono">II</span></div><div class="t" style="left:100%"><span class="mono">III</span></div></div>
+  <script type="application/json" class="g-data">{{ {"labels": [c.stage_1_label, c.stage_2_label, c.stage_3_label], "captions": [c.stage_1_caption, c.stage_2_caption, c.stage_3_caption], "figs": [c.stage_1_fig, c.stage_2_fig, c.stage_3_fig]} | tojson }}</script>
+</div>

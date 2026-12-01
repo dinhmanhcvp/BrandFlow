@@ -1,12 +1,14 @@
 """Ráp trang HTML độc lập từ thư viện: khung trang + runtime + CSS/JS của section và chất liệu được dùng."""
 import json
 from base64 import b64encode
+from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
 
+from app.agents.landing.gates import contrast_ratio
 from app.agents.landing.library import LIB_ROOT, Library
 from app.agents.landing.schemas import ChapterSpec, DesignSystem, DnaBrief
 
@@ -43,6 +45,10 @@ def _colors(system: DesignSystem) -> dict[str, str]:
   c = {r.role: r.hex for r in system.colors}
   for role, fb in ROLE_FALLBACK.items():
     c.setdefault(role, c.get(fb, "#1E160E"))
+  # chương tối cần cặp sáng/tối không phụ thuộc bảng màu là nền sáng hay nền tối
+  bg, ink = c.setdefault("background", "#F2EADC"), c.setdefault("ink", "#1E160E")
+  light_bg = contrast_ratio(bg, "#000000") > contrast_ratio(ink, "#000000")
+  c["dark"], c["light"] = (ink, bg) if light_bg else (bg, ink)
   return c
 
 
@@ -77,10 +83,11 @@ def render_chapter(system: DesignSystem, spec: ChapterSpec, lib: Library) -> str
   meta = lib.sections[spec.section]
   inner = _env.get_template(f"sections/{spec.section}/section.html.j2").render(
     c={k: spec.copy.get(k, "") for k in meta.fields} | spec.copy, variant=spec.variant, id=spec.id, images=spec.images,
-    material=spec.material, motion=spec.motion, meta=meta, pose=meta.object_pose, **_ctx(system),
+    material=spec.material, motion=spec.motion, meta=meta, pose=meta.object_pose, colors=_colors(system), system_motion=system.motion,
   )
+  pose = f' data-pose="{escape(json.dumps(meta.object_pose))}"' if meta.object_pose else ""
   return (f'<section id="c{spec.id}" class="s-{spec.section}" data-chapter="{spec.id}" data-section="{spec.section}" '
-          f'data-variant="{spec.variant}" data-material="{spec.material}">\n{inner}\n</section>')
+          f'data-variant="{escape(spec.variant)}" data-material="{escape(spec.material)}"{pose}>\n{inner}\n</section>')
 
 
 def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str], used_materials: set[str], lib: Library, build_mode: bool) -> str:
@@ -90,7 +97,9 @@ def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str],
   for s in sorted(used_sections):
     d = LIB_ROOT / "sections" / s
     css.append(_read(d / "section.css"))
-    if (code := _read(d / "section.js")):
+    # file .js phụ (vd. vessel.js) đứng trước section.js trong cùng một script
+    js_files = sorted(p for p in d.glob("*.js") if p.name != "section.js") + [d / "section.js"]
+    if (code := "\n".join(x for x in map(_read, js_files) if x)):
       scripts.append({"code": Markup(code), "module": "import " in code})
   for m in sorted(used_materials):
     d = LIB_ROOT / "materials" / m

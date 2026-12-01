@@ -1,0 +1,20 @@
+<div class="stair"></div>
+<div class="pin" data-layer="layout" data-box="Khung chia đôi · ghim cuộn">
+  <div class="sp-top" data-layer="material">
+    <div class="ls-mat"></div>
+    {% if variant == "botanical" %}<div class="dapple deco"></div>{% endif %}
+    {% if c.word %}<div class="sp-word deco" aria-hidden="true">{{ c.word }}</div>{% endif %}
+    <span class="lab mono" data-layer="type">{{ c.label }}</span>
+    <div class="spec mono" data-layer="type">{% for i in [1, 2, 3] %}{% if c["fact_%d_key" % i] %}{{ c["fact_%d_key" % i] }} · <b>{{ c["fact_%d_value" % i] }}</b><br>{% endif %}{% endfor %}</div>
+  </div>
+  <div class="sp-bot" data-layer="layout" data-box="Mảng chỉ số trượt lên"><div class="torn"></div>
+    <div class="sp-grid">
+      <div class="sp-title" data-layer="type" data-box="Tiêu đề H2"><span class="a" data-split>{{ c.title_a }}</span><span class="b">{{ c.title_b }}</span><p>{{ c.body }}</p></div>
+      <div class="sp-n" data-layer="motion" data-box="Số lớn"><div class="fill" data-count="{{ c.big_number }}">{{ c.big_number }}{% if c.big_suffix %}<sup>{{ c.big_suffix }}</sup>{% endif %}</div><small>{{ c.big_caption }}</small></div>
+      <div class="sp-stat" data-layer="type">
+        {% for i in [1, 2] %}<div class="row">{% if c["stat_%d_value" % i] %}<b data-count="{{ c["stat_%d_value" % i] }}">{{ c["stat_%d_value" % i] }}</b>{% else %}<b class="dim">—</b>{% endif %}<span>{{ c["stat_%d_label" % i] }}</span>{% if not c["stat_%d_value" % i] %}<span class="need">Chờ số thật từ bạn</span>{% endif %}</div>{% endfor %}
+      </div>
+    </div>
+    <div class="marq" data-layer="motion"><div>{% for _ in [0, 1] %}{% for w in c.marquee.split("·") %}<span class="{{ loop.cycle('', 'o') }}">{{ w.strip() }}</span><i class="gl"></i>{% endfor %}{% endfor %}</div></div>
+  </div>
+</div>

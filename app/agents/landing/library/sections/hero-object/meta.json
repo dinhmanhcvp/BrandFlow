@@ -1,9 +1,44 @@
 {
   "type": "hero-object",
   "variants": ["vessel", "image"],
-  "fields": {"wordmark": {"max_chars": 12}},
-  "slots": {},
+  "fields": {
+    "title": {"max_chars": 40},
+    "wordmark_left": {"max_chars": 6},
+    "wordmark_right": {"max_chars": 6},
+    "eyebrow_left": {"max_chars": 24},
+    "eyebrow_right": {"max_chars": 24},
+    "foot_left": {"max_chars": 24},
+    "foot_right": {"max_chars": 24},
+    "greeting": {"max_chars": 60, "required": false},
+    "say": {"max_chars": 32, "required": false},
+    "cue": {"max_chars": 22},
+    "lede": {"max_chars": 120},
+    "seal": {"max_chars": 6, "required": false},
+    "seal_top": {"max_chars": 10, "required": false},
+    "profile": {"max_chars": 4, "required": false}
+  },
+  "slots": {"object-still": "1:1"},
   "layers": ["layout", "material", "type", "media", "motion"],
+  "industries": ["F&B", "gốm", "trà", "cà phê", "mỹ phẩm", "thủ công"],
+  "archetypes": ["Caregiver", "Innocent", "Creator", "Sage"],
   "perf_cost": "high",
-  "example": {"copy": {"wordmark": "MỘC"}}
+  "object_pose": {},
+  "example": {
+    "copy": {
+      "title": "Bếp Nhà Mộc",
+      "wordmark_left": "M",
+      "wordmark_right": "C",
+      "eyebrow_left": "Nº 00 — Bếp nhà",
+      "eyebrow_right": "Ẩm thực chữa lành",
+      "foot_left": "Gia truyền · Ba đời",
+      "foot_right": "Nhà gỗ cổ",
+      "greeting": "Về nhà ăn cơm thôi.",
+      "say": "Mở nắp là thấy nhà.",
+      "cue": "Cuộn để mở nắp",
+      "lede": "Một gian nhà gỗ cổ giữa phố. Bữa cơm nấu chậm theo công thức của bà, bằng rau củ hữu cơ.",
+      "seal": "MỘC",
+      "seal_top": "BẾP NHÀ",
+      "profile": "pot"
+    }
+  }
 }

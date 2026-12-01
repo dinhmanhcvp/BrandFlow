@@ -1,0 +1,13 @@
+{# chữ thương hiệu tách quanh vật thể: vật thể 3D đứng vào chỗ của một ký tự #}
+<div class="pin h-pin" data-layer="layout" data-box="Khung mở đầu · ghim cuộn">
+  <div class="ls-mat h-light" data-layer="material"></div>
+  <div class="h-block" data-layer="type" data-box="Chữ thương hiệu quanh vật thể">
+    <div class="h-row mono"><span>{{ c.eyebrow_left }}</span><span>{{ c.eyebrow_right }}</span></div>
+    <h1 class="h-mark" aria-label="{{ c.title }}" style="--n:{{ (c.wordmark_left|length) + (c.wordmark_right|length) + 1.6 }}"><span class="L" data-split>{{ c.wordmark_left }}</span><span class="oslot" data-layer="media" data-box="Vật thể">{% if variant == "image" %}{{ slot("object-still", "1:1", c.title, "h-obj") }}{% else %}{{ slot("object-still", "1:1", c.title, "h-still") }}{% endif %}</span><span class="R" data-split>{{ c.wordmark_right }}</span></h1>
+    <div class="h-row mono"><span>{{ c.foot_left }}</span><span>{{ c.foot_right }}</span></div>
+  </div>
+  {% if c.greeting %}<div class="h-greet hand" data-layer="type">{{ c.greeting }}</div>{% endif %}
+  {% if c.say %}<div class="h-say" data-layer="type">{{ c.say }}</div>{% endif %}
+  <div class="h-foot" data-layer="motion"><span class="h-cue mono"><i></i>{{ c.cue }}</span><p>{{ c.lede }}</p></div>
+  <div class="h-data" hidden data-profile="{{ c.profile or 'pot' }}" data-seal="{{ c.seal }}" data-seal-top="{{ c.seal_top }}"></div>
+</div>

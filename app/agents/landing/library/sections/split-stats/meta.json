@@ -1,0 +1,51 @@
+{
+  "type": "split-stats",
+  "variants": ["plain", "botanical"],
+  "fields": {
+    "label": {"max_chars": 32},
+    "word": {"max_chars": 8, "required": false},
+    "fact_1_key": {"max_chars": 14, "required": false},
+    "fact_1_value": {"max_chars": 14, "required": false},
+    "fact_2_key": {"max_chars": 14, "required": false},
+    "fact_2_value": {"max_chars": 14, "required": false},
+    "fact_3_key": {"max_chars": 14, "required": false},
+    "fact_3_value": {"max_chars": 14, "required": false},
+    "title_a": {"max_chars": 16},
+    "title_b": {"max_chars": 16},
+    "body": {"max_chars": 140},
+    "big_number": {"max_chars": 4},
+    "big_suffix": {"max_chars": 2, "required": false},
+    "big_caption": {"max_chars": 40},
+    "stat_1_value": {"max_chars": 4, "required": false},
+    "stat_1_label": {"max_chars": 32},
+    "stat_2_value": {"max_chars": 4, "required": false},
+    "stat_2_label": {"max_chars": 32},
+    "marquee": {"max_chars": 140}
+  },
+  "slots": {},
+  "layers": ["layout", "material", "type", "motion"],
+  "industries": ["F&B", "nông sản", "mỹ phẩm", "sức khoẻ"],
+  "archetypes": ["Innocent", "Caregiver", "Sage"],
+  "perf_cost": "low",
+  "object_pose": {"x": 0.5, "y": 0.42, "h": 0.25, "lid": 0.22, "steam": 0.8, "ember": 0.25, "shadow": 0.7, "spin": 0.5, "m": {"h": 0.2}},
+  "example": {
+    "copy": {
+      "label": "Nº 02 — Từ vườn đến mâm",
+      "word": "VƯỜN",
+      "fact_1_key": "Rau củ", "fact_1_value": "Hữu cơ",
+      "fact_2_key": "Chuẩn", "fact_2_value": "VietGAP",
+      "fact_3_key": "Công thức", "fact_3_value": "Gia truyền",
+      "title_a": "Từ vườn",
+      "title_b": "đến mâm.",
+      "body": "Rau củ hữu cơ chuẩn VietGAP đi thẳng từ vườn vào gian bếp, nấu theo đúng công thức của bà.",
+      "big_number": "100",
+      "big_suffix": "%",
+      "big_caption": "rau củ hữu cơ · chuẩn VietGAP",
+      "stat_1_value": "3",
+      "stat_1_label": "đời giữ một công thức",
+      "stat_2_value": "",
+      "stat_2_label": "món trong thực đơn hôm nay",
+      "marquee": "Rau muống · Mồng tơi · Cá đồng · Gạo tám · Nước mắm cốt · Cà pháo · Rau đay"
+    }
+  }
+}

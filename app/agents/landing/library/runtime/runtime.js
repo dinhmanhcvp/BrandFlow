@@ -23,11 +23,18 @@
     $$('.torn', root).forEach((el, k) => {
       const rnd = seededRandom(7919 + k * 101 + (+root.dataset.chapter || 0) * 13), W = 1600, H = 24;
       const edge = (base, amp, step) => { let y = base, d = `M0 ${H} L0 ${base} `; for (let x = 0; x <= W; x += step) { y += (rnd() - .5) * amp; y = Math.max(1.5, Math.min(H - 3, y * .94 + base * .06)); d += `L${x} ${y.toFixed(1)} `; } return d + `L${W} ${H} Z`; };
-      const cs = getComputedStyle(root), c = el.dataset.c || cs.backgroundColor, f = el.dataset.f || c;
+      const c = el.dataset.c || getComputedStyle(el.parentElement).backgroundColor, f = el.dataset.f || c;
       el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${edge(9, 3.4, 3)}" fill="${f}" opacity=".9"/><path d="${edge(12, 2.6, 4)}" fill="${c}"/></svg>`;
     });
     // bậc thang: mép chương đi lên theo 9 bậc
     $$('.stair', root).forEach(el => { const n = 9, pts = ['0% 100%']; for (let i = 0; i < n; i++) { const y = (100 - (i + 1) / n * 100).toFixed(2); pts.push(`${(i / n * 100).toFixed(2)}% ${y}%`, `${((i + 1) / n * 100).toFixed(2)}% ${y}%`); } pts.push('100% 100%'); el.style.clipPath = `polygon(${pts.join(',')})`; });
+  }
+
+  // chữ đổi như mực thấm: mờ đi rồi hiện chữ mới (không nhảy ký tự loạn)
+  function ink(el, text, dur = .9) {
+    if (!el) return; if (!window.gsap || reduce) { el.textContent = text; return; }
+    gsap.killTweensOf(el);
+    gsap.to(el, { opacity: 0, y: 6, duration: .35, ease: 'power1.in', onComplete() { el.textContent = text; gsap.to(el, { opacity: 1, y: 0, duration: dur, ease: 'power2.out' }); } });
   }
 
   function applySlots(root) { $$('img[data-slot]', root).forEach(img => { const u = slots[img.dataset.slot]; if (u && img.src !== u) { img.removeAttribute('srcset'); img.src = u; } }); }
@@ -150,7 +157,7 @@
     addEventListener('load', refresh);
   }
 
-  const ctx = { $, $$, reduce, chars, seededRandom, get lenis() { return lenis; }, cfg };
+  const ctx = { $, $$, reduce, chars, seededRandom, ink, get lenis() { return lenis; }, cfg };
   window.LS = { mount, register, setSlot, booking, seededRandom, chars, ctx, reduce };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

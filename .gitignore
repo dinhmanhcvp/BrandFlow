@@ -40,3 +40,6 @@ test_layout.txt
 *.db-wal
 audit/
 !.env.example
+
+# Landing Studio: trang dựng cho khách, không đưa vào git
+landings/

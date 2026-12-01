@@ -25,7 +25,7 @@ def test_shell_seo_has_jsonld_and_og_from_brief():
 
 def test_check_chapters_flags_over_limit_copy():
   lib = load_library()
-  spec = ChapterSpec(id="01", section="hero-object", variant="vessel", copy={"wordmark": "X" * 999}, images={}, material="paper", motion="slow")
+  spec = ChapterSpec(id="01", section="hero-object", variant="vessel", copy={"wordmark_left": "X" * 999}, images={}, material="paper", motion="slow")
   assert any("vượt" in e for e in check_chapters([spec], lib))
 
 
