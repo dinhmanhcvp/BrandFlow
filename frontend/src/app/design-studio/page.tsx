@@ -16,6 +16,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import dynamic from 'next/dynamic';
 import { useFormStore } from '@/store/useFormStore';
 import DNAContextBanner from '@/components/shared/DNAContextBanner';
+import LandingStudio from '@/components/landing-studio/LandingStudio';
 
 const SlideEditor = dynamic(() => import('@/components/deck-builder/SlideEditor'), { ssr: false });
 
@@ -83,7 +84,9 @@ export default function DesignStudioPage() {
  const [activeAgent, setActiveAgent] = useState<string | null>(null);
  const logsEndRef = useRef<HTMLDivElement>(null);
 
- const [activeTab, setActiveTab] = useState<'visuals' | 'case-study' | 'deck-builder'>('visuals');
+ const [activeTab, setActiveTab] = useState<'visuals' | 'case-study' | 'deck-builder' | 'landing'>('visuals');
+ // ?tab=landing mở thẳng tab Landing page (đọc một lần, không cần bọc Suspense như useSearchParams)
+ useEffect(() => { if (new URLSearchParams(window.location.search).get('tab') === 'landing') setActiveTab('landing'); }, []);
 
  // Deck Builder State
  const [deckSlides, setDeckSlides] = useState<any[]>([]);
@@ -723,11 +726,15 @@ export default function DesignStudioPage() {
       <button onClick={() => setActiveTab('deck-builder')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeTab === 'deck-builder' ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-orange-500/20' : 'text-linear-text-muted hover:text-foreground hover:bg-white/5'}`}>
        <Sparkles className="w-3.5 h-3.5" /> Brand Deck
       </button>
+      <button onClick={() => setActiveTab('landing')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeTab === 'landing' ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-cyan-500/20' : 'text-linear-text-muted hover:text-foreground hover:bg-white/5'}`}>
+       <Layers className="w-3.5 h-3.5" /> {t('landing_studio.tab')}
+      </button>
     </div>
    </div>
 
    <DNAContextBanner />
 
+   {activeTab === 'landing' ? <LandingStudio dna={{ brandDNA, intakeAnalysis, wizardAnswers, extractedAnswers }} /> : (
    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 pb-2">
     
     {/* ═══════════ COLUMN 1: INPUT PANEL ═══════════ */}
@@ -1241,6 +1248,7 @@ export default function DesignStudioPage() {
     </div>
 
    </div>
+   )}
   </div>
  );
 }
