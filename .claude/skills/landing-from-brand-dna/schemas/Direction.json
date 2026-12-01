@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "ChapterPlan": {
+      "properties": {
+        "headline": {
+          "title": "Headline",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "section": {
+          "enum": [
+            "hero-object",
+            "timeline-stages",
+            "split-stats",
+            "manifesto",
+            "space-gallery",
+            "offer-list",
+            "interactive-picker",
+            "testimonials",
+            "cta-footer"
+          ],
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "purpose",
+        "headline"
+      ],
+      "title": "ChapterPlan",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "chapters": {
+      "items": {
+        "$ref": "#/$defs/ChapterPlan"
+      },
+      "title": "Chapters",
+      "type": "array"
+    },
+    "id": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ],
+      "title": "Id",
+      "type": "string"
+    },
+    "idea": {
+      "title": "Idea",
+      "type": "string"
+    },
+    "material": {
+      "title": "Material",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "signature_interaction": {
+      "title": "Signature Interaction",
+      "type": "string"
+    },
+    "signature_object": {
+      "title": "Signature Object",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "idea",
+    "chapters",
+    "signature_object",
+    "signature_interaction",
+    "material"
+  ],
+  "title": "Direction",
+  "type": "object"
+}

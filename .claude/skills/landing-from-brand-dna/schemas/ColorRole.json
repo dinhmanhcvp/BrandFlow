@@ -1,0 +1,35 @@
+{
+  "properties": {
+    "hex": {
+      "title": "Hex",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "background",
+        "ink",
+        "accent",
+        "secondary",
+        "highlight"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "share": {
+      "title": "Share",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name",
+    "hex",
+    "role",
+    "share"
+  ],
+  "title": "ColorRole",
+  "type": "object"
+}

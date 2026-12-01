@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "QaIssue": {
+      "properties": {
+        "chapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "overlap",
+            "clip",
+            "overflow",
+            "js_error",
+            "fps"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "title": "QaIssue",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "fps": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fps"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/QaIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "p95_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "P95 Ms"
+    },
+    "size": {
+      "title": "Size",
+      "type": "string"
+    }
+  },
+  "required": [
+    "size"
+  ],
+  "title": "QaReport",
+  "type": "object"
+}

@@ -1,0 +1,10 @@
+[
+  { "pattern": "\\bmarketing\\b", "reason": "Phải dùng \"tiếp thị\" thay cho \"marketing\"" },
+  { "pattern": "\\bagency\\b", "reason": "Phải dùng \"công ty dịch vụ\" thay cho \"agency\"" },
+  { "pattern": "\\bagent\\b", "reason": "Phải dùng \"trợ lý\" thay cho \"agent\"" },
+  { "pattern": "\\bđột phá\\b", "reason": "Từ khoa trương bị cấm" },
+  { "pattern": "\\bcách mạng\\b", "reason": "Từ khoa trương bị cấm" },
+  { "pattern": "\\bhàng đầu\\b", "reason": "Từ khoa trương bị cấm" },
+  { "pattern": "\\bsố 1\\b", "reason": "Từ khoa trương bị cấm" },
+  { "pattern": "\\btối ưu nhất\\b", "reason": "Từ khoa trương bị cấm" }
+]

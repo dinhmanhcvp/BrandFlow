@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "Decision": {
+      "properties": {
+        "applies_to": {
+          "enum": [
+            "type",
+            "color",
+            "motion",
+            "object",
+            "interaction",
+            "material",
+            "copy"
+          ],
+          "title": "Applies To",
+          "type": "string"
+        },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "quote",
+        "decision",
+        "applies_to"
+      ],
+      "title": "Decision",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/Decision"
+      },
+      "title": "Decisions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "decisions"
+  ],
+  "title": "DecisionMap",
+  "type": "object"
+}

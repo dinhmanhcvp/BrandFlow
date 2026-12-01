@@ -10,17 +10,8 @@ if (!fs.existsSync(targetFile)) {
 
 const content = fs.readFileSync(targetFile, 'utf8');
 
-// Danh sách từ cấm theo đề bài
-const forbiddenWords = [
-  { word: /\bmarketing\b/i, reason: 'Phải dùng "tiếp thị" thay cho "marketing"' },
-  { word: /\bagency\b/i, reason: 'Phải dùng "công ty dịch vụ" thay cho "agency"' },
-  { word: /\bagent\b/i, reason: 'Phải dùng "trợ lý" thay cho "agent"' },
-  { word: /\bđột phá\b/i, reason: 'Từ khoa trương bị cấm' },
-  { word: /\bcách mạng\b/i, reason: 'Từ khoa trương bị cấm' },
-  { word: /\bhàng đầu\b/i, reason: 'Từ khoa trương bị cấm' },
-  { word: /\bsố 1\b/i, reason: 'Từ khoa trương bị cấm' },
-  { word: /\btối ưu nhất\b/i, reason: 'Từ khoa trương bị cấm' }
-];
+// Danh sách từ cấm theo đề bài (dùng chung với backend Landing Studio: scripts/banned-words.json)
+const forbiddenWords = require('./banned-words.json').map(({ pattern, reason }) => ({ word: new RegExp(pattern, 'i'), reason }));
 
 console.log('='.repeat(60));
 console.log('BÁO CÁO KIỂM TRA QUY TẮC TỪ NGỮ (CHECK:LANG)');

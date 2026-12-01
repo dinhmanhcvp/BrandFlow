@@ -1,0 +1,120 @@
+{
+  "properties": {
+    "archetype": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Archetype"
+    },
+    "audience": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Audience"
+    },
+    "brand_name": {
+      "default": "",
+      "title": "Brand Name",
+      "type": "string"
+    },
+    "colors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Colors",
+      "type": "array"
+    },
+    "industry": {
+      "default": "",
+      "title": "Industry",
+      "type": "string"
+    },
+    "missing": {
+      "items": {
+        "enum": [
+          "logo",
+          "real_photos",
+          "products_prices",
+          "address",
+          "hours",
+          "phone",
+          "reviews"
+        ],
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "mood": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Mood",
+      "type": "array"
+    },
+    "positioning": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Positioning"
+    },
+    "rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "tone": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tone"
+    },
+    "type_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Type Hint"
+    },
+    "usps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Usps",
+      "type": "array"
+    }
+  },
+  "title": "DnaBrief",
+  "type": "object"
+}

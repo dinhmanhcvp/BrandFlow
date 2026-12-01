@@ -1,0 +1,96 @@
+{
+  "properties": {
+    "chapter": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chapter"
+    },
+    "data": {
+      "additionalProperties": true,
+      "title": "Data",
+      "type": "object"
+    },
+    "detail": {
+      "default": "",
+      "title": "Detail",
+      "type": "string"
+    },
+    "layer": {
+      "anyOf": [
+        {
+          "enum": [
+            "layout",
+            "material",
+            "type",
+            "media",
+            "motion"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Layer"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stage"
+    },
+    "status": {
+      "enum": [
+        "start",
+        "ok",
+        "warn",
+        "fail"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "t": {
+      "title": "T",
+      "type": "number"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "stage",
+        "chapter",
+        "layer",
+        "decision",
+        "qa",
+        "done",
+        "error"
+      ],
+      "title": "Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "status",
+    "title",
+    "t"
+  ],
+  "title": "BuildEvent",
+  "type": "object"
+}

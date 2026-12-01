@@ -1,0 +1,67 @@
+{
+  "$defs": {
+    "ImageSlot": {
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "min_edge": {
+          "title": "Min Edge",
+          "type": "integer"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "ratio": {
+          "enum": [
+            "4:5",
+            "16:9",
+            "1:1",
+            "1200x630"
+          ],
+          "title": "Ratio",
+          "type": "string"
+        },
+        "slot": {
+          "title": "Slot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slot",
+        "ratio",
+        "min_edge",
+        "description",
+        "prompt"
+      ],
+      "title": "ImageSlot",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "guide": {
+      "title": "Guide",
+      "type": "string"
+    },
+    "slots": {
+      "items": {
+        "$ref": "#/$defs/ImageSlot"
+      },
+      "title": "Slots",
+      "type": "array"
+    },
+    "style_block": {
+      "title": "Style Block",
+      "type": "string"
+    }
+  },
+  "required": [
+    "style_block",
+    "guide",
+    "slots"
+  ],
+  "title": "ImagePlan",
+  "type": "object"
+}

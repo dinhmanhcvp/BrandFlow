@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "family": {
+      "title": "Family",
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "display",
+        "text",
+        "hand"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "required": [
+    "role",
+    "family"
+  ],
+  "title": "FontPick",
+  "type": "object"
+}

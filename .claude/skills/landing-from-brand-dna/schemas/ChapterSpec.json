@@ -1,0 +1,59 @@
+{
+  "properties": {
+    "copy": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Copy",
+      "type": "object"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "images": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Images",
+      "type": "object"
+    },
+    "material": {
+      "title": "Material",
+      "type": "string"
+    },
+    "motion": {
+      "title": "Motion",
+      "type": "string"
+    },
+    "section": {
+      "enum": [
+        "hero-object",
+        "timeline-stages",
+        "split-stats",
+        "manifesto",
+        "space-gallery",
+        "offer-list",
+        "interactive-picker",
+        "testimonials",
+        "cta-footer"
+      ],
+      "title": "Section",
+      "type": "string"
+    },
+    "variant": {
+      "title": "Variant",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "section",
+    "variant",
+    "copy",
+    "material",
+    "motion"
+  ],
+  "title": "ChapterSpec",
+  "type": "object"
+}

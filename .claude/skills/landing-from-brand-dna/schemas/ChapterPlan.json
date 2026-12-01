@@ -1,0 +1,39 @@
+{
+  "properties": {
+    "headline": {
+      "title": "Headline",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "purpose": {
+      "title": "Purpose",
+      "type": "string"
+    },
+    "section": {
+      "enum": [
+        "hero-object",
+        "timeline-stages",
+        "split-stats",
+        "manifesto",
+        "space-gallery",
+        "offer-list",
+        "interactive-picker",
+        "testimonials",
+        "cta-footer"
+      ],
+      "title": "Section",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "section",
+    "purpose",
+    "headline"
+  ],
+  "title": "ChapterPlan",
+  "type": "object"
+}

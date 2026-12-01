@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "ColorRole": {
+      "properties": {
+        "hex": {
+          "title": "Hex",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "background",
+            "ink",
+            "accent",
+            "secondary",
+            "highlight"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "share": {
+          "title": "Share",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "hex",
+        "role",
+        "share"
+      ],
+      "title": "ColorRole",
+      "type": "object"
+    },
+    "FontPick": {
+      "properties": {
+        "family": {
+          "title": "Family",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "display",
+            "text",
+            "hand"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "family"
+      ],
+      "title": "FontPick",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "colors": {
+      "items": {
+        "$ref": "#/$defs/ColorRole"
+      },
+      "title": "Colors",
+      "type": "array"
+    },
+    "cta": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Cta",
+      "type": "object"
+    },
+    "fonts": {
+      "items": {
+        "$ref": "#/$defs/FontPick"
+      },
+      "title": "Fonts",
+      "type": "array"
+    },
+    "materials": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Materials",
+      "type": "object"
+    },
+    "motion": {
+      "enum": [
+        "slow",
+        "calm",
+        "lively"
+      ],
+      "title": "Motion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "fonts",
+    "colors",
+    "motion",
+    "cta",
+    "materials"
+  ],
+  "title": "DesignSystem",
+  "type": "object"
+}
