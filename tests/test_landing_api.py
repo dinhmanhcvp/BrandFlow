@@ -1,0 +1,77 @@
+"""API /api/v1/landing với FakeLLM, gồm luồng SSE khi trợ lý lỗi giữa chừng."""
+import json
+
+import pytest
+
+pytest.importorskip("fastapi")
+pytest.importorskip("jwt")
+from fastapi import FastAPI  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.agents.landing.fixtures import BNM_CHAPTERS, BNM_DNA, BNM_SYSTEM  # noqa: E402
+from app.agents.landing.library import load_library  # noqa: E402
+from app.agents.landing.llm import FakeLLM  # noqa: E402
+from app.agents.landing.pipeline import ChapterDraft, LandingPipeline, SystemDraft  # noqa: E402
+from app.agents.landing.schemas import DecisionMap  # noqa: E402
+from app.api.auth_routes import get_current_user  # noqa: E402
+from app.api.landing_routes import get_pipeline, router  # noqa: E402
+from tests.fixtures.landing_bnm import BNM_BRIEF, BNM_DECISIONS  # noqa: E402
+from tests.test_landing_pipeline import CH1, CH2, DIR_TWO, SYS_OK  # noqa: E402
+
+BUILD_BODY = {"brief": BNM_BRIEF.model_dump(), "decisions": BNM_DECISIONS.model_dump(), "direction": DIR_TWO.model_dump(), "image_slots": []}
+ASSEMBLE_BODY = {"brief": BNM_BRIEF.model_dump(), "system": BNM_SYSTEM.model_dump(), "chapters": [c.model_dump() for c in BNM_CHAPTERS[:2]]}
+
+
+def make_client(answers, auth=True):
+  app = FastAPI()
+  app.include_router(router)
+  if auth:
+    app.dependency_overrides[get_current_user] = lambda: "u1"
+  app.dependency_overrides[get_pipeline] = lambda: LandingPipeline(FakeLLM(answers), load_library())
+  return TestClient(app)
+
+
+def events(text):
+  return [json.loads(line[6:]) for line in text.split("\n") if line.startswith("data: ")]
+
+
+@pytest.fixture
+def client():
+  return make_client({DecisionMap: [BNM_DECISIONS], SystemDraft: [SYS_OK], ChapterDraft: [CH1, CH2]})
+
+
+def test_brief_requires_auth():
+  assert make_client({}, auth=False).post("/api/v1/landing/brief", json={"dna": {}}).status_code in (401, 403)
+
+
+def test_brief_returns_brief_and_decisions(client):
+  r = client.post("/api/v1/landing/brief", json={"dna": BNM_DNA})
+  assert r.status_code == 200 and r.json()["brief"]["brand_name"] == "Bếp Nhà Mộc" and len(r.json()["decisions"]["decisions"]) >= 5
+
+
+def test_brief_llm_failure_is_502_with_plain_message():
+  r = make_client({DecisionMap: [TimeoutError("deadline")]}).post("/api/v1/landing/brief", json={"dna": BNM_DNA})
+  assert r.status_code == 502 and "thử lại" in r.json()["detail"] and "deadline" not in r.text
+
+
+def test_build_stream_parses_into_events(client):
+  r = client.post("/api/v1/landing/build", json=BUILD_BODY)
+  assert r.headers["content-type"].startswith("text/event-stream") and r.headers["x-accel-buffering"] == "no"
+  ev = events(r.text)
+  assert ev[0]["type"] == "stage" and ev[-1]["type"] == "done" and sum(e["type"] == "layer" for e in ev) == 10
+
+
+def test_build_stream_emits_error_event_on_llm_failure():
+  c = make_client({SystemDraft: [SYS_OK], ChapterDraft: [RuntimeError("Gemini hết giờ")]})
+  ev = events(c.post("/api/v1/landing/build", json=BUILD_BODY).text)
+  assert ev[-1]["type"] == "error" and ev[-1]["title"] and any(e["type"] == "stage" for e in ev[:-1])
+
+
+def test_chapter_unknown_id_is_404(client):
+  body = {"brief": BNM_BRIEF.model_dump(), "system": BNM_SYSTEM.model_dump(), "direction": DIR_TWO.model_dump(), "chapter_id": "99", "issues": []}
+  assert client.post("/api/v1/landing/chapter", json=body).status_code == 404
+
+
+def test_assemble_returns_html(client):
+  r = client.post("/api/v1/landing/assemble", json=ASSEMBLE_BODY)
+  assert r.status_code == 200 and "<html" in r.json()["html"] and r.json()["html"].count("data-chapter=") == 2

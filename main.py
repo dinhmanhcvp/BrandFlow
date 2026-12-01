@@ -33,6 +33,7 @@ from app.api.auth_routes import router as auth_router
 from app.api.content_lab import router as content_lab_router
 from app.api.data_routes import router as data_router
 from app.api.design_routes import router as design_router
+from app.api.landing_routes import router as landing_router
 from app.api.form_routes import router as form_router
 from app.api.onboarding_ingest_routes import router as onboarding_ingest_router
 from app.api.onboarding_routes import router as onboarding_router
@@ -123,6 +124,7 @@ app.include_router(form_router)
 app.include_router(onboarding_router)
 app.include_router(data_router)
 app.include_router(design_router)
+app.include_router(landing_router)
 app.include_router(content_lab_router, prefix="/api/content-lab", tags=["Content Lab"])
 app.include_router(analytics_router)
 app.include_router(agile_router, prefix="/api/agile", tags=["Agile Campaign"])
