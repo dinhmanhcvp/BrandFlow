@@ -1,0 +1,16 @@
+<div class="stair"></div>
+<div class="pin" data-layer="layout" data-box="Khung không gian · ghim cuộn">
+  <div class="ls-mat hs-light" data-layer="material" aria-hidden="true"></div>
+  <div class="hs-col" data-layer="type" data-box="Tiêu đề H2 · tên góc">
+    <div class="lab-row mono"><span>{{ c.label }}</span><span class="hs-idx">01 / 04</span></div>
+    <h2 class="hs-h"><span data-split>{{ c.title }}</span><br><em>{{ c.title_em }}</em></h2>
+    <p class="hs-p">{{ c.body }}</p>
+    <div class="hs-room"><b class="mono">{{ c.room_1_name }}</b><span class="hand">{{ c.room_1_note }}</span></div>
+    {% if c.need_note %}<span class="need">{{ c.need_note }}</span>{% endif %}
+  </div>
+  <div class="hs-frame" data-layer="media" data-box="Bốn ảnh 4:5 · lần lượt">
+    {% for i in [1, 2, 3, 4] %}<figure class="hs-im">{{ slot("space-%d" % i, "4:5", c["room_%d_name" % i], sizes="(max-width:820px) 80vw, 38vw") }}</figure>{% endfor %}
+    <div class="hs-lat" aria-hidden="true"></div>
+  </div>
+  <script type="application/json" class="hs-data">{{ [[c.room_1_name, c.room_1_note], [c.room_2_name, c.room_2_note], [c.room_3_name, c.room_3_note], [c.room_4_name, c.room_4_note]] | tojson }}</script>
+</div>

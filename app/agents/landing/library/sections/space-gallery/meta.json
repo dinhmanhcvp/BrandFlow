@@ -1,0 +1,33 @@
+{
+  "type": "space-gallery",
+  "variants": ["frame"],
+  "fields": {
+    "label": {"max_chars": 24},
+    "title": {"max_chars": 20},
+    "title_em": {"max_chars": 20},
+    "body": {"max_chars": 100},
+    "room_1_name": {"max_chars": 16}, "room_1_note": {"max_chars": 40},
+    "room_2_name": {"max_chars": 16}, "room_2_note": {"max_chars": 40},
+    "room_3_name": {"max_chars": 16}, "room_3_note": {"max_chars": 40},
+    "room_4_name": {"max_chars": 16}, "room_4_note": {"max_chars": 40},
+    "need_note": {"max_chars": 60, "required": false, "sample_label": true}
+  },
+  "slots": {"space-1": "4:5", "space-2": "4:5", "space-3": "4:5", "space-4": "4:5"},
+  "layers": ["layout", "material", "type", "media"],
+  "industries": ["F&B", "homestay", "spa", "showroom", "khách sạn"],
+  "archetypes": ["Caregiver", "Explorer", "Lover"],
+  "perf_cost": "mid",
+  "example": {
+    "copy": {
+      "label": "Nº 04 — Gian nhà gỗ",
+      "title": "Một gian nhà gỗ,",
+      "title_em": "giữa phố đông.",
+      "body": "Cột gỗ, mái ngói, cửa sổ song. Ngồi xuống là thấy mọi thứ chậm lại.",
+      "room_1_name": "Cửa gỗ", "room_1_note": "bước qua là về tới nhà",
+      "room_2_name": "Gian giữa", "room_2_note": "đèn vàng, bàn gỗ dài",
+      "room_3_name": "Bên cửa sổ", "room_3_note": "nghe tiếng phố ở rất xa",
+      "room_4_name": "Góc lặng", "room_4_note": "cho những bữa cơm một mình",
+      "need_note": "Ảnh thật của gian nhà: chờ bổ sung"
+    }
+  }
+}

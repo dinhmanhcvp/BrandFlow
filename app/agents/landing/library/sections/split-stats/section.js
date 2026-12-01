@@ -4,7 +4,7 @@ LS.register('split-stats', (el, ctx) => {
   const $ = s => el.querySelector(s), bot = $('.sp-bot');
   const count = (node, at, dur) => {
     const to = parseInt(node.dataset.count, 10); if (isNaN(to)) return;
-    const pad = node.dataset.count.length, txt = node.firstChild, o = { v: 0 };
+    const pad = node.dataset.count.startsWith('0') ? node.dataset.count.length : 1, txt = node.firstChild, o = { v: 0 };
     txt.nodeValue = '0'.padStart(pad, '0');
     tl.to(o, { v: to, duration: dur, ease: 'power2.out', onUpdate() { txt.nodeValue = String(Math.round(o.v)).padStart(pad, '0'); } }, at);
   };

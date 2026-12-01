@@ -1,0 +1,193 @@
+{
+  "type": "offer-list",
+  "variants": [
+    "handwritten"
+  ],
+  "fields": {
+    "label": {
+      "max_chars": 32
+    },
+    "tab_1": {
+      "max_chars": 14,
+      "required": false
+    },
+    "tab_2": {
+      "max_chars": 14,
+      "required": false
+    },
+    "title": {
+      "max_chars": 14
+    },
+    "title_em": {
+      "max_chars": 24
+    },
+    "item_1_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_1_desc": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_1_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_2_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_2_desc": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_2_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_3_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_3_desc": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_3_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_4_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_4_desc": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_4_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_5_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_5_desc": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_5_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_6_name": {
+      "max_chars": 22,
+      "required": false
+    },
+    "item_6_desc": {
+      "max_chars": 40,
+      "required": false
+    },
+    "item_6_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_7_name": {
+      "max_chars": 22,
+      "required": false
+    },
+    "item_7_desc": {
+      "max_chars": 40,
+      "required": false
+    },
+    "item_7_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_8_name": {
+      "max_chars": 22,
+      "required": false
+    },
+    "item_8_desc": {
+      "max_chars": 40,
+      "required": false
+    },
+    "item_8_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "foot_note": {
+      "max_chars": 60,
+      "required": false
+    },
+    "need_note": {
+      "max_chars": 60,
+      "sample_label": true
+    }
+  },
+  "slots": {
+    "dish-1": "1:1",
+    "dish-2": "1:1",
+    "dish-3": "1:1",
+    "dish-4": "1:1",
+    "dish-5": "1:1",
+    "dish-6": "1:1",
+    "dish-7": "1:1",
+    "dish-8": "1:1"
+  },
+  "layers": [
+    "layout",
+    "material",
+    "type",
+    "media"
+  ],
+  "industries": [
+    "F&B",
+    "spa",
+    "salon",
+    "dịch vụ",
+    "khoá học"
+  ],
+  "archetypes": [
+    "Caregiver",
+    "Everyman",
+    "Innocent"
+  ],
+  "perf_cost": "low",
+  "example": {
+    "copy": {
+      "label": "Nº 05 — Hôm nay bếp nấu gì?",
+      "tab_1": "Bữa trưa",
+      "tab_2": "Bữa tối",
+      "title": "Thực đơn",
+      "title_em": "viết tay mỗi ngày.",
+      "item_1_name": "Cá kho tộ",
+      "item_1_desc": "kho lửa nhỏ trong nồi đất",
+      "item_2_name": "Canh rau ngót",
+      "item_2_desc": "ngọt mát như bữa trưa hè",
+      "item_3_name": "Rau muống luộc",
+      "item_3_desc": "chấm trứng dầm nước mắm",
+      "item_4_name": "Thịt rim",
+      "item_4_desc": "mặn mà, đưa cơm",
+      "item_5_name": "Cơm niêu",
+      "item_5_desc": "cháy giòn dưới đáy niêu",
+      "item_6_name": "Thịt kho trứng",
+      "item_6_desc": "ninh đến khi nước sánh lại",
+      "item_7_name": "Canh chua cá",
+      "item_7_desc": "chua thanh, thơm rau om",
+      "item_8_name": "Cá kho riềng",
+      "item_8_desc": "đậm vị, thơm riềng",
+      "foot_note": "Thực đơn đổi theo mùa rau, bếp viết lại mỗi ngày.",
+      "need_note": "Thực đơn mẫu · chờ thực đơn và giá thật"
+    }
+  }
+}

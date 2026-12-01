@@ -1,0 +1,16 @@
+{# món chia đôi cho hai tab khi có tab thứ hai; giá trống hiện "giá —" cho tới khi có giá thật #}
+{% set items = [] %}{% for i in range(1, 9) %}{% if c["item_%d_name" % i] %}{% set _ = items.append(i) %}{% endif %}{% endfor %}
+{% set half = ((items|length + 1) // 2) if c.tab_2 else items|length %}
+<div class="torn"></div>
+<div class="mn-wrap" data-layer="layout" data-box="Tờ danh sách viết tay">
+  <div class="ls-mat" data-layer="material"></div>
+  <div class="lab-row mono" data-layer="type"><span>{{ c.label }}</span>{% if c.tab_2 %}<span class="mn-tabs" role="tablist"><button role="tab" type="button" data-tab="1" aria-selected="true">{{ c.tab_1 }}</button><button role="tab" type="button" data-tab="2" aria-selected="false">{{ c.tab_2 }}</button></span>{% endif %}</div>
+  <h2 class="mn-h" data-layer="type" data-box="Tiêu đề H2"><span data-split>{{ c.title }}</span> <em>{{ c.title_em }}</em></h2>
+  <div class="mn-sheet" data-layer="type">
+    <ol class="mn-list" aria-live="polite">
+      {% for i in items %}<li tabindex="0" data-tab="{{ 1 if loop.index <= half else 2 }}"{% if loop.index > half %} hidden{% endif %}><span class="mn-i mono">{{ "%02d" % loop.index }}</span><span class="mn-thumb-w" data-layer="media">{{ slot("dish-%d" % i, "1:1", "", "mn-thumb") }}</span><span class="mn-n">{{ c["item_%d_name" % i] }}</span><span class="mn-d">{{ c["item_%d_desc" % i] }}</span><span class="mn-dots" aria-hidden="true"></span><span class="mn-p mono">{{ c["item_%d_price" % i] or "giá —" }}</span></li>{% endfor %}
+    </ol>
+    <p class="mn-foot">{% if c.foot_note %}<span class="hand">{{ c.foot_note }}</span>{% endif %}<span class="need">{{ c.need_note }}</span></p>
+  </div>
+</div>
+<img class="mn-peek" alt="" aria-hidden="true" data-layer="media">

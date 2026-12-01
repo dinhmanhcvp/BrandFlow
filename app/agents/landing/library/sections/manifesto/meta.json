@@ -1,0 +1,44 @@
+{
+  "type": "manifesto",
+  "variants": ["rings", "orb"],
+  "fields": {
+    "label_left": {"max_chars": 24},
+    "label_right": {"max_chars": 20, "required": false},
+    "line_a": {"max_chars": 12},
+    "line_b": {"max_chars": 12},
+    "em": {"max_chars": 26},
+    "stat_1_value": {"max_chars": 4, "required": false},
+    "stat_1_suffix": {"max_chars": 2, "required": false},
+    "stat_1_label": {"max_chars": 22},
+    "stat_2_value": {"max_chars": 4, "required": false},
+    "stat_2_suffix": {"max_chars": 2, "required": false},
+    "stat_2_label": {"max_chars": 22},
+    "stat_3_value": {"max_chars": 4, "required": false},
+    "stat_3_suffix": {"max_chars": 2, "required": false},
+    "stat_3_label": {"max_chars": 22},
+    "breath_on": {"max_chars": 12},
+    "breath_off": {"max_chars": 12},
+    "breath_note": {"max_chars": 80}
+  },
+  "slots": {"photo": "4:5"},
+  "layers": ["layout", "material", "type", "media", "motion"],
+  "industries": ["F&B", "spa", "sức khoẻ", "trà", "yoga"],
+  "archetypes": ["Caregiver", "Innocent", "Sage"],
+  "perf_cost": "mid",
+  "object_pose": {"x": 0.48, "x2": 1.15, "y": 1.08, "y2": 0.25, "h": 0.3, "lid": 0.4, "steam": 1.6, "ember": 0.6, "shadow": 0, "spin": 1.6, "tilt": -0.55, "m": {"x": 0.88, "x2": 1.25, "y2": 0.3, "h": 0.15}},
+  "example": {
+    "copy": {
+      "label_left": "Nº 03 — Nhịp bếp nhà",
+      "label_right": "Hình 04 · Đôi tay",
+      "line_a": "Nấu chậm.",
+      "line_b": "Ăn chậm.",
+      "em": "cho người về nhà.",
+      "stat_1_value": "100", "stat_1_suffix": "%", "stat_1_label": "rau củ hữu cơ",
+      "stat_2_value": "03", "stat_2_suffix": "", "stat_2_label": "đời giữ lửa",
+      "stat_3_value": "01", "stat_3_suffix": "", "stat_3_label": "gian nhà gỗ cổ",
+      "breath_on": "Hít vào…",
+      "breath_off": "Thở ra…",
+      "breath_note": "Thở cùng bếp một nhịp. Ăn chậm cũng là một cách nghỉ ngơi."
+    }
+  }
+}

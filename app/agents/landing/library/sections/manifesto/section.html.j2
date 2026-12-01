@@ -1,0 +1,14 @@
+<div class="diag"></div>
+<div class="pin" data-layer="layout" data-box="Khung tuyên ngôn · ghim cuộn">
+  <div class="ls-mat breath-orb" data-layer="material" aria-hidden="true">{% if variant == "rings" %}<svg class="rings" viewBox="-100 -100 200 200"></svg>{% endif %}</div>
+  <div class="bd-photo" data-layer="media" data-box="Ảnh 4:5">{{ slot("photo", "4:5", c.label_right or c.line_a, sizes="(max-width:820px) 100vw, 46vw") }}</div>
+  <div class="bd-stripe" data-layer="material"></div>
+  <div class="bd-col" data-layer="type" data-box="Hai câu lớn · chỉ số">
+    <div class="lab-row mono"><span>{{ c.label_left }}</span>{% if c.label_right %}<span>{{ c.label_right }}</span>{% endif %}</div>
+    <div class="bd-h a"><span data-split>{{ c.line_a }}</span></div>
+    <div class="bd-h b"><span data-split>{{ c.line_b }}</span></div>
+    <div class="bd-em">{{ c.em }}</div>
+    <div class="bd-stats">{% for i in [1, 2, 3] %}<div>{% if c["stat_%d_value" % i] %}<b data-count="{{ c["stat_%d_value" % i] }}" data-suffix="{{ c["stat_%d_suffix" % i] }}">{{ c["stat_%d_value" % i] }}{{ c["stat_%d_suffix" % i] }}</b>{% else %}<b class="dim">—</b>{% endif %}<span>{{ c["stat_%d_label" % i] }}</span></div>{% endfor %}</div>
+    <div class="breath" data-layer="motion"><b aria-live="off" data-on="{{ c.breath_on }}" data-off="{{ c.breath_off }}">{{ c.breath_on }}</b><small>{{ c.breath_note }}</small></div>
+  </div>
+</div>

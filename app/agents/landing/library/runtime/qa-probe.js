@@ -9,7 +9,10 @@
       if (!n.nodeValue.trim()) continue;
       const el = n.parentElement; if (el.closest(SKIP)) continue;
       const r = document.createRange(); r.selectNodeContents(n);
-      for (const b of r.getClientRects()) {
+      // chữ tách trong mặt nạ .ch: chỉ tính phần đang lộ ra (ký tự chờ trồi lên không phải lỗi)
+      const mask = el.parentElement && el.parentElement.classList.contains('ch') ? el.parentElement.getBoundingClientRect() : null;
+      for (let b of r.getClientRects()) {
+        if (mask) { const l = Math.max(b.left, mask.left), t = Math.max(b.top, mask.top), rr = Math.min(b.right, mask.right), bt = Math.min(b.bottom, mask.bottom); b = { left: l, top: t, right: rr, bottom: bt, width: rr - l, height: bt - t }; }
         if (b.width < 2 || b.height < 2 || b.bottom < 0 || b.top > H || b.right < 0 || b.left > W) continue;
         if (effOpacity(el) < 0.15) continue;
         const ch = el.closest('[data-chapter]');
