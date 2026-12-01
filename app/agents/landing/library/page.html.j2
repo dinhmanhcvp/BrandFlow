@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="theme-color" content="{{ colors.background }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{ jsonld }}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://unpkg.com">
+<link href="{{ fonts_href }}" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+{% if needs_three %}<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+{% endif %}<style>
+:root{
+{%- for role, hex in colors.items() %}--c-{{ role }}:{{ hex }};{% endfor %}
+{%- for role, stack in font_vars.items() %}--f-{{ role }}:{{ stack }};{% endfor %}}
+{{ css }}
+</style>
+</head>
+<body>
+<a class="skip" href="#book" data-book>Bỏ qua phần giới thiệu, {{ cta.nav | lower }} ngay</a>
+<div class="cur" id="cur" aria-hidden="true"><span id="curl"></span></div>
+
+<div id="loader" aria-hidden="true">
+  <span class="tl mono">{{ brand }}</span>
+  <div class="mark">{{ brand }}</div>
+  <div class="num"><span id="lnum">000</span><sup>%</sup></div>
+  <div class="bar" id="lbar"></div>
+</div>
+<div id="stairs" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nlogo" href="#chapters" data-to="#chapters">{{ brand }}</a>
+  <a class="ncta" href="#book" data-book data-cur="{{ cta.nav | lower }}">{{ cta.nav }} <i></i></a>
+</header>
+
+<div class="mbar" id="mbar"><a class="btn" href="#book" data-book>{{ cta.primary }} <i>→</i></a></div>
+<div class="bk-back" id="bkBack" hidden></div>
+<aside class="bk" id="book" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+  <div class="bk-paper" data-lenis-prevent>
+    <button class="bk-x" id="bkClose" type="button" aria-label="Đóng phiếu" data-cur="đóng">×</button>
+    <div class="lab-row mono" style="margin-right:56px"><span>{{ cta.form_label }}</span><span>{{ brand }}</span></div>
+    <h3 id="bkTitle" class="bk-h">{{ cta.form_title }}</h3>
+    <form id="bkForm" novalidate>
+      <label class="f"><span class="mono">Tên bạn</span><input name="name" autocomplete="name" placeholder="Để chúng tôi gọi bạn cho đúng"></label>
+      <label class="f"><span class="mono">Số điện thoại</span><input name="phone" inputmode="tel" autocomplete="tel" placeholder="0912 345 678"></label>
+      <div class="f2">
+        <label class="f"><span class="mono">Ngày</span><input type="date" name="date" id="bkDate"></label>
+        <div class="f"><span class="mono">Số người</span><div class="step"><button type="button" data-d="-1" aria-label="Bớt một người">−</button><output id="bkN">2</output><button type="button" data-d="1" aria-label="Thêm một người">+</button></div></div>
+      </div>
+      <fieldset class="f"><legend class="mono">Giờ</legend><div class="chips">
+        {%- for t in times %}<label><input type="radio" name="time" value="{{ t }}"><span>{{ t }}</span></label>{% endfor %}
+      </div></fieldset>
+      <div class="f"><span class="mono">Bạn đã chọn</span><div class="bk-picked" id="bkPicked"></div></div>
+      <label class="f"><span class="mono">Lời nhắn</span><textarea name="note" rows="2" placeholder="Bạn cần chúng tôi lưu ý điều gì?"></textarea></label>
+      <p class="bk-err" id="bkErr" role="alert"></p>
+      <button class="btn" type="submit">{{ cta.submit }} <i>→</i></button>
+    </form>
+    <div class="bk-done" id="bkDone" hidden>
+      <div class="stamp" id="stamp">Đã ghi</div>
+      <h3 class="bk-h">Cảm ơn <em id="dName"></em>.</h3>
+      <p id="dMsg"></p>
+      <p><span class="need">Bản xem trước: phiếu này chưa được gửi đi đâu cả</span></p>
+    </div>
+  </div>
+</aside>
+
+<main id="chapters"></main>
+
+<script>window.LS_CONFIG={{ config }};</script>
+<script>{{ runtime_js }}</script>
+{%- for js in scripts %}
+<script{% if js.module %} type="module"{% endif %}>{{ js.code }}</script>
+{%- endfor %}
+</body>
+</html>

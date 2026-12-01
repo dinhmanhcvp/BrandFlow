@@ -1,0 +1,9 @@
+{
+  "type": "hero-object",
+  "variants": ["vessel", "image"],
+  "fields": {"wordmark": {"max_chars": 12}},
+  "slots": {},
+  "layers": ["layout", "material", "type", "media", "motion"],
+  "perf_cost": "high",
+  "example": {"copy": {"wordmark": "MỘC"}}
+}

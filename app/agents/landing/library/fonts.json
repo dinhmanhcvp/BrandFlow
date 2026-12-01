@@ -1,0 +1,10 @@
+[
+  {"family": "Brygada 1918", "axes": "ital,wght@0,400..700;1,400..700", "roles": ["display", "text"], "fallback": "Georgia,serif", "verified": true},
+  {"family": "Phudu", "axes": "wght@300..900", "roles": ["display", "text"], "fallback": "sans-serif", "verified": true},
+  {"family": "Dancing Script", "axes": "wght@500;600", "roles": ["hand"], "fallback": "cursive", "verified": true},
+  {"family": "Fraunces", "axes": "ital,opsz,wght@0,9..144,300..800;1,9..144,300..800", "roles": ["display"], "fallback": "Georgia,serif", "verified": true},
+  {"family": "Be Vietnam Pro", "axes": "ital,wght@0,400;0,500;0,600;0,700;1,400", "roles": ["text"], "fallback": "system-ui,sans-serif", "verified": true},
+  {"family": "Playfair Display", "axes": "ital,wght@0,400..800;1,400..800", "roles": ["display"], "fallback": "Georgia,serif", "verified": true},
+  {"family": "Lora", "axes": "ital,wght@0,400..700;1,400..700", "roles": ["display", "text"], "fallback": "Georgia,serif", "verified": true},
+  {"family": "Patrick Hand", "axes": "", "roles": ["hand"], "fallback": "cursive", "verified": false}
+]
