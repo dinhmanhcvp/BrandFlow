@@ -50,6 +50,7 @@ html.g-grid-symmetric .g-note{transform:none}
 html.g-grid-symmetric .g-count{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(9vh + 54px);text-align:center}
 html.g-grid-symmetric .odo{font-size:clamp(70px,8vw,140px)}
 html.g-grid-symmetric .g-fig{display:none}
+html.g-grid-symmetric .g-ph::after{background:radial-gradient(70% 80% at 50% 45%,color-mix(in srgb,var(--c-night) 78%,transparent),color-mix(in srgb,var(--c-night) 50%,transparent))}
 html.g-grid-modular .g-left,html.g-grid-modular .g-count{padding:calc(26px * var(--g-gap,1));background:color-mix(in srgb,var(--c-night) 72%,transparent)}
 html.g-grid-modular .g-left{max-width:40vw}
 html.g-grid-split .g-ph{left:46%}
