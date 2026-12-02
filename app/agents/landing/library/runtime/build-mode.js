@@ -4,9 +4,18 @@
   const css = document.createElement('style');
   css.textContent = `html.ls-build [data-chapter]:not(.ls-done) [data-layer]:not(.ls-on){opacity:0!important;transition:none}
 html.ls-build [data-chapter] [data-layer].ls-on{transition:opacity .5s cubic-bezier(.22,1,.36,1)}
-html.ls-build [data-box]{outline:1.5px dashed #22D3EE;outline-offset:-1.5px;position:relative}
-html.ls-build [data-box]::after{content:attr(data-box);position:absolute;left:6px;top:6px;z-index:99;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0B1120;background:#22D3EE;padding:2px 6px;border-radius:4px;pointer-events:none}
-html.ls-build [data-chapter].ls-done [data-box]{outline:0}html.ls-build [data-chapter].ls-done [data-box]::after{display:none}`;
+html.ls-build [data-box]{outline:1.5px dashed #22D3EE;outline-offset:-1.5px}
+.ls-box-tag{display:none;position:absolute;left:6px;top:6px;z-index:99;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0B1120;background:#22D3EE;padding:2px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}
+html.ls-build .ls-box-tag{display:block}.ls-box-rel{position:relative}
+html.ls-build [data-chapter].ls-done [data-box]{outline:0}html.ls-build [data-chapter].ls-done .ls-box-tag{display:none}`;
+  // nhãn khung là phần tử riêng: không đè ::before/::after của section, chỉ đặt relative khi phần tử đang static
+  function tagBoxes(root) {
+    root.querySelectorAll('[data-box]').forEach(b => {
+      if (b.querySelector(':scope > .ls-box-tag')) return;
+      if (getComputedStyle(b).position === 'static') b.classList.add('ls-box-rel');
+      const t = document.createElement('b'); t.className = 'ls-box-tag'; t.setAttribute('aria-hidden', 'true'); t.textContent = b.dataset.box; b.prepend(t);
+    });
+  }
   document.head.appendChild(css);
   document.documentElement.classList.add('ls-build');
   const post = m => parent !== window && parent.postMessage(m, '*');
@@ -30,7 +39,12 @@ html.ls-build [data-chapter].ls-done [data-box]{outline:0}html.ls-build [data-ch
         // script trong chương gắn bằng innerHTML không chạy: tạo lại để trình duyệt thực thi
         el.querySelectorAll('script').forEach(s => { if (s.type && !/^(module|text\/javascript)$/.test(s.type)) return; const n = document.createElement('script'); if (s.type) n.type = s.type; n.textContent = s.textContent; s.replaceWith(n); });
         LS.mount(el);
-        if (m.scroll) el.scrollIntoView({ block: 'start' });
+        tagBoxes(el);
+        // cuộn trong khung xem trước; scrollIntoView sẽ cuộn luôn cả trang cha
+        if (m.scroll) { // chờ ScrollTrigger tính lại bố cục (runtime gom refresh trong 120ms) rồi mới cuộn
+          const go = () => { const y = el.getBoundingClientRect().top + scrollY, l = LS.ctx.lenis; if (l) { l.resize(); l.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y); }; // resize: Lenis còn giữ chiều cao trang cũ
+          go(); setTimeout(go, 250);
+        }
       } else if (m.type === 'ls:reveal') reveal(m.chapter, m.layer);
       else if (m.type === 'ls:build') {
         document.documentElement.classList.toggle('ls-build', !!m.on);

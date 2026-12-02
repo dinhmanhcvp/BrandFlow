@@ -44,3 +44,18 @@ export async function gotoLanding(page: Page, over: Overrides = {}) {
   await mockLandingApi(page, over);
   await page.goto('/design-studio?tab=landing');
 }
+
+/** Store landing đã qua bước Chọn hướng, đứng ở màn `screen`. */
+export async function seedLandingStore(page: Page, screen: 'build' | 'preview', extra: Record<string, unknown> = {}) {
+  const state = { screen, brief: BNM.brief, decisions: BNM.decisions, directions: THREE_DIRECTIONS, chosen: 'A', imagePlan: BNM.image_plan, ...extra };
+  await page.addInitScript(s => localStorage.setItem('brandflow-landing', JSON.stringify({ state: s, version: 0 })), state);
+}
+
+export const sse = (events: unknown[]) => events.map(e => `data: ${JSON.stringify(e)}\n\n`).join('');
+
+export async function gotoBuildWithMockedStream(page: Page, over: Overrides = {}) {
+  await seedSession(page);
+  await seedLandingStore(page, 'build');
+  await mockLandingApi(page, over);
+  await page.goto('/design-studio?tab=landing');
+}

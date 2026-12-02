@@ -5,6 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
 import { type LandingScreen, useLandingStore } from '@/store/useLandingStore';
 import BriefScreen from './BriefScreen';
+import BuildScreen from './BuildScreen';
 import DirectionsScreen from './DirectionsScreen';
 import { GhostButton } from './ui';
 
@@ -33,7 +34,8 @@ export default function LandingStudio({ dna }: { dna: Record<string, unknown> })
       </div>
       {screen === 'brief' && <BriefScreen dna={dna} />}
       {screen === 'directions' && <DirectionsScreen />}
-      {(screen === 'build' || screen === 'preview') && <div className="text-sm text-linear-text-muted">{t('landing_studio.building')}…</div>}
+      {screen === 'build' && <BuildScreen />}
+      {screen === 'preview' && <div className="text-sm text-linear-text-muted">{t('landing_studio.preview_label')}…</div>}
     </div>
   );
 }

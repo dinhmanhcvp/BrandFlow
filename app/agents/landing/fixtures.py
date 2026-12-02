@@ -10,7 +10,7 @@ from app.agents.landing.assembler import assemble
 from app.agents.landing.dna import normalize_dna
 from app.agents.landing.library import load_library
 from app.agents.landing.schemas import (BuildEvent, ChapterPlan, ChapterSpec, ColorRole, Decision, DecisionMap, DesignSystem, Direction,
-                                        FontPick, ImagePlan, ImageSlot, LAYERS)
+                                        FontPick, ImagePlan, ImageSlot)
 
 BNM_DNA = {
   "brandDNA": {
@@ -97,21 +97,14 @@ BNM_IMAGE_PLAN = ImagePlan(
 
 
 def build_events() -> list[BuildEvent]:
-  """Chuỗi sự kiện như một lần dựng thật: stage → chapter → layer × 5 → qa → done."""
-  ev, t = [], 0.0
-  for stage, title in [(1, "Đọc Brand DNA"), (2, "Quyết định thiết kế"), (3, "Hướng kể chuyện"), (4, "Hệ thống thiết kế"), (5, "Ảnh thương hiệu")]:
-    ev += [BuildEvent(type="stage", stage=stage, status="start", title=title, t=t), BuildEvent(type="stage", stage=stage, status="ok", title=title, t=t + 1.5)]
-    t += 2
-  for d in BNM_DECISIONS.decisions:
-    ev.append(BuildEvent(type="decision", stage=2, status="ok", title=d.decision, detail=d.quote, t=t))
-  for c in BNM_CHAPTERS:
-    ev.append(BuildEvent(type="chapter", stage=6, chapter=c.id, status="start", title=c.section, t=t))
-    for layer in LAYERS:
-      t += .6
-      ev.append(BuildEvent(type="layer", stage=6, chapter=c.id, layer=layer, status="ok", title=layer, t=t))
-    ev.append(BuildEvent(type="chapter", stage=6, chapter=c.id, status="ok", title=c.section, t=t))
-  ev += [BuildEvent(type="qa", stage=7, status="ok", title="Kiểm tra 3 cỡ màn", t=t + 1), BuildEvent(type="done", status="ok", title="Xong", t=t + 2)]
-  return ev
+  """Chuỗi sự kiện của một lần dựng thật: chạy chính LandingPipeline.build với trợ lý giả trả đúng dữ liệu Bếp Nhà Mộc."""
+  from app.agents.landing.llm import FakeLLM
+  from app.agents.landing.pipeline import KV, ChapterDraft, LandingPipeline, SystemDraft
+  sys_draft = SystemDraft(fonts=BNM_SYSTEM.fonts, colors=BNM_SYSTEM.colors, motion=BNM_SYSTEM.motion,
+                          cta=[KV(key=k, value=v) for k, v in BNM_SYSTEM.cta.items()], materials=[KV(key=k, value=v) for k, v in BNM_SYSTEM.materials.items()])
+  drafts = [ChapterDraft(variant=c.variant, texts=[KV(key=k, value=v) for k, v in c.copy.items()]) for c in BNM_CHAPTERS]
+  pipe = LandingPipeline(FakeLLM({SystemDraft: [sys_draft], ChapterDraft: drafts}), load_library())
+  return list(pipe.build(BNM_BRIEF, BNM_DECISIONS, BNM_DIRECTION, []))
 
 
 def write_fixture(path: Path) -> None:

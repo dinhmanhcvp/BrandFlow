@@ -1,6 +1,6 @@
 /* Đo chất lượng ngay trong trình duyệt: cùng thuật toán với scripts/scan.js của skill, cộng đo khung hình khi cuộn. */
 (function () {
-  const SKIP = '#loader,#stairs,script,style,.cur,.deco,.nav,.bk,[hidden],.mbar,.skip,.marq,.odo,[data-scroll-x]'; // [data-scroll-x]: hàng vuốt ngang, thẻ ló ra là cố ý
+  const SKIP = '#loader,#stairs,script,style,.cur,.deco,.nav,.bk,[hidden],.mbar,.skip,.marq,.odo,[data-scroll-x],.ls-box-tag'; // [data-scroll-x]: hàng vuốt ngang, thẻ ló ra là cố ý
   window.__lsScan = function () {
     const W = innerWidth, H = innerHeight, out = [], items = [];
     const effOpacity = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
