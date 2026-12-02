@@ -25,5 +25,5 @@ if __name__ == "__main__":
   ap.add_argument("port", nargs="?", type=int, default=8765)
   ap.add_argument("--index", default="landing.html")
   a = ap.parse_args()
-  print(f"http://127.0.0.1:{a.port}/  ←  {os.path.join(a.root, a.index)}", flush=True)
+  print(f"http://127.0.0.1:{a.port}/  <-  {os.path.join(a.root, a.index)}", flush=True)
   http.server.ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(a.root, a.index)).serve_forever()

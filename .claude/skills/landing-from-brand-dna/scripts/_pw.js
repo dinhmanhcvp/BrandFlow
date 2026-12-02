@@ -27,8 +27,13 @@ function playwright() {
   return require(arg('playwright', process.env.PLAYWRIGHT_PATH || path.resolve(__dirname, '../../../../frontend/node_modules/playwright')));
 }
 
+// Chrome cài sẵn trên máy (dùng khi Playwright chưa tải Chromium riêng)
+const SYSTEM_CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'];
+
 async function launch(extraArgs = []) {
-  const exe = arg('chrome', process.env.CHROME_PATH);
+  const fs = require('fs');
+  const exe = arg('chrome', process.env.CHROME_PATH) || SYSTEM_CHROME.find(p => fs.existsSync(p));
   return playwright().chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: extraArgs });
 }
 

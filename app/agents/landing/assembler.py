@@ -1,6 +1,7 @@
 """Ráp trang HTML độc lập từ thư viện: khung trang + runtime + CSS/JS của section và chất liệu được dùng."""
 import json
 import math
+import re
 from base64 import b64encode
 from html import escape
 from pathlib import Path
@@ -60,7 +61,9 @@ def _fonts(system: DesignSystem, lib: Library) -> tuple[str, dict[str, str]]:
     meta = lib.font(f.family) or {}
     axes = meta.get("axes", "")
     fams.append("family=" + quote(f.family).replace("%20", "+") + (f":{axes}" if axes else ""))
-    stacks[f.role] = f"'{f.family}',{meta.get('fallback', 'serif')}"
+    # tên phông có thể đến từ mô hình: chỉ giữ chữ, số, khoảng trắng, gạch nối rồi mới in thẳng vào <style>
+    safe = re.sub(r"[^\w \-]", "", f.family)
+    stacks[f.role] = Markup(f"'{safe}',{meta.get('fallback', 'serif')}")
   stacks.setdefault("text", stacks.get("display", "serif"))
   stacks.setdefault("display", stacks["text"])
   # css2 phục vụ mọi subset theo unicode-range; subset=vietnamese giữ cho rõ ý và cho bộ kiểm tra
