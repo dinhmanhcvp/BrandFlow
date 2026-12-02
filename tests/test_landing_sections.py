@@ -159,3 +159,13 @@ def test_grid_rules_only_apply_on_wide_screens(stype):
   for m in re.finditer(r"html\.g-grid-(symmetric|modular|split)", css):
     before = css[:m.start()]
     assert before.rfind("@media (min-width:821px)") > before.rfind("}\n}"), (stype, m.group(0))  # nằm trong khối media ≥ 821px
+
+
+def test_split_stats_moves_the_object_away_from_text_in_split_grid():
+  pose = LIB.sections["split-stats"].object_pose
+  assert pose["grid"]["split"]["x"] <= 0.3  # nửa trái, xa cột chữ ở nửa phải
+
+
+def test_hero_js_applies_pose_per_grid():
+  js = (LIB_ROOT / "sections" / "hero-object" / "section.js").read_text("utf-8")
+  assert "q.grid" in js and "ctx.genome" in js

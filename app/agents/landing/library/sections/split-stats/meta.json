@@ -1,40 +1,127 @@
 {
   "type": "split-stats",
-  "variants": ["plain", "botanical"],
+  "variants": [
+    "plain",
+    "botanical"
+  ],
   "fields": {
-    "label": {"max_chars": 32},
-    "word": {"max_chars": 8, "required": false},
-    "fact_1_key": {"max_chars": 14, "required": false},
-    "fact_1_value": {"max_chars": 14, "required": false},
-    "fact_2_key": {"max_chars": 14, "required": false},
-    "fact_2_value": {"max_chars": 14, "required": false},
-    "fact_3_key": {"max_chars": 14, "required": false},
-    "fact_3_value": {"max_chars": 14, "required": false},
-    "title_a": {"max_chars": 16},
-    "title_b": {"max_chars": 16},
-    "body": {"max_chars": 140},
-    "big_number": {"max_chars": 4},
-    "big_suffix": {"max_chars": 2, "required": false},
-    "big_caption": {"max_chars": 40},
-    "stat_1_value": {"max_chars": 4, "required": false},
-    "stat_1_label": {"max_chars": 32},
-    "stat_2_value": {"max_chars": 4, "required": false},
-    "stat_2_label": {"max_chars": 32},
-    "marquee": {"max_chars": 140}
+    "label": {
+      "max_chars": 32
+    },
+    "word": {
+      "max_chars": 8,
+      "required": false
+    },
+    "fact_1_key": {
+      "max_chars": 14,
+      "required": false
+    },
+    "fact_1_value": {
+      "max_chars": 14,
+      "required": false
+    },
+    "fact_2_key": {
+      "max_chars": 14,
+      "required": false
+    },
+    "fact_2_value": {
+      "max_chars": 14,
+      "required": false
+    },
+    "fact_3_key": {
+      "max_chars": 14,
+      "required": false
+    },
+    "fact_3_value": {
+      "max_chars": 14,
+      "required": false
+    },
+    "title_a": {
+      "max_chars": 16
+    },
+    "title_b": {
+      "max_chars": 16
+    },
+    "body": {
+      "max_chars": 140
+    },
+    "big_number": {
+      "max_chars": 4
+    },
+    "big_suffix": {
+      "max_chars": 2,
+      "required": false
+    },
+    "big_caption": {
+      "max_chars": 40
+    },
+    "stat_1_value": {
+      "max_chars": 4,
+      "required": false
+    },
+    "stat_1_label": {
+      "max_chars": 32
+    },
+    "stat_2_value": {
+      "max_chars": 4,
+      "required": false
+    },
+    "stat_2_label": {
+      "max_chars": 32
+    },
+    "marquee": {
+      "max_chars": 140
+    }
   },
   "slots": {},
-  "layers": ["layout", "material", "type", "motion"],
-  "industries": ["F&B", "nông sản", "mỹ phẩm", "sức khoẻ"],
-  "archetypes": ["Innocent", "Caregiver", "Sage"],
+  "layers": [
+    "layout",
+    "material",
+    "type",
+    "motion"
+  ],
+  "industries": [
+    "F&B",
+    "nông sản",
+    "mỹ phẩm",
+    "sức khoẻ"
+  ],
+  "archetypes": [
+    "Innocent",
+    "Caregiver",
+    "Sage"
+  ],
   "perf_cost": "low",
-  "object_pose": {"x": 0.5, "y": 0.42, "h": 0.25, "lid": 0.22, "steam": 0.8, "ember": 0.25, "shadow": 0.7, "spin": 0.5, "m": {"h": 0.2}},
+  "object_pose": {
+    "x": 0.5,
+    "y": 0.42,
+    "h": 0.25,
+    "lid": 0.22,
+    "steam": 0.8,
+    "ember": 0.25,
+    "shadow": 0.7,
+    "spin": 0.5,
+    "m": {
+      "h": 0.2
+    },
+    "grid": {
+      "split": {
+        "x": 0.25,
+        "y": 0.62,
+        "h": 0.32
+      }
+    }
+  },
   "example": {
     "copy": {
       "label": "Nº 02 — Từ vườn đến mâm",
       "word": "VƯỜN",
-      "fact_1_key": "Rau củ", "fact_1_value": "Hữu cơ",
-      "fact_2_key": "Chuẩn", "fact_2_value": "VietGAP",
-      "fact_3_key": "Công thức", "fact_3_value": "Gia truyền",
+      "fact_1_key": "Rau củ",
+      "fact_1_value": "Hữu cơ",
+      "fact_2_key": "Chuẩn",
+      "fact_2_value": "VietGAP",
+      "fact_3_key": "Công thức",
+      "fact_3_value": "Gia truyền",
       "title_a": "Từ vườn",
       "title_b": "đến mâm.",
       "body": "Rau củ hữu cơ chuẩn VietGAP đi thẳng từ vườn vào gian bếp, nấu theo đúng công thức của bà.",
