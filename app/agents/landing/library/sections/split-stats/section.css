@@ -33,3 +33,24 @@
  .sp-word{font-size:32vw}
  .sp-top .spec{display:none}
 }
+
+/* ── theo genome ── */
+.sp-title .a{font-size:calc(clamp(36px,4.4vw,80px) * var(--g-scale,1.5) / 1.5);text-transform:var(--g-case,none);letter-spacing:var(--g-track,-.02em)}
+.sp-title .b{font-size:calc(clamp(34px,4.2vw,78px) * var(--g-scale,1.5) / 1.5)}
+.sp-grid{gap:calc(3vw * var(--g-gap,1))}
+@media (min-width:821px){
+html.g-grid-modular.g-shape-soft .sp-grid>*,html.g-grid-modular.g-shape-sharp .sp-grid>*{border-radius:var(--g-radius,0);overflow:hidden}
+html.g-grid-modular.g-shape-organic .sp-grid>*{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6);overflow:hidden}
+html.g-grid-modular.g-shape-cut .sp-grid>*{clip-path:polygon(0 0,calc(100% - var(--g-cut)) 0,100% var(--g-cut),100% 100%,var(--g-cut) 100%,0 calc(100% - var(--g-cut)))}
+html.g-grid-symmetric .sp-grid{text-align:center}
+html.g-grid-symmetric .sp-title p{margin-left:auto;margin-right:auto}
+html.g-grid-symmetric .sp-stat{border-left:0;padding-left:0}
+html.g-grid-modular .sp-grid{align-items:stretch;padding-top:4vh;padding-bottom:3vh}
+html.g-grid-modular .sp-grid>*{display:flex;flex-direction:column;justify-content:center;padding:calc(24px * var(--g-gap,1));background:color-mix(in srgb,var(--c-light) 7%,transparent);border:1px solid color-mix(in srgb,var(--c-light) 14%,transparent)}
+html.g-grid-modular .sp-stat{border-left:1px solid color-mix(in srgb,var(--c-light) 14%,transparent)}
+html.g-grid-split .sp-top{right:50%;height:100%}
+html.g-grid-split .sp-bot{left:50%;top:0;height:100%}
+html.g-grid-split .sp-grid{grid-template-columns:1fr 1fr;align-content:center;height:calc(100% - 9vh)}
+html.g-grid-split .sp-title{grid-column:1 / -1}
+html.g-grid-split .sp-word{font-size:min(14vw,26vh)}
+}

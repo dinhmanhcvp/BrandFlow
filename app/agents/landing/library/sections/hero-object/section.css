@@ -32,3 +32,19 @@
 /* vật thể theo gen object */
 .s-hero-object.is-cutout .h-obj{opacity:1;filter:drop-shadow(0 30px 40px color-mix(in srgb,var(--c-dark) 35%,transparent))}
 .h-kinetic{font-size:min(calc(92vw / var(--n,6)),40vh);letter-spacing:var(--g-track,0);text-transform:var(--g-case,none);font-weight:var(--g-weight,600);text-align:center;transform-origin:50% 60%}
+
+/* ── theo genome ── */
+.h-mark{text-transform:var(--g-case,none);letter-spacing:var(--g-track,-.01em)}
+.h-say{font-size:calc(clamp(28px,3.8vw,64px) * var(--g-scale,1.5) / 1.5)}
+html.g-shape-soft .oslot img,html.g-shape-sharp .oslot img{border-radius:var(--g-radius,0);overflow:hidden}
+html.g-shape-organic .oslot img{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6);overflow:hidden}
+html.g-shape-cut .oslot img{clip-path:polygon(0 0,calc(100% - var(--g-cut)) 0,100% var(--g-cut),100% 100%,var(--g-cut) 100%,0 calc(100% - var(--g-cut)))}
+@media (min-width:821px){
+html.g-grid-symmetric .h-foot{justify-content:center;gap:4vw}
+html.g-grid-symmetric .h-foot p{text-align:center}
+html.g-grid-symmetric .h-say{left:0;right:0;max-width:none;text-align:center}
+html.g-grid-modular .h-pin::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:linear-gradient(var(--c-hair) 1px,transparent 1px),linear-gradient(90deg,var(--c-hair) 1px,transparent 1px);background-size:calc(100% / 12) calc(100% / 6)}
+html.g-grid-modular .h-block{padding:calc(22px * var(--g-gap,1)) calc(30px * var(--g-gap,1));background:color-mix(in srgb,var(--c-background) 82%,transparent);border-radius:var(--g-radius,0)}
+html.g-grid-split .h-pin::after{content:'';position:absolute;top:0;bottom:0;left:50%;right:0;pointer-events:none;background:color-mix(in srgb,var(--c-accent) 12%,transparent)}
+html.g-grid-split .h-say{left:54vw;max-width:40vw}
+}

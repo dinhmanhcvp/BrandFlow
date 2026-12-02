@@ -137,3 +137,25 @@ def test_hero_js_has_a_builder_for_every_webgl_kind():
   assert "function createPrimitive" in js and "function createExtrude" in js
   for shape in ["sphere", "torus", "knot", "prism", "cluster", "leaf", "drop", "bolt", "star", "grid", "chevron", "arch", "wave"]:
     assert f"{shape}:" in js or f"'{shape}'" in js, shape
+
+
+# ── bố cục theo gen grid và khung theo gen shape ──
+GRID_SECTIONS_1 = ["hero-object", "timeline-stages", "split-stats", "manifesto", "space-gallery"]
+
+
+@pytest.mark.parametrize("stype", GRID_SECTIONS_1)
+def test_section_css_covers_every_grid_and_shape(stype):
+  css = (LIB_ROOT / "sections" / stype / "section.css").read_text("utf-8")
+  for v in ["symmetric", "modular", "split"]:  # editorial là bố cục mặc định hiện có
+    assert f"g-grid-{v}" in css, (stype, v)
+  assert "var(--g-radius" in css or "var(--g-cut" in css, stype
+  assert "var(--g-scale" in css and "var(--g-case" in css, stype  # cỡ và kiểu chữ tiêu đề theo gen type
+
+
+@pytest.mark.parametrize("stype", GRID_SECTIONS_1)
+def test_grid_rules_only_apply_on_wide_screens(stype):
+  css = (LIB_ROOT / "sections" / stype / "section.css").read_text("utf-8")
+  import re
+  for m in re.finditer(r"html\.g-grid-(symmetric|modular|split)", css):
+    before = css[:m.start()]
+    assert before.rfind("@media (min-width:821px)") > before.rfind("}\n}"), (stype, m.group(0))  # nằm trong khối media ≥ 821px

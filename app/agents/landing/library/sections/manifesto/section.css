@@ -35,3 +35,23 @@
  .breath-orb{left:50%}
 }
 @media (prefers-reduced-motion:reduce){.breath-orb.on{animation:none}}
+
+/* ── theo genome ── */
+.bd-h{font-size:calc(clamp(52px,min(7.6vw,14vh),150px) * var(--g-scale,1.5) / 1.5);text-transform:var(--g-case,none);letter-spacing:var(--g-track,-.02em)}
+.bd-col{gap:calc(1.6vh * var(--g-gap,1))}
+.bd-stats{gap:calc(2.6vw * var(--g-gap,1))}
+html.g-shape-soft .bd-photo,html.g-shape-sharp .bd-photo{border-radius:var(--g-radius,0);overflow:hidden}
+html.g-shape-organic .bd-photo{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6);overflow:hidden}
+@media (min-width:821px){
+html.g-grid-symmetric .bd-col{left:50%;transform:translateX(-50%);width:62vw;align-items:center;text-align:center}
+html.g-grid-symmetric .bd-col .lab-row{align-self:stretch}
+html.g-grid-symmetric .bd-photo{left:0;width:100%;opacity:.16}
+html.g-grid-symmetric .bd-stripe{display:none}
+html.g-grid-symmetric .breath-orb{left:50%}
+html.g-grid-modular .bd-stripe{display:none}
+html.g-grid-modular .bd-col{top:12vh;bottom:12vh;width:46vw;padding:0 calc(34px * var(--g-gap,1));background:color-mix(in srgb,var(--c-background) 86%,transparent);border-radius:var(--g-radius,0)}
+html.g-grid-modular .bd-photo{top:12vh;bottom:12vh;right:4vw;width:42vw}
+html.g-grid-split .bd-stripe{display:none}
+html.g-grid-split .bd-photo{width:50vw}
+html.g-grid-split .bd-col{width:42vw}
+}

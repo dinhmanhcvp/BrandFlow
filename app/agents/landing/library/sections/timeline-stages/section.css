@@ -31,3 +31,29 @@
  .g-left{max-width:none;right:4vw}
  .g-count{top:auto;bottom:16vh}
 }
+
+/* ── theo genome ── */
+.g-left h2 .a{font-size:calc(clamp(44px,6vw,112px) * var(--g-scale,1.5) / 1.5);text-transform:var(--g-case,none);letter-spacing:var(--g-track,-.02em)}
+.g-left h2 .b{font-size:calc(clamp(40px,5.4vw,100px) * var(--g-scale,1.5) / 1.5)}
+.g-cap{margin-top:calc(34px * var(--g-gap,1))}
+@media (min-width:821px){
+html.g-grid-modular.g-shape-soft .g-count,html.g-grid-modular.g-shape-sharp .g-count{border-radius:var(--g-radius,0);overflow:hidden}
+html.g-grid-modular.g-shape-organic .g-count{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6);overflow:hidden}
+html.g-grid-modular.g-shape-cut .g-count{clip-path:polygon(0 0,calc(100% - var(--g-cut)) 0,100% var(--g-cut),100% 100%,var(--g-cut) 100%,0 calc(100% - var(--g-cut)))}
+html.g-grid-modular.g-shape-soft .g-left,html.g-grid-modular.g-shape-sharp .g-left{border-radius:var(--g-radius,0);overflow:hidden}
+html.g-grid-modular.g-shape-organic .g-left{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6);overflow:hidden}
+html.g-grid-modular.g-shape-cut .g-left{clip-path:polygon(0 0,calc(100% - var(--g-cut)) 0,100% var(--g-cut),100% 100%,var(--g-cut) 100%,0 calc(100% - var(--g-cut)))}
+html.g-grid-symmetric .g-left{left:50%;right:auto;transform:translateX(-50%);max-width:62vw;text-align:center;top:16vh}
+html.g-grid-symmetric .g-left .lab-row{justify-content:center;gap:24px}
+html.g-grid-symmetric .g-cap{margin-left:auto;margin-right:auto}
+html.g-grid-symmetric .g-note{transform:none}
+html.g-grid-symmetric .g-count{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(9vh + 54px);text-align:center}
+html.g-grid-symmetric .odo{font-size:clamp(70px,8vw,140px)}
+html.g-grid-symmetric .g-fig{display:none}
+html.g-grid-modular .g-left,html.g-grid-modular .g-count{padding:calc(26px * var(--g-gap,1));background:color-mix(in srgb,var(--c-night) 72%,transparent)}
+html.g-grid-modular .g-left{max-width:40vw}
+html.g-grid-split .g-ph{left:46%}
+html.g-grid-split .g-ph::after{background:linear-gradient(90deg,var(--c-night),transparent 30%)}
+html.g-grid-split .g-left{max-width:38vw}
+html.g-grid-split .g-count{right:4vw}
+}
