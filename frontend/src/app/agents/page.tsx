@@ -7,13 +7,15 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import AgentDesk from '@/components/agents/AgentDesk';
+import AgentGlyph from '@/components/agents/AgentGlyph';
+import type { AgentShape } from '@/components/agents/roster';
 
-// Default preset agents (always shown) — Enterprise C-Suite Standard
-const PRESET_AGENTS = [
- { id: 'cmo', name: 'Chief Marketing Officer', role: 'CMO — Chiến lược Marketing & Brand', brain: 97, status: 'Hoạt động', color: 'from-purple-600 to-cyan-500', iconColor: 'text-purple-600', skill: 'Brand Strategy · GTM · Positioning', isPreset: true },
- { id: 'cfo', name: 'Chief Financial Officer', role: 'CFO — Tài chính & Ngân sách Enterprise', brain: 95, status: 'Hoạt động', color: 'from-blue-600 to-cyan-500', iconColor: 'text-blue-600', skill: 'P&L · DCF · Unit Economics', isPreset: true },
- { id: 'cro', name: 'Chief Revenue Officer', role: 'CRO — Tăng trưởng & Chuyển đổi', brain: 93, status: 'Hoạt động', color: 'from-orange-500 to-amber-400', iconColor: 'text-amber-600', skill: 'Funnel · ROAS · A/B Testing', isPreset: true },
- { id: 'cdo', name: 'Chief Data Officer', role: 'CDO — Dữ liệu & Market Intelligence', brain: 96, status: 'Hoạt động', color: 'from-blue-500 to-indigo-600', iconColor: 'text-indigo-600', skill: 'TAM/SAM/SOM · Competitor Intel', isPreset: true },
+// Trợ lý dựng sẵn (luôn hiện); danh xưng tiếng Việt, ký hiệu hình học theo components/agents/roster.ts
+const PRESET_AGENTS: Omit<CustomAgentItem, 'capabilities'>[] = [
+ { id: 'cmo', name: 'Trợ lý chiến lược', role: 'Chiến lược Marketing & Thương hiệu', brain: 97, status: 'Hoạt động', color: 'from-blue-600 to-cyan-500', iconColor: 'text-blue-600', skill: 'Định vị · Chiến lược ra thị trường · Thương hiệu', isPreset: true, shape: 'diamond', glyph: '#2563EB' },
+ { id: 'cfo', name: 'Trợ lý tài chính', role: 'Dòng tiền & Ngân sách', brain: 95, status: 'Hoạt động', color: 'from-amber-500 to-orange-400', iconColor: 'text-amber-600', skill: 'Lãi lỗ · Dòng tiền · Kinh tế đơn vị', isPreset: true, shape: 'hexagon', glyph: '#D97706' },
+ { id: 'cro', name: 'Trợ lý tăng trưởng', role: 'Doanh thu & Chuyển đổi', brain: 93, status: 'Hoạt động', color: 'from-orange-500 to-amber-400', iconColor: 'text-orange-600', skill: 'Phễu bán hàng · ROAS · Thử nghiệm A/B', isPreset: true, shape: 'triangle', glyph: '#EA580C' },
+ { id: 'cdo', name: 'Trợ lý thị trường', role: 'Dữ liệu & Thông tin thị trường', brain: 96, status: 'Hoạt động', color: 'from-indigo-500 to-blue-600', iconColor: 'text-indigo-600', skill: 'Quy mô thị trường · Đối thủ', isPreset: true, shape: 'circle', glyph: '#4F46E5' },
 ];
 
 interface CustomAgentItem {
@@ -27,6 +29,8 @@ interface CustomAgentItem {
  color?: string;
  iconColor?: string;
  skill?: string;
+ shape?: AgentShape;
+ glyph?: string;
 }
 
 const CAPABILITY_LABELS: Record<string, string> = {
@@ -151,7 +155,7 @@ export default function AgentsPage() {
  <div className="flex justify-between items-start mb-6 z-10">
  <div className="flex items-center">
  <div className={`w-12 h-12 rounded-xl bg-background border border-linear-border flex items-center justify-center mr-4 shadow-sm`}>
- <BrainCircuit className={`w-6 h-6 ${agent.iconColor}`} />
+ {agent.shape && agent.glyph ? <AgentGlyph shape={agent.shape} color={agent.glyph} size={40} label={agent.name} /> : <BrainCircuit className={`w-6 h-6 ${agent.iconColor}`} />}
  </div>
  <div>
  <h3 className="text-lg font-bold text-foreground tracking-tight">{agent.name}</h3>
