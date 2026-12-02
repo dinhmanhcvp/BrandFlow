@@ -32,7 +32,7 @@ export function useBuildRun(frame: RefObject<PreviewHandle | null>, onChapterSho
     abort.current?.abort();
     const ac = new AbortController(); abort.current = ac;
     queue.current = []; pending.current = {}; counts.current = {};
-    s.set({ events: [], chapters: [], html: null, system: null });
+    s.set({ events: [], chapters: [], html: null, system: null, qa: [] });
     setShown({}); setCurrent(null); setError(null); setShell(null); setRunning(true); setDrained(false);
     try {
       const slots = s.imagePlan?.slots.map(x => x.slot) ?? [];

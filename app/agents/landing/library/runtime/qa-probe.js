@@ -24,7 +24,8 @@
       const A = items[i], B = items[j];
       if (A.el === B.el || A.el.contains(B.el) || B.el.contains(A.el)) continue;
       const a = shrink(A.b), b = shrink(B.b), ix = Math.min(a.r, b.r) - Math.max(a.l, b.l), iy = Math.min(a.bt, b.bt) - Math.max(a.t, b.t);
-      if (ix > 2 && iy > 2) out.push({ chapter: A.c, kind: 'overlap', detail: `"${A.t}" × "${B.t}" (${Math.round(ix)}×${Math.round(iy)})` });
+      // vệt ≤ 3px là ký tự đang trồi lên giữa hiệu ứng, không phải chữ đè
+      if (ix > 3 && iy > 3) out.push({ chapter: A.c, kind: 'overlap', detail: `"${A.t}" × "${B.t}" (${Math.round(ix)}×${Math.round(iy)})` });
     }
     for (const it of items) {
       for (let e = it.el.parentElement; e && e !== document.body; e = e.parentElement) {
@@ -41,14 +42,15 @@
   };
 
   // cuộn từng bước tới cuối trang, đo khoảng cách giữa các khung hình
-  window.__lsPerf = function ({ steps = 240 } = {}) {
+  // maxMs: máy yếu vẫn trả số đo từ phần đã cuộn được, thay vì không có kết quả
+  window.__lsPerf = function ({ steps = 240, maxMs = 8000 } = {}) {
     return new Promise(resolve => {
       const total = document.documentElement.scrollHeight - innerHeight, dt = [];
-      let i = 0, last = performance.now();
+      let i = 0, last = performance.now(); const t0 = last;
       scrollTo(0, 0);
       (function tick(t) {
         dt.push(t - last); last = t;
-        if (i++ >= steps) {
+        if (i++ >= steps || t - t0 > maxMs) {
           const s = dt.slice(1).sort((a, b) => a - b), mean = s.reduce((a, b) => a + b, 0) / s.length;
           return resolve({ fps: +(1000 / mean).toFixed(1), p95: +s[Math.floor(s.length * .95)].toFixed(1), jank: s.filter(x => x > 25).length });
         }

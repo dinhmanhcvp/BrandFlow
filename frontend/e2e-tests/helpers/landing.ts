@@ -59,3 +59,30 @@ export async function gotoBuildWithMockedStream(page: Page, over: Overrides = {}
   await mockLandingApi(page, over);
   await page.goto('/design-studio?tab=landing');
 }
+
+export async function gotoPreviewWithFixture(page: Page, over: Overrides = {}, html: string = BNM.html) {
+  await seedSession(page);
+  await seedLandingStore(page, 'preview', { html, chapters: BNM.chapters, system: BNM.system });
+  await mockLandingApi(page, over);
+  await page.goto('/design-studio?tab=landing');
+}
+
+/** Ghi một ảnh JPEG thật vào IndexedDB của module như khi người dùng tải lên. */
+export async function putTestImage(page: Page, slot: string) {
+  await page.evaluate(async s => {
+    const c = new OffscreenCanvas(400, 500); const x = c.getContext('2d')!; x.fillStyle = '#8B4513'; x.fillRect(0, 0, 400, 500);
+    const blob = await c.convertToBlob({ type: 'image/jpeg', quality: 0.84 });
+    await new Promise<void>((res, rej) => { const r = indexedDB.open('brandflow-landing', 1); r.onupgradeneeded = () => r.result.createObjectStore('images');
+      r.onsuccess = () => { const t = r.result.transaction('images', 'readwrite'); t.objectStore('images').put(blob, s); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }; r.onerror = () => rej(r.error); });
+  }, slot);
+}
+
+export async function readDownload(dl: import('@playwright/test').Download): Promise<string> {
+  return readFileSync((await dl.path())!, 'utf-8');
+}
+
+/** Chèn một dòng chữ tràn ngang vào khung ghim của chương `id` để cổng kiểm tra luôn bắt lỗi ở chương đó. */
+export function withOverflow(html: string, id: string): string {
+  const at = html.indexOf(`data-chapter="${id}"`), pin = html.indexOf('<div class="pin"', at), end = html.indexOf('>', pin) + 1;
+  return html.slice(0, end) + '<p style="white-space:nowrap;width:4000px;font-size:30px">TRÀN NGANG CỐ Ý ĐỂ KIỂM TRA</p>' + html.slice(end);
+}

@@ -111,7 +111,9 @@ def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str],
     if (code := _read(d / "material.js")):
       scripts.append({"code": Markup(code), "module": False})
   if build_mode:
-    scripts += [{"code": Markup(_read(rt / "build-mode.js")), "module": False}, {"code": Markup(_read(rt / "qa-probe.js")), "module": False}]
+    scripts.append({"code": Markup(_read(rt / "build-mode.js")), "module": False})
+  # bộ quét luôn có mặt (hai hàm, không tự chạy) để trình duyệt người dùng kiểm được bản hoàn chỉnh
+  scripts.append({"code": Markup(_read(rt / "qa-probe.js")), "module": False})
   fonts_href, font_vars = _fonts(system, lib)
   brand = brief.brand_name or "Thương hiệu"
   tagline = system.cta.get("tagline") or (brief.usps[0] if brief.usps else "")

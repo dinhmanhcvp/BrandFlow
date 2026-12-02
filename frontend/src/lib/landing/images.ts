@@ -51,7 +51,8 @@ const tx = async <T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBReq
 
 export const putImage = (slot: string, blob: Blob) => tx('readwrite', s => s.put(blob, slot)).then(() => undefined);
 export const listSlots = () => tx('readonly', s => s.getAllKeys()).then(k => k.map(String));
+export const getImageBlob = (slot: string) => tx<Blob | undefined>('readonly', s => s.get(slot));
 export async function getImageUrl(slot: string): Promise<string | null> {
-  const b = await tx<Blob | undefined>('readonly', s => s.get(slot));
+  const b = await getImageBlob(slot);
   return b ? URL.createObjectURL(b) : null;
 }

@@ -7,6 +7,7 @@ import { type LandingScreen, useLandingStore } from '@/store/useLandingStore';
 import BriefScreen from './BriefScreen';
 import BuildScreen from './BuildScreen';
 import DirectionsScreen from './DirectionsScreen';
+import PreviewScreen from './PreviewScreen';
 import { GhostButton } from './ui';
 
 const STEPS: LandingScreen[] = ['brief', 'directions', 'build', 'preview'];
@@ -35,7 +36,7 @@ export default function LandingStudio({ dna }: { dna: Record<string, unknown> })
       {screen === 'brief' && <BriefScreen dna={dna} />}
       {screen === 'directions' && <DirectionsScreen />}
       {screen === 'build' && <BuildScreen />}
-      {screen === 'preview' && <div className="text-sm text-linear-text-muted">{t('landing_studio.preview_label')}…</div>}
+      {screen === 'preview' && <PreviewScreen />}
     </div>
   );
 }

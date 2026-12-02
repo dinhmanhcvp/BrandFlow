@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { BNM, gotoBuildWithMockedStream, gotoLanding, sse } from './helpers/landing';
+import { BNM, gotoBuildWithMockedStream, gotoLanding, gotoPreviewWithFixture, putTestImage, readDownload, sse, withOverflow } from './helpers/landing';
 
 test.use({ baseURL: process.env.LANDING_BASE_URL ?? 'http://localhost:3000' });
 
@@ -54,5 +54,33 @@ test.describe('build screen', () => {
     await expect(page.getByTestId('step-6')).toHaveAttribute('data-state', 'run', { timeout: 20000 });
     const mono = await page.evaluate(() => [...document.querySelectorAll('[data-testid="build-screen"] *')].filter(e => getComputedStyle(e).fontFamily.match(/mono|courier/i)).length);
     expect(mono).toBe(0);
+  });
+});
+
+test.describe('preview screen', () => {
+  test('preview exports single html with images inlined', async ({ page }) => {
+    test.setTimeout(120000);
+    await gotoPreviewWithFixture(page);
+    await expect(page.getByTestId('preview-screen')).toBeVisible({ timeout: 20000 });
+    await putTestImage(page, 'space-1');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Tải HTML' }).click()]);
+    const text = await readDownload(dl);
+    expect(text).toMatch(/data-slot="space-1"[^>]*src="data:image\/jpeg;base64,/);
+    expect(text).toMatch(/data-slot="space-2"[^>]*src="data:image\/svg/); // ô chưa có ảnh giữ ảnh tạm
+    expect(dl.suggestedFilename()).toBe('bep-nha-moc-landing.html');
+  });
+
+  test('qa auto-retries twice then offers regenerate', async ({ page }) => {
+    test.setTimeout(240000);
+    const bad = withOverflow(BNM.html, '02');
+    let chapterCalls = 0;
+    await gotoPreviewWithFixture(page, {
+      chapter: r => { chapterCalls++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ spec: BNM.chapters[1], html: '' }) }); },
+      assemble: r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ html: bad }) }),
+    }, bad);
+    const row = page.locator('[data-testid="qa-chapter"][data-chapter="02"]');
+    await expect(row.getByRole('button', { name: 'Làm lại chương này' })).toBeVisible({ timeout: 220000 });
+    expect(chapterCalls).toBe(2);
+    await expect(page.locator('[data-testid="qa-chapter"][data-chapter="01"]')).toContainText('Đạt');
   });
 });
