@@ -1,0 +1,6 @@
+{
+  "name": "genome-texture",
+  "industries": ["*"],
+  "perf_cost": "low",
+  "example_colors": {}
+}

@@ -140,7 +140,7 @@ def test_build_replaces_unknown_material_with_neutral():
   p, _ = pipe([sys_draft(materials={"01": "marble"})], [CH1])
   ev = list(p.build(BNM_BRIEF, DM_OK, DIR_ONE, []))
   st = next(e for e in ev if e.type == "stage" and e.stage == 4 and e.status != "start")
-  assert st.data["system"]["materials"]["01"] in LIB.materials
+  assert st.data["system"]["materials"]["01"] == "genome-texture"
 
 
 def test_regenerate_chapter_passes_issues_to_llm():

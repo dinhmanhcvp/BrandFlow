@@ -10,7 +10,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from app.agents.landing.gates import contrast_ratio
-from app.agents.landing.genome import derive_genome, genome_seed
+from app.agents.landing.genome import derive_genome, genome_seed, texture_alpha
 from app.agents.landing.library import LIB_ROOT, Library
 from app.agents.landing.schemas import ChapterSpec, DesignSystem, DnaBrief, VisualGenome
 
@@ -143,7 +143,7 @@ def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str],
     title=f"{brand} — {tagline}" if tagline else brand, description=desc, brand=brand, jsonld=_jsonld(brief),
     fonts_href=fonts_href, font_vars=font_vars, colors=_colors(system), css=Markup("\n".join(x for x in css if x)),
     cta=DEFAULT_CTA | system.cta, times=TIMES, needs_three="hero-object" in used_sections,
-    config=Markup(json.dumps({"build": build_mode, "motion": system.motion, "genome": genome.model_dump(exclude={"basis"}), "seed": seed}, ensure_ascii=False).replace("</", "<\\/")),
+    config=Markup(json.dumps({"build": build_mode, "motion": system.motion, "genome": genome.model_dump(exclude={"basis"}), "seed": seed, "texture_alpha": texture_alpha(genome.texture.contrast)}, ensure_ascii=False).replace("</", "<\\/")),
     genome_vars=genome_css_vars(genome), genome_classes=genome_classes(genome), seed=seed,
     runtime_js=Markup(_read(rt / "runtime.js")), scripts=scripts,
   )

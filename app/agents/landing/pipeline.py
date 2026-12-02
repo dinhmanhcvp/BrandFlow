@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from app.agents.landing.assembler import assemble, render_chapter, render_shell
 from app.agents.landing.dna import normalize_dna
 from app.agents.landing.gates import check_chapters, check_decisions, check_design_system, check_directions, check_genome, contrast_ratio
-from app.agents.landing.genome import derive_genome
+from app.agents.landing.genome import default_materials, derive_genome
 from app.agents.landing.library import Library
 from app.agents.landing.llm import StructuredLLM
 from app.agents.landing.prompts import system_for
@@ -134,7 +134,7 @@ class LandingPipeline:
   def _to_system(d: SystemDraft) -> DesignSystem:
     return DesignSystem(fonts=d.fonts, colors=d.colors, motion=d.motion, cta={k.key: k.value for k in d.cta}, materials={k.key: k.value for k in d.materials})
 
-  def _repair_system(self, ds: DesignSystem, direction: Direction) -> DesignSystem:
+  def _repair_system(self, ds: DesignSystem, direction: Direction, genome: VisualGenome) -> DesignSystem:
     """Sửa tối thiểu để trang vẫn đọc được khi trợ lý hai lần chưa đạt cổng."""
     verified = self.lib.verified_fonts()
     fonts = [f if f.family in verified and not (f.role == "display" and f.family in ("Inter", "Poppins", "Montserrat", "Roboto")) else FontPick(role=f.role, family=FALLBACK_FONTS.get(f.role, "Dancing Script")) for f in ds.fonts]
@@ -147,11 +147,12 @@ class LandingPipeline:
     if ink is None or contrast_ratio(ink, bg) < 4.5:
       dark = "#1E160E" if contrast_ratio("#1E160E", bg) >= contrast_ratio("#F7F3EC", bg) else "#F7F3EC"
       colors = [c for c in colors if c.role != "ink"] + [ColorRole(name="Mực", hex=dark, role="ink", share=20)]
+    fallback = default_materials([c.id for c in direction.chapters], genome)
     mats, prev = {}, None
-    for i, c in enumerate(direction.chapters):
+    for c in direction.chapters:
       m = ds.materials.get(c.id)
-      if m not in self.lib.materials or m == prev:
-        m = next(n for n in (NEUTRAL[i % 2], NEUTRAL[(i + 1) % 2]) if n != prev)
+      if m not in self.lib.materials or m == prev:  # chất liệu lạ hoặc trùng chương trước: dùng chất liệu mặc định của genome
+        m = fallback[c.id] if fallback[c.id] != prev else next(x for x in (*dict.fromkeys(fallback.values()), "plain-grain") if x != prev)
       mats[c.id], prev = m, m
     return ds.model_copy(update={"fonts": fonts, "colors": colors, "materials": mats})
 
@@ -173,7 +174,7 @@ class LandingPipeline:
     draft, errs = self._gated(4, user, SystemDraft, self._system_gate(direction))
     ds = self._to_system(draft)
     if errs:
-      ds = self._repair_system(ds, direction)
+      ds = self._repair_system(ds, direction, genome)
     ds, pair_errs = self._pair_fonts(ds.model_copy(update={"genome": genome}), genome)
     return ds, errs + pair_errs
 

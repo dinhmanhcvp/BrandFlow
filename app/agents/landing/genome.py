@@ -67,3 +67,16 @@ def genome_seed(brand_name: str) -> int:
 def genome_distance(a: VisualGenome, b: VisualGenome) -> int:
   pick = lambda g: (g.grid, g.shape, g.density, g.motion, g.texture.kind, g.object.kind, g.accent.label, g.type.pairing, g.culture)  # noqa: E731
   return sum(x != y for x, y in zip(pick(a), pick(b)))
+
+
+TEXTURE_ALPHA_CAP = 0.17  # trên mức này hoạ tiết tranh với chữ
+
+
+def texture_alpha(contrast: float) -> float:
+  return round(min(TEXTURE_ALPHA_CAP, 0.04 + 0.22 * contrast), 3)
+
+
+def default_materials(chapter_ids: list[str], genome: VisualGenome) -> dict[str, str]:
+  """Hoạ tiết riêng của brand xen với chất liệu văn hoá (hoặc nền ánh sáng): không chương liền kề nào trùng."""
+  other = genome.culture if genome.culture != "none" else "soft-light"
+  return {cid: ("genome-texture", other)[i % 2] for i, cid in enumerate(chapter_ids)}
