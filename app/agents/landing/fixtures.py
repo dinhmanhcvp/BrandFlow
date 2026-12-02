@@ -10,7 +10,7 @@ from app.agents.landing.assembler import assemble
 from app.agents.landing.dna import normalize_dna
 from app.agents.landing.library import load_library
 from app.agents.landing.schemas import (BuildEvent, ChapterPlan, ChapterSpec, ColorRole, Decision, DecisionMap, DesignSystem, Direction,
-                                        FontPick, GeneBasis, ImagePlan, ImageSlot, ObjectGene, TextureGene, TypeGene, AccentGene, VisualGenome)
+                                        DnaBrief, FontPick, GeneBasis, ImagePlan, ImageSlot, ObjectGene, TextureGene, TypeGene, AccentGene, VisualGenome)
 
 BNM_DNA = {
   "brandDNA": {
@@ -35,6 +35,27 @@ BNM_DNA = {
 }
 
 BNM_BRIEF = normalize_dna(BNM_DNA)
+
+# 6 brief mẫu khác ngành: dùng cho kiểm thử độ khác biệt và trang mẫu
+SAMPLE_BRIEFS: dict[str, DnaBrief] = {
+  "bnm": BNM_BRIEF,
+  "saas": DnaBrief(brand_name="Sổ Sạch", industry="Phần mềm SaaS cho SME", audience="Chủ doanh nghiệp nhỏ tự làm sổ sách",
+                   usps=["Tự động đối soát ngân hàng", "Báo cáo thuế một chạm"], tone="Rõ ràng, điềm tĩnh", positioning="Sổ sách gọn, quyết định nhanh",
+                   archetype="Sage + Ruler", colors=["#0F3D5E", "#E9F1F7", "#19B394"], mood=["chính xác", "tin cậy", "nhanh"]),
+  "fashion": DnaBrief(brand_name="Vải Lụa Studio", industry="Thời trang thiết kế", audience="Phụ nữ 25–40 yêu thích thiết kế tối giản",
+                      usps=["Lụa tơ tằm Bảo Lộc", "Mỗi mẫu 30 chiếc"], tone="Táo bạo, kiệm lời", positioning="Lụa Việt, dáng đương đại",
+                      archetype="Lover + Creator", colors=["#1A1A1A", "#F4EFE8", "#B23A48"], mood=["táo bạo", "biên tập", "sang"]),
+  "spa": DnaBrief(brand_name="Lá Thở", industry="Spa thảo mộc", audience="Người đi làm cần nghỉ ngơi cuối tuần",
+                  usps=["Thảo mộc trồng tại vườn", "Liệu trình 90 phút"], tone="Dịu dàng, chậm rãi", positioning="Thở chậm giữa thành phố",
+                  archetype="Caregiver + Innocent", colors=["#5E7D63", "#F3F1EA", "#C9A66B"], mood=["dịu", "thở", "tự nhiên"]),
+  "edu": DnaBrief(brand_name="Tí Hon English", industry="Giáo dục tiếng Anh trẻ em", audience="Phụ huynh có con 4–10 tuổi",
+                  usps=["Lớp 8 bé", "Giáo viên bản ngữ"], tone="Vui vẻ, khích lệ", positioning="Học tiếng Anh như đi chơi",
+                  archetype="Jester + Explorer", colors=["#FF6B35", "#FFF8EC", "#2EC4B6"], mood=["vui", "rực rỡ", "tò mò"]),
+  "law": DnaBrief(brand_name="Công ty Luật Trách nhiệm Hữu hạn Minh Chính", industry="Dịch vụ luật doanh nghiệp", audience="Doanh nghiệp vừa và nhỏ",
+                  usps=["20 năm tư vấn doanh nghiệp", "Bảo mật tuyệt đối"], tone="Nghiêm túc, kín đáo", positioning="Vững pháp lý, yên tâm kinh doanh",
+                  archetype="Ruler + Sage", colors=["#14213D", "#F5F3EE", "#A68A64"], mood=["nghiêm", "kín đáo", "vững"]),
+}
+
 
 BNM_DECISIONS = DecisionMap(decisions=[
   Decision(source="brand_archetype", quote="Caregiver + Innocent", decision="Giọng ân cần, gọi khách là “bạn”, bếp xưng “bếp”", applies_to="copy"),

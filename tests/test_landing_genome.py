@@ -59,3 +59,59 @@ def test_check_genome_rejects_unknown_culture_and_loud_texture():
 def test_empty_quote_only_allowed_for_derived():
   g = BNM_GENOME.model_copy(update={"basis": [*BNM_GENOME.basis[:-1], GeneBasis(gene="culture", source="brand_name", quote="")]})
   assert check_genome(g, BNM_BRIEF, LIB) and not check_genome(g, BNM_BRIEF, LIB, derived=True)
+
+
+# ── Task 2: suy diễn không qua LLM ──
+import pytest  # noqa: E402
+
+from app.agents.landing.fixtures import SAMPLE_BRIEFS  # noqa: E402
+from app.agents.landing.genome import derive_genome, genome_distance, genome_seed  # noqa: E402
+from app.agents.landing.schemas import DnaBrief  # noqa: E402
+
+
+@pytest.mark.parametrize("key", sorted(SAMPLE_BRIEFS))
+def test_derived_genome_passes_gate(key):
+  assert check_genome(derive_genome(SAMPLE_BRIEFS[key]), SAMPLE_BRIEFS[key], LIB, derived=True) == []
+
+
+def test_bnm_regression():
+  g = derive_genome(BNM_BRIEF)
+  assert (g.grid, g.texture.kind, g.object.kind, g.object.shape, g.motion) == ("editorial", "fibers", "vessel", "pot", "slow-caring")
+  assert g.culture == "paper" and all(b.quote for b in g.basis)
+
+
+def test_different_industries_are_far_apart():
+  gs = {k: derive_genome(b) for k, b in SAMPLE_BRIEFS.items()}
+  pairs = [(a, b, genome_distance(gs[a], gs[b])) for a in gs for b in gs if a < b]
+  assert all(d >= 4 for _, _, d in pairs), [p for p in pairs if p[2] < 4]
+
+
+def test_derive_genome_from_empty_brief_passes_gate():
+  b = DnaBrief(brand_name="An")
+  g = derive_genome(b)
+  assert check_genome(g, b, LIB, derived=True) == [] and g.object.kind == "kinetic-type"
+  assert check_genome(derive_genome(DnaBrief()), DnaBrief(), LIB, derived=True) == []
+
+
+def test_derived_quotes_keep_original_case():
+  brief = SAMPLE_BRIEFS["fashion"]
+  g = derive_genome(brief)
+  text = lambda v: ", ".join(v) if isinstance(v, list) else str(v)  # noqa: E731
+  assert all(b.quote in text(getattr(brief, b.source)) for b in g.basis)  # nguyên văn, giữ hoa thường
+  assert check_genome(g, brief, LIB) == []  # quote thật, qua cổng cả khi không có cờ derived
+
+
+def test_type_follows_density_and_pairing():
+  g = derive_genome(SAMPLE_BRIEFS["saas"])
+  assert (g.grid, g.density, g.type.scale, g.type.display_case, g.type.display_weight, g.type.pairing) == ("modular", "dense", 1.25, "upper", 700, "sans+sans")
+
+
+def test_seed_is_stable_and_brand_specific():
+  assert genome_seed("Bếp Nhà Mộc") == genome_seed(" bếp nhà mộc ") != genome_seed("Bếp Nhà Gỗ")
+  assert 1 <= genome_seed("") < 2147483647
+
+
+def test_distance_counts_listed_genes():
+  g = derive_genome(BNM_BRIEF)
+  assert genome_distance(g, g) == 0
+  assert genome_distance(g, g.model_copy(update={"grid": "split", "culture": "none"})) == 2
