@@ -27,3 +27,25 @@
  .mn-thumb{width:48px;height:48px;border-radius:50%;margin-top:6px}
  .mn-i,.mn-dots,.mn-peek{display:none}.mn-p{padding:4px 0 0}
 }
+
+/* ── theo genome ── */
+.mn-h{font-size:calc(clamp(44px,6vw,108px) * var(--g-scale,1.5) / 1.5);text-transform:var(--g-case,none);letter-spacing:var(--g-track,-.02em)}
+.mn-list li{padding:calc(16px * var(--g-gap,1)) 0}
+html.g-shape-soft .mn-sheet,html.g-shape-sharp .mn-sheet{border-radius:var(--g-radius,0)}
+html.g-shape-organic .mn-sheet{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6)}
+@media (min-width:821px){
+html.g-grid-modular.g-shape-cut .mn-sheet{clip-path:polygon(0 0,calc(100% - var(--g-cut)) 0,100% var(--g-cut),100% 100%,var(--g-cut) 100%,0 calc(100% - var(--g-cut)))}
+html.g-grid-symmetric .mn-wrap{max-width:920px;text-align:center}
+html.g-grid-symmetric .mn-wrap>.lab-row{justify-content:center;gap:28px}
+html.g-grid-symmetric .mn-list li{text-align:left}
+html.g-grid-symmetric .mn-sheet{transform:none}
+html.g-grid-modular .mn-sheet{transform:none;padding:0;background:none;box-shadow:none}
+html.g-grid-modular .mn-sheet::before{display:none}
+html.g-grid-modular .mn-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(14px * var(--g-gap,1))}
+html.g-grid-modular .mn-list li{padding:calc(20px * var(--g-gap,1)) 22px;border:1px solid var(--c-hair);border-radius:var(--g-radius,0);background:color-mix(in srgb,var(--c-background) 70%,#fff)}
+html.g-grid-modular .mn-dots{display:none}
+html.g-grid-split .mn-wrap{display:grid;grid-template-columns:.85fr 1.15fr;grid-template-areas:"lab lab" "h sheet";column-gap:4vw;align-items:start;max-width:1280px}
+html.g-grid-split .mn-wrap>.lab-row{grid-area:lab}
+html.g-grid-split .mn-h{grid-area:h;position:sticky;top:18vh}
+html.g-grid-split .mn-sheet{grid-area:sheet;transform:none}
+}

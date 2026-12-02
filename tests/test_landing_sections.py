@@ -141,9 +141,10 @@ def test_hero_js_has_a_builder_for_every_webgl_kind():
 
 # ── bố cục theo gen grid và khung theo gen shape ──
 GRID_SECTIONS_1 = ["hero-object", "timeline-stages", "split-stats", "manifesto", "space-gallery"]
+GRID_SECTIONS = GRID_SECTIONS_1 + ["offer-list", "interactive-picker", "testimonials", "cta-footer"]
 
 
-@pytest.mark.parametrize("stype", GRID_SECTIONS_1)
+@pytest.mark.parametrize("stype", GRID_SECTIONS)
 def test_section_css_covers_every_grid_and_shape(stype):
   css = (LIB_ROOT / "sections" / stype / "section.css").read_text("utf-8")
   for v in ["symmetric", "modular", "split"]:  # editorial là bố cục mặc định hiện có
@@ -152,7 +153,7 @@ def test_section_css_covers_every_grid_and_shape(stype):
   assert "var(--g-scale" in css and "var(--g-case" in css, stype  # cỡ và kiểu chữ tiêu đề theo gen type
 
 
-@pytest.mark.parametrize("stype", GRID_SECTIONS_1)
+@pytest.mark.parametrize("stype", GRID_SECTIONS)
 def test_grid_rules_only_apply_on_wide_screens(stype):
   css = (LIB_ROOT / "sections" / stype / "section.css").read_text("utf-8")
   import re
