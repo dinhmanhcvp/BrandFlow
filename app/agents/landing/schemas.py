@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 # Trường "copy" của ChapterSpec là tên trong hợp đồng JSON; che phương thức .copy() đã lỗi thời của Pydantic (dùng model_copy).
 warnings.filterwarnings("ignore", message='Field name "copy" in "ChapterSpec" shadows')
 
-SectionType = Literal["hero-object", "timeline-stages", "split-stats", "manifesto", "space-gallery", "offer-list", "interactive-picker", "testimonials", "cta-footer"]
+SectionType = Literal["hero-object", "timeline-stages", "split-stats", "manifesto", "space-gallery", "offer-list", "interactive-picker", "testimonials", "cta-footer", "product-showcase", "feature-grid", "editorial-collection"]
 Layer = Literal["layout", "material", "type", "media", "motion"]
 LAYERS: tuple[str, ...] = ("layout", "material", "type", "media", "motion")
 Missing = Literal["logo", "real_photos", "products_prices", "address", "hours", "phone", "reviews"]

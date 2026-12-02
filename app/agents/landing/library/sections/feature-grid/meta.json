@@ -1,0 +1,138 @@
+{
+  "type": "feature-grid",
+  "variants": [
+    "bento"
+  ],
+  "fields": {
+    "label": {
+      "max_chars": 24
+    },
+    "title": {
+      "max_chars": 22
+    },
+    "title_em": {
+      "max_chars": 22
+    },
+    "cell_1_title": {
+      "max_chars": 24,
+      "required": true
+    },
+    "cell_1_body": {
+      "max_chars": 80,
+      "required": true
+    },
+    "cell_1_stat": {
+      "max_chars": 6,
+      "required": false
+    },
+    "cell_2_title": {
+      "max_chars": 24,
+      "required": true
+    },
+    "cell_2_body": {
+      "max_chars": 80,
+      "required": true
+    },
+    "cell_2_stat": {
+      "max_chars": 6,
+      "required": false
+    },
+    "cell_3_title": {
+      "max_chars": 24,
+      "required": true
+    },
+    "cell_3_body": {
+      "max_chars": 80,
+      "required": true
+    },
+    "cell_3_stat": {
+      "max_chars": 6,
+      "required": false
+    },
+    "cell_4_title": {
+      "max_chars": 24,
+      "required": true
+    },
+    "cell_4_body": {
+      "max_chars": 80,
+      "required": true
+    },
+    "cell_4_stat": {
+      "max_chars": 6,
+      "required": false
+    },
+    "cell_5_title": {
+      "max_chars": 24,
+      "required": false
+    },
+    "cell_5_body": {
+      "max_chars": 80,
+      "required": false
+    },
+    "cell_5_stat": {
+      "max_chars": 6,
+      "required": false
+    },
+    "cell_6_title": {
+      "max_chars": 24,
+      "required": false
+    },
+    "cell_6_body": {
+      "max_chars": 80,
+      "required": false
+    },
+    "cell_6_stat": {
+      "max_chars": 6,
+      "required": false
+    }
+  },
+  "slots": {
+    "cell-1": "1:1",
+    "cell-4": "1:1"
+  },
+  "layers": [
+    "layout",
+    "material",
+    "type",
+    "media"
+  ],
+  "industries": [
+    "công nghệ",
+    "phần mềm",
+    "SaaS",
+    "dịch vụ",
+    "giáo dục",
+    "tài chính",
+    "F&B",
+    "spa"
+  ],
+  "archetypes": [
+    "Sage",
+    "Ruler",
+    "Everyman",
+    "Creator",
+    "Caregiver"
+  ],
+  "perf_cost": "low",
+  "example": {
+    "copy": {
+      "label": "Nº 04 — Vì sao chọn",
+      "title": "Một căn bếp,",
+      "title_em": "sáu điều giữ lời.",
+      "cell_1_title": "Rau từ vườn quen",
+      "cell_1_body": "Rau củ hữu cơ chuẩn VietGAP, hái buổi sáng, vào bếp trước trưa.",
+      "cell_1_stat": "100%",
+      "cell_2_title": "Công thức của bà",
+      "cell_2_body": "Ba đời giữ một sổ công thức, nêm nếm theo đúng vị cũ.",
+      "cell_2_stat": "3",
+      "cell_3_title": "Nồi đất, lửa than",
+      "cell_3_body": "Kho, om, ninh trong nồi đất để món chín đều và giữ hương.",
+      "cell_4_title": "Mâm cơm cho cả nhà",
+      "cell_4_body": "Gọi theo mâm cho hai, bốn hay sáu người, đủ món mặn, canh, rau.",
+      "cell_5_title": "Không bột ngọt",
+      "cell_5_body": "Ngọt từ xương ninh và rau củ, mặn từ nước mắm cốt.",
+      "cell_6_title": "Giữ chỗ trước",
+      "cell_6_body": "Báo bếp trước một chút, mâm sẽ dọn sẵn khi bạn tới."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{# lưới bento: ô 1 và ô 4 là ô lớn có ảnh, các ô còn lại là chữ; số chỉ hiện khi có số thật #}
+{% set cells = [] %}{% for i in range(1, 7) %}{% if c["cell_%d_title" % i] %}{% set _ = cells.append(i) %}{% endif %}{% endfor %}
+<div class="ls-mat" data-layer="material" aria-hidden="true"></div>
+<div class="fg-wrap">
+  <div class="lab-row mono" data-layer="type"><span>{{ c.label }}</span><span>{{ "%02d" % cells|length }} điều</span></div>
+  <h2 class="fg-h" data-layer="type" data-box="Tiêu đề H2"><span data-split>{{ c.title }}</span> <em>{{ c.title_em }}</em></h2>
+  <div class="fg-grid" data-layer="layout" data-box="Lưới tính năng" data-n="{{ cells|length }}">
+    {% for i in cells %}<article class="fg-cell{% if i in (1, 4) %} is-big{% endif %}">
+      {% if i in (1, 4) %}<div class="fg-media" data-layer="media">{{ slot("cell-%d" % i, "1:1", c["cell_%d_title" % i], "fg-img") }}</div>{% endif %}
+      <div class="fg-text">{% if c["cell_%d_stat" % i] %}<span class="fg-stat">{{ c["cell_%d_stat" % i] }}</span>{% else %}<span class="fg-i mono">{{ "%02d" % loop.index }}</span>{% endif %}<h3>{{ c["cell_%d_title" % i] }}</h3><p>{{ c["cell_%d_body" % i] }}</p></div>
+    </article>{% endfor %}
+  </div>
+</div>
