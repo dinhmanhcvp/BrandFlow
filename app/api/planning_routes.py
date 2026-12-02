@@ -10,6 +10,7 @@ from typing import Dict, Optional
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel
 
+from app.core.demo import is_demo_user
 from app.schemas.schemas import (
     RawInputRequest,
     RefineRequest,
@@ -398,7 +399,8 @@ async def process_intake(request: RawInputRequest, user_id: Optional[str] = Depe
 
         # --- SECRET MOCK MODE INTERCEPTOR ---
         secret_keywords = ["hương viên trà quán", "mã demo 1", "bếp nhà mộc", "bepnhamoc"]
-        if any(keyword in raw_text.lower() for keyword in secret_keywords):
+        # chỉ tài khoản demo: khách thật có tên trùng (hay nhắc tới đối thủ) phải chạy pipeline thật
+        if is_demo_user(user_id) and any(keyword in raw_text.lower() for keyword in secret_keywords):
             print("[MOCK MODE] Kich hoat du lieu gia lap...")
             await asyncio.sleep(5)  # Trễ 5s giả lập AI thinking để hiện Loading Spinner trên UI
             
@@ -565,7 +567,7 @@ async def process_generate_forms(request: GenerateFormsRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/api/v1/planning/refine")
-async def process_refine(request: RefineRequest):
+async def process_refine(request: RefineRequest, user_id: Optional[str] = Depends(get_optional_user)):
     """
     Endpoint mới: Nhận phản hồi từ user và plan cũ, chạy lại refinement pipeline.
     """
@@ -575,7 +577,7 @@ async def process_refine(request: RefineRequest):
         
         # --- SECRET MOCK MODE INTERCEPTOR ---
         plan_str = json.dumps(request.previous_plan, ensure_ascii=False)
-        if "bếp nhà mộc" in plan_str.lower() or "bepnhamoc" in plan_str.lower().replace(" ", ""):
+        if is_demo_user(user_id) and ("bếp nhà mộc" in plan_str.lower() or "bepnhamoc" in plan_str.lower().replace(" ", "")):
             print("[MOCK MODE] Kich hoat Refine Mock cho Bep Nha Moc...")
             import asyncio
             await asyncio.sleep(4)
