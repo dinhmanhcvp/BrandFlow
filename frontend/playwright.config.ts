@@ -37,8 +37,8 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      // PW_CHROMIUM: dùng Chromium có sẵn trên máy khi bản Playwright của dự án không tải được trình duyệt riêng
-      use: { ...devices['Desktop Chrome'], launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {} },
+      // PW_CHANNEL=chrome dùng Chrome cài trên máy khi Chromium kèm Playwright chưa tải
+      use: { ...devices['Desktop Chrome'], ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}) },
     },
   ],
 });
