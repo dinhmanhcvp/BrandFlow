@@ -37,8 +37,13 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      // PW_CHANNEL=chrome dùng Chrome cài trên máy khi Chromium kèm Playwright chưa tải
-      use: { ...devices['Desktop Chrome'], ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}) },
+      // PW_CHANNEL=chrome dùng Chrome cài trên máy khi Chromium kèm Playwright chưa tải;
+      // PW_CHROMIUM=<đường dẫn> dùng một Chromium có sẵn (máy cloud có bản khác phiên bản với Playwright của dự án)
+      use: {
+        ...devices['Desktop Chrome'],
+        ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
+        ...(process.env.PW_CHROMIUM ? { launchOptions: { executablePath: process.env.PW_CHROMIUM } } : {}),
+      },
     },
   ],
 });
