@@ -12,6 +12,19 @@ def test_shell_has_fonts_with_vietnamese_subset_and_color_vars():
   assert 'id="chapters"' in html and "lenis@1.1.13" in html and "gsap/3.12.5" in html
 
 
+def test_font_vars_are_valid_css_not_html_escaped():
+  """Dấu nháy quanh tên phông không được thành &#39; (CSS hỏng, cả trang rơi về Times New Roman)."""
+  html = render_shell(BRIEF, DS, set(), set(), load_library(), build_mode=False)
+  fam = DS.fonts[0].family
+  assert f"--f-{DS.fonts[0].role}:'{fam}'," in html and "&#39;" not in html.split("</style>")[0]
+
+
+def test_font_family_from_model_cannot_break_out_of_style():
+  bad = DS.model_copy(update={"fonts": [DS.fonts[0].model_copy(update={"family": "X';}</style><script>alert(1)</script>"})] + DS.fonts[1:]})
+  head = render_shell(BRIEF, bad, set(), set(), load_library(), build_mode=False).split("</head>")[0]
+  assert "<script>alert" not in head and head.count("</style>") == 1
+
+
 def test_shell_includes_build_mode_only_when_asked():
   lib = load_library()
   assert "ls:reveal" in render_shell(BRIEF, DS, set(), set(), lib, True)

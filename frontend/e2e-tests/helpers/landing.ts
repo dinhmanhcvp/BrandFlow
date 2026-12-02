@@ -84,7 +84,7 @@ export async function readDownload(dl: import('@playwright/test').Download): Pro
 /** Chèn một dòng chữ tràn ngang vào khung ghim của chương `id` để cổng kiểm tra luôn bắt lỗi ở chương đó. */
 export function withOverflow(html: string, id: string): string {
   const at = html.indexOf(`data-chapter="${id}"`), pin = html.indexOf('<div class="pin"', at), end = html.indexOf('>', pin) + 1;
-  return html.slice(0, end) + '<p style="white-space:nowrap;width:4000px;font-size:30px">TRÀN NGANG CỐ Ý ĐỂ KIỂM TRA</p>' + html.slice(end);
+  return html.slice(0, end) + `<p style="white-space:nowrap;width:4000px;font-size:30px">${'TRÀN NGANG CỐ Ý ĐỂ KIỂM TRA '.repeat(4)}</p>` + html.slice(end);
 }
 
 export async function setTheme(page: Page, theme: 'light' | 'dark') {
