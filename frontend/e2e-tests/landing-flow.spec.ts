@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { BNM, gotoBuildWithMockedStream, gotoLanding, gotoPreviewWithFixture, putTestImage, readDownload, setTheme, sse, withOverflow } from './helpers/landing';
+import { BNM, THREE_DIRECTIONS, gotoBuildWithMockedStream, gotoLanding, gotoPreviewWithFixture, putTestImage, readDownload, setTheme, sse, withOverflow } from './helpers/landing';
 
 test.use({ baseURL: process.env.LANDING_BASE_URL ?? 'http://localhost:3000' });
 
@@ -13,6 +13,19 @@ test('landing tab opens brief then directions', async ({ page }) => {
   await expect(page.getByTestId('image-slot').first()).toBeVisible();
   await expect(page.getByTestId('image-slot')).toHaveCount(BNM.image_plan.slots.length);
   await expect(page.getByRole('button', { name: /Duyệt & dựng/ })).toBeEnabled();
+});
+
+test('brief shows visual genome with sources', async ({ page }) => {
+  let sent: unknown = null;
+  await gotoLanding(page, { directions: r => { sent = r.request().postDataJSON().genome; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ directions: THREE_DIRECTIONS }) }); } });
+  const card = page.getByTestId('genome-card');
+  await expect(card).toBeVisible({ timeout: 20000 });
+  await expect(card.getByTestId('genome-row')).toHaveCount(9);
+  await expect(card).toContainText('“Mộc mạc, hoài niệm”');
+  await expect(card).toContainText('biên tập lệch');
+  await page.getByRole('button', { name: /Xem hướng/ }).click();
+  await expect(page.getByTestId('direction-card')).toHaveCount(3);
+  expect(sent).toEqual(BNM.genome);
 });
 
 test('brief without brand name points to onboarding', async ({ page }) => {
@@ -36,6 +49,7 @@ test.describe('build screen', () => {
     await expect(page.locator('[data-testid="callout"]:visible')).toHaveCount(1);
     await expect(page.frameLocator('iframe[title="Bản xem trước"]').locator('[data-chapter="01"]')).toBeVisible();
     await expect(page.getByTestId('chapter-frame').nth(1)).not.toHaveAttribute('data-state', 'wait');
+    await expect(page.getByTestId('genome-summary')).toContainText('biên tập lệch');
   });
 
   test('landing flow shows retry on stream error', async ({ page }) => {

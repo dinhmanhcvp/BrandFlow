@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { BuildEvent, ChapterSpec, DecisionMap, DesignSystem, Direction, DnaBrief, ImagePlan, QaReport } from '@/lib/landing/types';
+import type { BuildEvent, ChapterSpec, DecisionMap, DesignSystem, Direction, DnaBrief, ImagePlan, QaReport, VisualGenome } from '@/lib/landing/types';
 
 export type LandingScreen = 'brief' | 'directions' | 'build' | 'preview';
 
@@ -8,6 +8,7 @@ interface LandingState {
   screen: LandingScreen;
   brief: DnaBrief | null;
   decisions: DecisionMap | null;
+  genome: VisualGenome | null;
   directions: Direction[];
   chosen: Direction['id'] | null;
   imagePlan: ImagePlan | null;
@@ -22,7 +23,7 @@ interface LandingState {
   reset: () => void;
 }
 
-const EMPTY = { screen: 'brief' as LandingScreen, brief: null, decisions: null, directions: [], chosen: null, imagePlan: null, system: null, chapters: [], events: [], html: null, qa: [] };
+const EMPTY = { screen: 'brief' as LandingScreen, brief: null, decisions: null, genome: null, directions: [], chosen: null, imagePlan: null, system: null, chapters: [], events: [], html: null, qa: [] };
 
 // Ảnh không nằm trong store: ảnh lưu ở IndexedDB (lib/landing/images.ts)
 export const useLandingStore = create<LandingState>()(persist((set) => ({
