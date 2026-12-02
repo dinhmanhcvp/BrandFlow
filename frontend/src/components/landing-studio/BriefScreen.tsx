@@ -15,6 +15,8 @@ export default function BriefScreen({ dna }: { dna: Record<string, unknown> }) {
   const { brief, decisions, genome, set } = useLandingStore();
   const [busy, setBusy] = useState<'brief' | 'directions' | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showBasis, setShowBasis] = useState(false);
+  const [allDecisions, setAllDecisions] = useState(false);
 
   const loadBrief = async () => {
     setBusy('brief'); setError(null);
@@ -69,14 +71,15 @@ export default function BriefScreen({ dna }: { dna: Record<string, unknown> }) {
       <Panel className="xl:col-span-7 p-5 flex flex-col gap-3">
         {genome && (
           <section data-testid="genome-card" className="flex flex-col gap-2">
-            <div className="flex justify-between items-baseline gap-3"><Label>{t('landing_studio.genome')}</Label><span className="text-[11px] text-linear-text-muted">{t('landing_studio.genome_note')}</span></div>
+            <div className="flex justify-between items-baseline gap-3"><Label>{t('landing_studio.genome')}</Label>
+              <button type="button" onClick={() => setShowBasis(v => !v)} aria-expanded={showBasis} className="text-[11.5px] text-cyan-600 dark:text-cyan-400 hover:underline">{showBasis ? 'Ẩn căn cứ' : 'Xem căn cứ từ DNA'}</button></div>
             <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {GENES.map(g => { const b = genome.basis.find(x => x.gene === g);
                 return (
-                  <li key={g} data-testid="genome-row" className="rounded-lg border border-linear-border p-2.5">
+                  <li key={g} data-testid="genome-row" title={b ? `“${b.quote}” · ${b.source}` : undefined} className="rounded-lg border border-linear-border p-2.5">
                     <p className="text-[11px] text-linear-text-muted">{t(`landing_studio.g_${g}` as TranslationKey)}</p>
                     <p className="text-[13px] font-semibold text-foreground mt-0.5">{geneValue(genome, g, t)}</p>
-                    {b && <p className="text-[11px] text-linear-text-muted mt-1 line-clamp-2">“{b.quote}” · {b.source}</p>}
+                    {b && showBasis && <p className="text-[11px] text-linear-text-muted mt-1 line-clamp-2">“{b.quote}” · {b.source}</p>}
                   </li>
                 ); })}
             </ul>
@@ -84,13 +87,14 @@ export default function BriefScreen({ dna }: { dna: Record<string, unknown> }) {
         )}
         <Label className="mt-1">{t('landing_studio.decisions')}</Label>
         <ol className="flex flex-col gap-2">
-          {decisions?.decisions.map((d, i) => (
+          {decisions?.decisions.slice(0, allDecisions ? undefined : 3).map((d, i) => (
             <li key={i} className="grid grid-cols-[1fr_auto] gap-3 rounded-lg border border-linear-border p-3">
               <div><p className="text-[13px] text-foreground">{d.decision}</p><p className="text-[11.5px] text-linear-text-muted mt-1">“{d.quote}” · {d.source}</p></div>
               <Chip>{d.applies_to}</Chip>
             </li>
           ))}
         </ol>
+        {(decisions?.decisions.length ?? 0) > 3 && <button type="button" onClick={() => setAllDecisions(v => !v)} className="self-start text-[12px] text-cyan-600 dark:text-cyan-400 hover:underline">{allDecisions ? 'Thu gọn' : `Xem thêm ${(decisions?.decisions.length ?? 0) - 3} quyết định`}</button>}
         {error && <p className="text-sm text-red-400">{error}</p>}
         <div className="flex justify-end mt-1">
           <PrimaryButton onClick={next} disabled={busy === 'directions'}>{busy === 'directions' ? <span className="inline-flex items-center gap-2"><Spinner />{t('landing_studio.thinking_directions')}</span> : `${t('landing_studio.see_directions')} →`}</PrimaryButton>
