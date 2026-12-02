@@ -51,3 +51,16 @@ def test_gives_up_after_two_bad_answers(fake):
   fake["model"] = FakeModel([json.dumps({"x": 1}), json.dumps({"y": 2})])
   with pytest.raises(ValueError):
     GeminiStructured().call("s", "u", BriefDraft)
+
+
+def test_numbers_in_text_fields_become_strings():
+  # Gemini hay trả số liệu (100, 03) dạng số; câu chữ của chương luôn là chuỗi
+  from app.agents.landing.pipeline import ChapterDraft
+  d = ChapterDraft.model_validate_json('{"variant": "rings", "texts": [{"key": "stat_1_value", "value": 100}]}')
+  assert d.texts[0].value == "100"
+
+
+def test_error_message_names_the_failing_field(fake):
+  fake["model"] = FakeModel([json.dumps({"decisions": "x"})] * 2)
+  with pytest.raises(ValueError, match=r"decisions"):
+    GeminiStructured().call("s", "u", BriefDraft)
