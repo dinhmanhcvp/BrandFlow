@@ -25,6 +25,22 @@ Không bước nào được bịa thông tin. Số liệu, đánh giá, thực 
 
 **Cổng**: mỗi quyết định có trường nguồn và câu trích. Không có quyết định chung chung kiểu "hiện đại, chuyên nghiệp".
 
+**Gen thị giác** (`VisualGenome`, ra cùng `DecisionMap`): 9 gen quyết định trang này trông khác mọi trang khác, mỗi gen một dòng căn cứ `{gen, trường DNA, câu trích nguyên văn}`.
+
+| Gen | Giá trị |
+|---|---|
+| `grid` | `editorial` (lệch, nhiều khoảng trắng) · `symmetric` · `modular` (lưới ô) · `split` (chia đôi mạnh) |
+| `shape` | `soft` · `sharp` · `cut` (cắt góc) · `organic` |
+| `density` | `airy` · `balanced` · `dense` |
+| `type` | thang 1,2–1,6; chữ hoa hay thường; độ đậm 300–900; giãn chữ; cặp `serif+sans` · `sans+sans` · `serif+serif` · `display+sans` |
+| `motion` | `slow-caring` · `precise` · `playful` · `cinematic` |
+| `texture` | `fibers` · `grain` · `dots` · `lines` · `topo` · `mesh` · `halftone` · `weave` · `none`; độ đậm ≤ 0,6 |
+| `object` | `vessel` (pot/jar/cup/vase) · `primitive` (sphere/torus/knot/prism/cluster) · `extrude` (leaf/drop/bolt/star/grid/chevron/arch/wave) · `cutout` (product) · `kinetic-type` (wordmark) |
+| `accent` | nhãn `hairline-row`/`pill`/`bracket`/`index-number`; đường chia `rule`/`dotted`/`torn`/`stair`/`wave` |
+| `culture` | `none` hoặc một chất liệu văn hoá trong thư viện, chỉ khi DNA có chất văn hoá rõ |
+
+**Cổng gen**: đủ 9 gen; câu trích có thật trong trường được dẫn; dáng vật thể hợp loại; không ghép `dense` với `editorial`. Trích sai hai lần thì dùng genome suy từ bảng quy tắc (`app/agents/landing/genome.py`).
+
 ## Bước 3. Hướng kể chuyện
 
 **Vào**: `DnaBrief`, `DecisionMap`.

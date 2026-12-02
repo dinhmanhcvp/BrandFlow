@@ -8,23 +8,36 @@ from pydantic import BaseModel
 
 from app.agents.landing.assembler import assemble, render_chapter, render_shell
 from app.agents.landing.dna import normalize_dna
-from app.agents.landing.gates import check_chapters, check_decisions, check_design_system, check_directions, contrast_ratio
+from app.agents.landing.gates import check_chapters, check_decisions, check_design_system, check_directions, check_genome, contrast_ratio
+from app.agents.landing.genome import derive_genome
 from app.agents.landing.library import Library
 from app.agents.landing.llm import StructuredLLM
 from app.agents.landing.prompts import system_for
-from app.agents.landing.schemas import (LAYERS, BuildEvent, ChapterSpec, ColorRole, DecisionMap, DesignSystem, Direction, DirectionSet,
-                                        DnaBrief, FontPick, ImagePlan, ImageSlot, QaIssue)
+from app.agents.landing.schemas import (LAYERS, BuildEvent, ChapterSpec, ColorRole, Decision, DecisionMap, DesignSystem, Direction, DirectionSet,
+                                        DnaBrief, FontPick, ImagePlan, ImageSlot, QaIssue, VisualGenome)
 
 NO_TEXT = "no text, no letters, no logos, no watermark"
 NEUTRAL = ("plain-grain", "soft-light")
 FALLBACK_FONTS = {"display": "Brygada 1918", "text": "Be Vietnam Pro"}
 MIN_EDGE = {"16:9": 1600, "4:5": 1200, "1:1": 1000, "1200x630": 1200}
+# cặp chữ mặc định theo gen type.pairing (display, text) — đều có trong danh mục đã kiểm dấu
+PAIRING_FONTS = {"serif+sans": ("Brygada 1918", "Be Vietnam Pro"), "sans+sans": ("Space Grotesk", "Be Vietnam Pro"),
+                 "serif+serif": ("Playfair Display", "Lora"), "display+sans": ("Fraunces", "Be Vietnam Pro")}
+# loại font mà mỗi vai trong cặp nhận (display+sans: tiêu đề nhận cả serif dạng tiêu đề)
+PAIRING_CATEGORIES = {"serif+sans": ({"serif"}, {"sans"}), "sans+sans": ({"sans"}, {"sans"}),
+                      "serif+serif": ({"serif"}, {"serif"}), "display+sans": ({"display", "serif"}, {"sans"})}
 
 
 # Gemini không nhận trường dict tự do trong structured output: trợ lý điền danh sách khoá/giá trị, pipeline đổi sang schema chuẩn
 class KV(BaseModel):
   key: str
   value: str
+
+
+class BriefDraft(BaseModel):
+  """Bước 2: quyết định thiết kế và gen thị giác trong cùng một lần gọi."""
+  decisions: list[Decision]
+  genome: VisualGenome
 
 
 class SystemDraft(BaseModel):
@@ -68,14 +81,21 @@ class LandingPipeline:
     return out, errs
 
   # ── bước 1–2 ──
-  def brief(self, dna: dict) -> tuple[DnaBrief, DecisionMap]:
+  def brief(self, dna: dict) -> tuple[DnaBrief, DecisionMap, VisualGenome]:
     b = normalize_dna(dna)  # không qua LLM: trường thiếu là thiếu, không bịa
-    dm, _ = self._gated(2, self._user(b, brief=b.model_dump()), DecisionMap, check_decisions)
-    return b, dm
+    hint = derive_genome(b)
+    user = self._user(b, brief=b.model_dump(), genome_hint=hint.model_dump(exclude={"basis"}),
+                      genome_rule="Gen thị giác: mỗi gen một dòng basis, trích nguyên văn từ brief (source là tên trường). Gợi ý chỉ để tham khảo; chọn khác nếu DNA nói khác.")
+    gate = lambda d: check_decisions(DecisionMap(decisions=d.decisions)) + check_genome(d.genome, b, self.lib)  # noqa: E731
+    draft, _ = self._gated(2, user, BriefDraft, gate)
+    # genome trích sai hai lần thì dùng bản suy diễn từ DNA (mọi gen vẫn có căn cứ thật)
+    genome = draft.genome if not check_genome(draft.genome, b, self.lib) else hint
+    return b, DecisionMap(decisions=draft.decisions), genome
 
   # ── bước 3 ──
-  def directions(self, brief: DnaBrief, decisions: DecisionMap) -> list[Direction]:
-    ds, _ = self._gated(3, self._user(brief, brief=brief.model_dump(), decisions=decisions.model_dump()), DirectionSet, lambda d: check_directions(d.directions))
+  def directions(self, brief: DnaBrief, decisions: DecisionMap, genome: VisualGenome | None = None) -> list[Direction]:
+    extra = {"genome": genome.model_dump(exclude={"basis"})} if genome else {}
+    ds, _ = self._gated(3, self._user(brief, brief=brief.model_dump(), decisions=decisions.model_dump(), **extra), DirectionSet, lambda d: check_directions(d.directions))
     return ds.directions
 
   # ── bước 5 ──
@@ -135,12 +155,27 @@ class LandingPipeline:
       mats[c.id], prev = m, m
     return ds.model_copy(update={"fonts": fonts, "colors": colors, "materials": mats})
 
-  def design_system(self, brief: DnaBrief, decisions: DecisionMap, direction: Direction) -> tuple[DesignSystem, list[str]]:
+  def _pair_fonts(self, ds: DesignSystem, genome: VisualGenome) -> tuple[DesignSystem, list[str]]:
+    """Font trợ lý chọn phải hợp gen type.pairing; lệch thì dùng cặp mặc định và báo."""
+    cat = {f["family"]: f.get("category") for f in self.lib.fonts}
+    want = PAIRING_CATEGORIES[genome.type.pairing]
+    fams = {f.role: f.family for f in ds.fonts}
+    if cat.get(fams.get("display")) in want[0] and cat.get(fams.get("text")) in want[1]:
+      return ds, []
+    display, text = PAIRING_FONTS[genome.type.pairing]
+    fonts = [FontPick(role="display", family=display), FontPick(role="text", family=text)] + [f for f in ds.fonts if f.role == "hand"]
+    return ds.model_copy(update={"fonts": fonts}), [f"Cặp chữ {fams.get('display')} + {fams.get('text')} không hợp gen {genome.type.pairing}, dùng {display} + {text}"]
+
+  def design_system(self, brief: DnaBrief, decisions: DecisionMap, direction: Direction, genome: VisualGenome | None = None) -> tuple[DesignSystem, list[str]]:
+    genome = genome or derive_genome(brief)
     user = self._user(brief, brief=brief.model_dump(), decisions=decisions.model_dump(), direction=direction.model_dump(),
-                      chapter_ids=[c.id for c in direction.chapters])
+                      genome=genome.model_dump(exclude={"basis"}), chapter_ids=[c.id for c in direction.chapters])
     draft, errs = self._gated(4, user, SystemDraft, self._system_gate(direction))
     ds = self._to_system(draft)
-    return (self._repair_system(ds, direction), errs) if errs else (ds, [])
+    if errs:
+      ds = self._repair_system(ds, direction)
+    ds, pair_errs = self._pair_fonts(ds.model_copy(update={"genome": genome}), genome)
+    return ds, errs + pair_errs
 
   # ── bước 6 ──
   def _chapter_user(self, brief: DnaBrief, system: DesignSystem, direction: Direction, plan, extra: str = "") -> str:
@@ -183,11 +218,11 @@ class LandingPipeline:
     return {"layout": f"{spec.section} · {spec.variant}", "material": spec.material, "type": f"{font} · {len(spec.copy)} trường chữ",
             "media": f"{len(meta.slots)} ô ảnh" if meta.slots else "không có ảnh", "motion": {"slow": "nhịp chậm", "calm": "nhịp thong thả", "lively": "nhịp sinh động"}[system.motion]}[layer]
 
-  def build(self, brief: DnaBrief, decisions: DecisionMap, direction: Direction, image_slots: list[str]) -> Iterator[BuildEvent]:
+  def build(self, brief: DnaBrief, decisions: DecisionMap, direction: Direction, image_slots: list[str], genome: VisualGenome | None = None) -> Iterator[BuildEvent]:
     t0 = time.monotonic()
     ev = lambda **k: BuildEvent(t=round(time.monotonic() - t0, 2), **k)  # noqa: E731
     yield ev(type="stage", stage=4, status="start", title="Hệ thống thiết kế")
-    system, errs = self.design_system(brief, decisions, direction)
+    system, errs = self.design_system(brief, decisions, direction, genome)
     for f in system.fonts:
       yield ev(type="decision", stage=4, status="ok", title=f"Chữ {f.role}: {f.family}")
     for c in system.colors:

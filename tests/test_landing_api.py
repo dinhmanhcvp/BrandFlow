@@ -11,12 +11,11 @@ from fastapi.testclient import TestClient  # noqa: E402
 from app.agents.landing.fixtures import BNM_CHAPTERS, BNM_DNA, BNM_SYSTEM  # noqa: E402
 from app.agents.landing.library import load_library  # noqa: E402
 from app.agents.landing.llm import FakeLLM  # noqa: E402
-from app.agents.landing.pipeline import ChapterDraft, LandingPipeline, SystemDraft  # noqa: E402
-from app.agents.landing.schemas import DecisionMap  # noqa: E402
+from app.agents.landing.pipeline import BriefDraft, ChapterDraft, LandingPipeline, SystemDraft  # noqa: E402
 from app.api.auth_routes import get_current_user  # noqa: E402
 from app.api.landing_routes import get_pipeline, router  # noqa: E402
 from tests.fixtures.landing_bnm import BNM_BRIEF, BNM_DECISIONS  # noqa: E402
-from tests.test_landing_pipeline import CH1, CH2, DIR_TWO, SYS_OK  # noqa: E402
+from tests.test_landing_pipeline import BRIEF_OK, CH1, CH2, DIR_TWO, SYS_OK  # noqa: E402
 
 BUILD_BODY = {"brief": BNM_BRIEF.model_dump(), "decisions": BNM_DECISIONS.model_dump(), "direction": DIR_TWO.model_dump(), "image_slots": []}
 ASSEMBLE_BODY = {"brief": BNM_BRIEF.model_dump(), "system": BNM_SYSTEM.model_dump(), "chapters": [c.model_dump() for c in BNM_CHAPTERS[:2]]}
@@ -37,7 +36,7 @@ def events(text):
 
 @pytest.fixture
 def client():
-  return make_client({DecisionMap: [BNM_DECISIONS], SystemDraft: [SYS_OK], ChapterDraft: [CH1, CH2]})
+  return make_client({BriefDraft: [BRIEF_OK], SystemDraft: [SYS_OK], ChapterDraft: [CH1, CH2]})
 
 
 def test_brief_requires_auth():
@@ -47,10 +46,18 @@ def test_brief_requires_auth():
 def test_brief_returns_brief_and_decisions(client):
   r = client.post("/api/v1/landing/brief", json={"dna": BNM_DNA})
   assert r.status_code == 200 and r.json()["brief"]["brand_name"] == "Bếp Nhà Mộc" and len(r.json()["decisions"]["decisions"]) >= 5
+  assert r.json()["genome"]["grid"] == "editorial"
+
+
+def test_build_accepts_genome(client):
+  from tests.fixtures.landing_bnm import BNM_GENOME
+  ev = events(client.post("/api/v1/landing/build", json={**BUILD_BODY, "genome": BNM_GENOME.model_dump()}).text)
+  st = next(e for e in ev if e["type"] == "stage" and e["stage"] == 4 and e["status"] != "start")
+  assert st["data"]["system"]["genome"]["culture"] == "paper"
 
 
 def test_brief_llm_failure_is_502_with_plain_message():
-  r = make_client({DecisionMap: [TimeoutError("deadline")]}).post("/api/v1/landing/brief", json={"dna": BNM_DNA})
+  r = make_client({BriefDraft: [TimeoutError("deadline")]}).post("/api/v1/landing/brief", json={"dna": BNM_DNA})
   assert r.status_code == 502 and "thử lại" in r.json()["detail"] and "deadline" not in r.text
 
 

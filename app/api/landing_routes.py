@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from app.agents.landing.assembler import assemble
 from app.agents.landing.library import load_library
 from app.agents.landing.pipeline import LandingPipeline
-from app.agents.landing.schemas import BuildEvent, ChapterSpec, DecisionMap, DesignSystem, Direction, DnaBrief, QaIssue
+from app.agents.landing.schemas import BuildEvent, ChapterSpec, DecisionMap, DesignSystem, Direction, DnaBrief, QaIssue, VisualGenome
 from app.api.auth_routes import get_current_user
 
 router = APIRouter(prefix="/api/v1/landing", tags=["Landing Studio"])
@@ -29,6 +29,7 @@ class BriefIn(BaseModel):
 class DirectionsIn(BaseModel):
   brief: DnaBrief
   decisions: DecisionMap
+  genome: VisualGenome | None = None
 
 
 class ImagePlanIn(BaseModel):
@@ -41,6 +42,7 @@ class BuildIn(BaseModel):
   decisions: DecisionMap
   direction: Direction
   image_slots: list[str] = Field(default_factory=list)
+  genome: VisualGenome | None = None  # thiếu (client cũ) thì pipeline tự suy từ DNA
 
 
 class ChapterIn(BaseModel):
@@ -69,13 +71,13 @@ def _llm(fn, *args):
 
 @router.post("/brief")
 def brief(body: BriefIn, user_id: str = Depends(get_current_user), pipe: LandingPipeline = Depends(get_pipeline)):
-  b, dm = _llm(pipe.brief, body.dna)
-  return {"brief": b, "decisions": dm}
+  b, dm, genome = _llm(pipe.brief, body.dna)
+  return {"brief": b, "decisions": dm, "genome": genome}
 
 
 @router.post("/directions")
 def directions(body: DirectionsIn, user_id: str = Depends(get_current_user), pipe: LandingPipeline = Depends(get_pipeline)):
-  return {"directions": _llm(pipe.directions, body.brief, body.decisions)}
+  return {"directions": _llm(pipe.directions, body.brief, body.decisions, body.genome)}
 
 
 @router.post("/image-plan")
@@ -88,7 +90,7 @@ def build(body: BuildIn, user_id: str = Depends(get_current_user), pipe: Landing
   def stream():
     t = 0.0
     try:
-      for e in pipe.build(body.brief, body.decisions, body.direction, body.image_slots):
+      for e in pipe.build(body.brief, body.decisions, body.direction, body.image_slots, body.genome):
         t = e.t
         yield f"data: {e.model_dump_json()}\n\n"
     except Exception as e:

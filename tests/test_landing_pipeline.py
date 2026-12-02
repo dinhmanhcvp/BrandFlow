@@ -2,13 +2,18 @@
 from app.agents.landing.fixtures import BNM_CHAPTERS, BNM_DNA, BNM_SYSTEM
 from app.agents.landing.library import load_library
 from app.agents.landing.llm import FakeLLM
-from app.agents.landing.pipeline import KV, ChapterDraft, LandingPipeline, SystemDraft
+from app.agents.landing.genome import derive_genome
+from app.agents.landing.dna import normalize_dna
+from app.agents.landing.pipeline import KV, PAIRING_FONTS, BriefDraft, ChapterDraft, LandingPipeline, SystemDraft
 from app.agents.landing.prompts import system_for
 from app.agents.landing.schemas import ChapterPlan, ColorRole, DecisionMap, Direction, DirectionSet, ImagePlan, ImageSlot, QaIssue
-from tests.fixtures.landing_bnm import BNM_BRIEF, BNM_DECISIONS, BNM_DIRECTION
+from tests.fixtures.landing_bnm import BNM_BRIEF, BNM_DECISIONS, BNM_DIRECTION, BNM_GENOME
+from app.agents.landing.schemas import FontPick, GeneBasis
 
 LIB = load_library()
 DM_OK = BNM_DECISIONS
+BRIEF_OK = BriefDraft(decisions=BNM_DECISIONS.decisions, genome=BNM_GENOME)
+BRIEF_BAD_QUOTES = BriefDraft(decisions=BNM_DECISIONS.decisions, genome=BNM_GENOME.model_copy(update={"basis": [GeneBasis(gene=b.gene, source=b.source, quote="sang trọng tối giản") for b in BNM_GENOME.basis]}))
 
 
 def direction(did, sections):
@@ -51,14 +56,27 @@ def pipe(systems, chapters):
 
 # ── Task 9 ──
 def test_brief_marks_missing_without_llm_invention():
-  brief, dm = LandingPipeline(FakeLLM({DecisionMap: [DM_OK]}), LIB).brief(BNM_DNA)
+  brief, dm, _ = LandingPipeline(FakeLLM({BriefDraft: [BRIEF_OK]}), LIB).brief(BNM_DNA)
   assert "logo" in brief.missing and len(dm.decisions) >= 5
 
 
 def test_brief_retries_once_when_decisions_fail_gate():
-  fake = FakeLLM({DecisionMap: [DecisionMap(decisions=[]), DM_OK]})
+  fake = FakeLLM({BriefDraft: [BRIEF_OK.model_copy(update={"decisions": []}), BRIEF_OK]})
   LandingPipeline(fake, LIB).brief(BNM_DNA)
-  assert fake.calls[DecisionMap] == 2 and "chưa đạt cổng" in fake.prompts[-1]
+  assert fake.calls[BriefDraft] == 2 and "chưa đạt cổng" in fake.prompts[-1]
+
+
+def test_brief_returns_genome_with_basis():
+  fake = FakeLLM({BriefDraft: [BRIEF_OK]})
+  _, _, g = LandingPipeline(fake, LIB).brief(BNM_DNA)
+  assert g == BNM_GENOME and {b.gene for b in g.basis} == {"grid", "shape", "density", "type", "motion", "texture", "object", "accent", "culture"}
+  assert "editorial" in fake.prompts[0]  # gợi ý từ derive_genome có trong prompt
+
+
+def test_brief_falls_back_to_derived_genome_on_invented_quotes():
+  fake = FakeLLM({BriefDraft: [BRIEF_BAD_QUOTES]})
+  _, dm, g = LandingPipeline(fake, LIB).brief(BNM_DNA)
+  assert fake.calls[BriefDraft] == 2 and g == derive_genome(normalize_dna(BNM_DNA)) and len(dm.decisions) >= 5
 
 
 def test_directions_gate_rejects_identical_sequences_then_accepts():
@@ -129,3 +147,29 @@ def test_regenerate_chapter_passes_issues_to_llm():
   p, fake = pipe([SYS_OK], [CH1])
   spec, html = p.regenerate_chapter(BNM_BRIEF, BNM_SYSTEM, DIR_ONE, "01", [QaIssue(chapter="01", kind="overlap", detail="chữ đè lên ảnh")])
   assert spec.id == "01" and 'data-chapter="01"' in html and "chữ đè lên ảnh" in fake.prompts[-1]
+
+
+def stage4(ev):
+  return next(e for e in ev if e.type == "stage" and e.stage == 4 and e.status != "start")
+
+
+def test_build_system_carries_genome_and_pairing_fonts():
+  p, fake = pipe([SYS_OK], [CH1])
+  st = stage4(list(p.build(BNM_BRIEF, DM_OK, DIR_ONE, [], genome=BNM_GENOME)))
+  assert st.data["system"]["genome"]["grid"] == "editorial"
+  display = next(f["family"] for f in st.data["system"]["fonts"] if f["role"] == "display")
+  assert display in PAIRING_FONTS["serif+sans"] and "editorial" in fake.prompts[0]
+
+
+def test_build_without_genome_derives_one():
+  p, _ = pipe([SYS_OK], [CH1])
+  st = stage4(list(p.build(BNM_BRIEF, DM_OK, DIR_ONE, [])))
+  assert st.data["system"]["genome"] == derive_genome(BNM_BRIEF).model_dump()
+
+
+def test_build_replaces_fonts_that_break_the_pairing():
+  g = BNM_GENOME.model_copy(update={"type": BNM_GENOME.type.model_copy(update={"pairing": "sans+sans"})})
+  p, _ = pipe([SYS_OK], [CH1])
+  st = stage4(list(p.build(BNM_BRIEF, DM_OK, DIR_ONE, [], genome=g)))
+  fams = {f["role"]: f["family"] for f in st.data["system"]["fonts"]}
+  assert st.status == "warn" and (fams["display"], fams["text"]) == PAIRING_FONTS["sans+sans"]

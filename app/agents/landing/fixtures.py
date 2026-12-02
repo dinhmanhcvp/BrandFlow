@@ -101,6 +101,7 @@ BNM_SYSTEM = DesignSystem(
   motion="slow",
   cta={"primary": "Giữ cho tôi một chỗ", "nav": "Giữ chỗ", "submit": "Ghi tên vào sổ", "form_label": "Phiếu giữ chỗ", "form_title": "Để bếp dành cho bạn một chỗ ngồi.", "tagline": "Về nhà ăn cơm"},
   materials={"01": "leaf-shadow", "02": "film-rails", "03": "botanical", "04": "paper", "05": "roof-eave", "06": "linen", "07": "straw-mat", "08": "limewash", "09": "dusk-leaves"},
+  genome=BNM_GENOME,
 )
 
 # thứ tự chương, biến thể và mục đích của trang mẫu
@@ -147,13 +148,13 @@ def build_events() -> list[BuildEvent]:
                           cta=[KV(key=k, value=v) for k, v in BNM_SYSTEM.cta.items()], materials=[KV(key=k, value=v) for k, v in BNM_SYSTEM.materials.items()])
   drafts = [ChapterDraft(variant=c.variant, texts=[KV(key=k, value=v) for k, v in c.copy.items()]) for c in BNM_CHAPTERS]
   pipe = LandingPipeline(FakeLLM({SystemDraft: [sys_draft], ChapterDraft: drafts}), load_library())
-  return list(pipe.build(BNM_BRIEF, BNM_DECISIONS, BNM_DIRECTION, []))
+  return list(pipe.build(BNM_BRIEF, BNM_DECISIONS, BNM_DIRECTION, [], genome=BNM_GENOME))
 
 
 def write_fixture(path: Path) -> None:
   lib = load_library()
   data = {
-    "brief": BNM_BRIEF.model_dump(), "decisions": BNM_DECISIONS.model_dump(), "directions": [BNM_DIRECTION.model_dump()],
+    "brief": BNM_BRIEF.model_dump(), "decisions": BNM_DECISIONS.model_dump(), "genome": BNM_GENOME.model_dump(), "directions": [BNM_DIRECTION.model_dump()],
     "image_plan": BNM_IMAGE_PLAN.model_dump(), "system": BNM_SYSTEM.model_dump(), "chapters": [c.model_dump() for c in BNM_CHAPTERS],
     "events": [e.model_dump() for e in build_events()], "html": assemble(BNM_BRIEF, BNM_SYSTEM, BNM_CHAPTERS, lib),
   }

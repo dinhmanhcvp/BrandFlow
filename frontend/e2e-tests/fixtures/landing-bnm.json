@@ -11,6 +11,7 @@
   "tone": "Gần gũi, ân cần, chất thơ",
   "positioning": "Mindful Dining, ẩm thực chữa lành",
   "archetype": "Caregiver + Innocent",
+  "visual_archetype": "Mộc mạc, hoài niệm",
   "colors": [
    "#4A5D23",
    "#8B4513",
@@ -79,6 +80,82 @@
     "quote": "mộc mạc, hoài niệm",
     "decision": "Mỗi chương một chất liệu nhà Việt: giấy dó, phim cũ, mái ngói, chiếu cói",
     "applies_to": "material"
+   }
+  ]
+ },
+ "genome": {
+  "grid": "editorial",
+  "shape": "cut",
+  "density": "airy",
+  "type": {
+   "scale": 1.5,
+   "display_case": "normal",
+   "display_weight": 500,
+   "tracking": -0.02,
+   "pairing": "serif+sans"
+  },
+  "motion": "slow-caring",
+  "texture": {
+   "kind": "fibers",
+   "scale": 1.0,
+   "density": 0.6,
+   "angle": 26,
+   "contrast": 0.35
+  },
+  "object": {
+   "kind": "vessel",
+   "shape": "pot"
+  },
+  "accent": {
+   "label": "hairline-row",
+   "divider": "torn"
+  },
+  "culture": "paper",
+  "basis": [
+   {
+    "gene": "grid",
+    "source": "visual_archetype",
+    "quote": "Mộc mạc, hoài niệm"
+   },
+   {
+    "gene": "shape",
+    "source": "mood",
+    "quote": "mộc mạc"
+   },
+   {
+    "gene": "density",
+    "source": "mood",
+    "quote": "chậm"
+   },
+   {
+    "gene": "type",
+    "source": "type_hint",
+    "quote": "Classic Serif + Minimalist Sans"
+   },
+   {
+    "gene": "motion",
+    "source": "positioning",
+    "quote": "ẩm thực chữa lành"
+   },
+   {
+    "gene": "texture",
+    "source": "mood",
+    "quote": "hoài niệm"
+   },
+   {
+    "gene": "object",
+    "source": "usps",
+    "quote": "Công thức gia truyền ba đời"
+   },
+   {
+    "gene": "accent",
+    "source": "tone",
+    "quote": "chất thơ"
+   },
+   {
+    "gene": "culture",
+    "source": "usps",
+    "quote": "Gian nhà gỗ cổ giữa phố"
    }
   ]
  },
@@ -395,6 +472,82 @@
    "07": "straw-mat",
    "08": "limewash",
    "09": "dusk-leaves"
+  },
+  "genome": {
+   "grid": "editorial",
+   "shape": "cut",
+   "density": "airy",
+   "type": {
+    "scale": 1.5,
+    "display_case": "normal",
+    "display_weight": 500,
+    "tracking": -0.02,
+    "pairing": "serif+sans"
+   },
+   "motion": "slow-caring",
+   "texture": {
+    "kind": "fibers",
+    "scale": 1.0,
+    "density": 0.6,
+    "angle": 26,
+    "contrast": 0.35
+   },
+   "object": {
+    "kind": "vessel",
+    "shape": "pot"
+   },
+   "accent": {
+    "label": "hairline-row",
+    "divider": "torn"
+   },
+   "culture": "paper",
+   "basis": [
+    {
+     "gene": "grid",
+     "source": "visual_archetype",
+     "quote": "Mộc mạc, hoài niệm"
+    },
+    {
+     "gene": "shape",
+     "source": "mood",
+     "quote": "mộc mạc"
+    },
+    {
+     "gene": "density",
+     "source": "mood",
+     "quote": "chậm"
+    },
+    {
+     "gene": "type",
+     "source": "type_hint",
+     "quote": "Classic Serif + Minimalist Sans"
+    },
+    {
+     "gene": "motion",
+     "source": "positioning",
+     "quote": "ẩm thực chữa lành"
+    },
+    {
+     "gene": "texture",
+     "source": "mood",
+     "quote": "hoài niệm"
+    },
+    {
+     "gene": "object",
+     "source": "usps",
+     "quote": "Công thức gia truyền ba đời"
+    },
+    {
+     "gene": "accent",
+     "source": "tone",
+     "quote": "chất thơ"
+    },
+    {
+     "gene": "culture",
+     "source": "usps",
+     "quote": "Gian nhà gỗ cổ giữa phố"
+    }
+   ]
   }
  },
  "chapters": [
@@ -908,6 +1061,82 @@
       "07": "straw-mat",
       "08": "limewash",
       "09": "dusk-leaves"
+     },
+     "genome": {
+      "grid": "editorial",
+      "shape": "cut",
+      "density": "airy",
+      "type": {
+       "scale": 1.5,
+       "display_case": "normal",
+       "display_weight": 500,
+       "tracking": -0.02,
+       "pairing": "serif+sans"
+      },
+      "motion": "slow-caring",
+      "texture": {
+       "kind": "fibers",
+       "scale": 1.0,
+       "density": 0.6,
+       "angle": 26,
+       "contrast": 0.35
+      },
+      "object": {
+       "kind": "vessel",
+       "shape": "pot"
+      },
+      "accent": {
+       "label": "hairline-row",
+       "divider": "torn"
+      },
+      "culture": "paper",
+      "basis": [
+       {
+        "gene": "grid",
+        "source": "visual_archetype",
+        "quote": "Mộc mạc, hoài niệm"
+       },
+       {
+        "gene": "shape",
+        "source": "mood",
+        "quote": "mộc mạc"
+       },
+       {
+        "gene": "density",
+        "source": "mood",
+        "quote": "chậm"
+       },
+       {
+        "gene": "type",
+        "source": "type_hint",
+        "quote": "Classic Serif + Minimalist Sans"
+       },
+       {
+        "gene": "motion",
+        "source": "positioning",
+        "quote": "ẩm thực chữa lành"
+       },
+       {
+        "gene": "texture",
+        "source": "mood",
+        "quote": "hoài niệm"
+       },
+       {
+        "gene": "object",
+        "source": "usps",
+        "quote": "Công thức gia truyền ba đời"
+       },
+       {
+        "gene": "accent",
+        "source": "tone",
+        "quote": "chất thơ"
+       },
+       {
+        "gene": "culture",
+        "source": "usps",
+        "quote": "Gian nhà gỗ cổ giữa phố"
+       }
+      ]
      }
     }
    },
