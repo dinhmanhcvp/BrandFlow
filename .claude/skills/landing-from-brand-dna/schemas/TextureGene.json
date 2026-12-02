@@ -1,0 +1,52 @@
+{
+  "properties": {
+    "angle": {
+      "maximum": 180,
+      "minimum": 0,
+      "title": "Angle",
+      "type": "integer"
+    },
+    "contrast": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Contrast",
+      "type": "number"
+    },
+    "density": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Density",
+      "type": "number"
+    },
+    "kind": {
+      "enum": [
+        "fibers",
+        "grain",
+        "dots",
+        "lines",
+        "topo",
+        "mesh",
+        "halftone",
+        "weave",
+        "none"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "scale": {
+      "maximum": 2,
+      "minimum": 0.5,
+      "title": "Scale",
+      "type": "number"
+    }
+  },
+  "required": [
+    "kind",
+    "scale",
+    "density",
+    "angle",
+    "contrast"
+  ],
+  "title": "TextureGene",
+  "type": "object"
+}

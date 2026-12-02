@@ -1,0 +1,31 @@
+{
+  "properties": {
+    "divider": {
+      "enum": [
+        "rule",
+        "dotted",
+        "torn",
+        "stair",
+        "wave"
+      ],
+      "title": "Divider",
+      "type": "string"
+    },
+    "label": {
+      "enum": [
+        "hairline-row",
+        "pill",
+        "bracket",
+        "index-number"
+      ],
+      "title": "Label",
+      "type": "string"
+    }
+  },
+  "required": [
+    "label",
+    "divider"
+  ],
+  "title": "AccentGene",
+  "type": "object"
+}

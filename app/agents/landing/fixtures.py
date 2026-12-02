@@ -10,7 +10,7 @@ from app.agents.landing.assembler import assemble
 from app.agents.landing.dna import normalize_dna
 from app.agents.landing.library import load_library
 from app.agents.landing.schemas import (BuildEvent, ChapterPlan, ChapterSpec, ColorRole, Decision, DecisionMap, DesignSystem, Direction,
-                                        FontPick, ImagePlan, ImageSlot)
+                                        FontPick, GeneBasis, ImagePlan, ImageSlot, ObjectGene, TextureGene, TypeGene, AccentGene, VisualGenome)
 
 BNM_DNA = {
   "brandDNA": {
@@ -45,6 +45,28 @@ BNM_DECISIONS = DecisionMap(decisions=[
   Decision(source="target_audience", quote="muốn bữa cơm nhà thong thả", decision="Tương tác bày mâm: chọn món rồi giữ chỗ cho đúng mâm đó", applies_to="interaction"),
   Decision(source="moodboard_keywords", quote="mộc mạc, hoài niệm", decision="Mỗi chương một chất liệu nhà Việt: giấy dó, phim cũ, mái ngói, chiếu cói", applies_to="material"),
 ])
+
+# genome viết tay của Bếp Nhà Mộc: mỗi gen trích đúng một trường của BNM_BRIEF
+BNM_GENOME = VisualGenome(
+  grid="editorial", shape="cut", density="airy",
+  type=TypeGene(scale=1.5, display_case="normal", display_weight=500, tracking=-0.02, pairing="serif+sans"),
+  motion="slow-caring",
+  texture=TextureGene(kind="fibers", scale=1.0, density=0.6, angle=26, contrast=0.35),
+  object=ObjectGene(kind="vessel", shape="pot"),
+  accent=AccentGene(label="hairline-row", divider="torn"),
+  culture="paper",
+  basis=[
+    GeneBasis(gene="grid", source="visual_archetype", quote="Mộc mạc, hoài niệm"),
+    GeneBasis(gene="shape", source="mood", quote="mộc mạc"),
+    GeneBasis(gene="density", source="mood", quote="chậm"),
+    GeneBasis(gene="type", source="type_hint", quote="Classic Serif + Minimalist Sans"),
+    GeneBasis(gene="motion", source="positioning", quote="ẩm thực chữa lành"),
+    GeneBasis(gene="texture", source="mood", quote="hoài niệm"),
+    GeneBasis(gene="object", source="usps", quote="Công thức gia truyền ba đời"),
+    GeneBasis(gene="accent", source="tone", quote="chất thơ"),
+    GeneBasis(gene="culture", source="usps", quote="Gian nhà gỗ cổ giữa phố"),
+  ],
+)
 
 BNM_SYSTEM = DesignSystem(
   fonts=[FontPick(role="display", family="Brygada 1918"), FontPick(role="text", family="Phudu"), FontPick(role="hand", family="Dancing Script")],

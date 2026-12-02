@@ -1,0 +1,34 @@
+{
+  "properties": {
+    "gene": {
+      "enum": [
+        "grid",
+        "shape",
+        "density",
+        "type",
+        "motion",
+        "texture",
+        "object",
+        "accent",
+        "culture"
+      ],
+      "title": "Gene",
+      "type": "string"
+    },
+    "quote": {
+      "title": "Quote",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "gene",
+    "source",
+    "quote"
+  ],
+  "title": "GeneBasis",
+  "type": "object"
+}

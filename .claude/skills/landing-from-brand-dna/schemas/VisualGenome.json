@@ -1,0 +1,273 @@
+{
+  "$defs": {
+    "AccentGene": {
+      "properties": {
+        "divider": {
+          "enum": [
+            "rule",
+            "dotted",
+            "torn",
+            "stair",
+            "wave"
+          ],
+          "title": "Divider",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "hairline-row",
+            "pill",
+            "bracket",
+            "index-number"
+          ],
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "divider"
+      ],
+      "title": "AccentGene",
+      "type": "object"
+    },
+    "GeneBasis": {
+      "properties": {
+        "gene": {
+          "enum": [
+            "grid",
+            "shape",
+            "density",
+            "type",
+            "motion",
+            "texture",
+            "object",
+            "accent",
+            "culture"
+          ],
+          "title": "Gene",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gene",
+        "source",
+        "quote"
+      ],
+      "title": "GeneBasis",
+      "type": "object"
+    },
+    "ObjectGene": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "vessel",
+            "primitive",
+            "extrude",
+            "cutout",
+            "kinetic-type"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "shape": {
+          "title": "Shape",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "shape"
+      ],
+      "title": "ObjectGene",
+      "type": "object"
+    },
+    "TextureGene": {
+      "properties": {
+        "angle": {
+          "maximum": 180,
+          "minimum": 0,
+          "title": "Angle",
+          "type": "integer"
+        },
+        "contrast": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Contrast",
+          "type": "number"
+        },
+        "density": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Density",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "fibers",
+            "grain",
+            "dots",
+            "lines",
+            "topo",
+            "mesh",
+            "halftone",
+            "weave",
+            "none"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "scale": {
+          "maximum": 2,
+          "minimum": 0.5,
+          "title": "Scale",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "scale",
+        "density",
+        "angle",
+        "contrast"
+      ],
+      "title": "TextureGene",
+      "type": "object"
+    },
+    "TypeGene": {
+      "properties": {
+        "display_case": {
+          "enum": [
+            "normal",
+            "upper"
+          ],
+          "title": "Display Case",
+          "type": "string"
+        },
+        "display_weight": {
+          "maximum": 900,
+          "minimum": 300,
+          "title": "Display Weight",
+          "type": "integer"
+        },
+        "pairing": {
+          "enum": [
+            "serif+sans",
+            "sans+sans",
+            "serif+serif",
+            "display+sans"
+          ],
+          "title": "Pairing",
+          "type": "string"
+        },
+        "scale": {
+          "maximum": 1.6,
+          "minimum": 1.2,
+          "title": "Scale",
+          "type": "number"
+        },
+        "tracking": {
+          "maximum": 0.12,
+          "minimum": -0.03,
+          "title": "Tracking",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scale",
+        "display_case",
+        "display_weight",
+        "tracking",
+        "pairing"
+      ],
+      "title": "TypeGene",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "accent": {
+      "$ref": "#/$defs/AccentGene"
+    },
+    "basis": {
+      "items": {
+        "$ref": "#/$defs/GeneBasis"
+      },
+      "title": "Basis",
+      "type": "array"
+    },
+    "culture": {
+      "default": "none",
+      "title": "Culture",
+      "type": "string"
+    },
+    "density": {
+      "enum": [
+        "airy",
+        "balanced",
+        "dense"
+      ],
+      "title": "Density",
+      "type": "string"
+    },
+    "grid": {
+      "enum": [
+        "editorial",
+        "symmetric",
+        "modular",
+        "split"
+      ],
+      "title": "Grid",
+      "type": "string"
+    },
+    "motion": {
+      "enum": [
+        "slow-caring",
+        "precise",
+        "playful",
+        "cinematic"
+      ],
+      "title": "Motion",
+      "type": "string"
+    },
+    "object": {
+      "$ref": "#/$defs/ObjectGene"
+    },
+    "shape": {
+      "enum": [
+        "soft",
+        "sharp",
+        "cut",
+        "organic"
+      ],
+      "title": "Shape",
+      "type": "string"
+    },
+    "texture": {
+      "$ref": "#/$defs/TextureGene"
+    },
+    "type": {
+      "$ref": "#/$defs/TypeGene"
+    }
+  },
+  "required": [
+    "grid",
+    "shape",
+    "density",
+    "type",
+    "motion",
+    "texture",
+    "object",
+    "accent",
+    "basis"
+  ],
+  "title": "VisualGenome",
+  "type": "object"
+}

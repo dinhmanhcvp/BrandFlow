@@ -1,0 +1,49 @@
+{
+  "properties": {
+    "display_case": {
+      "enum": [
+        "normal",
+        "upper"
+      ],
+      "title": "Display Case",
+      "type": "string"
+    },
+    "display_weight": {
+      "maximum": 900,
+      "minimum": 300,
+      "title": "Display Weight",
+      "type": "integer"
+    },
+    "pairing": {
+      "enum": [
+        "serif+sans",
+        "sans+sans",
+        "serif+serif",
+        "display+sans"
+      ],
+      "title": "Pairing",
+      "type": "string"
+    },
+    "scale": {
+      "maximum": 1.6,
+      "minimum": 1.2,
+      "title": "Scale",
+      "type": "number"
+    },
+    "tracking": {
+      "maximum": 0.12,
+      "minimum": -0.03,
+      "title": "Tracking",
+      "type": "number"
+    }
+  },
+  "required": [
+    "scale",
+    "display_case",
+    "display_weight",
+    "tracking",
+    "pairing"
+  ],
+  "title": "TypeGene",
+  "type": "object"
+}

@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "kind": {
+      "enum": [
+        "vessel",
+        "primitive",
+        "extrude",
+        "cutout",
+        "kinetic-type"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "shape": {
+      "title": "Shape",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "shape"
+  ],
+  "title": "ObjectGene",
+  "type": "object"
+}

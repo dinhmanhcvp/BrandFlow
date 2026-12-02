@@ -113,6 +113,18 @@
       },
       "title": "Usps",
       "type": "array"
+    },
+    "visual_archetype": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Visual Archetype"
     }
   },
   "title": "DnaBrief",

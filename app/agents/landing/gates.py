@@ -4,7 +4,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from app.agents.landing.schemas import ChapterSpec, DecisionMap, DesignSystem, Direction
+from app.agents.landing.schemas import GENES, OBJECT_SHAPES, ChapterSpec, DecisionMap, DesignSystem, Direction, DnaBrief, VisualGenome
 
 BANNED_DISPLAY = {"Inter", "Poppins", "Montserrat", "Roboto"}
 SAMPLE_MARKS = ("mẫu", "chờ bổ sung", "tạm")
@@ -85,4 +85,40 @@ def check_chapters(specs: list[ChapterSpec], library) -> list[str]:
         errs.append(f"Chương {s.id}: trường {key} phải gắn nhãn mẫu")
     for key, v in s.copy.items():
       errs += [f"Chương {s.id}, trường {key}: {e}" for e in check_copy(v)]
+  return errs
+
+
+TEXTURE_CONTRAST_MAX = 0.6  # trên mức này hoạ tiết bắt đầu tranh với chữ
+
+
+def _norm(text) -> str:
+  if isinstance(text, (list, tuple)):
+    text = ", ".join(str(x) for x in text)
+  return re.sub(r"\s+", " ", str(text or "")).strip().lower()
+
+
+def check_genome(g: VisualGenome, brief: DnaBrief, library, derived: bool = False) -> list[str]:
+  """Mỗi gen phải dẫn nguồn từ Brand DNA; quote rỗng chỉ chấp nhận với genome do derive_genome sinh."""
+  errs = []
+  have = {b.gene for b in g.basis}
+  errs += [f"Gen {x} thiếu căn cứ từ Brand DNA" for x in GENES if x not in have]
+  fields = DnaBrief.model_fields
+  for b in g.basis:
+    if b.source not in fields:
+      errs.append(f"Gen {b.gene}: trường nguồn {b.source} không có trong Brand DNA")
+      continue
+    quote = _norm(b.quote)
+    if not quote:
+      if not derived:
+        errs.append(f"Gen {b.gene}: thiếu câu trích từ {b.source}")
+    elif quote not in _norm(getattr(brief, b.source)):
+      errs.append(f"Gen {b.gene}: câu trích “{b.quote}” không có trong {b.source}")
+  if g.object.shape not in OBJECT_SHAPES[g.object.kind]:
+    errs.append(f"Vật thể {g.object.kind} không có dáng {g.object.shape}")
+  if g.culture != "none" and g.culture not in library.materials:
+    errs.append(f"Chất liệu văn hoá {g.culture} không có trong thư viện")
+  if g.density == "dense" and g.grid == "editorial":
+    errs.append("Lưới editorial không đi với độ dày dense (khó đọc)")
+  if g.texture.contrast > TEXTURE_CONTRAST_MAX:
+    errs.append(f"Độ đậm hoạ tiết {g.texture.contrast} vượt 0,6, sẽ tranh với chữ")
   return errs

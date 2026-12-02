@@ -69,6 +69,7 @@ def normalize_dna(dna: dict) -> DnaBrief:
     tone=_text(_pick(srcs, "tone_of_voice")),
     positioning=_text(_pick(srcs, "positioning")),
     archetype=_text(_pick(srcs, "brand_archetype", "brand_personality")) or _text(vis.get("visual_archetype")),
+    visual_archetype=_text(vis.get("visual_archetype")),
     colors=colors,
     type_hint=_text(vis.get("typography_style")),
     mood=_as_list(vis.get("moodboard_keywords")),
