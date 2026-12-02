@@ -4,7 +4,7 @@ import time
 from collections.abc import Iterator
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from app.agents.landing.assembler import assemble, render_chapter, render_shell
 from app.agents.landing.dna import normalize_dna
@@ -30,6 +30,7 @@ PAIRING_CATEGORIES = {"serif+sans": ({"serif"}, {"sans"}), "sans+sans": ({"sans"
 
 # Gemini không nhận trường dict tự do trong structured output: trợ lý điền danh sách khoá/giá trị, pipeline đổi sang schema chuẩn
 class KV(BaseModel):
+  model_config = ConfigDict(coerce_numbers_to_str=True)  # Gemini hay trả số liệu (100, 03) dạng số
   key: str
   value: str
 

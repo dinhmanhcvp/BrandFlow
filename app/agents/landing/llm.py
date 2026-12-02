@@ -31,7 +31,8 @@ class GeminiStructured:
         return schema.model_validate_json(text)
       except ValidationError as e:
         if attempt:
-          raise ValueError(f"Gemini không trả dữ liệu đúng cấu trúc: {e.error_count()} lỗi") from e
+          where = "; ".join(f"{'.'.join(map(str, x['loc']))} ({x['type']})" for x in e.errors()[:3])  # chỉ vị trí và loại lỗi, không lộ nội dung
+          raise ValueError(f"Gemini không trả dữ liệu đúng cấu trúc: {e.error_count()} lỗi — {where}") from e
         prompt = f"{user}\n\nLần trước JSON chưa đúng schema, sửa các lỗi sau rồi trả lại toàn bộ JSON:\n{e}"
 
 
