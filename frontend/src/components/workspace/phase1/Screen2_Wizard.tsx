@@ -11,6 +11,7 @@ import { TranslationKey } from '@/i18n/translations';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { useFormStore } from '@/store/useFormStore';
+import AgentDesk from '@/components/agents/AgentDesk';
 
 function cn(...inputs: ClassValue[]) {
  return twMerge(clsx(inputs));
@@ -90,6 +91,7 @@ export default function Screen2_Wizard({ onBack, onComplete }: { onBack: () => v
  {/* Form Content Area */}
  <div className="flex-1 overflow-x-hidden overflow-y-auto px-8 py-10">
  <div className="max-w-4xl mx-auto w-full relative min-h-[500px]">
+ <AgentDesk agent="interviewer" say={['Mình hỏi vài câu để hiểu doanh nghiệp của bạn: bạn bán gì và cho ai?', 'Giờ đến khách hàng và đối thủ: ai đang mua của bạn, và họ còn mua ở đâu?', 'Câu cuối: bạn muốn thương hiệu được nhớ đến như thế nào?'][step - 1] ?? 'Mình đang lắng nghe bạn.'} />
  <AnimatePresence custom={direction} mode="wait">
  <motion.div
  key={step}

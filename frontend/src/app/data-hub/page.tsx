@@ -7,6 +7,7 @@ import {
  Database, UploadCloud, FolderUp, Loader2, CheckCircle2, AlertTriangle, XCircle, Copy,
  Sparkles, ArrowRight, Table2, HelpCircle, ShieldCheck, ChevronDown, LogIn,
 } from 'lucide-react';
+import AgentDesk from '@/components/agents/AgentDesk';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 const TABULAR = /\.(xlsx|xlsm|xls|csv)$/i;
@@ -279,6 +280,7 @@ export default function DataHubPage() {
  return (
   <div className="min-h-screen bg-slate-100 dark:bg-slate-950 p-4 md:p-8">
    <div className="max-w-6xl mx-auto space-y-5">
+    <AgentDesk agent="data" state={progress ? 'thinking' : 'idle'} say={progress ? 'Mình đang đọc và số hoá các bảng tính của bạn…' : 'Gửi mình file Excel hoặc CSV. Mình dọn dữ liệu, nối các bảng và chuẩn bị để các trợ lý khác trả lời bằng số thật của bạn.'} />
 
     <Card>
      <div className="flex items-start gap-4">
