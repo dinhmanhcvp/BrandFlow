@@ -9,7 +9,7 @@
 .fg-cell:first-child{grid-column:span 2;grid-row:span 2;min-height:440px}
 .fg-grid[data-n="5"] .fg-cell:nth-child(5){grid-column:1 / -1}
 .fg-grid[data-n="6"] .fg-cell:nth-child(n+5){grid-column:span 2}
-.fg-media{position:absolute;inset:0}
+.fg-media{position:absolute;inset:0;overflow:hidden}
 .fg-img{width:100%;height:100%;object-fit:cover}
 .fg-cell:first-child::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,color-mix(in srgb,var(--c-night) 82%,transparent),transparent 62%)}
 .fg-cell:first-child .fg-text{position:relative;z-index:1;color:var(--c-light)}
@@ -50,9 +50,9 @@ html.g-grid-symmetric .fg-grid[data-n="5"] .fg-cell:nth-child(5),html.g-grid-sym
 html.g-grid-modular .fg-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row}
 html.g-grid-modular .fg-grid[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 html.g-grid-modular .fg-cell,html.g-grid-modular .fg-grid[data-n] .fg-cell:nth-child(n+5){grid-column:auto;grid-row:auto;min-height:0;justify-content:flex-start;border:1px solid var(--c-hair);background:color-mix(in srgb,var(--c-background) 70%,#fff)}
-html.g-grid-modular .fg-cell.is-big,html.g-grid-modular .fg-cell.is-big:not(:first-child){display:flex;padding:0 0 calc(22px * var(--g-gap,1))}
+html.g-grid-modular .fg-cell.is-big,html.g-grid-modular .fg-cell.is-big:not(:first-child){grid-column:auto;display:flex;padding:0 0 calc(22px * var(--g-gap,1))}
 html.g-grid-modular .fg-cell.is-big .fg-media{position:relative;inset:auto;height:180px}
-html.g-grid-modular .fg-cell.is-big .fg-text{padding:0 calc(22px * var(--g-gap,1))}
+html.g-grid-modular .fg-cell.is-big .fg-text,html.g-grid-modular .fg-cell.is-big:not(:first-child) .fg-text{align-self:stretch;padding:16px calc(22px * var(--g-gap,1)) 0}
 html.g-grid-modular .fg-cell:first-child::after{display:none}
 html.g-grid-modular .fg-cell:first-child .fg-text,html.g-grid-modular .fg-cell:first-child p{color:inherit}
 html.g-grid-modular .fg-cell:first-child p{color:var(--c-muted)}
