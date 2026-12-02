@@ -10,6 +10,7 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { authHeaders } from '@/lib/landing/api';
 
 // ── Enterprise-grade Capability Registry ──────────────────────────────────
 const CAPABILITY_REGISTRY = [
@@ -337,9 +338,9 @@ export default function AgentBuilderPage() {
   };
 
   try {
-   const res = await fetch('/api/v1/agents', {
+   const res = await fetch('/api/v1/agents/', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: authHeaders(),
     body: JSON.stringify(agentPayload),
    });
    if (res.ok) {

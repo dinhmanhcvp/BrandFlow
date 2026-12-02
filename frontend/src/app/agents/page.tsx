@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import AgentDesk from '@/components/agents/AgentDesk';
 import AgentGlyph from '@/components/agents/AgentGlyph';
 import type { AgentShape } from '@/components/agents/roster';
+import { authHeaders } from '@/lib/landing/api';
 
 // Trợ lý dựng sẵn (luôn hiện); danh xưng tiếng Việt, ký hiệu hình học theo components/agents/roster.ts
 const PRESET_AGENTS: Omit<CustomAgentItem, 'capabilities'>[] = [
@@ -74,7 +75,7 @@ export default function AgentsPage() {
   const localAgents = local ? JSON.parse(local) : [];
   
   try {
-   const res = await fetch('/api/v1/agents');
+   const res = await fetch('/api/v1/agents/', { headers: authHeaders() }); // dấu / cuối: tránh chuyển hướng 307 sang địa chỉ backend
    if (res.ok) {
     const data = await res.json();
     if (data && data.length > 0) {
