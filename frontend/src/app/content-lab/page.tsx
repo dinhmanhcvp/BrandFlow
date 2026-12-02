@@ -5,6 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
 import { Loader2, Plus, PlaySquare, Globe, MessageSquare, PieChart, Send, Sparkles, BrainCircuit, Search, ChevronRight, Trash2, RefreshCw, MessageCircle, FileText, Share2 } from 'lucide-react';
 import DNAContextBanner from '@/components/shared/DNAContextBanner';
+import AgentDesk from '@/components/agents/AgentDesk';
 
 export default function ContentLabPage() {
  const { t } = useLanguage();
@@ -212,6 +213,7 @@ export default function ContentLabPage() {
  return (
   <div className="h-[calc(100vh-64px)] w-full flex flex-col p-2 md:p-6 bg-transparent overflow-hidden">
    <DNAContextBanner />
+   <AgentDesk agent="creative" state={isIngesting || isAnalyzing ? 'thinking' : 'idle'} say={isAnalyzing ? 'Mình đang đọc các nguồn và tìm "vibe" chung cho chiến lược…' : 'Đưa mình các nguồn nội dung bạn thích (link, bài viết, đối thủ). Mình phân tích vibe và đề xuất hướng nội dung nâng cao.'} />
    <div className="flex-1 flex gap-4 overflow-hidden">
    {/* LEFT PANE: Sources */}
    <div className="w-1/3 min-w-[320px] max-w-[400px] section-card flex flex-col relative overflow-hidden">

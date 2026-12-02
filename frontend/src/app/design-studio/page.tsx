@@ -17,6 +17,7 @@ import dynamic from 'next/dynamic';
 import { useFormStore } from '@/store/useFormStore';
 import DNAContextBanner from '@/components/shared/DNAContextBanner';
 import LandingStudio from '@/components/landing-studio/LandingStudio';
+import AgentDesk from '@/components/agents/AgentDesk';
 
 const SlideEditor = dynamic(() => import('@/components/deck-builder/SlideEditor'), { ssr: false });
 
@@ -734,6 +735,7 @@ export default function DesignStudioPage() {
 
    <DNAContextBanner />
 
+   <AgentDesk agent="designer" state={loading ? 'thinking' : 'idle'} say={activeTab === 'landing' ? 'Mình dựng landing page từ Brand DNA của bạn: mỗi thương hiệu một bộ gen thị giác riêng.' : 'Mình lo nhận diện và ấn phẩm: logo, bảng màu, case study và slide thương hiệu.'} />
    {activeTab === 'landing' ? <LandingStudio dna={{ brandDNA, intakeAnalysis, wizardAnswers, extractedAnswers }} /> : (
    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 pb-2">
     

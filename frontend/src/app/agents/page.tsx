@@ -6,6 +6,7 @@ import { Network, BatteryCharging, BrainCircuit, Activity, Settings2, Plus, Zap,
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import AgentDesk from '@/components/agents/AgentDesk';
 
 // Default preset agents (always shown) — Enterprise C-Suite Standard
 const PRESET_AGENTS = [
@@ -131,6 +132,7 @@ export default function AgentsPage() {
   </button>
  </Link>
  </div>
+ <AgentDesk agent="builder" state={isLoading ? 'thinking' : 'idle'} say="Bạn cần một trợ lý cho việc gì? Mô tả công việc, mình dựng trợ lý riêng chạy trên dữ liệu doanh nghiệp của bạn." />
 
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
  {allAgents.map((agent, i) => (

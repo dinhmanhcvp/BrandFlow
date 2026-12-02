@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Copy, Send, CheckCircle2, Lock, ArrowRight, PenSquare, Image as ImageIcon, Flame, Users, Briefcase, Music, MoreHorizontal, Heart, MessageCircle, Share2, Compass, ThumbsUp, Bookmark, Globe, ArrowLeft, Search, Camera, Video, PlusSquare, Play } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
+import AgentDesk from '@/components/agents/AgentDesk';
 
 export default function DailyContentPage() {
  const { t } = useLanguage();
@@ -433,6 +434,7 @@ Chỉ với 65K, Bếp mang đến cho bạn không chỉ là thức ăn, mà l�
       <h1 className="text-3xl font-black tracking-tight text-foreground">Content Automation</h1>
      </div>
     </header>
+    <AgentDesk agent="writer" state={isGenerating ? 'thinking' : 'idle'} say={isGenerating ? 'Mình đang soạn bài theo đúng giọng thương hiệu của bạn…' : 'Hôm nay mình viết gì cho thương hiệu? Cho mình một chủ đề, mình soạn bài và caption theo giọng thương hiệu của bạn.'} />
 
     {/* Responsive layout: Stack on mobile, side-by-side on lg desktop */}
     <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 bg-transparent">

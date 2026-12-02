@@ -11,6 +11,8 @@ import { DebateTurn, IndustryScenario, TargetFieldKey, StanceType } from './deba
 import { SHOWCASE_SCENARIOS } from './showcaseScenarios';
 import { convertRealLogsToDebateTurns, getScenario } from './debateAdapter';
 import DebateSpeechCard from './DebateSpeechCard';
+import AgentGlyph from '@/components/agents/AgentGlyph';
+import { BOARD } from '@/components/agents/roster';
 
 interface BoardroomDebateProps {
   onNext?: () => void;
@@ -199,59 +201,8 @@ export default function BoardroomDebate({
   // ── Easing curve ──
   const transitionEasing = [0.22, 1, 0.36, 1] as const;
 
-  // ── Geometric Agent Metadata ──
-  const AGENT_LIST = [
-    {
-      key: 'strategy',
-      title: 'Trợ lý chiến lược',
-      subtitle: 'Thị trường & Kênh',
-      shape: 'diamond',
-      colorToken: '#2563EB',
-      textColor: 'text-blue-700 dark:text-blue-400',
-      bgColor: 'bg-blue-50 dark:bg-blue-950/40',
-      borderColor: 'border-blue-400 dark:border-blue-500'
-    },
-    {
-      key: 'finance',
-      title: 'Trợ lý tài chính',
-      subtitle: 'Dòng tiền & Lợi nhuận',
-      shape: 'hexagon',
-      colorToken: '#D97706',
-      textColor: 'text-amber-800 dark:text-amber-400',
-      bgColor: 'bg-amber-50 dark:bg-amber-950/40',
-      borderColor: 'border-amber-400 dark:border-amber-500'
-    },
-    {
-      key: 'operations',
-      title: 'Trợ lý vận hành',
-      subtitle: 'Công suất & Năng lực bếp',
-      shape: 'octagon',
-      colorToken: '#7C3AED',
-      textColor: 'text-purple-800 dark:text-purple-400',
-      bgColor: 'bg-purple-50 dark:bg-purple-950/40',
-      borderColor: 'border-purple-400 dark:border-purple-500'
-    },
-    {
-      key: 'customer',
-      title: 'Trợ lý khách hàng',
-      subtitle: 'Trải nghiệm & Hành vi',
-      shape: 'semicircle',
-      colorToken: '#0D9488',
-      textColor: 'text-teal-800 dark:text-teal-400',
-      bgColor: 'bg-teal-50 dark:bg-teal-950/40',
-      borderColor: 'border-teal-400 dark:border-teal-500'
-    },
-    {
-      key: 'decider',
-      title: 'Người quyết định',
-      subtitle: 'Hội đồng quản trị',
-      shape: 'star',
-      colorToken: '#E11D48',
-      textColor: 'text-rose-800 dark:text-rose-400',
-      bgColor: 'bg-rose-50 dark:bg-rose-950/40',
-      borderColor: 'border-rose-400 dark:border-rose-500'
-    }
-  ];
+  // ── Geometric Agent Metadata ── (dùng chung với các màn trợ lý khác: components/agents/roster.ts)
+  const AGENT_LIST = BOARD;
 
   // Helper for rendering pure geometric icons
   const renderGeometricShape = (shape: string, color: string, isActive: boolean) => {
@@ -510,7 +461,8 @@ export default function BoardroomDebate({
                       >
                         {/* Geometric Shape Icon */}
                         <div className="mb-2 shrink-0">
-                          {renderGeometricShape(agent.shape, agent.colorToken, isSpeaking)}
+                          <AgentGlyph shape={agent.shape} color={agent.colorToken} state={isSpeaking ? 'speaking' : 'idle'} size={44} label={agent.title}
+                            fallback={renderGeometricShape(agent.shape, agent.colorToken, isSpeaking)} />
                         </div>
 
                         {/* Agent Label */}
