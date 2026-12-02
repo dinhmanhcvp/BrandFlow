@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { UploadCloud, FileText, Download, Trash2, FolderGit2, Search, Image as ImageIcon, Briefcase } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import SampleBadge from '@/components/shared/SampleBadge';
 
 const MOCK_FILES = [
  { id: 1, name: "brand_guidelines_2024.pdf", size: "4.2 MB", type: "pdf", date: "Oct 12, 2024" },
@@ -27,6 +28,7 @@ export default function AssetsPage() {
  {t('assets.title')}
  </h2>
  <p className="page-desc">{t('assets.desc')}</p>
+ <div className="mt-2"><SampleBadge>Tài liệu mẫu · tải tài liệu thật của bạn lên để thay</SampleBadge></div>
  </div>
  <div className="relative w-64 hidden md:block">
  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-linear-text-muted" />

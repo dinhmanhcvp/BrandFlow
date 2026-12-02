@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { useFormStore } from '@/store/useFormStore';
+import { apiBase } from '@/lib/landing/api';
 
 function cn(...inputs: ClassValue[]) {
  return twMerge(clsx(inputs));
@@ -89,7 +90,7 @@ export default function B2BSidebar() {
   const fetchAdvisor = async () => {
    try {
     const industry = intakeAnalysis?.industry || brandDNA?.industry || "F&B";
-    const API = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+    const API = apiBase();
     const res = await fetch(`${API}/api/v1/industry-advisor`, {
      method: "POST",
      headers: { "Content-Type": "application/json" },

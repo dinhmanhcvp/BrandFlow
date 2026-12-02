@@ -8,8 +8,9 @@ import {
  Sparkles, ArrowRight, Table2, HelpCircle, ShieldCheck, ChevronDown, LogIn,
 } from 'lucide-react';
 import AgentDesk from '@/components/agents/AgentDesk';
+import { apiBase } from '@/lib/landing/api';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const API_URL = apiBase();
 const TABULAR = /\.(xlsx|xlsm|xls|csv)$/i;
 // Mỗi request chỉ tải file lên (server trả job_id ngay), số hóa chạy nền → batch chỉ để giới hạn dung lượng request
 const BATCH_SIZE = 50;

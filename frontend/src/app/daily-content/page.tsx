@@ -6,6 +6,7 @@ import { Sparkles, Copy, Send, CheckCircle2, Lock, ArrowRight, PenSquare, Image 
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
 import AgentDesk from '@/components/agents/AgentDesk';
+import { apiBase, authHeaders } from '@/lib/landing/api';
 
 export default function DailyContentPage() {
  const { t } = useLanguage();
@@ -16,6 +17,8 @@ export default function DailyContentPage() {
  const [isGenerating, setIsGenerating] = useState(false);
  const [generatedContent, setGeneratedContent] = useState<string | null>(null);
  const [loadingStep, setLoadingStep] = useState(0);
+ const [genError, setGenError] = useState<string | null>(null);
+ const [meta, setMeta] = useState<{ time: string; visual: string } | null>(null);
 
  // Derive masterDNA
  const brandName = brandDNA?.brand_name || wizardAnswers?.company_name || extractedAnswers?.company_name || "Thương hiệu";
@@ -39,134 +42,32 @@ export default function DailyContentPage() {
  const handleGenerate = async () => {
   setIsGenerating(true);
   setGeneratedContent(null);
+  setGenError(null);
+  setMeta(null);
   setLoadingStep(0);
 
   const stepInterval = setInterval(() => {
    setLoadingStep(prev => Math.min(prev + 1, AI_STEPS.length - 1));
   }, 1200);
 
-  setTimeout(() => {
+  // gọi trợ lý nội dung thật (Brand DNA + xu hướng + quy tắc từng nền tảng); trước đây chỉ là bài soạn sẵn sau setTimeout
+  try {
+   const res = await fetch(`${apiBase()}/api/content-lab/generate`, {
+    method: 'POST', headers: authHeaders(),
+    body: JSON.stringify({ topic, platform, tone_of_voice: tone, format_type: 'Social Post', brand_dna: brandDNA ?? { brand_name: brandName, core_usps: coreUsps } }),
+   });
+   const body = await res.json().catch(() => ({}));
+   const d = body?.data;
+   if (!res.ok || !d || d.error) throw new Error(body?.detail || 'Trợ lý chưa viết được bài lúc này, bạn thử lại sau ít phút nhé.');
+   setGeneratedContent([d.hook, d.content_body, d.call_to_action, (d.hashtags || []).join(' ')].filter(Boolean).join('\n\n'));
+   setMeta({ time: d.best_posting_time || '', visual: d.visual_suggestion || '' });
+  } catch (e) {
+   setGenError((e as Error).message);
+  } finally {
    clearInterval(stepInterval);
-   
-   let finalContent = "";
-   
-   if (isBepNhaMoc) {
-    if (platform === 'Zalo') {
-     finalContent = `[ZALO OA - BẾP NHÀ MỘC] 🍱 TRƯA NAY TEAM MÌNH ĂN GÌ? - ĐẶT SỚM GIẢM SÂU, GIAO TẬN BÀN!
-
-Mưa rào hay nắng gắt, bước ra ngoài ăn trưa luôn là nỗi ám ảnh của dân văn phòng. Đừng để thời tiết làm hỏng tâm trạng và bữa trưa của bạn! Để Bếp Nhà Mộc lo trọn gói từ A-Z với menu "Chữa lành" mỗi ngày.
-
-🌟 [MENU THỨ 5 - NẠP NĂNG LƯỢNG CUỐI TUẦN]
-🥢 Thịt Kho Niêu Đất: Ba rọi rút sườn kho rệu trong 4 tiếng, mềm tan trên đầu lưỡi. (Must-try!)
-🥢 Cá Bống Kho Tiêu Xanh: Đậm đà đưa cơm, chuẩn vị cơm nhà mẹ nấu.
-🥢 Gà Nướng Sốt Teriyaki Mộc: Tươi mọng, healthy, 100% thịt đùi góc tư.
-🥗 Tặng kèm: Canh cua rau đay thanh mát & Cà pháo giòn rụm.
-
-✨ TẠI SAO TEAM NÊN CHỌN BẾP NHÀ MỘC?
-🌱 An toàn sức khỏe: Sử dụng hộp bã mía 100% phân huỷ sinh học, tuyệt đối không dùng hộp xốp độc hại.
-🔥 Luôn nóng hổi: Đóng gói túi giữ nhiệt cao cấp, cơm canh đến tay vẫn bốc khói.
-🛵 Freeship toà nhà: Miễn phí giao hàng bán kính 5km cho đơn từ 4 phần.
-
-🎁 [ƯU ĐÃI ĐỘC QUYỀN TRÊN ZALO]
-💥 Nhập mã TEAMMOC20 giảm ngay 20% cho nhóm đặt từ 5 phần.
-💥 Tặng thêm Trà Gạo Lứt Đậu Đen Detox cho mỗi phần ăn.
-
-👇 Gửi ngay bài viết này vào nhóm chat công ty và Nhấn nút [ĐẶT HÀNG NGAY] bên dưới! Hệ thống Zalo Mini App của Bếp sẽ tự động lên đơn trong 3 giây.
-#BepNhaMoc #ComVanPhong #ZaloMiniApp #GiaoTanNoi`;
-    } else if (platform === 'LinkedIn') {
-     finalContent = `CORPORATE CATERING: BỮA TRƯA CỦA NHÂN SỰ LÀ KHOẢN ĐẦU TƯ, KHÔNG PHẢI CHI PHÍ 💼📊
-
-Kính gửi các anh chị HR Manager & Business Leaders,
-
-Anh/chị có bao giờ nhận thấy văn phòng thường chìm trong sự uể oải, mất tập trung vào khung giờ 2:00 - 3:00 chiều? Đó là hiện tượng "Food Coma" - hệ quả của những bữa trưa thừa tinh bột, nhiều dầu mỡ công nghiệp và thiếu hụt vi chất. 
-
-Tại Bếp Nhà Mộc, chúng tôi không bán cơm hộp. Chúng tôi cung cấp [GIẢI PHÁP DINH DƯỠNG B2B] giúp tái tạo năng lượng và tăng 30% hiệu suất làm việc buổi chiều cho đội ngũ của bạn.
-
-Triết lý "Mindful Dining" của Bếp Nhà Mộc mang đến giá trị thực cho Doanh nghiệp:
-✅ Cân Bằng Dinh Dưỡng (Nutrition Balance): Thực đơn thiết kế bởi chuyên gia, chuẩn macro, loại bỏ hoàn toàn bột ngọt hoá học. Nhân sự ăn ngon, nhẹ bụng, tỉnh táo.
-✅ Trách Nhiệm Xã Hội (CSR & ESG): 100% bao bì sử dụng hộp bã mía phân huỷ sinh học. Đồng hành cùng doanh nghiệp kiến tạo môi trường làm việc "Xanh".
-✅ Tối Ưu Quy Trình (Operations): Cung cấp hoá đơn VAT hợp lệ 100%, hợp đồng công nợ linh hoạt tháng/quý. Báo cáo minh bạch.
-✅ Gắn Kết Đội Ngũ (Team Bonding): Bữa trưa chất lượng là "phúc lợi vô hình" giữ chân nhân tài hiệu quả nhất.
-
-🤝 [CHƯƠNG TRÌNH TRẢI NGHIỆM - SAMPLING DAY]
-Bếp Nhà Mộc dành tặng 10 suất ăn thử (Full set Menu) MIỄN PHÍ đến tận văn phòng dành riêng cho cấp Quản lý/HR để đánh giá chất lượng thực tế. 
-
-📩 Inbox trực tiếp hoặc liên hệ Hotline: 090.xxxx.xxx (Mr. Đỉnh) để đăng ký lịch Trải nghiệm Tiệc doanh nghiệp ngay hôm nay. 
-
-Đầu tư vào sức khoẻ nhân sự chính là đầu tư vào tương lai của doanh nghiệp!
-
-#B2B #CorporateCatering #HR #EmployeeWellbeing #MindfulDining #BepNhaMoc #ESG`;
-    } else if (platform === 'TikTok') {
-     finalContent = `[Trending Nhạc Nền ASMR + Lofi Chill]
-
-POV: 11h30 trưa, sếp vừa dí thêm 3 cái deadline rớt nước mắt... nhưng bụng thì réo rắt đình công 😭 
-
-Làm văn phòng khổ lắm mấy ní ơi, chạy KPI mệt bở hơi tai mà trưa còn phải lội nắng đi kiếm đồ ăn thì đúng là "trầm cảm". Ngồi xuống, hít một hơi thật sâu, để Bếp Nhà Mộc "chữa lành" cho mấy bà nha! 🌿✨
-
-📦 [Unbox cùng tui nè] 
-Trời ơi mở cái nắp ra là mùi thơm nức mũi! Hộp bã mía xịn xò 100% không lo hạt nhựa vi sinh nha. Cầm trên tay vẫn còn nóng hổi luôn.
-✨ Nay tui gọi Cơm Sườn Chua Ngọt Signature: Sườn sụn giòn sần sật, sốt chua ngọt bóng bẩy ăn kèm cơm dẻo ST25. Ta nói nó dính gì đâu á! 🤤
-✨ Rau củ luộc xanh mướt, canh chua ngọt thanh đúng kiểu nhà làm. 
-
-Ăn xong nhẹ bụng, không hề bị "Căng da bụng chùng da mắt" xíu nào luôn. Đầu giờ chiều làm việc bao tỉnh táo, chốt ngàn đơn cho sếp xem! 😌
-
-🔥 Mấy ní nhanh tay bấm vào giỏ hàng góc trái màn hình 🛒. Đang có Flash Sale Freeship cho 50 bạn nhanh tay nhất nè! Nhớ rủ cả phòng đặt chung để áp mã giảm 30K nha!
-
-#BepNhaMoc #ComVanPhong #WhatIEatInADay #VlogNhanVienVanPhong #ChuaLanh #FoodReview`;
-    } else if (platform === 'Instagram') {
-     finalContent = `Dừng lại một nhịp. Thở sâu. Và thưởng thức. 🌿🍂
-
-Giữa guồng quay hối hả của những bản báo cáo, những cuộc họp liên miên và tiếng gõ bàn phím không ngớt... Bạn có đang bỏ quên chính mình?
-
-Một bữa trưa không chỉ đơn thuần là nạp năng lượng vật lý. Đó là khoảnh khắc hiếm hoi trong ngày để bạn thực hành "Mindful Dining" - Ăn trong chánh niệm. 
-
-Tại Bếp Nhà Mộc, chúng tôi tin rằng thức ăn ngon nhất là thức ăn được nấu bằng sự tĩnh lặng và thấu cảm. 
-Từng mớ rau dền được nhặt tay tỉ mỉ, từng miếng đậu hũ rim nhỏ lửa riu riu, từng hạt gạo ST25 được vo 3 lần nước để giữ trọn vẹn lớp cám ngọt lành. 
-
-Chúng tôi đặt tất cả sự tỉ mỉ đó vào chiếc hộp bã mía mộc mạc, thắt thêm chiếc đai giấy Kraft mang thông điệp yêu thương, chỉ để khi bạn mở ra... mọi áp lực (burn-out) đều tan biến, nhường chỗ cho cảm giác bình yên như đang dùng bữa tại chính căn bếp nhà mình. 🤎
-
-Vuốt sang trái 👈 để ngắm nhìn những dải nắng chiều hoàng hôn đậu trên mâm cơm bento của Bếp hôm nay. Đẹp đẽ và tĩnh lặng.
-
-Nhấp vào Link in Bio để tự thưởng cho mình một bữa trưa "chữa lành" trọn vẹn nhé!
-
-#BepNhaMoc #MindfulDining #SlowLiving #HealthyLunch #ThucDonChuaLanh #FoodAesthetics #EcoFriendly`;
-    } else {
-     // Facebook
-     finalContent = `🔥 [CẢNH BÁO "BURN-OUT"] - GIẢI PHÁP CHỮA LÀNH TỪ BÊN TRONG DÀNH CHO DÂN VĂN PHÒNG! 🔥
-
-Khảo sát cho thấy 70% dân văn phòng tại các thành phố lớn đang gặp tình trạng kiệt sức (Burn-out). Bạn uể oải, cạn kiệt năng lượng sau phiên họp sáng? Bạn chán ngán những hộp cơm xốp công nghiệp đầy dầu mỡ?
-
-Đã đến lúc nâng cấp bữa trưa của bạn với [COMBO CHỮA LÀNH] ĐỘC QUYỀN TỪ BẾP NHÀ MỘC! 🌱
-
-Chỉ với 65K, Bếp mang đến cho bạn không chỉ là thức ăn, mà là một trải nghiệm Tái tạo năng lượng chuẩn chỉnh:
-🍱 1 Phần Cơm Niêu Gạo ST25 chuẩn xuất khẩu: Dẻo, thơm, nhai kỹ thấy vị ngọt thanh.
-🍖 1 Món chính tự chọn thay đổi mỗi ngày: Sườn chua ngọt kẹo dẻo / Thịt kho trứng cút đậm đà / Cá lóc kho tộ sánh quyện.
-🍲 Tặng kèm Canh rau theo mùa & Đồ chua nhà muối.
-🥤 [QUÀ TẶNG ĐẶC BIỆT]: Tặng 1 chai Nước Ép Chanh Dây Mật Ong Detox thanh lọc cơ thể (Số lượng có hạn).
-
-🎯 3 CAM KẾT VÀNG CHỈ CÓ TẠI BẾP NHÀ MỘC:
-1️⃣ NÓI KHÔNG với Bột Ngọt: Vị ngọt 100% từ xương hầm và củ quả tươi.
-2️⃣ BAO BÌ "XANH": Hộp bã mía cao cấp, an toàn tuyệt đối khi quay lò vi sóng, bảo vệ sức khỏe và môi trường.
-3️⃣ GIAO HÀNG HỎA TỐC: Cam kết giao trong 30 phút, cơm canh đến tay vẫn còn nóng hổi bốc khói.
-
-💬 [GÓC REVIEW] "Từ ngày team mình đổi sang Bếp Nhà Mộc, buổi chiều ai cũng tỉnh táo làm việc, không còn lờ đờ buồn ngủ nữa. Cơm cực kỳ chất lượng!" - Chị Mai Nguyễn, HR Techcombank.
-
-🎁 ƯU ĐÃI CHỚP NHOÁNG TRONG TUẦN:
-✨ Giảm ngay 15% khi nhập mã MOC15 qua Zalo OA.
-✨ Miễn phí vận chuyển cho đơn hàng nhóm từ 4 người trở lên.
-
-👉 Đừng chần chừ, hãy để Bếp Nhà Mộc chăm sóc bữa trưa của bạn! 
-💬 Inbox m.me/bepnhamoc hoặc Zalo OA (Link dưới bình luận) để đặt ngay Menu Nóng Hổi hôm nay!
-#BepNhaMoc #ComVanPhongCaoCap #MindfulDining #ChuaLanh #HealthyFood`;
-    }
-   } else {
-    finalContent = `${topic.toUpperCase()}\n\nBạn đang gặp vấn đề với việc quản trị doanh nghiệp?\n\nTại ${brandName}, chúng tôi tin rằng lợi thế: "${coreUsps[0]}" chính là giải pháp tối ưu dành cho bạn.\n\nHãy bắt đầu xây dựng hệ thống tự vận hành ngay hôm nay!\n\n#${brandName.replace(/\s+/g, '')} #SME`;
-   }
-
-   setGeneratedContent(finalContent);
    setIsGenerating(false);
    setLoadingStep(0);
-  }, 3600);
+  }
  };
 
  // NATIVE PLATFORM MOCKUP RENDERERS
@@ -511,6 +412,13 @@ Chỉ với 65K, Bếp mang đến cho bạn không chỉ là thức ăn, mà l�
        {isGenerating ? <Sparkles className="w-4 h-4 mr-2 animate-spin" /> : <Sparkles className="w-4 h-4 mr-2" />}
        {isGenerating ? "Đang xử lý..." : "Sinh Nội Dung (AI)"}
       </button>
+      {genError && <p role="alert" className="mt-3 text-[13px] text-red-500">{genError}</p>}
+      {meta && (meta.time || meta.visual) && (
+       <dl data-testid="post-meta" className="mt-3 grid grid-cols-[96px_1fr] gap-x-3 gap-y-1.5 text-[12.5px]">
+        {meta.time && <><dt className="text-linear-text-muted">Giờ đăng đẹp</dt><dd className="text-foreground">{meta.time}</dd></>}
+        {meta.visual && <><dt className="text-linear-text-muted">Gợi ý ảnh</dt><dd className="text-foreground">{meta.visual}</dd></>}
+       </dl>
+      )}
      </div>
 
      {/* === RESULT PANEL: SMARTPHONE MOCKUP === */}

@@ -21,6 +21,8 @@ test('brief shows visual genome with sources', async ({ page }) => {
   const card = page.getByTestId('genome-card');
   await expect(card).toBeVisible({ timeout: 20000 });
   await expect(card.getByTestId('genome-row')).toHaveCount(9);
+  await expect(card).not.toContainText('“Mộc mạc, hoài niệm”'); // căn cứ ẩn mặc định cho đỡ chữ
+  await card.getByRole('button', { name: 'Xem căn cứ từ DNA' }).click();
   await expect(card).toContainText('“Mộc mạc, hoài niệm”');
   await expect(card).toContainText('biên tập lệch');
   await page.getByRole('button', { name: /Xem hướng/ }).click();

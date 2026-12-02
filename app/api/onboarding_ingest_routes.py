@@ -10,6 +10,7 @@ from typing import Dict, List, Optional
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 
+from app.core.demo import is_demo_user
 from app.schemas.schemas import (
     InterviewRequest,
 )
@@ -270,7 +271,8 @@ async def onboarding_upload(
             has_bep_nha_moc = False
             for res in results:
                 fname = res["filename"]
-                if "bepnhamoc" in fname.lower() or "bếp nhà mộc" in fname.lower():
+                # chỉ tài khoản demo nhận phân tích soạn sẵn theo tên file
+                if is_demo_user(user_id) and ("bepnhamoc" in fname.lower() or "bếp nhà mộc" in fname.lower()):
                     has_bep_nha_moc = True
 
                 if res["status"] == "success" and "raw_text_for_ai" in res:

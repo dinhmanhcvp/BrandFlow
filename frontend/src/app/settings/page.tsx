@@ -1,15 +1,19 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import { Settings, User, Key, CreditCard, Bell, Shield, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TranslationKey } from '@/i18n/translations';
 import TwoFactorCard from '@/components/settings/TwoFactorCard';
+import { useFormStore } from '@/store/useFormStore';
 
 export default function SettingsPage() {
  const { t } = useLanguage();
  const [apiKey, setApiKey] = useState('********************************');
+ // tài khoản đang đăng nhập (trước đây luôn hiện BrandFlow Team Alpha / admin@brandflow.ai)
+ const email = useSyncExternalStore(() => () => {}, () => localStorage.getItem('brandflow_email') || '', () => '');
+ const org = useFormStore(s => (s.brandDNA as { brand_name?: string } | null)?.brand_name ?? '');
  const [isSaved, setIsSaved] = useState(false);
 
  const handleSave = () => {
@@ -35,11 +39,11 @@ export default function SettingsPage() {
  <div className="section-card p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
  <div>
  <label className="block text-xs font-bold text-linear-text-muted mb-2 uppercase">{t('settings.org_name')}</label>
- <input type="text" defaultValue="BrandFlow Team Alpha" placeholder={t('settings.org_name_ph')} className="input-field" />
+ <input key={org} type="text" defaultValue={org} placeholder={t('settings.org_name_ph')} className="input-field" />
  </div>
  <div>
  <label className="block text-xs font-bold text-linear-text-muted mb-2 uppercase">{t('settings.admin_email')}</label>
- <input type="email" defaultValue="admin@brandflow.ai" placeholder={t('settings.admin_email_ph')} className="w-full bg-linear-surface/50 border border-linear-border border border-linear-border rounded-lg px-4 py-2.5 text-linear-text-muted outline-none" disabled />
+ <input key={email} type="email" defaultValue={email} placeholder={t('settings.admin_email_ph')} className="w-full bg-linear-surface/50 border border-linear-border border border-linear-border rounded-lg px-4 py-2.5 text-linear-text-muted outline-none" disabled />
  </div>
  </div>
  </section>
