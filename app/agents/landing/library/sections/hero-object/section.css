@@ -28,3 +28,7 @@
  .h-greet{top:15vh;padding:0 6vw}
 }
 @media (prefers-reduced-motion:reduce){.h-cue i{animation:none}}
+
+/* vật thể theo gen object */
+.s-hero-object.is-cutout .h-obj{opacity:1;filter:drop-shadow(0 30px 40px color-mix(in srgb,var(--c-dark) 35%,transparent))}
+.h-kinetic{font-size:min(calc(92vw / var(--n,6)),40vh);letter-spacing:var(--g-track,0);text-transform:var(--g-case,none);font-weight:var(--g-weight,600);text-align:center;transform-origin:50% 60%}

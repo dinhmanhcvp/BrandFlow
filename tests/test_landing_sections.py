@@ -94,3 +94,46 @@ def test_cta_footer_marks_missing_contact_as_pending():
 
 def test_nine_sections_in_library():
   assert len(LIB.sections) == 9
+
+
+# ── vật thể đặc trưng theo gen object ──
+from app.agents.landing.schemas import ObjectGene  # noqa: E402
+from tests.fixtures.landing_bnm import BNM_GENOME  # noqa: E402
+
+
+def hero_with(kind, shape):
+  g = BNM_GENOME.model_copy(update={"object": ObjectGene(kind=kind, shape=shape)})
+  return render_chapter(DS_COOL.model_copy(update={"genome": g}), spec_for("hero-object", "01"), LIB)
+
+
+@pytest.mark.parametrize("kind,shape", [("vessel", "pot"), ("primitive", "torus"), ("extrude", "leaf"), ("cutout", "product"), ("kinetic-type", "wordmark")])
+def test_hero_renders_each_object_kind(kind, shape):
+  html = hero_with(kind, shape)
+  assert "{{" not in html and f'data-object="{kind}"' in html and f'data-shape="{shape}"' in html
+
+
+def test_kinetic_type_has_no_object_slot_and_shows_full_name():
+  html = hero_with("kinetic-type", "wordmark")
+  assert 'class="oslot"' not in html and "h-kinetic" in html and LIB.sections["hero-object"].example["copy"]["title"] in html
+
+
+def test_cutout_shows_the_product_image():
+  html = hero_with("cutout", "product")
+  assert 'data-slot="object-still"' in html and "h-obj" in html
+
+
+def test_vessel_shape_comes_from_genome():
+  assert 'data-shape="jar"' in hero_with("vessel", "jar")
+
+
+def test_hero_without_genome_keeps_vessel():
+  html = render_chapter(DS_COOL.model_copy(update={"genome": None}), spec_for("hero-object", "01"), LIB)
+  assert 'data-object="vessel"' in html
+
+
+def test_hero_js_has_a_builder_for_every_webgl_kind():
+  d = LIB_ROOT / "sections" / "hero-object"
+  js = "".join(p.read_text("utf-8") for p in d.glob("*.js"))
+  assert "function createPrimitive" in js and "function createExtrude" in js
+  for shape in ["sphere", "torus", "knot", "prism", "cluster", "leaf", "drop", "bolt", "star", "grid", "chevron", "arch", "wave"]:
+    assert f"{shape}:" in js or f"'{shape}'" in js, shape

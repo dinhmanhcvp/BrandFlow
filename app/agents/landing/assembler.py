@@ -87,7 +87,7 @@ def render_chapter(system: DesignSystem, spec: ChapterSpec, lib: Library) -> str
   meta = lib.sections[spec.section]
   inner = _env.get_template(f"sections/{spec.section}/section.html.j2").render(
     c={k: spec.copy.get(k, "") for k in meta.fields} | spec.copy, variant=spec.variant, id=spec.id, images=spec.images,
-    material=spec.material, motion=spec.motion, meta=meta, pose=meta.object_pose, colors=_colors(system), system_motion=system.motion,
+    material=spec.material, motion=spec.motion, meta=meta, pose=meta.object_pose, colors=_colors(system), system_motion=system.motion, genome=system.genome,
   )
   pose = f' data-pose="{escape(json.dumps(meta.object_pose))}"' if meta.object_pose else ""
   return (f'<section id="c{spec.id}" class="s-{spec.section}" data-chapter="{spec.id}" data-section="{spec.section}" '

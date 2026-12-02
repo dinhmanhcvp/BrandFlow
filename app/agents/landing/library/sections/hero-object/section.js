@@ -7,7 +7,8 @@ LS.register('hero-object', (el, ctx) => {
   const { $, chars, reduce } = ctx, W0 = () => innerWidth, H0 = () => innerHeight;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
   const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  const reveal = () => window.gsap && gsap.from(chars(el, '.h-mark'), { yPercent: 175, duration: 1.3, ease: 'expo.out', stagger: .08 });
+  const kind = el.querySelector('.h-data').dataset.object || 'vessel', isVessel = kind === 'vessel';
+  const reveal = () => window.gsap && gsap.from(chars(el, '.h-mark'), { yPercent: 175, duration: ctx.dur + .1, ease: ctx.ease, stagger: kind === 'kinetic-type' ? .04 : .08 });
   ctx.cfg.build ? reveal() : addEventListener('ls:intro', reveal, { once: true });
   if (!window.gsap) return;
 
@@ -18,15 +19,22 @@ LS.register('hero-object', (el, ctx) => {
     if (say) say.style.opacity = ss(.3, .38, p) * (1 - ss(.58, .66, p));
     if (greet) greet.style.opacity = 1 - ss(.06, .18, p);
     const sp = ss(.24, .48, p) * 126, o = 1 - ss(.28, .44, p);
-    gsap.set(L, { xPercent: -sp, opacity: o }); gsap.set(R, { xPercent: sp, opacity: o }); gsap.set(rows, { opacity: 1 - ss(.16, .28, p) });
+    if (L && R) { gsap.set(L, { xPercent: -sp, opacity: o }); gsap.set(R, { xPercent: sp, opacity: o }); }
+    gsap.set(rows, { opacity: 1 - ss(.16, .28, p) });
   };
   ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onUpdate: s => { P = s.progress; text(P); } });
 
+  // chữ chuyển động: không có vật thể, tên thương hiệu giãn chữ và phóng nhẹ theo cuộn
+  if (kind === 'kinetic-type') {
+    gsap.to($('.h-kinetic', el), { letterSpacing: '.14em', scale: 1.06, opacity: .15, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: .6 } });
+    return;
+  }
+
   const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
   const weak = (navigator.hardwareConcurrency || 8) <= 4 && W0() < 820;
-  if (el.dataset.variant === 'image' || reduce || weak || !gl) { // ảnh tĩnh thay vật thể 3D
-    el.classList.add('no-gl');
-    gsap.to($('.oslot img', el), { scale: 2.4, yPercent: -30, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: .6 } });
+  if (kind === 'cutout' || el.dataset.variant === 'image' || reduce || weak || !gl) { // ảnh sản phẩm tách nền, hoặc ảnh tĩnh thay vật thể 3D
+    el.classList.add('no-gl'); if (kind === 'cutout') el.classList.add('is-cutout');
+    gsap.to($('.oslot img', el), { scale: 2.4, yPercent: -30, rotate: kind === 'cutout' ? -8 : 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: .6 } });
     return;
   }
 
@@ -51,7 +59,9 @@ LS.register('hero-object', (el, ctx) => {
   scene.add(V.group);
   const fonts = { text: cv('--f-text') || 'sans-serif' };
   Promise.race([document.fonts.load(`800 70px ${fonts.text}`, data.seal || 'Ô'), new Promise(r => setTimeout(r, 1500))]).catch(() => {}).then(() => {
-    const v = createVessel({ profile: data.profile, glaze: { body: cv('--c-secondary') }, seal: { main: data.seal, top: data.sealTop, color: cv('--c-accent') }, fonts, rnd });
+    const v = kind === 'primitive' ? createPrimitive({ shape: data.shape, color: cv('--c-accent'), color2: cv('--c-secondary'), rnd })
+      : kind === 'extrude' ? createExtrude({ shape: data.shape, color: cv('--c-accent') })
+      : createVessel({ profile: data.profile, glaze: { body: cv('--c-secondary') }, seal: { main: data.seal, top: data.sealTop, color: cv('--c-accent') }, fonts, rnd });
     scene.remove(V.group); Object.assign(V, v); scene.add(V.group);
   });
 
@@ -94,9 +104,11 @@ LS.register('hero-object', (el, ctx) => {
     active = findActive();
     if (active === el) {
       const p = P, r = $('.oslot', el).getBoundingClientRect(), a = anchorAt(r.left + r.width / 2, r.bottom, r.height);
-      const e1 = ss(.02, .26, p), e2 = ss(.24, .48, p), ea = ss(.46, .68, p), eb = ss(.66, .92, p), c = anchorAt(W / 2, H * .86, H * .46), top = c.y + V.top * c.s;
-      Object.assign(T, { x: mix(a.x, c.x, e2), y: mix(a.y, c.y, e2) + (1 - intro) * 3, s: mix(a.s, c.s, e2), lid: mix(.12, 1, e1) + e2 * .9, steam: .15 + e1 * 1.1 + eb * 3.2, ember: .85 + e1 * .3 - e2 * .45, shadow: (1 - ea) * .9,
-        cy: mix(mix(0, top + 2.4 * c.s, ea), top + .15 * c.s, eb), cz: mix(mix(8, 1.1 * c.s, ea), .04, eb), ly: mix(0, top - .9 * c.s, ea), fog: ss(.8, .95, p), spin: .25 + e2 * .4 });
+      const e1 = ss(.02, .26, p), e2 = ss(.24, .48, p), ea = ss(.46, .68, p), eb = ss(.66, .92, p), c = anchorAt(W / 2, H * .86, H * .46), top = c.y + V.top * c.s, mid = c.y + V.height * .5 * c.s;
+      Object.assign(T, { x: mix(a.x, c.x, e2), y: mix(a.y, c.y, e2) + (1 - intro) * 3, s: mix(a.s, c.s, e2), lid: mix(.12, 1, e1) + e2 * .9, steam: .15 + e1 * 1.1 + eb * 3.2, ember: .85 + e1 * .3 - e2 * .45, shadow: (1 - ea) * .9, fog: ss(.8, .95, p), spin: .25 + e2 * .4 },
+        // bình: máy quay lặn vào miệng bình; vật thể khác: máy quay tiến sát tâm vật thể
+        isVessel ? { cy: mix(mix(0, top + 2.4 * c.s, ea), top + .15 * c.s, eb), cz: mix(mix(8, 1.1 * c.s, ea), .04, eb), ly: mix(0, top - .9 * c.s, ea) }
+          : { cy: mix(0, mid, ea), cz: mix(8, mix(3.2 * c.s, 1.4 * c.s, eb), ea), ly: mix(0, mid, ea), spin: .25 + e2 * .4 + eb * 1.2 });
     } else if (active.dataset.pose) {
       const q = JSON.parse(active.dataset.pose), o = Object.assign({}, q, mob && q.m), k = ss(.1, .9, progress(active));
       let a;
@@ -104,7 +116,8 @@ LS.register('hero-object', (el, ctx) => {
       else a = anchorAt(W * mix(o.x, o.x2 ?? o.x, k), H * mix(o.y, o.y2 ?? o.y, k), H * o.h);
       Object.assign(T, { x: a.x, y: a.y + Math.sin(t * 1.2) * .03, s: a.s, lid: (o.lid ?? .3) + Math.sin(t * 1.6) * .05, steam: o.steam ?? 1, ember: o.ember ?? .4, shadow: o.shadow ?? .6, spin: o.spin ?? .4, rz: o.tilt ?? 0 });
     } else Object.assign(T, { x: 0, y: -7, s: .6, lid: .12, steam: 0, ember: 0, shadow: 0 });
-    T.sv = T.steam > 0 ? 1 : 0;
+    if (!isVessel) { T.steam = 0; T.ember = 0; T.lid = .12; } // khói, tàn lửa, nắp chỉ thuộc về bình
+    T.sv = T.steam > 0 || (!isVessel && T.s > 0 && T.y > -6) ? 1 : 0;
     return T;
   }
 
@@ -118,7 +131,10 @@ LS.register('hero-object', (el, ctx) => {
     for (const key in T) C[key] += (T[key] - C[key]) * (key === 'sv' ? 1 - Math.exp(-dt * (T.sv ? 2 : 9)) : k);
     const g = V.group, vel = ctx.lenis ? ctx.lenis.velocity : 0;
     g.position.set(C.x, C.y, 0); g.scale.setScalar(Math.max(.001, C.s));
-    g.rotation.y += dt * (C.spin + Math.min(Math.abs(vel) * .02, 2)); g.rotation.z = C.rz + mouse.x * -.12; g.rotation.x = mouse.y * .12;
+    // hình đùn là mảng phẳng: lắc quanh mặt trước thay vì xoay tròn (xoay tròn lộ cạnh mỏng phần lớn thời gian)
+    if (kind === 'extrude') g.rotation.y = Math.sin(t * .7) * .55 + mouse.x * .4 + Math.min(vel * .002, .3);
+    else g.rotation.y += dt * (C.spin + Math.min(Math.abs(vel) * .02, 2));
+    g.rotation.z = C.rz + mouse.x * -.12; g.rotation.x = mouse.y * .12;
     const l = C.lid - .12; V.lid.position.set(l * 1.45, V.top + l * .92, 0); V.lid.rotation.z = -l * .55;
     if (V.ember) { V.ember.material.opacity = clamp(C.ember) * (.82 + Math.sin(t * 13) * .07 + Math.sin(t * 7.3) * .06); V.shadow.material.opacity = C.shadow; }
     g.updateMatrixWorld(); tmp.set(0, -.2, .5); g.localToWorld(tmp); emberLight.position.copy(tmp); emberLight.intensity = C.ember * 3.2 * g.scale.x;
