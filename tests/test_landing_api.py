@@ -12,8 +12,7 @@ from app.agents.landing.fixtures import BNM_CHAPTERS, BNM_DNA, BNM_SYSTEM  # noq
 from app.agents.landing.library import load_library  # noqa: E402
 from app.agents.landing.llm import FakeLLM  # noqa: E402
 from app.agents.landing.pipeline import BriefDraft, ChapterDraft, LandingPipeline, SystemDraft  # noqa: E402
-from app.api.auth_routes import get_current_user  # noqa: E402
-from app.api.landing_routes import get_pipeline, router  # noqa: E402
+from app.api.landing_routes import get_pipeline, landing_user, router  # noqa: E402
 from tests.fixtures.landing_bnm import BNM_BRIEF, BNM_DECISIONS  # noqa: E402
 from tests.test_landing_pipeline import BRIEF_OK, CH1, CH2, DIR_TWO, SYS_OK  # noqa: E402
 
@@ -25,7 +24,7 @@ def make_client(answers, auth=True):
   app = FastAPI()
   app.include_router(router)
   if auth:
-    app.dependency_overrides[get_current_user] = lambda: "u1"
+    app.dependency_overrides[landing_user] = lambda: "u1"
   app.dependency_overrides[get_pipeline] = lambda: LandingPipeline(FakeLLM(answers), load_library())
   return TestClient(app)
 
@@ -41,6 +40,20 @@ def client():
 
 def test_brief_requires_auth():
   assert make_client({}, auth=False).post("/api/v1/landing/brief", json={"dna": {}}).status_code in (401, 403)
+
+
+def test_brief_accepts_demo_login_tokens():
+  # tài khoản demo ở trang đăng nhập lưu token mock_* (không phải JWT); onboarding nhận chúng nên landing cũng phải nhận
+  c = make_client({BriefDraft: [BRIEF_OK]}, auth=False)
+  for tok in ("mock_admin_token", "mock_bepnhamoc_token"):
+    assert c.post("/api/v1/landing/brief", json={"dna": BNM_DNA}, headers={"Authorization": f"Bearer {tok}"}).status_code == 200, tok
+    c = make_client({BriefDraft: [BRIEF_OK]}, auth=False)
+
+
+@pytest.mark.parametrize("tok", ["not-a-jwt", "mock_<script>", "mock_" + "a" * 80])
+def test_brief_rejects_other_bad_tokens(tok):
+  r = make_client({}, auth=False).post("/api/v1/landing/brief", json={"dna": {}}, headers={"Authorization": f"Bearer {tok}"})
+  assert r.status_code == 401
 
 
 def test_brief_returns_brief_and_decisions(client):
