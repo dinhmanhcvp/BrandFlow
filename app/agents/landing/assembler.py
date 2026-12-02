@@ -10,8 +10,9 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from app.agents.landing.gates import contrast_ratio
+from app.agents.landing.genome import derive_genome, genome_seed
 from app.agents.landing.library import LIB_ROOT, Library
-from app.agents.landing.schemas import ChapterSpec, DesignSystem, DnaBrief
+from app.agents.landing.schemas import ChapterSpec, DesignSystem, DnaBrief, VisualGenome
 
 MAIN_EMPTY = '<main id="chapters"></main>'
 # màu thiếu vai trò thì lấy vai trò gần nhất, để template không bao giờ gặp biến rỗng
@@ -93,6 +94,24 @@ def render_chapter(system: DesignSystem, spec: ChapterSpec, lib: Library) -> str
           f'data-variant="{escape(spec.variant)}" data-material="{escape(spec.material)}"{pose}>\n{inner}\n</section>')
 
 
+RADIUS = {"soft": "22px", "sharp": "0", "cut": "0", "organic": "40px"}
+GAP = {"airy": "1.35", "balanced": "1", "dense": ".72"}
+MOTION = {"slow-caring": ("cubic-bezier(.22,1,.36,1)", "1.2s"), "precise": ("cubic-bezier(.4,0,.2,1)", ".6s"),
+          "playful": ("cubic-bezier(.34,1.56,.64,1)", ".8s"), "cinematic": ("cubic-bezier(.7,0,.2,1)", "1.4s")}
+
+
+def genome_css_vars(g: VisualGenome) -> dict[str, str]:
+  ease, dur = MOTION[g.motion]
+  return {"--g-radius": RADIUS[g.shape], "--g-cut": "14px" if g.shape == "cut" else "0px", "--g-gap": GAP[g.density],
+          "--g-scale": f"{g.type.scale:g}", "--g-track": f"{g.type.tracking:g}em", "--g-weight": str(g.type.display_weight),
+          "--g-case": "uppercase" if g.type.display_case == "upper" else "none", "--g-ease": ease, "--g-dur": dur}
+
+
+def genome_classes(g: VisualGenome) -> str:
+  return " ".join(f"g-{k}-{v}" for k, v in [("grid", g.grid), ("shape", g.shape), ("density", g.density), ("motion", g.motion),
+                                             ("label", g.accent.label), ("divider", g.accent.divider)])
+
+
 def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str], used_materials: set[str], lib: Library, build_mode: bool) -> str:
   rt = LIB_ROOT / "runtime"
   css = [_read(rt / "runtime.css")]
@@ -115,6 +134,8 @@ def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str],
   # bộ quét luôn có mặt (hai hàm, không tự chạy) để trình duyệt người dùng kiểm được bản hoàn chỉnh
   scripts.append({"code": Markup(_read(rt / "qa-probe.js")), "module": False})
   fonts_href, font_vars = _fonts(system, lib)
+  genome = system.genome or derive_genome(brief)  # client cũ không gửi genome: suy từ DNA
+  seed = genome_seed(brief.brand_name)
   brand = brief.brand_name or "Thương hiệu"
   tagline = system.cta.get("tagline") or (brief.usps[0] if brief.usps else "")
   desc = ". ".join(x for x in [brief.positioning, *brief.usps[:2]] if x) or brand
@@ -122,7 +143,8 @@ def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str],
     title=f"{brand} — {tagline}" if tagline else brand, description=desc, brand=brand, jsonld=_jsonld(brief),
     fonts_href=fonts_href, font_vars=font_vars, colors=_colors(system), css=Markup("\n".join(x for x in css if x)),
     cta=DEFAULT_CTA | system.cta, times=TIMES, needs_three="hero-object" in used_sections,
-    config=Markup(json.dumps({"build": build_mode, "motion": system.motion})),
+    config=Markup(json.dumps({"build": build_mode, "motion": system.motion, "genome": genome.model_dump(exclude={"basis"}), "seed": seed}, ensure_ascii=False).replace("</", "<\\/")),
+    genome_vars=genome_css_vars(genome), genome_classes=genome_classes(genome), seed=seed,
     runtime_js=Markup(_read(rt / "runtime.js")), scripts=scripts,
   )
 

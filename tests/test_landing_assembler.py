@@ -38,3 +38,63 @@ def test_shell_uses_only_verified_font_families_and_cool_palette():
 def test_assemble_puts_chapters_inside_main():
   html = assemble(BRIEF, DS, [], load_library())
   assert html.count('id="chapters"') == 1 and "</main>" in html
+
+
+# ── genome trên khung trang ──
+from app.agents.landing.genome import genome_seed  # noqa: E402
+from tests.fixtures.landing_bnm import BNM_GENOME  # noqa: E402
+
+
+def shell_with(genome):
+  return render_shell(BRIEF, DS.model_copy(update={"genome": genome}), set(), set(), load_library(), False)
+
+
+def test_shell_has_genome_classes_and_vars():
+  html = shell_with(BNM_GENOME)
+  for cls in ["g-grid-editorial", "g-shape-cut", "g-density-airy", "g-motion-slow-caring", "g-label-hairline-row", "g-divider-torn"]:
+    assert cls in html.split("<head>")[0], cls  # class nằm trên thẻ <html>
+  flat = html.replace(" ", "")
+  assert "--g-radius:0" in flat and "--g-cut:14px" in flat and "--g-scale:1.5" in flat and "--g-case:none" in flat
+  assert f'data-seed="{genome_seed(BRIEF.brand_name)}"' in html
+
+
+def test_shell_without_genome_derives_one():
+  html = shell_with(None)
+  assert "g-grid-editorial" in html.split("<head>")[0]  # Bếp Nhà Mộc suy ra lưới editorial
+
+
+def test_motion_vars_follow_genome():
+  html = shell_with(BNM_GENOME.model_copy(update={"motion": "playful"}))
+  assert "cubic-bezier(.34,1.56,.64,1)" in html and "--g-dur:.8s" in html.replace(" ", "")
+
+
+def test_config_carries_genome_and_seed():
+  import json
+  html = shell_with(BNM_GENOME)
+  cfg = json.loads(html.split("window.LS_CONFIG=")[1].split(";</script>")[0])
+  assert cfg["genome"]["object"]["kind"] == "vessel" and cfg["seed"] == genome_seed(BRIEF.brand_name)
+
+
+def test_genome_vars_per_shape_and_density():
+  from app.agents.landing.assembler import genome_css_vars
+  soft = genome_css_vars(BNM_GENOME.model_copy(update={"shape": "soft", "density": "dense"}))
+  assert soft["--g-radius"] == "22px" and soft["--g-cut"] == "0px" and soft["--g-gap"] == ".72"
+  org = genome_css_vars(BNM_GENOME.model_copy(update={"shape": "organic"}))
+  assert org["--g-radius"] == "40px"
+
+
+def test_runtime_css_styles_every_label_and_divider():
+  from app.agents.landing.library import LIB_ROOT
+  css = (LIB_ROOT / "runtime" / "runtime.css").read_text("utf-8")
+  for v in ["hairline-row", "pill", "bracket", "index-number"]:
+    assert f"g-label-{v}" in css, v
+  for v in ["rule", "dotted", "torn", "stair", "wave"]:
+    assert f"g-divider-{v}" in css, v
+  assert "var(--g-radius)" in css and "g-shape-cut" in css
+
+
+def test_runtime_js_exposes_genome_and_motion_to_sections():
+  from app.agents.landing.library import LIB_ROOT
+  js = (LIB_ROOT / "runtime" / "runtime.js").read_text("utf-8")
+  import re
+  assert re.search(r"const ctx = \{[^\n]*genome: cfg\.genome[^\n]*\bease\b[^\n]*\bdur\b", js) and "seed = cfg.seed" in js

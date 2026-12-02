@@ -27,6 +27,25 @@ section{position:relative;z-index:1}
 .ch{display:inline-block;overflow:hidden;vertical-align:top;padding:.34em .05em .2em;margin:-.34em -.05em -.2em}
 .ch>span{display:inline-block;will-change:transform}
 .lab-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-bottom:10px;border-bottom:.5px solid currentColor}
+
+/* gen thị giác: hình khối của nút, kiểu nhãn, kiểu chuyển chương */
+html.g-shape-cut .btn,html.g-shape-cut .ncta{clip-path:polygon(0 0,calc(100% - var(--g-cut)) 0,100% var(--g-cut),100% 100%,var(--g-cut) 100%,0 calc(100% - var(--g-cut)))}
+html.g-shape-organic .btn,html.g-shape-organic .ncta{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6)}
+html.g-label-hairline-row .lab-row{border-bottom:.5px solid currentColor}
+html.g-label-pill .lab-row{border-bottom:0;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+html.g-label-pill .lab-row>span{padding:5px 12px;border:1px solid currentColor;border-radius:999px}
+html.g-label-bracket .lab-row{border-bottom:0}
+html.g-label-bracket .lab-row>span::before{content:'[ '}html.g-label-bracket .lab-row>span::after{content:' ]'}
+html.g-label-index-number .lab-row{border-bottom:0;border-top:2px solid currentColor;padding:10px 0 0}
+html.g-label-index-number .lab-row>span:first-child{font-weight:800}
+/* torn giữ mép rách và bậc thang (chất Bếp Nhà Mộc); stair chỉ giữ bậc thang; còn lại thay bằng đường chia */
+html.g-divider-torn .torn,html.g-divider-torn .stair{display:block}
+html.g-divider-stair .torn,html.g-divider-rule .torn,html.g-divider-dotted .torn,html.g-divider-wave .torn,
+html.g-divider-rule .stair,html.g-divider-dotted .stair,html.g-divider-wave .stair,
+html.g-divider-rule .diag,html.g-divider-dotted .diag,html.g-divider-wave .diag{display:none}
+html.g-divider-rule [data-chapter]+[data-chapter]{border-top:1px solid var(--c-hair)}
+html.g-divider-dotted [data-chapter]+[data-chapter]{border-top:2px dotted var(--c-hair)}
+html.g-divider-wave [data-chapter]+[data-chapter]{border-top:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 6 Q12 0 24 6 T48 6' fill='none' stroke='%23808080' stroke-opacity='.45' stroke-width='1.4'/%3E%3C/svg%3E") 12 0 0 0 / 12px 0 0 0 round}
 img[data-slot]{object-fit:cover;background:var(--c-paper2)}
 
 /* lớp chất liệu: trong khung ghim nằm dưới các lớp định vị; ngoài khung thì dưới nội dung thường */
@@ -55,7 +74,7 @@ section>.m-layer{z-index:-1}
 .nlogo{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:23px;text-decoration:none;letter-spacing:-.01em}
 
 /* nút */
-.btn,.ncta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;font-family:var(--f-text);font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border:0;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));background:var(--c-ink);color:var(--c-background);transition:color .45s;will-change:transform}
+.btn,.ncta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;font-family:var(--f-text);font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border:0;border-radius:var(--g-radius,0);background:var(--c-ink);color:var(--c-background);transition:color .45s;will-change:transform}
 .btn{margin-top:22px;font-size:16px;padding:17px 24px}
 .ncta{font-size:14px;padding:12px 16px 12px 18px}
 .btn i{font-style:normal;color:var(--c-highlight)}

@@ -8,7 +8,8 @@
   let lenis = null, picked = [], started = false, refreshT = 0;
 
   // ngẫu nhiên có hạt cố định: lần tải nào cũng ra cùng một hình
-  const seededRandom = seed => { let s = (seed % 2147483647 + 2147483647) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+  // hạt mặc định theo thương hiệu (cfg.seed): hai brand trùng gen vẫn ra hoạ tiết khác nhau
+  const seededRandom = (seed = cfg.seed || 1) => { let s = (seed % 2147483647 + 2147483647) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
 
   function split(root) {
     $$('[data-split]', root).forEach(el => {
@@ -194,7 +195,10 @@
     addEventListener('load', refresh);
   }
 
-  const ctx = { $, $$, reduce, chars, seededRandom, ink, placeLeaf, get lenis() { return lenis; }, cfg };
+  // nhịp chuyển động của gen motion cho GSAP (section dùng thay số viết cứng)
+  const MOTION = { 'slow-caring': ['expo.out', 1.2], precise: ['power2.inOut', .6], playful: ['back.out(1.7)', .8], cinematic: ['power4.inOut', 1.4] };
+  const [ease, dur] = MOTION[(cfg.genome || {}).motion] || MOTION['slow-caring'];
+  const ctx = { $, $$, reduce, chars, seededRandom, ink, placeLeaf, get lenis() { return lenis; }, cfg, genome: cfg.genome || null, ease, dur };
   window.LS = { mount, register, material, setSlot, booking, seededRandom, chars, ctx, reduce };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

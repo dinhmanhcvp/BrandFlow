@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="{{ genome_classes }}" data-seed="{{ seed }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,7 +25,8 @@
 {% endif %}<style>
 :root{
 {%- for role, hex in colors.items() %}--c-{{ role }}:{{ hex }};{% endfor %}
-{%- for role, stack in font_vars.items() %}--f-{{ role }}:{{ stack }};{% endfor %}}
+{%- for role, stack in font_vars.items() %}--f-{{ role }}:{{ stack }};{% endfor %}
+{%- for k, v in genome_vars.items() %}{{ k }}:{{ v }};{% endfor %}}
 {{ css }}
 </style>
 </head>
