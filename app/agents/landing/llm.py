@@ -28,11 +28,13 @@ class GeminiStructured:
     for attempt in range(2):  # sai cấu trúc thì gọi lại một lần kèm lỗi
       text = m.generate_content(prompt, request_options={"timeout": self.timeout}).text
       try:
-        return schema.model_validate_json(text)
-      except ValidationError as e:
+        # strict=False: Gemini đôi khi để xuống dòng thật trong chuỗi (câu nhiều dòng), JSON chặt sẽ từ chối
+        return schema.model_validate(json.loads(text, strict=False))
+      except (json.JSONDecodeError, ValidationError) as e:
         if attempt:
-          where = "; ".join(f"{'.'.join(map(str, x['loc']))} ({x['type']})" for x in e.errors()[:3])  # chỉ vị trí và loại lỗi, không lộ nội dung
-          raise ValueError(f"Gemini không trả dữ liệu đúng cấu trúc: {e.error_count()} lỗi — {where}") from e
+          # chỉ vị trí và loại lỗi, không lộ nội dung
+          where = "; ".join(f"{'.'.join(map(str, x['loc']))} ({x['type']})" for x in e.errors()[:3]) if isinstance(e, ValidationError) else f"JSON hỏng ở ký tự {e.pos}: {e.msg}"
+          raise ValueError(f"Gemini không trả dữ liệu đúng cấu trúc — {where}") from e
         prompt = f"{user}\n\nLần trước JSON chưa đúng schema, sửa các lỗi sau rồi trả lại toàn bộ JSON:\n{e}"
 
 

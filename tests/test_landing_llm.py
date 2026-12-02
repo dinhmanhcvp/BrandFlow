@@ -64,3 +64,10 @@ def test_error_message_names_the_failing_field(fake):
   fake["model"] = FakeModel([json.dumps({"decisions": "x"})] * 2)
   with pytest.raises(ValueError, match=r"decisions"):
     GeminiStructured().call("s", "u", BriefDraft)
+
+
+def test_raw_newlines_inside_strings_are_accepted(fake):
+  # Gemini đôi khi để xuống dòng thật trong chuỗi (câu nhiều dòng của manifesto): JSON chặt từ chối, json.loads(strict=False) nhận
+  from app.agents.landing.pipeline import ChapterDraft
+  fake["model"] = FakeModel(['{"variant": "rings", "texts": [{"key": "title", "value": "Nấu chậm.\nĂn chậm."}]}'])
+  assert GeminiStructured().call("s", "u", ChapterDraft).texts[0].value == "Nấu chậm.\nĂn chậm."
