@@ -273,7 +273,7 @@ export default function AgentsPage() {
          <div className="text-[13px] text-slate-700 dark:text-slate-300 space-y-3 pl-2">
           <div className="flex items-start gap-2.5">
            <Zap className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-           <p><strong>Input:</strong> Nhận parameter context cho workflow <span className="text-cyan-600 dark:text-cyan-400 font-semibold">'{selectedAgent.skill}'</span>.</p>
+           <p><strong>Input:</strong> Nhận parameter context cho workflow <span className="text-cyan-600 dark:text-cyan-400 font-semibold">&apos;{selectedAgent.skill}&apos;</span>.</p>
           </div>
           <div className="flex items-start gap-2.5">
            <Network className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />

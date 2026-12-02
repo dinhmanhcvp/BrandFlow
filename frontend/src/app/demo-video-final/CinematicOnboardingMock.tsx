@@ -153,7 +153,7 @@ export default function CinematicOnboardingMock({ onNext }: { onNext: () => void
          </div>
          
          <p className="text-base text-slate-300 leading-relaxed font-medium mb-8 max-w-3xl">
-          Bếp Nhà Mộc sở hữu lợi thế lớn về chất lượng 'chuẩn cơm nhà', ít dầu mỡ. Tuy nhiên, quán đang rơi vào 'bẫy giá rẻ' (Price trap) khi phải cạnh tranh với hàng loạt quán cơm bình dân khác trên App.
+          Bếp Nhà Mộc sở hữu lợi thế lớn về chất lượng &apos;chuẩn cơm nhà&apos;, ít dầu mỡ. Tuy nhiên, quán đang rơi vào &apos;bẫy giá rẻ&apos; (Price trap) khi phải cạnh tranh với hàng loạt quán cơm bình dân khác trên App.
          </p>
 
          <div className="grid grid-cols-4 gap-4">

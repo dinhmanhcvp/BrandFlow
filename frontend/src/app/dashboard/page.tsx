@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { useMounted } from '@/hooks/useMounted';
 import { motion } from 'framer-motion';
 import { Activity, Target, Zap, TrendingUp, BarChart3, Bot, DollarSign, ArrowUpRight, ShieldCheck, Clock } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -10,11 +11,7 @@ import FinancialRiskAlert from '@/components/dashboard/FinancialRiskAlert';
 
 export default function DashboardPage() {
  const { t, language } = useLanguage();
- const [mounted, setMounted] = useState(false);
-
- useEffect(() => {
-  setMounted(true);
- }, []);
+ const mounted = useMounted();
 
  const stats = [
   { label: "Ngân sách Còn lại", value: "85,400,000đ", trend: "-12% (Đã tối ưu)", icon: DollarSign, color: "text-emerald-400" },

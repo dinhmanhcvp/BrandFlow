@@ -365,7 +365,7 @@ export default function ContentLabPage() {
            <h1 className="text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-2">Báo cáo Phân tích Vibe Marketing</h1>
            <p className="text-xs text-linear-text-muted flex items-center gap-1">
             <span>Nguồn: </span>
-            <span className="font-semibold text-foreground/80 truncate max-w-md">"{activeSource?.title}"</span>
+            <span className="font-semibold text-foreground/80 truncate max-w-md">&quot;{activeSource?.title}&quot;</span>
            </p>
           </div>
           {/* Re-analyze Button */}
@@ -389,7 +389,7 @@ export default function ContentLabPage() {
            </h3>
            {currentReport.vibe_summary ? (
             <div className="relative z-10 flex-1 flex flex-col gap-3">
-             <p className="text-sm font-semibold text-cyan-400 leading-relaxed">"{currentReport.vibe_summary}"</p>
+             <p className="text-sm font-semibold text-cyan-400 leading-relaxed">&quot;{currentReport.vibe_summary}&quot;</p>
              <div className="flex flex-wrap gap-2">
               {currentReport.vibe_keywords?.map((kw: string, i: number) => (
                <span key={i} className="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-[11px] text-cyan-300 font-semibold uppercase tracking-wider">{kw}</span>
@@ -493,7 +493,7 @@ export default function ContentLabPage() {
               <div className="h-px w-full bg-linear-border/30 my-1"></div>
               <ul className="space-y-2">
                {currentReport.community_feedback.audience_quotes?.map((quote: string, i: number) => (
-                <li key={i} className="text-sm text-foreground/90 italic border-l-2 border-purple-500/30 pl-3 py-1">"{quote}"</li>
+                <li key={i} className="text-sm text-foreground/90 italic border-l-2 border-purple-500/30 pl-3 py-1">&quot;{quote}&quot;</li>
                ))}
               </ul>
              </>

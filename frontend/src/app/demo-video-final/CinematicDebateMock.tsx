@@ -37,8 +37,10 @@ function BudgetCutHighlight({ text }: { text: string }) {
 
 function TypewriterEffect({ text }: { text: string }) {
  const [displayedText, setDisplayedText] = useState("");
+ // text đổi thì xoá chữ đang gõ ngay khi render, không cần setState trong effect
+ const [prevText, setPrevText] = useState(text);
+ if (text !== prevText) { setPrevText(text); setDisplayedText(""); }
  useEffect(() => {
-  setDisplayedText("");
   let i = 0;
   const interval = setInterval(() => {
    setDisplayedText(text.slice(0, i + 2));

@@ -236,7 +236,7 @@ export default function ExecutiveReport() {
        </div>
        <div className="bg-slate-50 border-l-4 border-teal-600 p-6 rounded-r-lg">
         <p className={`${LoraFont} text-slate-800 text-lg sm:text-xl leading-[1.7] italic`}>
-         "{goal.mission_statement}"
+         &quot;{goal.mission_statement}&quot;
         </p>
        </div>
       </section>
@@ -577,7 +577,7 @@ export default function ExecutiveReport() {
          <div className={`${InterFont} text-[10px] font-black text-teal-400 uppercase tracking-widest mb-2 flex items-center`}>
           <MessageSquare className="w-3 h-3 mr-1.5" /> CFO Executive Memo
          </div>
-         <div className={`${LoraFont} text-sm text-slate-300 italic leading-relaxed`}>" {cfo.cfo_comment} "</div>
+         <div className={`${LoraFont} text-sm text-slate-300 italic leading-relaxed`}>&quot; {cfo.cfo_comment} &quot;</div>
         </div>
         <div className="p-5 grid grid-cols-1 gap-5 bg-white">
          {cfo.risk_assessment.map((risk: any, i: number) => (

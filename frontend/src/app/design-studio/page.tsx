@@ -619,7 +619,7 @@ export default function DesignStudioPage() {
      <div className="max-w-3xl w-full text-center">
       <Quote className="w-12 h-12 mx-auto mb-8 opacity-20" style={{ color: props.accent_color || '#0f172a' }} />
       <blockquote className="text-2xl md:text-3xl font-medium leading-relaxed mb-8" style={{ color: props.text_color || '#1e293b' }}>
-       "{props.quote || 'Working with this brand was transformative for our business.'}"
+       &quot;{props.quote || 'Working with this brand was transformative for our business.'}&quot;
       </blockquote>
       <div className="flex items-center justify-center gap-4">
        {props.avatar_url && <img src={props.avatar_url} alt="" className="w-12 h-12 rounded-full object-cover" />}
@@ -919,7 +919,7 @@ export default function DesignStudioPage() {
               </div>
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
                <h3 className="text-emerald-400 font-bold mb-2 flex items-center gap-2"><ImageIcon className="w-4 h-4" /> Cover Art Concept</h3>
-               <p className="text-sm text-slate-300 leading-relaxed">Hình ảnh mâm cơm gia đình với ánh sáng hoàng hôn ấm áp. Tạo cảm giác "Về Nhà" ngay tại bàn làm việc văn phòng.</p>
+               <p className="text-sm text-slate-300 leading-relaxed">Hình ảnh mâm cơm gia đình với ánh sáng hoàng hôn ấm áp. Tạo cảm giác &quot;Về Nhà&quot; ngay tại bàn làm việc văn phòng.</p>
               </div>
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
                <h3 className="text-amber-400 font-bold mb-2 flex items-center gap-2"><Briefcase className="w-4 h-4" /> Visual Anchor</h3>
@@ -1205,7 +1205,7 @@ export default function DesignStudioPage() {
           <div className="flex-1 flex flex-col items-center justify-center text-center py-8">
            <TerminalSquare className="w-8 h-8 text-linear-text-muted/20 mb-3" />
            <div className="text-[11px] text-linear-text-muted font-medium">Trợ lý AI logs sẽ xuất hiện ở đây</div>
-           <div className="text-[9px] text-linear-text-muted/60 mt-1">Nhấn "Generate Full Suite" để bắt đầu</div>
+           <div className="text-[9px] text-linear-text-muted/60 mt-1">Nhấn &quot;Generate Full Suite&quot; để bắt đầu</div>
           </div>
          ) : (
           <div className="flex flex-col gap-2">

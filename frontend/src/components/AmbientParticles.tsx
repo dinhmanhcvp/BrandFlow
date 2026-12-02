@@ -1,27 +1,22 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { useMounted } from "@/hooks/useMounted";
 import { motion } from "framer-motion";
 
 export default function AmbientParticles() {
- const [particles, setParticles] = useState<any[]>([]);
- const [mounted, setMounted] = useState(false);
-
- useEffect(() => {
-  setMounted(true);
-  const generated = Array.from({ length: 40 }).map((_, i) => {
-   // Randomize initial positions and movement parameters
-   const top = Math.random() * 100;
-   const left = Math.random() * 100;
-   const size = Math.random() * 3 + 1; // 1px to 4px
-   const duration = Math.random() * 20 + 20; // 20s to 40s
-   const delay = Math.random() * 10;
-   const isCyan = Math.random() > 0.5;
-
-   return { id: i, top, left, size, duration, delay, isCyan };
-  });
-  setParticles(generated);
- }, []);
+ // hạt sinh một lần khi khởi tạo; chỉ vẽ sau khi gắn lên trình duyệt nên số ngẫu nhiên ở máy chủ không lệch giao diện
+ const [particles] = useState(() => Array.from({ length: 40 }, (_, i) => ({
+  id: i,
+  top: Math.random() * 100,
+  left: Math.random() * 100,
+  size: Math.random() * 3 + 1, // 1px to 4px
+  duration: Math.random() * 20 + 20, // 20s to 40s
+  delay: Math.random() * 10,
+  isCyan: Math.random() > 0.5,
+  dx: Math.random() * 50 - 25,
+ })));
+ const mounted = useMounted();
 
  if (!mounted) {
   return <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none" />;
@@ -43,7 +38,7 @@ export default function AmbientParticles() {
      }}
      animate={{
       y: [0, -100, 0],
-      x: [0, Math.random() * 50 - 25, 0],
+      x: [0, p.dx, 0],
       opacity: [0.05, 0.3, 0.05],
      }}
      transition={{

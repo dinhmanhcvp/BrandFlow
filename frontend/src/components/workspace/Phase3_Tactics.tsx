@@ -191,6 +191,8 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
 
  useEffect(() => {
   if (!hasGenerated[activePanel]) {
+   // có chủ đích: mở panel chưa sinh thì bắt đầu chuỗi hẹn giờ của hiệu ứng sinh nội dung
+   // eslint-disable-next-line react-hooks/set-state-in-effect
    setIsGenerating(true);
    setGeneratingStepText('1/3. Trợ lý chiến lược đang bóc tách kết luận phòng họp & ngân sách 35 triệu Bếp Nhà Mộc...');
    const t1 = setTimeout(() => {
@@ -352,7 +354,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
              <div className="text-[10px] font-black text-pink-400 uppercase tracking-widest mb-2 flex items-center">
               <PenSquare className="w-3 h-3 mr-1.5" /> Demo Copywriting
              </div>
-             <p className="text-[13px] text-slate-800 dark:text-slate-300 font-medium italic leading-relaxed">"{pillar.example}"</p>
+             <p className="text-[13px] text-slate-800 dark:text-slate-300 font-medium italic leading-relaxed">&quot;{pillar.example}&quot;</p>
             </div>
            </div>
           </div>

@@ -69,7 +69,7 @@ export default function BenchmarkTab() {
               Tập dữ liệu độc quyền gồm <strong className="text-white">10,000 tasks marketing thực tế</strong> thu thập từ hơn 500 SMEs tại Việt Nam.
             </p>
             <ul className="text-xs text-slate-400 mt-2 space-y-1">
-              <li className="flex items-center gap-1.5"><ChevronRight className="w-3 h-3 text-emerald-500" /> Đóng vai trò là "Ground Truth" cho ngành Martech VN.</li>
+              <li className="flex items-center gap-1.5"><ChevronRight className="w-3 h-3 text-emerald-500" /> Đóng vai trò là &quot;Ground Truth&quot; cho ngành Martech VN.</li>
               <li className="flex items-center gap-1.5"><ChevronRight className="w-3 h-3 text-emerald-500" /> Bao gồm dữ liệu: Lập kế hoạch, Viết bài SEO, Kịch bản Video ngắn...</li>
             </ul>
           </div>
@@ -326,7 +326,7 @@ export default function BenchmarkTab() {
                     </div>
                     <div className="bg-blue-500/10 p-4 rounded-xl border border-blue-500/20">
                       <h4 className="text-xs font-bold text-blue-400 uppercase mb-2 flex items-center gap-2"><Zap className="w-3.5 h-3.5"/> Prompt (Yêu cầu)</h4>
-                      <p className="text-[13px] text-blue-100 italic leading-relaxed">"{activeSample.input_prompt}"</p>
+                      <p className="text-[13px] text-blue-100 italic leading-relaxed">&quot;{activeSample.input_prompt}&quot;</p>
                     </div>
                   </div>
                   

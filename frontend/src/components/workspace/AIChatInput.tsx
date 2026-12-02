@@ -35,7 +35,7 @@ export default function AIChatInput() {
  <Sparkles className="w-4 h-4 text-white" />
  </div>
  <div className="text-sm font-medium text-foreground leading-relaxed bg-linear-surface p-3 rounded-2xl rounded-tl-none border border-purple-200 shadow-sm">
- I've drafted a compelling post that emphasizes your commitment to zero-waste packaging and sustainable sourcing. I'm also generating a visual asset to match. Check the preview canvas!
+ I&apos;ve drafted a compelling post that emphasizes your commitment to zero-waste packaging and sustainable sourcing. I&apos;m also generating a visual asset to match. Check the preview canvas!
  </div>
  </div>
  </div>

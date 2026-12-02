@@ -47,7 +47,7 @@ export default function PageB0Overview() {
          <ShieldCheck className="w-6 h-6" />
         </div>
         <h3 className="font-bold text-foreground mb-2">Quản trị rủi ro</h3>
-        <p className="text-sm text-linear-text-muted">Chuẩn bị sẵn "Phao cứu sinh" cho công việc nếu lỡ như thị trường biến động.</p>
+        <p className="text-sm text-linear-text-muted">Chuẩn bị sẵn &quot;Phao cứu sinh&quot; cho công việc nếu lỡ như thị trường biến động.</p>
        </div>
      </div>
      

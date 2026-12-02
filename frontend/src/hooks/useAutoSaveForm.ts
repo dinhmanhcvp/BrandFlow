@@ -17,6 +17,8 @@ export function useAutoSaveForm<T>(formKey: string, defaultData: T) {
  useEffect(() => {
   if (forms[formKey]) {
    // DB already has data → use it
+   // có chủ đích: chép dữ liệu vừa tải từ máy chủ vào bản nháp để người dùng sửa
+   // eslint-disable-next-line react-hooks/set-state-in-effect
    setLocalData(forms[formKey]);
    isInitialLoad.current = false;
   } else {

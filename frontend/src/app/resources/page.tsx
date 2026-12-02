@@ -168,7 +168,7 @@ export default function ResourcesPage() {
       </span>
      </h1>
      <p className="max-w-3xl mx-auto text-slate-400 text-lg leading-relaxed mb-4">
-      Không phải ebook "10 bước xây brand" chung chung. Mỗi cuốn là một <span className="text-white font-semibold">playbook thực thi</span> với frameworks quốc tế, 
+      Không phải ebook &quot;10 bước xây brand&quot; chung chung. Mỗi cuốn là một <span className="text-white font-semibold">playbook thực thi</span> với frameworks quốc tế, 
       case study thị trường Việt Nam, và template dùng ngay — dành cho CEO/CMO muốn ra quyết định bằng dữ liệu, không phải bằng cảm tính.
      </p>
      <div className="flex items-center justify-center gap-6 text-[11px] text-slate-500 mt-6">

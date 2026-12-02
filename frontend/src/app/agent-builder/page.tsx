@@ -175,7 +175,7 @@ const parseAgentMarkdown = (text: string) => {
   const rows = match.trim().split('\n');
   let tableHtml = `<div class="overflow-x-auto my-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-[0_4px_20px_rgba(0,0,0,0.03)]"><table class="w-full text-left border-collapse text-[13px] bg-white dark:bg-[#0F172A]">`;
   rows.forEach((row, idx) => {
-   let rowContent = row.replace(/^\||\|$/g, '');
+   const rowContent = row.replace(/^\||\|$/g, '');
    const cells = rowContent.split('|').map(c => c.trim());
    if (cells.every(c => c.includes('---'))) return;
    
@@ -189,7 +189,7 @@ const parseAgentMarkdown = (text: string) => {
     tableHtml += `<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">`;
     cells.forEach((c, i) => {
      const extraClass = i === 0 ? "font-semibold text-slate-800 dark:text-slate-200" : "text-slate-600 dark:text-slate-400";
-     let cellContent = c.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-600 dark:text-emerald-400 font-bold">$1</strong>');
+     const cellContent = c.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-600 dark:text-emerald-400 font-bold">$1</strong>');
      tableHtml += `<td class="px-4 py-3 ${extraClass} whitespace-nowrap">${cellContent}</td>`;
     });
     tableHtml += `</tr>`;

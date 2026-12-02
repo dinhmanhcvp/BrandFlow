@@ -42,7 +42,7 @@ export default function PageB4Contingency() {
   >
    <div className="space-y-6">
     <InstructionAlert>
-     Lập kế hoạch hành động "Backup" cho các giả định rủi ro có khả năng xảy ra cao nhất, kèm điểm kích hoạt (Trigger point) rõ ràng.
+     Lập kế hoạch hành động &quot;Backup&quot; cho các giả định rủi ro có khả năng xảy ra cao nhất, kèm điểm kích hoạt (Trigger point) rõ ràng.
     </InstructionAlert>
     
     <div className="bento-card p-6">

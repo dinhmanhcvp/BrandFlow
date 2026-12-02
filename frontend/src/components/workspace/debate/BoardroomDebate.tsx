@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
   CheckCircle2, AlertTriangle, ArrowRight, Play, Pause, RefreshCw, 
@@ -19,6 +19,9 @@ interface BoardroomDebateProps {
   forceShowcaseMode?: boolean;
 }
 
+// giờ hiện tại cho hàm xử lý sự kiện (không gọi trong lúc render)
+const nowMs = () => Date.now();
+
 export default function BoardroomDebate({
   onNext,
   onBack,
@@ -28,7 +31,10 @@ export default function BoardroomDebate({
   const shouldReduceMotion = useReducedMotion();
 
   // ── URL & Display Mode Detection ──
-  const [isShowcase, setIsShowcase] = useState(forceShowcaseMode);
+  // chế độ trưng bày: bật bằng prop hoặc ?trungbay=1 / ?showcase=1; nút bật tắt của người dùng ghi đè
+  const urlShowcase = useSyncExternalStore(() => () => {}, () => /[?&](trungbay|showcase)=1(&|$)/.test(window.location.search), () => false);
+  const [showcaseChoice, setShowcaseChoice] = useState<boolean | null>(null);
+  const isShowcase = showcaseChoice ?? (forceShowcaseMode || urlShowcase);
   const [selectedIndustryKey, setSelectedIndustryKey] = useState<string>('bep_nha_moc');
   const [isPaused, setIsPaused] = useState(false);
   const [currentTurnIndex, setCurrentTurnIndex] = useState(0);
@@ -44,16 +50,7 @@ export default function BoardroomDebate({
   const calcTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // 60-second Touch Idle Timer for showcase display
-  const lastTouchTimeRef = useRef<number>(Date.now());
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('trungbay') === '1' || params.get('showcase') === '1') {
-        setIsShowcase(true);
-      }
-    }
-  }, []);
+  const lastTouchTimeRef = useRef<number>(0); // đặt lúc bắt đầu theo dõi, không gọi Date.now() khi render
 
   // ── Scenarios & Turns Resolution ──
   const activeScenario: IndustryScenario = useMemo(() => {
@@ -106,6 +103,8 @@ export default function BoardroomDebate({
 
   // ── Financial Audit Engine Delay (Resolves cleanly per turn) ──
   useEffect(() => {
+    // có chủ đích: lượt mới thì bật trạng thái đang tính rồi hẹn giờ tắt trong cùng effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsCalculating(true);
     if (calcTimerRef.current) clearTimeout(calcTimerRef.current);
 
@@ -117,6 +116,20 @@ export default function BoardroomDebate({
       if (calcTimerRef.current) clearTimeout(calcTimerRef.current);
     };
   }, [currentTurnIndex]);
+
+  const handleResetLoop = () => {
+    if (advanceTimerRef.current) {
+      clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+    if (loopTimerRef.current) {
+      clearTimeout(loopTimerRef.current);
+      loopTimerRef.current = null;
+    }
+    setCurrentTurnIndex(0);
+    setIsFinished(false);
+    setIsPaused(false);
+  };
 
   // ── Step Auto-Advance (Calculated smoothly so user finishes reading without rushing) ──
   useEffect(() => {
@@ -156,11 +169,12 @@ export default function BoardroomDebate({
 
   // ── Touch Activity Watcher (60s Idle Reset) ──
   const registerTouchActivity = () => {
-    lastTouchTimeRef.current = Date.now();
+    lastTouchTimeRef.current = nowMs();
   };
 
   useEffect(() => {
     if (!isShowcase) return;
+    lastTouchTimeRef.current = Date.now();
 
     const idleChecker = setInterval(() => {
       const now = Date.now();
@@ -175,19 +189,6 @@ export default function BoardroomDebate({
     return () => clearInterval(idleChecker);
   }, [isShowcase]);
 
-  const handleResetLoop = () => {
-    if (advanceTimerRef.current) {
-      clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
-    if (loopTimerRef.current) {
-      clearTimeout(loopTimerRef.current);
-      loopTimerRef.current = null;
-    }
-    setCurrentTurnIndex(0);
-    setIsFinished(false);
-    setIsPaused(false);
-  };
 
   const handleSelectIndustry = (key: string) => {
     registerTouchActivity();
@@ -437,7 +438,7 @@ export default function BoardroomDebate({
 
             {/* Showcase Mode Toggle */}
             <button
-              onClick={() => setIsShowcase(!isShowcase)}
+              onClick={() => setShowcaseChoice(!isShowcase)}
               className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                 isShowcase 
                   ? 'bg-cyan-600 text-white border-cyan-500 shadow-sm' 

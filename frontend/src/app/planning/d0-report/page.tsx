@@ -61,7 +61,7 @@ export default function MarketingPlanReport() {
   if (!newComment.trim() && type === 'comment') return;
 
   const item: FeedbackItem = {
-   id: Date.now().toString(),
+   id: crypto.randomUUID(),
    author: selectedRole === 'User' ? 'Bạn' : `${selectedRole} Review`,
    role: selectedRole,
    text: newComment.trim() || (type === 'approval' ? 'Đã phê duyệt ✓' : 'Cần điều chỉnh nội dung section này.'),

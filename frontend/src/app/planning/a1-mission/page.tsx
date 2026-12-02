@@ -41,6 +41,8 @@ export default function PageA1Mission() {
  // Lôi data từ Server đắp vào State cục bộ sau khi Load xong
  useEffect(() => {
   if (forms[formKey]) {
+   // có chủ đích: chép dữ liệu vừa tải từ máy chủ vào bản nháp để người dùng sửa
+   // eslint-disable-next-line react-hooks/set-state-in-effect
    setLocalData(forms[formKey]);
   }
  }, [forms]);

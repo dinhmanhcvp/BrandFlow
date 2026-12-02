@@ -233,7 +233,7 @@ export default function RLSandbox() {
  <div key={rule.id} className="bg-linear-surface border border-linear-border rounded p-4 text-sm shadow-[0_2px_8px_-4px_rgba(0,0,0,0.1)] relative overflow-hidden group hover:border-purple-300 transition-colors">
  <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500 to-indigo-500"></div>
  <div className="font-semibold text-foreground mb-2 leading-tight">
- "{rule.distilled_rule}"
+ &quot;{rule.distilled_rule}&quot;
  </div>
  <div className="flex flex-wrap gap-1.5 mt-2">
  {rule.trigger_keywords.map((kw, idx) => (

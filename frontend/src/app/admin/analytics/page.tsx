@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import {
@@ -121,9 +121,6 @@ function AnimatedValue({ value, suffix = '' }: { value: string; suffix?: string 
 
 export default function MarketingAnalyticsPage() {
  const [activeTab, setActiveTab] = useState<'overview' | 'segments' | 'funnel' | 'gtm'>('overview');
- const [loaded, setLoaded] = useState(false);
-
- useEffect(() => { setLoaded(true); }, []);
 
  /* ─── RAW METRICS (from audit log data + khảo sát 70 DN) ─── */
  const metrics = {
@@ -546,7 +543,7 @@ export default function MarketingAnalyticsPage() {
          <div className="bg-black/20 backdrop-blur-sm rounded-xl p-5 border border-white/5 shadow-lg">
            <h4 className="text-sm font-bold text-white mb-3 flex items-center gap-2"><Target className="w-4 h-4 text-pink-400"/> Ideal Customer Profile (ICP)</h4>
            <p className="text-[13px] text-white/70 leading-relaxed">
-            Ngành <strong className="text-pink-400">Mỹ phẩm & Bất Động Sản</strong> đang là 'Sweet Spot' (Chuyển đổi &gt;72%, Churn gần như 0%). 
+            Ngành <strong className="text-pink-400">Mỹ phẩm & Bất Động Sản</strong> đang là &apos;Sweet Spot&apos; (Chuyển đổi &gt;72%, Churn gần như 0%). 
             Đặc biệt, việc AMEKA và KITE LABS yêu cầu mở rộng tính năng chứng tỏ nhóm <strong className="text-white">Creative/Marketing Agency</strong> là tệp khách hàng sẵn sàng trả phí gói Enterprise để tăng năng suất cho nhân sự của họ.
            </p>
          </div>
@@ -554,7 +551,7 @@ export default function MarketingAnalyticsPage() {
            <h4 className="text-sm font-bold text-white mb-3 flex items-center gap-2"><Rocket className="w-4 h-4 text-amber-400"/> Strategic Next Step (Q3/2026)</h4>
            <p className="text-[13px] text-white/70 leading-relaxed">
             1. <strong className="text-amber-400">Scale ngân sách x3</strong> vào Facebook/TikTok Ads nhắm thẳng tệp SME F&B và Mỹ phẩm.<br/>
-            2. <strong className="text-amber-400">Đóng gói gói "Agency License"</strong> đánh trực tiếp qua Kênh B2B Direct Sales.<br/>
+            2. <strong className="text-amber-400">Đóng gói gói &quot;Agency License&quot;</strong> đánh trực tiếp qua Kênh B2B Direct Sales.<br/>
             3. Sửa gấp luồng Onboarding cho nhóm Giáo Dục (nhóm đang có tỷ lệ Churn cao nhất 14.3%).
            </p>
          </div>
@@ -1176,13 +1173,13 @@ export default function MarketingAnalyticsPage() {
           <div className="border-l-2 border-emerald-500 pl-4">
            <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">Growth Engine: Product-Led (PLG)</h4>
            <p className="text-[13px] text-white/70 leading-relaxed">
-            Tập trung vào <strong>Growth Loop</strong>: DN dùng thử → Thấy kết quả ngay trong 10 phút → Báo cáo tự động xuất ra file Excel/PDF rất đẹp mang đi trình chiếu sếp/khách hàng → Khách hàng hỏi "Làm sao làm được?" → Tự nhiên mang về User mới (Viral qua Word-of-Mouth).
+            Tập trung vào <strong>Growth Loop</strong>: DN dùng thử → Thấy kết quả ngay trong 10 phút → Báo cáo tự động xuất ra file Excel/PDF rất đẹp mang đi trình chiếu sếp/khách hàng → Khách hàng hỏi &quot;Làm sao làm được?&quot; → Tự nhiên mang về User mới (Viral qua Word-of-Mouth).
            </p>
           </div>
           <div className="border-l-2 border-purple-500 pl-4">
            <h4 className="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">Acquisition Strategy (Thu hút)</h4>
            <p className="text-[13px] text-white/70 leading-relaxed">
-            Không chạy quảng cáo chung chung. Chỉ đánh mạnh vào Use Case: <strong>"Mẫu Plan Marketing Spa/Mỹ Phẩm tự động 100%"</strong>. Đánh vào nỗi đau "Sợ tốn tiền thuê Agency" của các chủ doanh nghiệp F&B / Beauty.
+            Không chạy quảng cáo chung chung. Chỉ đánh mạnh vào Use Case: <strong>&quot;Mẫu Plan Marketing Spa/Mỹ Phẩm tự động 100%&quot;</strong>. Đánh vào nỗi đau &quot;Sợ tốn tiền thuê Agency&quot; của các chủ doanh nghiệp F&B / Beauty.
            </p>
           </div>
          </div>
@@ -1191,7 +1188,7 @@ export default function MarketingAnalyticsPage() {
           <div className="border-l-2 border-amber-500 pl-4">
            <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Monetization (Kiếm tiền)</h4>
            <p className="text-[13px] text-white/70 leading-relaxed">
-            Sử dụng chiến thuật <strong>"Reverse Trial"</strong>. Mở khóa toàn bộ full-feature (5 agents) trong 7 ngày đầu để user bị 'nghiện' tốc độ làm việc. Sau 7 ngày, khóa tính năng Math Engine và Export, bắt buộc nâng cấp gói PLUS (499K).
+            Sử dụng chiến thuật <strong>&quot;Reverse Trial&quot;</strong>. Mở khóa toàn bộ full-feature (5 agents) trong 7 ngày đầu để user bị &apos;nghiện&apos; tốc độ làm việc. Sau 7 ngày, khóa tính năng Math Engine và Export, bắt buộc nâng cấp gói PLUS (499K).
            </p>
           </div>
           <div className="border-l-2 border-pink-500 pl-4">

@@ -118,7 +118,7 @@ export default function OnePagerPitch() {
        <ul className="grid grid-cols-2 gap-2 text-[11px] text-slate-700 mt-2">
         <li className="flex items-start gap-2 bg-white border border-slate-200 p-2 rounded">
          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-         <span>Loại bỏ hoàn toàn "Hallucination" nhờ kỹ thuật RAG và Vector Database (ChromaDB).</span>
+         <span>Loại bỏ hoàn toàn &quot;Hallucination&quot; nhờ kỹ thuật RAG và Vector Database (ChromaDB).</span>
         </li>
         <li className="flex items-start gap-2 bg-white border border-slate-200 p-2 rounded">
          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />

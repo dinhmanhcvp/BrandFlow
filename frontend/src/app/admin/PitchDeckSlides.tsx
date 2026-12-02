@@ -358,7 +358,7 @@ function SlideMarket() {
       Cơ Hội <br/> Thị Trường Tỷ Đô.
      </h2>
      <p className="text-white/60 text-xl leading-relaxed mb-8">
-      Thị trường MarTech tăng trưởng bùng nổ. Chi phí xử lý AI vừa giảm 10 lần, tạo "Timing vàng" để chiếm lĩnh thị trường Đông Nam Á.
+      Thị trường MarTech tăng trưởng bùng nổ. Chi phí xử lý AI vừa giảm 10 lần, tạo &quot;Timing vàng&quot; để chiếm lĩnh thị trường Đông Nam Á.
      </p>
     </motion.div>
     

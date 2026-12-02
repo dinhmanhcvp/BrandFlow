@@ -1,6 +1,14 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useSyncExternalStore, ReactNode } from 'react';
+import { useMounted } from '@/hooks/useMounted';
+
+const LANG_KEY = 'brandflow-lang', LANG_EVENT = 'brandflow-lang';
+const readLang = (): 'en' | 'vi' => (localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'vi');
+const subscribeLang = (cb: () => void) => {
+ addEventListener(LANG_EVENT, cb); addEventListener('storage', cb);
+ return () => { removeEventListener(LANG_EVENT, cb); removeEventListener('storage', cb); };
+};
 import { translations, TranslationKey } from '../i18n/translations';
 
 type LanguageContextType = {
@@ -13,22 +21,13 @@ type LanguageContextType = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
- const [language, setLanguage] = useState<'en' | 'vi'>('vi');
- const [mounted, setMounted] = useState(false);
-
- useEffect(() => {
- setMounted(true);
- const stored = localStorage.getItem('brandflow-lang') as 'en' | 'vi';
- if (stored && (stored === 'en' || stored === 'vi')) {
- setLanguage(stored);
- }
- }, []);
+ // ngôn ngữ đọc thẳng từ localStorage (máy chủ luôn là 'vi'); đổi ở tab này thì tab khác cũng cập nhật
+ const language = useSyncExternalStore(subscribeLang, readLang, () => 'vi' as const);
+ const mounted = useMounted();
 
  const changeLanguage = (lang: 'en' | 'vi') => {
- setLanguage(lang);
- if (typeof window !== 'undefined') {
- localStorage.setItem('brandflow-lang', lang);
- }
+ localStorage.setItem(LANG_KEY, lang);
+ window.dispatchEvent(new Event(LANG_EVENT));
  };
 
  const toggleLanguage = () => {

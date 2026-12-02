@@ -278,7 +278,7 @@ export default function AnalyticsExportReport() {
         </thead>
         <tbody>
          <tr className="border-b border-slate-200">
-          <td className="py-3 px-4 font-bold text-slate-900">Hero Video: "Chữa Lành"</td>
+          <td className="py-3 px-4 font-bold text-slate-900">Hero Video: &quot;Chữa Lành&quot;</td>
           <td className="py-3 px-4 text-center"><span className="bg-emerald-100 text-emerald-800 px-2 py-1 rounded-sm font-black text-[9px] uppercase tracking-widest">SCALE</span></td>
           <td className="py-3 px-4 text-slate-600">ROAS 3.2, CPA thấp hơn kỳ vọng 15%. Nên dồn thêm 20% ngân sách để vít scale.</td>
          </tr>

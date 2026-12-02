@@ -34,7 +34,7 @@ export default function InternalPitchGuide() {
       BrandFlow Master Guide
      </h1>
      <p className="text-white/50 text-lg max-w-2xl mx-auto leading-relaxed">
-      Tài liệu huấn luyện nội bộ dành cho team Business & Tech. Nắm bắt toàn bộ "linh hồn" của sản phẩm để có thể giới thiệu và pitching BrandFlow với bất kỳ ai, ở bất cứ đâu.
+      Tài liệu huấn luyện nội bộ dành cho team Business & Tech. Nắm bắt toàn bộ &quot;linh hồn&quot; của sản phẩm để có thể giới thiệu và pitching BrandFlow với bất kỳ ai, ở bất cứ đâu.
      </p>
     </motion.div>
 
@@ -46,13 +46,13 @@ export default function InternalPitchGuide() {
      </h2>
      <div className="space-y-4 text-white/80 leading-relaxed text-lg font-medium">
       <p>
-       "Chào bạn. Hãy tưởng tượng một doanh nghiệp nhỏ (SME) muốn làm marketing bài bản. Họ có hai lựa chọn: Một là tự làm và loay hoay đốt tiền vì thiếu chuyên môn. Hai là thuê agency với chi phí lên tới hàng chục triệu mỗi tháng."
+       &quot;Chào bạn. Hãy tưởng tượng một doanh nghiệp nhỏ (SME) muốn làm marketing bài bản. Họ có hai lựa chọn: Một là tự làm và loay hoay đốt tiền vì thiếu chuyên môn. Hai là thuê agency với chi phí lên tới hàng chục triệu mỗi tháng.&quot;
       </p>
       <p>
-       "98% doanh nghiệp Việt Nam là SME, và họ đang mắc kẹt ở lựa chọn thứ nhất. Đó là lý do chúng tôi xây dựng <strong className="text-amber-400">BrandFlow - AI Marketing Strategy Engine</strong>. Nó đóng vai trò như một Giám đốc Marketing (CMO) thực thụ."
+       &quot;98% doanh nghiệp Việt Nam là SME, và họ đang mắc kẹt ở lựa chọn thứ nhất. Đó là lý do chúng tôi xây dựng <strong className="text-amber-400">BrandFlow - AI Marketing Strategy Engine</strong>. Nó đóng vai trò như một Giám đốc Marketing (CMO) thực thụ.&quot;
       </p>
       <p>
-       "Thay vì mất 4 tuần làm việc với agency, người dùng chỉ cần dành 10 phút trả lời các câu hỏi cơ bản, hệ thống sẽ tự động xuất ra một bản kế hoạch marketing hoàn chỉnh, chuẩn xác từng đồng ngân sách nhờ cơ chế AI tranh luận chéo và tính toán tự động."
+       &quot;Thay vì mất 4 tuần làm việc với agency, người dùng chỉ cần dành 10 phút trả lời các câu hỏi cơ bản, hệ thống sẽ tự động xuất ra một bản kế hoạch marketing hoàn chỉnh, chuẩn xác từng đồng ngân sách nhờ cơ chế AI tranh luận chéo và tính toán tự động.&quot;
       </p>
      </div>
     </motion.section>
@@ -67,7 +67,7 @@ export default function InternalPitchGuide() {
        <Brain className="w-8 h-8 text-blue-400 mb-4" />
        <h3 className="text-lg font-bold text-white mb-2">Cross-Debate AI</h3>
        <p className="text-white/60 text-sm leading-relaxed">
-        BrandFlow không dùng 1 con AI để trả lời tất cả. Chúng tôi cho 3 AI Trợ lý AI đóng vai <strong>CMO</strong>, <strong>CFO</strong> và <strong>Khách Hàng</strong> để tranh luận với nhau, nhằm tìm ra chiến lược thực dụng nhất, loại bỏ hoàn toàn sự "ảo tưởng" của AI thông thường.
+        BrandFlow không dùng 1 con AI để trả lời tất cả. Chúng tôi cho 3 AI Trợ lý AI đóng vai <strong>CMO</strong>, <strong>CFO</strong> và <strong>Khách Hàng</strong> để tranh luận với nhau, nhằm tìm ra chiến lược thực dụng nhất, loại bỏ hoàn toàn sự &quot;ảo tưởng&quot; của AI thông thường.
        </p>
       </div>
       <div className="bg-[#0f172a]/50 border border-emerald-500/20 rounded-2xl p-6 hover:bg-[#0f172a] transition-colors">
@@ -110,7 +110,7 @@ export default function InternalPitchGuide() {
      <h2 className="text-2xl font-black text-white mb-6 flex items-center gap-3">
       <Shield className="w-6 h-6 text-emerald-400" /> 4. Lợi thế Cạnh Tranh (The 5 Moats)
      </h2>
-     <p className="text-white/60 mb-6 font-medium">Khi bị hỏi: "Tại sao không dùng ChatGPT cho nhanh?", đây là câu trả lời của bạn:</p>
+     <p className="text-white/60 mb-6 font-medium">Khi bị hỏi: &quot;Tại sao không dùng ChatGPT cho nhanh?&quot;, đây là câu trả lời của bạn:</p>
      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {[
        "1. Quy trình chuyên sâu G-STIC được tích hợp cứng (Hard-coded).",

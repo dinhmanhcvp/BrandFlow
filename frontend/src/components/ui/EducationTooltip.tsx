@@ -64,7 +64,7 @@ export function EducationTooltip({ title, concept, explanation, example, childre
         <div className="bg-white/5 p-3 rounded-lg border border-white/10">
          <h5 className="text-xs font-semibold text-emerald-400 mb-1">Ví dụ thực tế:</h5>
          <p className="text-sm text-slate-300 italic">
-          "{example}"
+          &quot;{example}&quot;
          </p>
         </div>
        )}

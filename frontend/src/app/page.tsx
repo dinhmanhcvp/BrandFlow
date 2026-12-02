@@ -28,14 +28,14 @@ export default function LandingPage() {
               <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-6">
                 Không có khái niệm <br className="hidden md:block" />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
-                  "nhân sự full-stack".
+                  &quot;nhân sự full-stack&quot;.
                 </span>
               </h2>
               <p className="text-linear-text-muted text-lg mb-6 leading-relaxed">
                 Tại sao phải phụ thuộc vào một cá nhân xử lý từ Content, SEO đến Ads phân mảnh, trong khi bạn có thể sử dụng sức mạnh tính toán song song của hàng loạt Model ngôn ngữ?
               </p>
               <p className="text-linear-text-muted text-lg leading-relaxed">
-                Tính năng độc quyền: Mỗi chiến lược chi tiêu đều bị thẩm định bởi "Math Engine" để chống lại ảo giác AI (Hallucination), đảm bảo ngân sách quảng cáo của bạn được kiểm soát tuyệt đối.
+                Tính năng độc quyền: Mỗi chiến lược chi tiêu đều bị thẩm định bởi &quot;Math Engine&quot; để chống lại ảo giác AI (Hallucination), đảm bảo ngân sách quảng cáo của bạn được kiểm soát tuyệt đối.
               </p>
             </div>
 

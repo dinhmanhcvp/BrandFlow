@@ -53,15 +53,15 @@ let svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     </linearGradient>
   </defs>`;
 
-for (let l of leftLines) {
+for (const l of leftLines) {
   svg += `\n  <path d="${l.d}" stroke="url(#lineGrad)" stroke-width="1.8" fill="none" stroke-linecap="round" filter="url(#glow)" />`;
 }
 
-for (let l of networkLines) {
+for (const l of networkLines) {
   svg += `\n  <line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="${NEON_CYAN}" stroke-opacity="0.6" stroke-width="1.2" filter="url(#glow)" />`;
 }
 
-for (let n of nodes) {
+for (const n of nodes) {
   svg += `\n  <circle cx="${n.cx}" cy="${n.cy}" r="${n.r}" fill="${NEON_CYAN}" filter="url(#glow)" />`;
 }
 

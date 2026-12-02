@@ -204,7 +204,7 @@ export default function BusinessModelOnePager() {
         <h2 className="text-3xl font-black text-amber-400 uppercase tracking-tighter drop-shadow-md">Bán Hàng</h2>
        </div>
        <h3 className="text-sm font-black text-white uppercase tracking-widest mb-3 relative z-10">Sản Phẩm Lõi (SaaS)</h3>
-       <p className="text-sm text-blue-100/70 leading-relaxed font-medium relative z-10">Ứng dụng Multi-Trợ lý AI AI giải quyết triệt để nỗi đau "mù marketing", tạo nguồn thu subscription dài hạn.</p>
+       <p className="text-sm text-blue-100/70 leading-relaxed font-medium relative z-10">Ứng dụng Multi-Trợ lý AI AI giải quyết triệt để nỗi đau &quot;mù marketing&quot;, tạo nguồn thu subscription dài hạn.</p>
       </div>
       
       <div className="flex-1 border border-white/10 rounded-[32px] p-8 relative bg-white/[0.02] backdrop-blur-md shadow-2xl">

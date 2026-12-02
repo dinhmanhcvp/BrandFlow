@@ -237,7 +237,7 @@ export default function AgileOptimizer() {
          
          <div className="mt-4 pt-4 border-t border-cyan-500/20">
           <h4 className="text-sm font-bold text-linear-text-muted mb-2">Đề xuất đổi mới Content Angle:</h4>
-          <p className="text-sm text-emerald-400 font-medium italic">"{result.message_angle_shift}"</p>
+          <p className="text-sm text-emerald-400 font-medium italic">&quot;{result.message_angle_shift}&quot;</p>
          </div>
         </div>
 

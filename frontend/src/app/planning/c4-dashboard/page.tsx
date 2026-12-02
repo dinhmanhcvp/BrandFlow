@@ -1,7 +1,7 @@
 "use client";
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
@@ -36,15 +36,9 @@ const RECOVERY_DATA = [
 
 export default function PageC4Dashboard() {
  const { saveStatus } = useAutoSaveForm('c4-dashboard', { items: [] });
- const [isBepNhaMoc, setIsBepNhaMoc] = useState(false);
+ // tài khoản mẫu Bếp Nhà Mộc đọc từ localStorage (máy chủ luôn coi là không phải)
+ const isBepNhaMoc = useSyncExternalStore(() => () => {}, () => localStorage.getItem('brandflow_user_id') === 'bepnhamoc_001', () => false);
  const [scenario, setScenario] = useState<'normal' | 'shock' | 'recovery'>('normal');
-
- useEffect(() => {
-  if (typeof window !== 'undefined') {
-   const user = localStorage.getItem('brandflow_user_id');
-   if (user === 'bepnhamoc_001') setIsBepNhaMoc(true);
-  }
- }, []);
 
  const chartData = scenario === 'normal' ? NORMAL_DATA : scenario === 'shock' ? SHOCK_DATA : RECOVERY_DATA;
 
@@ -92,7 +86,7 @@ export default function PageC4Dashboard() {
          <div className="flex-1">
           <h3 className="text-xl font-black text-red-400 mb-2">CẢNH BÁO: Bán càng nhiều càng lỗ (Biên lợi nhuận âm)</h3>
           <p className="text-sm text-slate-300 mb-4 leading-relaxed">
-           <strong>Phân tích nguyên nhân (Ngoại cảnh):</strong> Nền tảng Giao thức ăn (App) vừa thay đổi thuật toán, ép buộc nhà hàng phải mua gói hiển thị "Freeship Xtra Plus", đẩy tổng chi phí chiết khấu lên mức 35%. Điều này khiến Kênh App rơi vào trạng thái "Bleeding" (Chảy máu dòng tiền) dù doanh số tăng.
+           <strong>Phân tích nguyên nhân (Ngoại cảnh):</strong> Nền tảng Giao thức ăn (App) vừa thay đổi thuật toán, ép buộc nhà hàng phải mua gói hiển thị &quot;Freeship Xtra Plus&quot;, đẩy tổng chi phí chiết khấu lên mức 35%. Điều này khiến Kênh App rơi vào trạng thái &quot;Bleeding&quot; (Chảy máu dòng tiền) dù doanh số tăng.
           </p>
           <div className="flex gap-4">
            <div className="flex-1 bg-black/40 p-3 rounded-xl border border-red-500/20">

@@ -70,7 +70,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
     if (!text || isTyping) return;
 
     const userMsg: ChatMessage = {
-      id: `usr-${Date.now()}`,
+      id: `usr-${crypto.randomUUID()}`,
       sender: 'user',
       text: text,
       timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
@@ -475,7 +475,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[10px] font-mono text-slate-400">
-              Snippet: &lt;script src="..."&gt;
+              Snippet: &lt;script src=&quot;...&quot;&gt;
             </div>
           </div>
 

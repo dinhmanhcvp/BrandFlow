@@ -148,12 +148,12 @@ const BespokeHook3 = () => {
 
  useEffect(() => {
   if (phase === 1) {
-   let startTime = Date.now();
+   const startTime = Date.now();
    const duration = 1500;
    const animateCount = () => {
-    let now = Date.now();
-    let p = Math.min((now - startTime) / duration, 1);
-    let val = Math.floor(Math.pow(p, 4) * 100000000);
+    const now = Date.now();
+    const p = Math.min((now - startTime) / duration, 1);
+    const val = Math.floor(Math.pow(p, 4) * 100000000);
     setCounter(val);
     if (p < 1) requestAnimationFrame(animateCount);
    };
@@ -403,7 +403,7 @@ export default function EpicVideoComposer() {
     <div className="h-16 border-b border-slate-800 flex items-center justify-between px-8 bg-[#0B1120]/50 backdrop-blur-md z-20">
      <div className="flex items-center gap-4 text-slate-400">
       <Search className="w-4 h-4" />
-      <span>Search anything... (Press 'Cmd + K')</span>
+      <span>Search anything... (Press &apos;Cmd + K&apos;)</span>
      </div>
      <div className="flex items-center gap-4">
       <Bell className="w-5 h-5 text-slate-400" />

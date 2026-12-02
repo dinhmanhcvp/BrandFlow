@@ -65,6 +65,8 @@ export const DebateSpeechCard = React.memo(function DebateSpeechCard({
 
     fullTextRef.current = currentTurn.message || '';
     charIndexRef.current = 0;
+    // có chủ đích: lượt nói đổi thì đặt lại và khởi động chuỗi hẹn giờ gõ chữ trong cùng effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDisplayedText('');
     setIsThinking(true);
     setIsTyping(false);

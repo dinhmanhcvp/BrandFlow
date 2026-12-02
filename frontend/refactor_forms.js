@@ -53,7 +53,7 @@ const filesToProcess = walkDir(planningDir);
 let changedFiles = 0;
 
 filesToProcess.forEach(file => {
-  let content = fs.readFileSync(file, 'utf8');
+  const content = fs.readFileSync(file, 'utf8');
   let newContent = content;
 
   Object.entries(replacements).forEach(([oldStr, newStr]) => {

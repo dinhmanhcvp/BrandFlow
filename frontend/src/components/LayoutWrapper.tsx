@@ -29,9 +29,9 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
 
  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null); // null = đang kiểm tra
  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
- useEffect(() => {
-  setIsSidebarOpen(false);
- }, [pathname]);
+ // đổi trang thì đóng sidebar: chỉnh state ngay khi render thấy pathname khác, không cần effect
+ const [prevPath, setPrevPath] = useState(pathname);
+ if (pathname !== prevPath) { setPrevPath(pathname); setIsSidebarOpen(false); }
 
  useEffect(() => {
   let token = localStorage.getItem("brandflow_token");
@@ -46,6 +46,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
    localStorage.setItem("brandflow_email", "guest@brandflow.ai");
   }
 
+  // có chủ đích: phiên khách phải được ghi vào localStorage trước khi trang con render và gọi API
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   setIsAuthenticated(!!token);
 
   // Đã bỏ qua logic đá về trang login:

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform, useSpring, useMotionTemplate } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useTransform, useSpring, useMotionTemplate, type MotionValue } from 'framer-motion';
 import { 
  Database, MessagesSquare, CalendarDays, Edit3, 
  Paintbrush, BrainCircuit, LineChart, Network
@@ -127,7 +127,15 @@ export default function CinematicDockMock({ onNext }: { onNext: () => void }) {
     className="relative mt-32"
    >
     <div className="flex items-end gap-4 px-8 py-5 rounded-[40px] bg-[#1a1b26]/60 border border-white/5 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)]">
-     {MODULES.map((mod, idx) => {
+     {MODULES.map((mod, idx) => <DockIcon key={mod.id} mod={mod} idx={idx} smoothCursorX={smoothCursorX} activeTooltip={activeTooltip} />)}
+    </div>
+   </motion.div>
+  </div>
+ );
+}
+
+// mỗi biểu tượng là một component riêng để các hook useTransform được gọi cố định, không nằm trong vòng lặp
+function DockIcon({ mod, idx, smoothCursorX, activeTooltip }: { mod: (typeof MODULES)[number]; idx: number; smoothCursorX: MotionValue<number>; activeTooltip: string | null }) {
       // Virtual center X of this icon relative to dock center
       // (24 w-24 = 96px) + (gap-4 = 16px) = 112px spacing
       // center of 8 icons -> (-3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5) * 112
@@ -214,9 +222,4 @@ export default function CinematicDockMock({ onNext }: { onNext: () => void }) {
         </AnimatePresence>
        </div>
       );
-     })}
-    </div>
-   </motion.div>
-  </div>
- );
 }
