@@ -16,3 +16,22 @@
  .note{scroll-snap-align:center}.gs-hint{display:block}
 }
 @media (prefers-reduced-motion:reduce){.note{animation:none}}
+
+/* ── theo genome ── */
+.gs-h{font-size:calc(clamp(40px,5.4vw,100px) * var(--g-scale,1.5) / 1.5);text-transform:var(--g-case,none);letter-spacing:var(--g-track,-.02em)}
+.gs-row{gap:calc(2.4vw * var(--g-gap,1))}
+html.g-shape-soft .note,html.g-shape-sharp .note{border-radius:var(--g-radius,0)}
+html.g-shape-organic .note{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6)}
+@media (min-width:821px){
+html.g-grid-symmetric .s-testimonials{text-align:center}
+html.g-grid-symmetric .s-testimonials>.lab-row{justify-content:center;gap:28px}
+html.g-grid-symmetric .note{text-align:left}
+html.g-grid-modular .note{transform:none;animation:none;box-shadow:none;border:1px solid var(--c-hair)}
+html.g-grid-modular .note::before,html.g-grid-modular .note::after,html.g-grid-modular .gs-row::before{display:none}
+html.g-grid-modular .gs-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1100px}
+html.g-grid-split .s-testimonials{display:grid;grid-template-columns:.8fr 1.2fr;grid-template-areas:"lab lab" "h row" "need row";column-gap:4vw;align-items:start}
+html.g-grid-split .s-testimonials>.lab-row{grid-area:lab}
+html.g-grid-split .gs-h{grid-area:h}
+html.g-grid-split .gs-row{grid-area:row;margin-top:7vh;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+html.g-grid-split .s-testimonials>.need{grid-area:need;justify-self:start}
+}

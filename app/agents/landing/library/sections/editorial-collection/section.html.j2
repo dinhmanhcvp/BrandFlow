@@ -1,0 +1,17 @@
+{# bộ sưu tập kiểu tạp chí: ảnh lệch nhau trượt ngang theo cuộn trên máy tính, vuốt ngang trên điện thoại; giá trống hiện "giá —" #}
+{% set items = [] %}{% for i in range(1, 7) %}{% if c["item_%d_name" % i] %}{% set _ = items.append(i) %}{% endif %}{% endfor %}
+<div class="stair"></div>
+<div class="pin" data-layer="layout" data-box="Bộ sưu tập · trượt ngang">
+  <div class="ec-bg" data-mat-host data-layer="material"></div>
+  <div class="ec-head">
+    <div class="lab-row mono" data-layer="type"><span>{{ c.label }}</span><span class="ec-count" aria-hidden="true">{{ "%02d" % items|length }} mẫu</span></div>
+    <h2 class="ec-h" data-layer="type" data-box="Tiêu đề H2"><span data-split>{{ c.title }}</span> <em>{{ c.title_em }}</em></h2>
+    <span class="need" data-layer="type">{{ c.need_note }}</span>
+  </div>
+  <div class="ec-track" data-scroll-x data-layer="motion" data-box="Dải ảnh trượt ngang">
+    {% for i in items %}<figure class="ec-item">
+      <div class="ec-frame" data-layer="media">{{ slot("look-%d" % i, "4:5", c["item_%d_name" % i], "ec-img") }}</div>
+      <figcaption><span class="ec-i mono">{{ "%02d" % loop.index }}</span><b>{{ c["item_%d_name" % i] }}</b><span class="ec-note">{{ c["item_%d_note" % i] }}</span><span class="ec-p mono">{{ c["item_%d_price" % i] or "giá —" }}</span></figcaption>
+    </figure>{% endfor %}
+  </div>
+</div>

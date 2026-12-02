@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
 import type { Layer, QaIssue } from '@/lib/landing/types';
+import { geneValue } from '@/lib/landing/genome';
 import { useLandingStore } from '@/store/useLandingStore';
 import PreviewFrame, { type PreviewHandle } from './PreviewFrame';
 import { useBuildRun } from './useBuildRun';
@@ -25,8 +26,9 @@ function Step({ n, state, title, sub, time, children }: { n: number; state: Stat
 
 export default function BuildScreen() {
   const { t } = useLanguage();
-  const { brief, decisions, directions, chosen, imagePlan, system, events, html, setScreen } = useLandingStore();
+  const { brief, decisions, genome: briefGenome, directions, chosen, imagePlan, system, events, html, setScreen } = useLandingStore();
   const direction = directions.find(d => d.id === chosen);
+  const genome = system?.genome ?? briefGenome;
   const frame = useRef<PreviewHandle>(null);
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [qa, setQa] = useState<{ checked: Set<string>; issues: QaIssue[]; js: number }>({ checked: new Set(), issues: [], js: 0 });
@@ -163,6 +165,7 @@ export default function BuildScreen() {
               <div className="h-px bg-linear-border my-2.5" />
               <p className="text-[11px] text-linear-text-muted">{system.fonts.map(f => f.family).join(' · ')}</p>
               <p className="text-[12px] font-semibold text-foreground mt-1.5">{t(`landing_studio.motion_${system.motion}` as TranslationKey)}</p>
+              {genome && <p data-testid="genome-summary" className="text-[11px] text-linear-text-muted mt-1.5 leading-snug">{(['grid', 'shape', 'motion', 'texture', 'object'] as const).map(g => geneValue(genome, g, t)).join(' · ')}</p>}
             </Panel>
           </>}
           <div className="flex justify-between px-0.5"><Label>{t('landing_studio.qa_title')}</Label><span className="text-[11.5px] text-linear-text-muted tabular-nums">{qa.checked.size}/{total}</span></div>

@@ -1,0 +1,21 @@
+{# sản phẩm chủ đạo: ảnh lớn, các điểm nổi bật hiện lần lượt theo cuộn; .ps-dock là chỗ vật thể đặc trưng ghé #}
+{% set pts = [] %}{% for i in range(1, 5) %}{% if c["point_%d_title" % i] %}{% set _ = pts.append(i) %}{% endif %}{% endfor %}
+<div class="stair"></div>
+<div class="pin" data-layer="layout" data-box="Sản phẩm chủ đạo · ghim cuộn">
+  <div class="ps-bg" data-mat-host data-layer="material"></div>
+  <div class="ps-grid">
+    <div class="ps-media" data-layer="media" data-box="Ảnh sản phẩm">
+      <div class="ps-frame">{{ slot("product", "4:5", c.title, "ps-img") }}</div>
+      <div class="ps-dock" aria-hidden="true"></div>
+    </div>
+    <div class="ps-copy">
+      <div class="lab-row mono" data-layer="type"><span>{{ c.label }}</span><span class="ps-count" aria-hidden="true">01 / {{ "%02d" % pts|length }}</span></div>
+      <h2 class="ps-h" data-layer="type" data-box="Tiêu đề H2"><span data-split>{{ c.title }}</span> <em>{{ c.title_em }}</em></h2>
+      <p class="ps-body">{{ c.body }}</p>
+      <ol class="ps-points" data-layer="motion" data-box="Điểm nổi bật">
+        {% for i in pts %}<li><span class="ps-i mono">{{ "%02d" % loop.index }}</span><b>{{ c["point_%d_title" % i] }}</b><p>{{ c["point_%d_body" % i] }}</p></li>{% endfor %}
+      </ol>
+      {% if c.cta %}<a class="btn ps-cta" href="#book" data-book data-cur="{{ c.cta | lower }}">{{ c.cta }} <i>→</i></a>{% endif %}
+    </div>
+  </div>
+</div>

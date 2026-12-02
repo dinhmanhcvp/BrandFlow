@@ -1,0 +1,148 @@
+{
+  "type": "editorial-collection",
+  "variants": [
+    "magazine"
+  ],
+  "fields": {
+    "label": {
+      "max_chars": 24
+    },
+    "title": {
+      "max_chars": 22
+    },
+    "title_em": {
+      "max_chars": 22
+    },
+    "item_1_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_1_note": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_1_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_2_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_2_note": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_2_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_3_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_3_note": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_3_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_4_name": {
+      "max_chars": 22,
+      "required": true
+    },
+    "item_4_note": {
+      "max_chars": 40,
+      "required": true
+    },
+    "item_4_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_5_name": {
+      "max_chars": 22,
+      "required": false
+    },
+    "item_5_note": {
+      "max_chars": 40,
+      "required": false
+    },
+    "item_5_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "item_6_name": {
+      "max_chars": 22,
+      "required": false
+    },
+    "item_6_note": {
+      "max_chars": 40,
+      "required": false
+    },
+    "item_6_price": {
+      "max_chars": 14,
+      "required": false,
+      "sample_label": true
+    },
+    "need_note": {
+      "max_chars": 60,
+      "sample_label": true
+    }
+  },
+  "slots": {
+    "look-1": "4:5",
+    "look-2": "4:5",
+    "look-3": "4:5",
+    "look-4": "4:5",
+    "look-5": "4:5",
+    "look-6": "4:5"
+  },
+  "layers": [
+    "layout",
+    "material",
+    "type",
+    "media",
+    "motion"
+  ],
+  "industries": [
+    "thời trang",
+    "làm đẹp",
+    "mỹ phẩm",
+    "nội thất",
+    "đồ thủ công",
+    "F&B",
+    "du lịch"
+  ],
+  "archetypes": [
+    "Lover",
+    "Creator",
+    "Explorer",
+    "Innocent"
+  ],
+  "perf_cost": "low",
+  "example": {
+    "copy": {
+      "label": "Nº 05 — Mâm theo mùa",
+      "title": "Bộ sưu tập",
+      "title_em": "mâm cơm mùa này.",
+      "item_1_name": "Mâm cá kho",
+      "item_1_note": "cá kho tộ, canh chua, rau luộc",
+      "item_2_name": "Mâm thịt rim",
+      "item_2_note": "thịt rim, canh rau ngót, cà pháo",
+      "item_3_name": "Mâm cơm niêu",
+      "item_3_note": "cơm niêu cháy giòn, cá kho riềng",
+      "item_4_name": "Mâm chay",
+      "item_4_note": "đậu sốt cà, nấm kho, canh bí",
+      "item_5_name": "Mâm ngày mưa",
+      "item_5_note": "canh cua rau đay, cà muối",
+      "need_note": "Bộ sưu tập mẫu · chờ ảnh thật và giá thật"
+    }
+  }
+}

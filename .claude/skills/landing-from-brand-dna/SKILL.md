@@ -21,9 +21,9 @@ Trang để chủ doanh nghiệp kéo khách thật: phải đẹp, có chuyển
 Chi tiết đầu vào, đầu ra và cổng của từng bước: `references/process.md`. Cấu trúc dữ liệu: `schemas/`.
 
 1. Đọc Brand DNA, liệt kê chất liệu thiếu.
-2. Quyết định thiết kế từ DNA (vật thể và tương tác đặc trưng).
+2. Quyết định thiết kế và **gen thị giác** từ DNA: 9 gen (lưới, hình khối, mật độ, chữ, chuyển động, hoạ tiết, vật thể, điểm nhấn, văn hoá), mỗi gen trích một câu DNA làm căn cứ. Hai brand khác DNA phải ra hai trang khác bố cục, không chỉ khác màu.
 3. Hướng kể chuyện (2–3 hướng, người dùng chọn).
-4. Hệ thống thiết kế: chữ (`references/typography.md`), màu, câu chữ nút, chuyển động (`references/motion.md`), chất liệu nền (`references/materials.md`).
+4. Hệ thống thiết kế theo genome: chữ hợp gen `type.pairing` (`references/typography.md`), màu, câu chữ nút, chuyển động (`references/motion.md`), chất liệu nền (`references/materials.md`).
 5. Ảnh thương hiệu: `references/image-prompts.md`, nhập bằng `scripts/import_images.py`.
 6. Dựng chương, đủ phần chuyển đổi (`references/conversion.md`).
 7. Kiểm tra.

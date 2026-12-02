@@ -23,3 +23,19 @@
  .e-row{flex-wrap:wrap}
  .f-cols{grid-template-columns:1fr 1fr}.f-base{flex-direction:column}
 }
+
+/* ── theo genome ── */
+.e-h{font-size:calc(clamp(52px,min(8vw,15vh),168px) * var(--g-scale,1.5) / 1.5);text-transform:var(--g-case,none);letter-spacing:var(--g-track,-.02em)}
+.f-cols{gap:calc(28px * var(--g-gap,1))}
+@media (min-width:821px){
+html.g-grid-modular.g-shape-soft .f-cols>div,html.g-grid-modular.g-shape-sharp .f-cols>div{border-radius:var(--g-radius,0)}
+html.g-grid-modular.g-shape-organic .f-cols>div{border-radius:var(--g-radius) calc(var(--g-radius) * .35) var(--g-radius) calc(var(--g-radius) * .6)}
+html.g-grid-modular.g-shape-cut .f-cols>div{clip-path:polygon(0 0,calc(100% - var(--g-cut)) 0,100% var(--g-cut),100% 100%,var(--g-cut) 100%,0 calc(100% - var(--g-cut)))}
+html.g-grid-symmetric .e-main{grid-template-columns:1fr;justify-items:center;text-align:center}
+html.g-grid-symmetric .e-row{justify-content:center;flex-wrap:wrap}
+html.g-grid-symmetric .e-spot{width:min(40vw,520px);height:36vh}
+html.g-grid-symmetric .s-cta-footer>.lab-row{justify-content:center;gap:28px}
+html.g-grid-modular .f-cols>div{padding:calc(20px * var(--g-gap,1));background:color-mix(in srgb,var(--c-light) 7%,transparent);border:1px solid color-mix(in srgb,var(--c-light) 14%,transparent)}
+html.g-grid-split .e-main{grid-template-columns:1fr 1fr;align-items:center}
+html.g-grid-split .e-spot{height:42vh;align-self:start}
+}

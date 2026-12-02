@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
 import { postBrief, postDirections } from '@/lib/landing/api';
+import { geneValue } from '@/lib/landing/genome';
+import { GENES } from '@/lib/landing/types';
 import { useLandingStore } from '@/store/useLandingStore';
 import { Chip, GhostButton, Label, Panel, PrimaryButton, Spinner } from './ui';
 
 export default function BriefScreen({ dna }: { dna: Record<string, unknown> }) {
   const { t } = useLanguage();
-  const { brief, decisions, set } = useLandingStore();
+  const { brief, decisions, genome, set } = useLandingStore();
   const [busy, setBusy] = useState<'brief' | 'directions' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +28,7 @@ export default function BriefScreen({ dna }: { dna: Record<string, unknown> }) {
   const next = async () => {
     if (!brief || !decisions) return;
     setBusy('directions'); setError(null);
-    try { set({ directions: await postDirections(brief, decisions), chosen: null, imagePlan: null, screen: 'directions' }); }
+    try { set({ directions: await postDirections(brief, decisions, genome), chosen: null, imagePlan: null, screen: 'directions' }); }
     catch (e) { setError((e as Error).message); } finally { setBusy(null); }
   };
 
@@ -65,7 +67,22 @@ export default function BriefScreen({ dna }: { dna: Record<string, unknown> }) {
       </Panel>
 
       <Panel className="xl:col-span-7 p-5 flex flex-col gap-3">
-        <Label>{t('landing_studio.decisions')}</Label>
+        {genome && (
+          <section data-testid="genome-card" className="flex flex-col gap-2">
+            <div className="flex justify-between items-baseline gap-3"><Label>{t('landing_studio.genome')}</Label><span className="text-[11px] text-linear-text-muted">{t('landing_studio.genome_note')}</span></div>
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {GENES.map(g => { const b = genome.basis.find(x => x.gene === g);
+                return (
+                  <li key={g} data-testid="genome-row" className="rounded-lg border border-linear-border p-2.5">
+                    <p className="text-[11px] text-linear-text-muted">{t(`landing_studio.g_${g}` as TranslationKey)}</p>
+                    <p className="text-[13px] font-semibold text-foreground mt-0.5">{geneValue(genome, g, t)}</p>
+                    {b && <p className="text-[11px] text-linear-text-muted mt-1 line-clamp-2">“{b.quote}” · {b.source}</p>}
+                  </li>
+                ); })}
+            </ul>
+          </section>
+        )}
+        <Label className="mt-1">{t('landing_studio.decisions')}</Label>
         <ol className="flex flex-col gap-2">
           {decisions?.decisions.map((d, i) => (
             <li key={i} className="grid grid-cols-[1fr_auto] gap-3 rounded-lg border border-linear-border p-3">

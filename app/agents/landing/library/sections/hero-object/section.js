@@ -110,7 +110,8 @@ LS.register('hero-object', (el, ctx) => {
         isVessel ? { cy: mix(mix(0, top + 2.4 * c.s, ea), top + .15 * c.s, eb), cz: mix(mix(8, 1.1 * c.s, ea), .04, eb), ly: mix(0, top - .9 * c.s, ea) }
           : { cy: mix(0, mid, ea), cz: mix(8, mix(3.2 * c.s, 1.4 * c.s, eb), ea), ly: mix(0, mid, ea), spin: .25 + e2 * .4 + eb * 1.2 });
     } else if (active.dataset.pose) {
-      const q = JSON.parse(active.dataset.pose), o = Object.assign({}, q, mob && q.m), k = ss(.1, .9, progress(active));
+      // tư thế riêng theo lưới của genome (vd. lưới split đặt vật thể ở nửa không có chữ)
+      const q = JSON.parse(active.dataset.pose), o = Object.assign({}, q, !mob && (q.grid || {})[(ctx.genome || {}).grid], mob && q.m), k = ss(.1, .9, progress(active));
       let a;
       if (o.anchor) { const sp = active.querySelector(o.anchor), r = sp ? sp.getBoundingClientRect() : { left: W / 2, width: 0, bottom: H * .6, height: H * .3 }; a = anchorAt(r.left + r.width / 2, r.bottom - r.height * .12, Math.min(r.height * .62, r.width / 1.9)); }
       else a = anchorAt(W * mix(o.x, o.x2 ?? o.x, k), H * mix(o.y, o.y2 ?? o.y, k), H * o.h);

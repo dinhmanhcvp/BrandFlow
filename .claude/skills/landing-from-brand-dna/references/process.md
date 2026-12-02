@@ -51,14 +51,16 @@ Không bước nào được bịa thông tin. Số liệu, đánh giá, thực 
 
 ## Bước 4. Hệ thống thiết kế
 
-**Vào**: hướng đã chọn, `DnaBrief`, `DecisionMap`.
+**Vào**: hướng đã chọn, `DnaBrief`, `DecisionMap`, `VisualGenome` (bước 2).
 
 **Ra**: `DesignSystem`:
 - Chữ chọn từ danh mục đã kiểm dấu (`typography.md`): tiêu đề, chữ thường, nét tay tuỳ chọn. Cấm làm tiêu đề: Inter, Poppins, Montserrat, Roboto.
 - 4–6 màu lấy từ DNA, mỗi màu có vai trò (nền, mực, nhấn, phụ, điểm sáng) và tỉ lệ (ví dụ 60/20/10/6/4).
 - Câu chữ trên nút theo giọng ("Giữ cho tôi một chỗ" thay cho "Đặt bàn ngay").
 - Bộ chuyển động: chậm, thong thả hoặc sinh động.
-- Chất liệu nền cho từng chương, lấy từ thư viện chất liệu (`materials.md`).
+- Chất liệu nền cho từng chương, lấy từ thư viện chất liệu (`materials.md`). Mặc định xen hoạ tiết riêng `genome-texture` với chất liệu văn hoá (gen `culture`) hoặc `soft-light`.
+- Cặp chữ phải hợp gen `type.pairing` (loại font trong `library/fonts.json`); lệch thì dùng cặp mặc định của gen và báo trong cảnh báo.
+- `genome` gắn vào `DesignSystem`: trang nhận lớp `g-grid-*`, `g-shape-*`, `g-label-*`, `g-divider-*` trên `<html>` và biến `--g-*`; mọi section đọc các lớp này (bố cục lưới chỉ áp ở màn ≥ 821px, điện thoại giữ một cột).
 
 **Cổng**: tương phản chữ thường trên nền ≥ 4,5:1; font nằm trong danh mục; không có hai chương liền nhau dùng cùng chất liệu.
 

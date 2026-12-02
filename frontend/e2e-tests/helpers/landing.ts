@@ -29,7 +29,7 @@ export async function mockLandingApi(page: Page, over: Overrides = {}) {
     if (over[name]) return over[name]!(route);
     const json = (body: unknown) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
     switch (name) {
-      case 'brief': return json({ brief: BNM.brief, decisions: BNM.decisions });
+      case 'brief': return json({ brief: BNM.brief, decisions: BNM.decisions, genome: BNM.genome });
       case 'directions': return json({ directions: THREE_DIRECTIONS });
       case 'image-plan': return json(BNM.image_plan);
       case 'assemble': return json({ html: BNM.html });
@@ -47,7 +47,7 @@ export async function gotoLanding(page: Page, over: Overrides = {}) {
 
 /** Store landing đã qua bước Chọn hướng, đứng ở màn `screen`. */
 export async function seedLandingStore(page: Page, screen: 'build' | 'preview', extra: Record<string, unknown> = {}) {
-  const state = { screen, brief: BNM.brief, decisions: BNM.decisions, directions: THREE_DIRECTIONS, chosen: 'A', imagePlan: BNM.image_plan, ...extra };
+  const state = { screen, brief: BNM.brief, decisions: BNM.decisions, genome: BNM.genome, directions: THREE_DIRECTIONS, chosen: 'A', imagePlan: BNM.image_plan, ...extra };
   await page.addInitScript(s => localStorage.setItem('brandflow-landing', JSON.stringify({ state: s, version: 0 })), state);
 }
 

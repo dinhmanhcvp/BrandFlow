@@ -1,4 +1,4 @@
-import type { BuildEvent, ChapterSpec, DecisionMap, DesignSystem, Direction, DnaBrief, ImagePlan, QaIssue } from './types';
+import type { BuildEvent, ChapterSpec, DecisionMap, DesignSystem, Direction, DnaBrief, ImagePlan, QaIssue, VisualGenome } from './types';
 
 export const apiBase = (): string => process.env.NEXT_PUBLIC_API_URL || 'https://brandflow-jfha.onrender.com';
 
@@ -17,8 +17,8 @@ async function post<T>(path: string, body: unknown): Promise<T> {
   return r.json() as Promise<T>;
 }
 
-export const postBrief = (dna: object) => post<{ brief: DnaBrief; decisions: DecisionMap }>('brief', { dna });
-export const postDirections = async (brief: DnaBrief, decisions: DecisionMap) => (await post<{ directions: Direction[] }>('directions', { brief, decisions })).directions;
+export const postBrief = (dna: object) => post<{ brief: DnaBrief; decisions: DecisionMap; genome: VisualGenome | null }>('brief', { dna });
+export const postDirections = async (brief: DnaBrief, decisions: DecisionMap, genome: VisualGenome | null) => (await post<{ directions: Direction[] }>('directions', { brief, decisions, genome })).directions;
 export const postImagePlan = (brief: DnaBrief, direction: Direction) => post<ImagePlan>('image-plan', { brief, direction });
 export const postChapter = (brief: DnaBrief, system: DesignSystem, direction: Direction, chapter_id: string, issues: QaIssue[]) =>
   post<{ spec: ChapterSpec; html: string }>('chapter', { brief, system, direction, chapter_id, issues });
@@ -32,7 +32,7 @@ export function parseSse(chunk: string, carry: string): { events: BuildEvent[]; 
   return { events, carry: rest };
 }
 
-export async function* streamBuild(body: { brief: DnaBrief; decisions: DecisionMap; direction: Direction; image_slots: string[] }, signal?: AbortSignal): AsyncGenerator<BuildEvent> {
+export async function* streamBuild(body: { brief: DnaBrief; decisions: DecisionMap; genome: VisualGenome | null; direction: Direction; image_slots: string[] }, signal?: AbortSignal): AsyncGenerator<BuildEvent> {
   const r = await fetch(`${apiBase()}/api/v1/landing/build`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(body), signal });
   if (!r.ok || !r.body) throw new Error(`Lỗi ${r.status}`);
   const reader = r.body.getReader(), dec = new TextDecoder();

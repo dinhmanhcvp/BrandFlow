@@ -92,8 +92,8 @@ def test_cta_footer_marks_missing_contact_as_pending():
   assert html.count("chờ bổ sung") >= 3
 
 
-def test_nine_sections_in_library():
-  assert len(LIB.sections) == 9
+def test_twelve_sections_in_library():
+  assert len(LIB.sections) == 12
 
 
 # ── vật thể đặc trưng theo gen object ──
@@ -141,9 +141,10 @@ def test_hero_js_has_a_builder_for_every_webgl_kind():
 
 # ── bố cục theo gen grid và khung theo gen shape ──
 GRID_SECTIONS_1 = ["hero-object", "timeline-stages", "split-stats", "manifesto", "space-gallery"]
+GRID_SECTIONS = GRID_SECTIONS_1 + ["offer-list", "interactive-picker", "testimonials", "cta-footer", "product-showcase", "feature-grid", "editorial-collection"]
 
 
-@pytest.mark.parametrize("stype", GRID_SECTIONS_1)
+@pytest.mark.parametrize("stype", GRID_SECTIONS)
 def test_section_css_covers_every_grid_and_shape(stype):
   css = (LIB_ROOT / "sections" / stype / "section.css").read_text("utf-8")
   for v in ["symmetric", "modular", "split"]:  # editorial là bố cục mặc định hiện có
@@ -152,10 +153,49 @@ def test_section_css_covers_every_grid_and_shape(stype):
   assert "var(--g-scale" in css and "var(--g-case" in css, stype  # cỡ và kiểu chữ tiêu đề theo gen type
 
 
-@pytest.mark.parametrize("stype", GRID_SECTIONS_1)
+@pytest.mark.parametrize("stype", GRID_SECTIONS)
 def test_grid_rules_only_apply_on_wide_screens(stype):
   css = (LIB_ROOT / "sections" / stype / "section.css").read_text("utf-8")
   import re
   for m in re.finditer(r"html\.g-grid-(symmetric|modular|split)", css):
     before = css[:m.start()]
     assert before.rfind("@media (min-width:821px)") > before.rfind("}\n}"), (stype, m.group(0))  # nằm trong khối media ≥ 821px
+
+
+def test_split_stats_moves_the_object_away_from_text_in_split_grid():
+  pose = LIB.sections["split-stats"].object_pose
+  assert pose["grid"]["split"]["x"] <= 0.3  # nửa trái, xa cột chữ ở nửa phải
+
+
+def test_hero_js_applies_pose_per_grid():
+  js = (LIB_ROOT / "sections" / "hero-object" / "section.js").read_text("utf-8")
+  assert "q.grid" in js and "ctx.genome" in js
+
+
+def test_product_showcase_invites_the_object_to_its_dock():
+  assert LIB.sections["product-showcase"].object_pose["anchor"] == ".ps-dock"
+  html = render_chapter(DS_BNM, spec_for("product-showcase"), LIB)
+  assert 'class="ps-dock"' in html and "data-pose=" in html
+
+
+def test_feature_grid_hides_missing_stats():
+  meta = LIB.sections["feature-grid"]
+  copy = {k: v for k, v in meta.example["copy"].items() if not k.endswith("_stat")}
+  html = render_chapter(DS_BNM, spec_for("feature-grid").model_copy(update={"copy": copy}), LIB)
+  assert "fg-stat" not in html
+
+
+def test_editorial_collection_marks_prices_as_sample_and_swipes_on_phone():
+  meta = LIB.sections["editorial-collection"]
+  assert meta.fields["item_1_price"].sample_label and meta.fields["need_note"].sample_label
+  assert "data-scroll-x" in render_chapter(DS_BNM, spec_for("editorial-collection"), LIB)
+
+
+@pytest.mark.parametrize("stype", sorted(LIB.sections))
+def test_rules_on_shared_pin_are_scoped_to_their_section(stype):
+  # .pin có ở mọi chương ghim: luật không gắn .s-<section> sẽ làm hỏng bố cục chương khác
+  css = re.sub(r"/\*.*?\*/", "", (LIB_ROOT / "sections" / stype / "section.css").read_text("utf-8"), flags=re.S)
+  for sel in re.findall(r"([^{}]+)\{", css):
+    for part in sel.split(","):
+      if re.search(r"\.pin\b", part):
+        assert f".s-{stype}" in part, (stype, part.strip())

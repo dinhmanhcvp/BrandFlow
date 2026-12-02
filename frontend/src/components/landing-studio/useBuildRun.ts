@@ -37,7 +37,7 @@ export function useBuildRun(frame: RefObject<PreviewHandle | null>, onChapterSho
     try {
       const slots = s.imagePlan?.slots.map(x => x.slot) ?? [];
       // shortcut: lỗi giữa chừng thì dựng lại từ đầu (API chưa nhận "chạy tiếp từ chương X"); thêm tham số đó nếu lần dựng quá lâu
-      for await (const e of streamBuild({ brief: s.brief, decisions: s.decisions, direction, image_slots: slots }, ac.signal)) {
+      for await (const e of streamBuild({ brief: s.brief, decisions: s.decisions, genome: s.genome, direction, image_slots: slots }, ac.signal)) {
         store.getState().pushEvent(e);
         if (e.type === 'stage' && typeof e.data?.shell === 'string') setShell(e.data.shell);
         if (e.type === 'layer' && e.chapter && e.layer) (pending.current[e.chapter] ??= []).push({ kind: 'reveal', chapter: e.chapter, layer: e.layer, detail: e.detail ?? '' });

@@ -36,7 +36,10 @@
         "offer-list",
         "interactive-picker",
         "testimonials",
-        "cta-footer"
+        "cta-footer",
+        "product-showcase",
+        "feature-grid",
+        "editorial-collection"
       ],
       "title": "Section",
       "type": "string"
