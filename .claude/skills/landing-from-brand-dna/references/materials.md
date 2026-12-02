@@ -18,5 +18,6 @@ Mỗi chương một chất liệu có thật của văn hoá thương hiệu. M
 | `dusk-leaves` | Chạng vạng: lá chuối thẫm, đom đóm, quầng nắng chiều | Lời mời cuối trang | CSS 528–536; JS 1170–1181 |
 | `plain-grain` | Giấy trơn có hạt | Trung tính, khi không hợp ngành nào | mới |
 | `soft-light` | Nền màu có quầng sáng mềm | Trung tính, hiện đại | mới |
+| `genome-texture` | Hoạ tiết riêng của brand theo gen `texture` (xơ, hạt, chấm, nét, đồng mức, lưới, nửa tông, đan), lặp ô 512 liền mạch, hạt theo tên brand | Mọi ngành: chất riêng của từng brand | mới |
 
 Quy tắc: không dùng cùng một chất liệu ở hai chương liền nhau; chất liệu nhận màu từ `DesignSystem` qua biến `--c-*`; ngẫu nhiên dùng hạt cố định; không làm mờ hay hoà trộn liên tục trên lớp lớn (`lessons.md`).

@@ -16,6 +16,15 @@ Mỗi dòng là một lỗi đã thật sự xảy ra qua 10 vòng góp ý. Áp 
 - Tạm dừng hiệu ứng trang trí khi section ra khỏi màn hình.
 - Ngẫu nhiên trong nền (sợi giấy, lá, ngói) dùng hạt cố định để mỗi lần tải ra cùng một hình.
 
+## Gen thị giác (rút từ 6 trang mẫu khác ngành)
+- Luật bố cục theo gen viết trong `@media (min-width:821px)`; trên điện thoại mọi lưới về một cột, không thì chữ bị bóp.
+- Luật trên lớp dùng chung (`.pin`, `.lab-row`, `.need`) phải kèm `.s-<section>`: một luật `.pin` trần trong lưới split đã bóp mọi chương ghim còn 2 cột 190px (có test quét).
+- Chất liệu thêm trang trí vào section (limewash thêm dây phơi, kẹp gỗ vào lời khách): bố cục modular phải ẩn cả chúng.
+- Vật thể 3D ghé chương khác: lưới đổi chỗ chữ thì đổi tư thế (`object_pose.grid`) hoặc neo vào một ô trống (`anchor`), không thì vật thể đè tiêu đề.
+- `clip-path` cắt góc chỉ dùng cho khung không có trang trí tràn ra ngoài; khung ảnh có viền, khung có vật trang trí lòi ra thì dùng bo góc.
+- Hoạ tiết phủ kín nền (halftone, weave) phải nhạt hơn hoạ tiết nét mảnh; độ đậm chặn ở 0,17.
+- Lỗi chỉ thấy trong ảnh chụp (nồi đè nút, dây phơi đè nhãn, chữ đè chiếu cói): mỗi tổ hợp lưới × hình khối phải chụp và tự xem, không chỉ chạy bộ quét.
+
 ## Chất liệu và hình ảnh
 - Vân giấy dó: không vẽ nét tối, dài, cong, rời rạc — trông như tóc rụng. Dùng xơ mảnh, ngắn, sáng hơn nền, đan dày, cộng bột giấy loang.
 - Bóng lá chuối phải nét (mờ 2,5–3,5px) và có nhiều vết rách dọc gân; mờ 9px trông như một mảng tròn.

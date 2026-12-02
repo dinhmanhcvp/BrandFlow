@@ -151,6 +151,49 @@ def build_events() -> list[BuildEvent]:
   return list(pipe.build(BNM_BRIEF, BNM_DECISIONS, BNM_DIRECTION, [], genome=BNM_GENOME))
 
 
+# chương của trang mẫu theo nhóm ngành (bnm dùng 9 chương của Bếp Nhà Mộc)
+SAMPLE_SECTIONS = {
+  "saas": ["hero-object", "product-showcase", "feature-grid", "split-stats", "testimonials", "cta-footer"],
+  "fashion": ["hero-object", "editorial-collection", "manifesto", "space-gallery", "testimonials", "cta-footer"],
+  "spa": ["hero-object", "manifesto", "offer-list", "space-gallery", "testimonials", "cta-footer"],
+  "edu": ["hero-object", "feature-grid", "timeline-stages", "interactive-picker", "testimonials", "cta-footer"],
+  "law": ["hero-object", "split-stats", "feature-grid", "timeline-stages", "testimonials", "cta-footer"],
+}
+_MOTION = {"slow-caring": "slow", "cinematic": "slow", "precise": "calm", "playful": "lively"}
+
+
+def _sample_system(brief: DnaBrief, genome: VisualGenome, chapter_ids: list[str]) -> DesignSystem:
+  """Hệ thống thiết kế không qua trợ lý: màu brand xếp theo độ sáng, cặp chữ và chất liệu theo genome, rồi sửa tương phản như pipeline."""
+  from app.agents.landing.gates import _lum
+  from app.agents.landing.pipeline import LandingPipeline
+  light, *mid, dark = sorted(brief.colors, key=_lum, reverse=True)
+  accent = mid[0] if mid else dark
+  colors = [ColorRole(name="Nền", hex=light, role="background", share=60), ColorRole(name="Mực", hex=dark, role="ink", share=20),
+            ColorRole(name="Nhấn", hex=accent, role="accent", share=10), ColorRole(name="Phụ", hex=dark, role="secondary", share=6),
+            ColorRole(name="Sáng", hex=accent, role="highlight", share=4)]
+  direction = Direction(id="A", name=brief.brand_name, idea=brief.positioning or "", signature_object="", signature_interaction="", material="",
+                        chapters=[ChapterPlan(id=c, section="hero-object", purpose="", headline="") for c in chapter_ids])
+  pipe = LandingPipeline(None, load_library())
+  ds = DesignSystem(fonts=[], colors=colors, motion=_MOTION[genome.motion], cta=dict(BNM_SYSTEM.cta, tagline=brief.positioning or brief.brand_name), materials={})
+  ds, _ = pipe._pair_fonts(ds, genome)
+  return pipe._repair_system(ds, direction, genome).model_copy(update={"genome": genome})
+
+
+def sample_page(key: str) -> str:
+  """Trang mẫu của một brand trong SAMPLE_BRIEFS: genome suy từ DNA, câu chữ là ví dụ của từng section (nhãn mẫu giữ nguyên)."""
+  from app.agents.landing.genome import derive_genome
+  lib = load_library()
+  if key == "bnm":
+    return assemble(BNM_BRIEF, BNM_SYSTEM, BNM_CHAPTERS, lib)
+  brief = SAMPLE_BRIEFS[key]
+  genome = derive_genome(brief)
+  ids = [f"{i:02d}" for i in range(1, len(SAMPLE_SECTIONS[key]) + 1)]
+  ds = _sample_system(brief, genome, ids)
+  chapters = [ChapterSpec(id=cid, section=s, variant=lib.sections[s].variants[0], copy=dict(lib.sections[s].example["copy"]), images={},
+                          material=ds.materials[cid], motion=ds.motion) for cid, s in zip(ids, SAMPLE_SECTIONS[key])]
+  return assemble(brief, ds, chapters, lib)
+
+
 def write_fixture(path: Path) -> None:
   lib = load_library()
   data = {
