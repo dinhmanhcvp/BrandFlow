@@ -37,5 +37,5 @@ html.g-grid-symmetric .e-spot{width:min(40vw,520px);height:36vh}
 html.g-grid-symmetric .s-cta-footer>.lab-row{justify-content:center;gap:28px}
 html.g-grid-modular .f-cols>div{padding:calc(20px * var(--g-gap,1));background:color-mix(in srgb,var(--c-light) 7%,transparent);border:1px solid color-mix(in srgb,var(--c-light) 14%,transparent)}
 html.g-grid-split .e-main{grid-template-columns:1fr 1fr;align-items:center}
-html.g-grid-split .e-spot{height:42vh;align-self:start;background:color-mix(in srgb,var(--c-light) 6%,transparent);border-radius:var(--g-radius,0)}
+html.g-grid-split .e-spot{height:42vh;align-self:start}
 }
