@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { BNM, gotoBuildWithMockedStream, gotoLanding, gotoPreviewWithFixture, putTestImage, readDownload, sse, withOverflow } from './helpers/landing';
+import { BNM, gotoBuildWithMockedStream, gotoLanding, gotoPreviewWithFixture, putTestImage, readDownload, setTheme, sse, withOverflow } from './helpers/landing';
 
 test.use({ baseURL: process.env.LANDING_BASE_URL ?? 'http://localhost:3000' });
 
@@ -83,4 +83,27 @@ test.describe('preview screen', () => {
     expect(chapterCalls).toBe(2);
     await expect(page.locator('[data-testid="qa-chapter"][data-chapter="01"]')).toContainText('Đạt');
   });
+});
+
+test('full flow brief → directions → build → preview with mocked API', async ({ page }) => {
+  test.setTimeout(150000);
+  await gotoLanding(page);
+  await page.getByRole('button', { name: /Xem hướng/ }).click({ timeout: 20000 });
+  await page.getByTestId('direction-card').first().click();
+  await page.getByRole('button', { name: /Duyệt & dựng/ }).click();
+  await expect(page.getByTestId('build-screen')).toBeVisible();
+  await expect(page.getByTestId('preview-screen')).toBeVisible({ timeout: 90000 });
+  await expect(page.getByTestId('chapter-frame')).toHaveCount(0); // đã rời màn Build
+});
+
+test('build screen readable in light theme', async ({ page }) => {
+  await setTheme(page, 'light');
+  await gotoBuildWithMockedStream(page);
+  const screen = page.getByTestId('build-screen');
+  await expect(screen).toBeVisible({ timeout: 20000 });
+  const [bg, ink] = await screen.evaluate(e => [getComputedStyle(document.body).backgroundColor, getComputedStyle(e.querySelector('h2')!).color]);
+  expect(bg).not.toBe('rgb(11, 17, 32)');
+  // chữ tiêu đề phải tối trên nền sáng
+  const lum = (c: string) => { const [r, g, b] = c.match(/\d+/g)!.map(Number); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  expect(lum(bg) - lum(ink)).toBeGreaterThan(120);
 });

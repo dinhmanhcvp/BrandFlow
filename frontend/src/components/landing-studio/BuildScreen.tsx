@@ -15,7 +15,7 @@ type State = 'done' | 'run' | 'wait';
 
 function Step({ n, state, title, sub, time, children }: { n: number; state: State; title: string; sub?: string; time?: string; children?: React.ReactNode }) {
   return (
-    <li data-testid={`step-${n}`} data-state={state} className={`relative grid grid-cols-[22px_1fr_auto] gap-2.5 px-2 py-2.5 rounded-lg ${state === 'run' ? 'bg-white/[.04] ring-1 ring-linear-border' : ''}`}>
+    <li data-testid={`step-${n}`} data-state={state} className={`relative grid grid-cols-[22px_1fr_auto] gap-2.5 px-2 py-2.5 rounded-lg ${state === 'run' ? 'bg-cyan-500/[.06] ring-1 ring-linear-border' : ''}`}>
       <span className={`w-5 h-5 rounded-full grid place-items-center text-[10px] border ${state === 'done' ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-500' : state === 'run' ? 'border-cyan-400 text-cyan-500' : 'border-linear-border text-linear-text-muted'}`}>{state === 'done' ? '✓' : n}</span>
       <div className="min-w-0"><b className={`block text-[13px] font-semibold ${state === 'wait' ? 'text-linear-text-muted' : 'text-foreground'}`}>{title}</b>{sub && <small className="block text-[11.5px] text-linear-text-muted mt-0.5">{sub}</small>}{children}</div>
       <time className="text-[11px] text-linear-text-muted tabular-nums pt-0.5">{time ?? '—'}</time>
@@ -121,10 +121,10 @@ export default function BuildScreen() {
                 {brief.brand_name} · {t('landing_studio.preview_url')} <u className="no-underline text-[10px] font-semibold px-1.5 rounded bg-amber-400/10 text-amber-500">{t('landing_studio.not_published')}</u>
               </div>
               <div className="flex border border-linear-border rounded-md p-0.5 text-[11px]">
-                {(['desktop', 'mobile'] as const).map(d => <button key={d} type="button" onClick={() => setDevice(d)} className={`px-2 py-0.5 rounded ${device === d ? 'bg-white/10 text-foreground' : 'text-linear-text-muted'}`}>{t(`landing_studio.${d}`)}</button>)}
+                {(['desktop', 'mobile'] as const).map(d => <button key={d} type="button" onClick={() => setDevice(d)} className={`px-2 py-0.5 rounded ${device === d ? 'bg-slate-500/15 text-foreground' : 'text-linear-text-muted'}`}>{t(`landing_studio.${d}`)}</button>)}
               </div>
             </div>
-            <div className="relative flex-1 min-h-0 p-3.5 bg-[radial-gradient(80%_80%_at_50%_50%,rgba(16,26,46,.6),transparent)]">
+            <div className="relative flex-1 min-h-0 p-3.5 dark:bg-[radial-gradient(80%_80%_at_50%_50%,rgba(16,26,46,.6),transparent)] bg-slate-500/5">
               {run.shell && <PreviewFrame ref={frame} shell={run.shell} device={device} title={t('landing_studio.preview_label')} onError={() => setQa(q => ({ ...q, js: q.js + 1 }))} />}
               {cur && (
                 <div data-testid="callout" className="absolute left-6 bottom-6 max-w-[280px] px-2.5 py-2 rounded-lg bg-slate-950/90 border border-cyan-400/35 text-[11.5px] leading-snug text-slate-100 shadow-lg">
@@ -151,7 +151,7 @@ export default function BuildScreen() {
           <div className="flex justify-between px-0.5"><Label>{t('landing_studio.applying')}</Label><span className="text-[11.5px] text-linear-text-muted tabular-nums">{t('landing_studio.b_chapter')} {curPlan.id}</span></div>
           <Panel className="p-1.5">
             <dl>{LAYERS.map(l => { const x = curLayers.find(s => s.layer === l), on = cur?.chapter === curPlan.id && cur.layer === l;
-              return <div key={l} className={`grid grid-cols-[84px_1fr] gap-2.5 px-2.5 py-1.5 rounded-lg text-[12px] border-l-2 ${on ? 'bg-white/[.04] border-cyan-400' : 'border-transparent'}`}><dt className="text-linear-text-muted">{label(l)}</dt><dd className={on ? 'text-foreground' : 'text-linear-text-muted'}>{x?.detail ?? '—'}</dd></div>; })}</dl>
+              return <div key={l} className={`grid grid-cols-[84px_1fr] gap-2.5 px-2.5 py-1.5 rounded-lg text-[12px] border-l-2 ${on ? 'bg-cyan-500/[.06] border-cyan-400' : 'border-transparent'}`}><dt className="text-linear-text-muted">{label(l)}</dt><dd className={on ? 'text-foreground' : 'text-linear-text-muted'}>{x?.detail ?? '—'}</dd></div>; })}</dl>
           </Panel>
           {system && <>
             <div className="flex justify-between px-0.5"><Label>{t('landing_studio.system')}</Label><span className="text-[11.5px] text-linear-text-muted">{t('landing_studio.from_dna')}</span></div>

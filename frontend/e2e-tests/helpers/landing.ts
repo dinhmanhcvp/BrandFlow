@@ -86,3 +86,7 @@ export function withOverflow(html: string, id: string): string {
   const at = html.indexOf(`data-chapter="${id}"`), pin = html.indexOf('<div class="pin"', at), end = html.indexOf('>', pin) + 1;
   return html.slice(0, end) + '<p style="white-space:nowrap;width:4000px;font-size:30px">TRÀN NGANG CỐ Ý ĐỂ KIỂM TRA</p>' + html.slice(end);
 }
+
+export async function setTheme(page: Page, theme: 'light' | 'dark') {
+  await page.addInitScript(t => localStorage.setItem('theme', t), theme);
+}

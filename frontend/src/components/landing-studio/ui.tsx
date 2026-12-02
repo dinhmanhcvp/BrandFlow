@@ -22,7 +22,7 @@ export const PrimaryButton = ({ className = '', ...p }: ButtonHTMLAttributes<HTM
 );
 
 export const GhostButton = ({ className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement>) => (
-  <button {...p} className={`h-9 px-4 rounded-lg text-[12.5px] font-semibold border border-linear-border text-foreground hover:bg-white/5 transition-colors ${className}`} />
+  <button {...p} className={`h-9 px-4 rounded-lg text-[12.5px] font-semibold border border-linear-border text-foreground hover:bg-slate-500/10 transition-colors ${className}`} />
 );
 
 export const Spinner = () => <span className="inline-block w-4 h-4 rounded-full border-2 border-cyan-400/30 border-t-cyan-400 animate-spin" aria-hidden />;

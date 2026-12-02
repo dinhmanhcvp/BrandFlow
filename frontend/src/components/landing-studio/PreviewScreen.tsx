@@ -86,7 +86,7 @@ export default function PreviewScreen() {
         </div>
         <div className="flex items-center gap-2.5">
           <div className="flex border border-linear-border rounded-md p-0.5 text-[11px]">
-            {(['desktop', 'mobile'] as const).map(d => <button key={d} type="button" onClick={() => setDevice(d)} className={`px-2 py-0.5 rounded ${device === d ? 'bg-white/10 text-foreground' : 'text-linear-text-muted'}`}>{t(`landing_studio.${d}`)}</button>)}
+            {(['desktop', 'mobile'] as const).map(d => <button key={d} type="button" onClick={() => setDevice(d)} className={`px-2 py-0.5 rounded ${device === d ? 'bg-slate-500/15 text-foreground' : 'text-linear-text-muted'}`}>{t(`landing_studio.${d}`)}</button>)}
           </div>
           <GhostButton className="!h-8" onClick={() => set({ screen: 'build' })}>← {t('landing_studio.back')}</GhostButton>
           <PrimaryButton className="!h-8" onClick={download}>{t('landing_studio.p_download')}</PrimaryButton>
