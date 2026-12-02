@@ -1,8 +1,9 @@
 """Gọi LLM có cấu trúc: Gemini thật cho máy chủ, FakeLLM cho test."""
+import json
 import os
 from typing import Protocol, TypeVar
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -12,16 +13,26 @@ class StructuredLLM(Protocol):
 
 
 class GeminiStructured:
+  """Gọi Gemini ở chế độ JSON rồi tự kiểm bằng pydantic.
+  Không dùng with_structured_output: langchain-google-genai 1.x không đổi được schema lồng (list[Model]) của pydantic v2, lỗi ngay trước khi gọi mạng."""
+
   def __init__(self, model: str | None = None, temperature: float = 0.4, timeout: float = 60.0):
-    # import ở đây để chạy test không cần langchain
-    from langchain_google_genai import ChatGoogleGenerativeAI
-    self.llm = ChatGoogleGenerativeAI(model=model or os.getenv("LANDING_LLM_MODEL", "gemini-2.5-flash"), temperature=temperature, timeout=timeout, max_retries=1)
+    import google.generativeai as genai  # import ở đây để chạy test không cần SDK
+    genai.configure(api_key=os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
+    self.genai, self.model, self.temperature, self.timeout = genai, model or os.getenv("LANDING_LLM_MODEL", "gemini-2.5-flash"), temperature, timeout
 
   def call(self, system: str, user: str, schema: type[T]) -> T:
-    out = self.llm.with_structured_output(schema).invoke([("system", system), ("human", user)])
-    if out is None:
-      raise ValueError("Gemini không trả dữ liệu đúng cấu trúc")
-    return out
+    instruction = f"{system}\n\nChỉ trả về một đối tượng JSON đúng JSON Schema sau, không kèm chữ nào khác:\n{json.dumps(schema.model_json_schema(), ensure_ascii=False)}"
+    m = self.genai.GenerativeModel(self.model, system_instruction=instruction, generation_config={"response_mime_type": "application/json", "temperature": self.temperature})
+    prompt = user
+    for attempt in range(2):  # sai cấu trúc thì gọi lại một lần kèm lỗi
+      text = m.generate_content(prompt, request_options={"timeout": self.timeout}).text
+      try:
+        return schema.model_validate_json(text)
+      except ValidationError as e:
+        if attempt:
+          raise ValueError(f"Gemini không trả dữ liệu đúng cấu trúc: {e.error_count()} lỗi") from e
+        prompt = f"{user}\n\nLần trước JSON chưa đúng schema, sửa các lỗi sau rồi trả lại toàn bộ JSON:\n{e}"
 
 
 class FakeLLM:
