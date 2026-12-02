@@ -6,6 +6,7 @@ import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import WizardNavigation from '@/components/b2b/WizardNavigation';
 import { Target, TrendingUp, ShieldAlert, Dna, CheckCircle2, XCircle, BarChart3, Sparkles, Loader2 } from 'lucide-react';
 import { useFormStore } from '@/store/useFormStore';
+import { apiBase } from '@/lib/landing/api';
 
 export default function PageA0Overview() {
  const { localData, saveStatus } = useAutoSaveForm('a0-overview', { });
@@ -20,7 +21,7 @@ export default function PageA0Overview() {
    setIsLoading(true);
    try {
     const industry = intakeAnalysis?.industry || brandDNA?.industry || "F&B";
-    const API = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+    const API = apiBase();
     const res = await fetch(`${API}/api/v1/industry-advisor`, {
      method: "POST",
      headers: { "Content-Type": "application/json" },

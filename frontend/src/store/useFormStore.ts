@@ -1,8 +1,9 @@
 import { create } from 'zustand';
 import { BEP_NHA_MOC_FORMS_MOCK } from './bep_nha_moc_forms_mock';
+import { apiBase } from '@/lib/landing/api';
 
 const PROJECT_NAME = "BrandFlow Strategy Plan";
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const API_URL = apiBase();
 
 // Hàm lấy User ID an toàn từ LocalStorage
 const getUserId = () => {

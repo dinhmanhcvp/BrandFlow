@@ -4,8 +4,9 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { ShieldCheck, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { apiBase } from '@/lib/landing/api';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const API_URL = apiBase();
 
 type Status = { enabled: boolean; pending_setup: boolean };
 type Detail = string | { message?: string } | undefined;

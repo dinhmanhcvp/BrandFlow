@@ -8,6 +8,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import ActivePlansCard from '@/components/dashboard/ActivePlansCard';
 import BrandAssetsCard from '@/components/dashboard/BrandAssetsCard';
 import FinancialRiskAlert from '@/components/dashboard/FinancialRiskAlert';
+import SampleBadge from '@/components/shared/SampleBadge';
 
 export default function DashboardPage() {
  const { t, language } = useLanguage();
@@ -44,6 +45,7 @@ export default function DashboardPage() {
        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
        <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">All Systems Nominal</span>
       </div>
+      <div className="mb-3"><SampleBadge>Số liệu minh hoạ · chưa nối dữ liệu bán hàng và quảng cáo thật</SampleBadge></div>
       <h1 className="text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-950 via-slate-800 to-slate-700 dark:from-white dark:to-slate-400 font-heading tracking-tight mb-2">
        Command Center
       </h1>
