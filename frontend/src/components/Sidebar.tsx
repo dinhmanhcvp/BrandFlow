@@ -99,6 +99,7 @@ const MENU_ITEMS = [
 
 const ADMIN_MENU_ITEMS = [
  { id: 'admin-dashboard', langKey: 'sidebar.admin', icon: Shield, href: '/admin', group: 'admin', desc: { en: 'Admin Dashboard', vi: 'Trang Quản Trị' } },
+ { id: 'admin-cases', langKey: 'sidebar.admin', icon: Briefcase, href: '/admin/enterprise-cases', group: 'admin', desc: { en: '3-Month P&L Cases', vi: 'Data Cases 3 Tháng (P&L)' } },
  { id: 'admin-pitch', langKey: 'sidebar.design_studio', icon: Rocket, href: '/admin/pitch-deck', group: 'admin', desc: { en: 'Pitch Deck', vi: 'Tài liệu Pitch' } },
  { id: 'admin-analytics', langKey: 'sidebar.dashboard', icon: LineChart, href: '/admin/analytics', group: 'admin', desc: { en: 'Analytics', vi: 'Phân tích' } },
  { id: 'admin-booth', langKey: 'sidebar.design_studio', icon: Printer, href: '/admin/booth-materials', group: 'admin', desc: { en: 'Booth Materials', vi: 'Ấn phẩm Booth' } },

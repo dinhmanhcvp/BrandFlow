@@ -8,11 +8,12 @@ import {
  TrendingUp, Zap, Globe2, BarChart3, Target, Rocket, 
  Brain, DollarSign, ArrowUpRight, ArrowDownRight, Layers,
  LineChart, PieChart as PieChartIcon, Cpu, Sparkles, Award, CalendarDays,
- UserPlus, Repeat, Crown, Timer, Code
+ UserPlus, Repeat, Crown, Timer, Code, Building2
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell, ComposedChart, Line, Legend } from 'recharts';
 import BenchmarkTab from './BenchmarkTab';
+import EnterpriseCasesTab, { EnterpriseCaseId } from './EnterpriseCasesTab';
 
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || '';
@@ -99,7 +100,8 @@ export default function AdminDashboard() {
  const [error, setError] = useState('');
  const [selectedUser, setSelectedUser] = useState<any>(null);
  const [activeLogFilter, setActiveLogFilter] = useState<string | null>(null);
- const [activeTab, setActiveTab] = useState<'overview' | 'growth' | 'agents' | 'benchmark' | 'audit'>('overview');
+ const [activeTab, setActiveTab] = useState<'overview' | 'growth' | 'cases' | 'agents' | 'benchmark' | 'audit'>('overview');
+ const [selectedCaseId, setSelectedCaseId] = useState<EnterpriseCaseId>('ameka');
  const router = useRouter();
 
  const getMockUserDetails = (user: any) => {
@@ -335,6 +337,7 @@ export default function AdminDashboard() {
     <div className="max-w-[1440px] mx-auto px-6 flex gap-1 overflow-x-auto hide-scrollbar">
      {([
       { key: 'overview' as const, icon: BarChart3, label: 'Overview' },
+      { key: 'cases' as const, icon: Building2, label: 'Data Cases 3 Tháng (P&L)' },
       { key: 'growth' as const, icon: TrendingUp, label: 'Growth & Traction' },
       { key: 'agents' as const, icon: Brain, label: 'AI & Features' },
       { key: 'benchmark' as const, icon: Target, label: 'Benchmarks' },
@@ -766,6 +769,11 @@ export default function AdminDashboard() {
        </motion.div>
       )}
 
+      {/* ═══════════ TAB: ENTERPRISE CASES (3 THÁNG P&L) ═══════════ */}
+      {activeTab === 'cases' && (
+       <EnterpriseCasesTab key="cases" initialCase={selectedCaseId} />
+      )}
+
       {/* ═══════════ TAB: BENCHMARK ═══════════ */}
       {activeTab === 'benchmark' && (
        <BenchmarkTab key="benchmark" />
@@ -791,7 +799,9 @@ export default function AdminDashboard() {
       {(() => {
        const isAmeka = selectedUser.name?.includes('Ameka');
        const isKite = selectedUser.name?.includes('Kite');
+       const isLamThao = selectedUser.name?.includes('Lam Thảo');
        const isPilot = isAmeka || isKite;
+       const matchedCaseId: EnterpriseCaseId | null = isAmeka ? 'ameka' : isKite ? 'kitelabs' : isLamThao ? 'lamthao' : null;
 
        const amekaCitations = [
         { text: "Thuật toán CFO Agent tự động phát hiện và cắt giảm 45 triệu VNĐ chi phí ẩn (Ad Spend Waste) từ các nền tảng kém hiệu quả.", from: "Báo cáo phân bổ ngân sách AI (Sau 1452 lượt tương tác hệ thống).", type: "budget" },
@@ -865,12 +875,43 @@ export default function AdminDashboard() {
        return (
         <div className="space-y-6">
          {isPilot && (
-          <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl flex items-center gap-3">
-           <Sparkles className="w-6 h-6 text-emerald-400" />
-           <div>
-            <h4 className="text-sm font-bold text-emerald-400">Tài khoản Pilot Đặc Quyền</h4>
-            <p className="text-xs text-emerald-500/80">Dữ liệu hiệu suất được tracking real-time qua feedback và log hệ thống (1 tháng Beta).</p>
+          <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl flex items-center justify-between gap-3">
+           <div className="flex items-center gap-3">
+            <Sparkles className="w-6 h-6 text-emerald-400 shrink-0" />
+            <div>
+             <h4 className="text-sm font-bold text-emerald-400">Tài khoản Pilot Đặc Quyền</h4>
+             <p className="text-xs text-emerald-500/80">Dữ liệu hiệu suất được tracking real-time qua feedback và log hệ thống (1 tháng Beta + Dự phóng P&L Quý).</p>
+            </div>
            </div>
+           {matchedCaseId && (
+            <button
+             onClick={() => {
+              setSelectedCaseId(matchedCaseId);
+              setSelectedUser(null);
+              setActiveLogFilter(null);
+              setActiveTab('cases');
+             }}
+             className="shrink-0 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition-colors flex items-center gap-1"
+            >
+             Xem Báo cáo P&L 3 Tháng <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+           )}
+          </div>
+         )}
+         {!isPilot && matchedCaseId && (
+          <div className="bg-amber-500/10 border border-amber-500/20 p-3.5 rounded-xl flex items-center justify-between gap-3">
+           <span className="text-xs font-semibold text-amber-300">Doanh nghiệp đối chứng SME có Hồ sơ Báo cáo Lãi Lỗ & Tiến độ 3 tháng chi tiết.</span>
+           <button
+            onClick={() => {
+             setSelectedCaseId(matchedCaseId);
+             setSelectedUser(null);
+             setActiveLogFilter(null);
+             setActiveTab('cases');
+            }}
+            className="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition-colors flex items-center gap-1"
+           >
+            Mở Báo cáo 3 Tháng <ArrowUpRight className="w-3.5 h-3.5" />
+           </button>
           </div>
          )}
 

@@ -1,0 +1,1689 @@
+{
+  "metadata": {
+    "version": "2026.12",
+    "period": "3_months_simulation_benchmark",
+    "disclaimer": "Bộ dữ liệu mô phỏng lộ trình 3 tháng (Q-cycle) được tính toán trực tiếp từ thuật toán lõi của BrandFlow (MathEngine & python_interceptor) để minh chứng hiệu quả từng tính năng. Phục vụ phân tích sản phẩm, demo PoC và kịch bản mở rộng từ giai đoạn beta 1 tháng.",
+    "engine_modules_verified": [
+      "Data Hub / Data Foundry (DuckDB + Schema Mapper)",
+      "Onboarding & Brand DNA Extraction + Industry Advisor",
+      "Multi-Agent Strategic Planner (23 B2B Forms, SWOT CSFs, Gap Analysis)",
+      "Python Math Engine & Budget Interceptor (MoSCoW Enforcer + Monte Carlo 1000x)",
+      "Boardroom Debate (CMO-CFO-Customer Review Loop)",
+      "Organizational Memory RAG (ChromaDB Tenant Rules)",
+      "Content Lab & Daily Content",
+      "Design Studio & Landing Studio (8-Chapter Visual Genome)",
+      "Agent Builder & Multi-seat RBAC Collaboration"
+    ]
+  },
+  "enterprises": [
+    {
+      "id": "ameka",
+      "name": "Công ty TNHH Ameka (Ameka Trading & Distribution)",
+      "archetype": "In-house Marketing Department — B2B2C Multi-SKU Distribution",
+      "team_size": 15,
+      "monthly_budget_vnd": 100000000,
+      "quarterly_budget_vnd": 300000000,
+      "swot_csfs": {
+        "csfs_details": [
+          {
+            "factor_name": "Độ phủ kênh phân phối đại lý & TMĐT",
+            "weight_percentage": 30.0,
+            "score_1_to_10": 8,
+            "weighted_score": 2.4
+          },
+          {
+            "factor_name": "Tốc độ tung chiến dịch theo SKU",
+            "weight_percentage": 25.0,
+            "score_1_to_10": 6,
+            "weighted_score": 1.5
+          },
+          {
+            "factor_name": "Kiểm soát chi phí Trade & Ads",
+            "weight_percentage": 25.0,
+            "score_1_to_10": 5,
+            "weighted_score": 1.25
+          },
+          {
+            "factor_name": "Độ nhất quán thông điệp đa nhãn",
+            "weight_percentage": 20.0,
+            "score_1_to_10": 6,
+            "weighted_score": 1.2
+          }
+        ],
+        "total_relative_strength": 6.35,
+        "is_weight_valid": true
+      },
+      "market_gap_3m": {
+        "target_revenue": 4200000000,
+        "projected_baseline": 3150000000,
+        "gap_value": 1050000000,
+        "is_achievable_without_action": false,
+        "advice": "Tập trung chiến lược Ansoff để lấp đầy GAP."
+      },
+      "interceptor_sample_m1": {
+        "final_activities": {
+          "tactics_7ps": [
+            {
+              "p_name": "Product: Chuẩn hóa bộ combo đại lý Q1",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 18000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "MUST_HAVE"
+            },
+            {
+              "p_name": "Price: Chiết khấu bậc thang kênh GT/TMĐT",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 15000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "MUST_HAVE"
+            },
+            {
+              "p_name": "Place: Đồng bộ gian hàng Shopee Mall / Lazada / TikTok Shop",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 22000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "MUST_HAVE"
+            },
+            {
+              "p_name": "Promotion: Performance Ads đa SKU",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 36000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "SHOULD_HAVE"
+            },
+            {
+              "p_name": "People: Booking KOC review đại trà chưa kiểm chứng",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 2000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "COULD_HAVE"
+            },
+            {
+              "p_name": "Physical Evidence: POSM trưng bày phụ trợ",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 7000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "COULD_HAVE"
+            }
+          ],
+          "total_budget_used": 100000000,
+          "imc_phasing": null,
+          "push_pull_strategy": null,
+          "plan_5w1h": null,
+          "distribution_channels": null,
+          "omnichannel_crm_plan": null,
+          "task_ready_checklist": null
+        },
+        "raw_total": 114000000,
+        "final_total": 100000000,
+        "overflow_amount": 14000000,
+        "cut_items": [
+          "Ép giá: People: Booking KOC review đại trà chưa kiểm chứng (-14,000,000 VND)"
+        ]
+      },
+      "monthly_progression": {
+        "baseline_before_brandflow": {
+          "time_to_plan_hours": 84.0,
+          "budget_overrun_pct": 14.5,
+          "data_reconciliation_hours": 32.0,
+          "landing_page_turnaround_days": 7.0,
+          "tone_consistency_pct": 62.0
+        },
+        "month_1": {
+          "focus": "Số hóa kho Excel đại lý & Khóa kỷ luật ngân sách",
+          "time_to_plan_minutes": 9.0,
+          "hours_saved_team": 110,
+          "data_hub_files_digitized": 38,
+          "data_readiness_score": 84,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 14000000,
+          "debate_score": 82,
+          "debate_rounds": 3,
+          "memory_rag_rules_learned": 11,
+          "content_assets_generated": 45,
+          "tone_consistency_pct": 93.0,
+          "slides_and_landings_built": {
+            "brand_decks": 3,
+            "landing_pages": 2
+          },
+          "custom_agents_deployed": 2,
+          "unit_economics": {
+            "CAC": 812500,
+            "LTV": 1990476,
+            "LTV_CAC_Ratio": 2.45,
+            "New_Customers": 123,
+            "Total_Revenue_Generated": 270600000,
+            "Gross_Profit": 244828571,
+            "Health_Status": "Ổn định"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": -16.44,
+            "Base_Case_ROI": 31.57,
+            "Best_Case_ROI": 80.43,
+            "Probability_of_Loss_Percent": 21.2,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        },
+        "month_2": {
+          "focus": "Tự động hóa đa SKU & Tối ưu nhờ Memory RAG",
+          "time_to_plan_minutes": 7.5,
+          "hours_saved_team": 142,
+          "data_hub_files_digitized": 64,
+          "data_readiness_score": 94,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 11500000,
+          "debate_score": 88,
+          "debate_rounds": 2,
+          "memory_rag_rules_learned": 24,
+          "content_assets_generated": 68,
+          "tone_consistency_pct": 95.5,
+          "slides_and_landings_built": {
+            "brand_decks": 4,
+            "landing_pages": 4
+          },
+          "custom_agents_deployed": 4,
+          "unit_economics": {
+            "CAC": 625000,
+            "LTV": 2381052,
+            "LTV_CAC_Ratio": 3.81,
+            "New_Customers": 160,
+            "Total_Revenue_Generated": 371200000,
+            "Gross_Profit": 380968421,
+            "Health_Status": "Tuyệt vời (Scale ngay)"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": 20.16,
+            "Base_Case_ROI": 84.08,
+            "Best_Case_ROI": 160.64,
+            "Probability_of_Loss_Percent": 3.6,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        },
+        "month_3": {
+          "focus": "Mở rộng toàn phòng 15 người & Tối đa hóa chuyển đổi đại lý",
+          "time_to_plan_minutes": 6.5,
+          "hours_saved_team": 168,
+          "data_hub_files_digitized": 92,
+          "data_readiness_score": 98,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 8500000,
+          "debate_score": 93,
+          "debate_rounds": 1,
+          "memory_rag_rules_learned": 35,
+          "content_assets_generated": 90,
+          "tone_consistency_pct": 97.2,
+          "slides_and_landings_built": {
+            "brand_decks": 5,
+            "landing_pages": 6
+          },
+          "custom_agents_deployed": 5,
+          "unit_economics": {
+            "CAC": 505813,
+            "LTV": 2800000,
+            "LTV_CAC_Ratio": 5.54,
+            "New_Customers": 197,
+            "Total_Revenue_Generated": 482650000,
+            "Gross_Profit": 551600000,
+            "Health_Status": "Tuyệt vời (Scale ngay)"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": 61.93,
+            "Base_Case_ROI": 150.31,
+            "Best_Case_ROI": 249.68,
+            "Probability_of_Loss_Percent": 0.8,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        }
+      },
+      "pnl_summary_vnd": {
+        "net_revenue": {
+          "baseline": 1000000000,
+          "m1": 1220000000,
+          "m2": 1410000000,
+          "m3": 1630000000,
+          "quarter_total": 4260000000
+        },
+        "gross_profit": {
+          "baseline": 380000000,
+          "m1": 463600000,
+          "m2": 549900000,
+          "m3": 652000000,
+          "quarter_total": 1665500000
+        },
+        "gross_margin_pct": {
+          "baseline": 38.0,
+          "m1": 38.0,
+          "m2": 39.0,
+          "m3": 40.0
+        },
+        "campaign_spend_locked": {
+          "baseline": 114500000,
+          "m1": 100000000,
+          "m2": 100000000,
+          "m3": 100000000,
+          "quarter_total": 300000000
+        },
+        "brandflow_saas_cost": {
+          "baseline": 0,
+          "m1": 5000000,
+          "m2": 5000000,
+          "m3": 5000000,
+          "quarter_total": 15000000
+        },
+        "mkt_payroll_fixed": {
+          "baseline": 180000000,
+          "m1": 180000000,
+          "m2": 180000000,
+          "m3": 180000000,
+          "quarter_total": 540000000
+        },
+        "net_marketing_contribution_nmc": {
+          "baseline": 85500000,
+          "m1": 178600000,
+          "m2": 264900000,
+          "m3": 367000000,
+          "quarter_total": 810500000
+        },
+        "ebitda": {
+          "baseline": -54500000,
+          "m1": 33600000,
+          "m2": 106900000,
+          "m3": 195000000,
+          "quarter_total": 335500000
+        },
+        "mer_ratio": {
+          "baseline": 8.73,
+          "m1": 11.62,
+          "m2": 13.43,
+          "m3": 15.52
+        }
+      },
+      "channel_attribution": [
+        {
+          "channel": "Shopee Mall & TikTok Shop Ads",
+          "funnel_role": "Chuyển đổi đơn lẻ & Combo",
+          "m1_spend": 36000000,
+          "m1_roas": 3.1,
+          "m2_spend": 38000000,
+          "m2_roas": 3.85,
+          "m3_spend": 42000000,
+          "m3_roas": 4.6,
+          "brandflow_mechanism": "Data Hub lọc top 20% SKU biên cao để dồn ngân sách"
+        },
+        {
+          "channel": "Meta Lead Ads (Tuyển Đại lý/Sỉ)",
+          "funnel_role": "Thu hút khách B2B mới",
+          "m1_spend": 24000000,
+          "m1_roas": 2.8,
+          "m2_spend": 26000000,
+          "m2_roas": 4.1,
+          "m3_spend": 28000000,
+          "m3_roas": 5.4,
+          "brandflow_mechanism": "Landing Studio tạo 6 trang tuyển sỉ chuyên biệt theo ngành hàng"
+        },
+        {
+          "channel": "Google Search High-Intent",
+          "funnel_role": "Đón nhu cầu tìm kiếm chủ động",
+          "m1_spend": 18000000,
+          "m1_roas": 2.65,
+          "m2_spend": 18000000,
+          "m2_roas": 3.4,
+          "m3_spend": 16000000,
+          "m3_roas": 4.2,
+          "brandflow_mechanism": "Content Lab tối ưu từ khóa thương mại sát Brand DNA"
+        },
+        {
+          "channel": "Trade Combo & Chiết khấu mở mới",
+          "funnel_role": "Kích hoạt đơn đầu & Mua lại",
+          "m1_spend": 20000000,
+          "m1_roas": 2.1,
+          "m2_spend": 15000000,
+          "m2_roas": 3.3,
+          "m3_spend": 12000000,
+          "m3_roas": 4.5,
+          "brandflow_mechanism": "MathEngine tính điểm hòa vốn combo không làm xói mòn biên gộp"
+        },
+        {
+          "channel": "KOC Review chọn lọc (Đã qua ép giá)",
+          "funnel_role": "Tạo tín nhiệm xã hội",
+          "m1_spend": 2000000,
+          "m1_roas": 1.5,
+          "m2_spend": 3000000,
+          "m2_roas": 2.9,
+          "m3_spend": 2000000,
+          "m3_roas": 3.6,
+          "brandflow_mechanism": "Python Interceptor cắt 14tr KOC đại trà ở T1, Memory RAG ghi nhớ luật"
+        }
+      ],
+      "gantt_12_weeks": [
+        {
+          "task_code": "AMK-01",
+          "task_name": "Số hóa 38 files Excel bán hàng, tồn kho & chiết khấu đại lý",
+          "brandflow_feature": "Data Hub (DuckDB)",
+          "owner_unit": "Tổ Data & Trade (3 NS)",
+          "old_sla": "5 ngày",
+          "new_sla": "25 phút",
+          "weeks_w1_to_w12": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Data Readiness đạt 84/100; phát hiện 6 SKU đọng vốn"
+        },
+        {
+          "task_code": "AMK-02",
+          "task_name": "Trích xuất Brand DNA đa nhãn & phân quyền 15 thành viên",
+          "brandflow_feature": "Onboarding & RBAC",
+          "owner_unit": "Trưởng phòng MKT",
+          "old_sla": "3 ngày",
+          "new_sla": "15 phút",
+          "weeks_w1_to_w12": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Tone Fit tăng từ 62% lên 93% toàn phòng"
+        },
+        {
+          "task_code": "AMK-03",
+          "task_name": "Lập kế hoạch IMC Tháng 1 + Kiểm toán cắt 14tr KOC vượt trần",
+          "brandflow_feature": "Planner + Interceptor",
+          "owner_unit": "Tổ Chiến lược (3 NS)",
+          "old_sla": "14 ngày",
+          "new_sla": "9 phút",
+          "weeks_w1_to_w12": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Điểm Debate 82/100; khóa ngân sách đúng 100.000.000đ"
+        },
+        {
+          "task_code": "AMK-04",
+          "task_name": "Xuất bản 2 Landing Pages tuyển đại lý & 3 bộ Brand Deck",
+          "brandflow_feature": "Design & Landing Studio",
+          "owner_unit": "Tổ Content/Design (5 NS)",
+          "old_sla": "7 ngày/LP",
+          "new_sla": "21 giây/LP",
+          "weeks_w1_to_w12": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "LP CVR tăng từ 2,4% lên 3,2% ngay trong Tháng 1"
+        },
+        {
+          "task_code": "AMK-05",
+          "task_name": "Thực thi Ads đa kênh T1 & Kích hoạt dự phòng B4 ở Tuần 3",
+          "brandflow_feature": "Form B4 Contingency",
+          "owner_unit": "Tổ Performance (4 NS)",
+          "old_sla": "Chậm 4 ngày",
+          "new_sla": "Trong 24h",
+          "weeks_w1_to_w12": [
+            0,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Chuyển 8tr từ Facebook CPM cao sang Shopee/Zalo kịp thời"
+        },
+        {
+          "task_code": "AMK-06",
+          "task_name": "Đúc kết 24 quy tắc duyệt bài & giá vốn vào bộ nhớ tổ chức",
+          "brandflow_feature": "Memory RAG (ChromaDB)",
+          "owner_unit": "AI Learner tự động",
+          "old_sla": "Không có",
+          "new_sla": "Tức thì",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Số vòng phản biện giảm từ 3 vòng xuống 2 vòng ở Tháng 2"
+        },
+        {
+          "task_code": "AMK-07",
+          "task_name": "Nhân bản kế hoạch Tháng 2 cho 4 dòng SKU chủ lực + 4 Landing",
+          "brandflow_feature": "Planner + Landing Studio",
+          "owner_unit": "Toàn phòng (15 NS)",
+          "old_sla": "10 ngày",
+          "new_sla": "7,5 phút",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Đạt 160 đại lý/khách mới; LTV:CAC cán mốc 3,81 : 1"
+        },
+        {
+          "task_code": "AMK-08",
+          "task_name": "Xây 5 Custom Agents nội bộ (Soát giá sỉ, Kịch bản Zalo, SKU QA)",
+          "brandflow_feature": "Agent Builder",
+          "owner_unit": "Trưởng nhóm + AI",
+          "old_sla": "Thuê IT ngoài",
+          "new_sla": "40 phút",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Tiết kiệm 142–168 giờ/tháng cho 15 nhân sự"
+        },
+        {
+          "task_code": "AMK-09",
+          "task_name": "Chiến dịch Tăng tốc Cuối Quý (90 bài Content + 6 Landing Pages)",
+          "brandflow_feature": "Content Lab + Studio",
+          "owner_unit": "Toàn phòng (15 NS)",
+          "old_sla": "3 tuần",
+          "new_sla": "6,5 phút/plan",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "deliverable_kpi": "Doanh thu T3 đạt 1,63 tỷ; cả Quý đạt 4,26 tỷ (vượt KPI)"
+        },
+        {
+          "task_code": "AMK-10",
+          "task_name": "Đối soát P&L Quý trên Data Hub & Xuất báo cáo HĐQT (PDF/Excel)",
+          "brandflow_feature": "Data Hub + Form D0/B5",
+          "owner_unit": "Trưởng phòng + CFO",
+          "old_sla": "5 ngày",
+          "new_sla": "10 phút",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "deliverable_kpi": "NMC Quý đạt 810,5 triệu VNĐ (+554tr so với nền cũ)"
+        }
+      ],
+      "contingency_logs_b4": [
+        {
+          "week": "W3",
+          "redline_trigger": "CPM quảng cáo Facebook tệp lạnh tăng vọt +28%, đe dọa đẩy CAC vượt ngưỡng cảnh báo 900.000đ của CFO Agent.",
+          "automated_b4_action": "Kích hoạt ngay phương án B4: rút 8.000.000đ khỏi nhóm Ads tệp lạnh, điều chuyển sang Retargeting Shopee Search & Zalo OA đại lý ấm.",
+          "modules_involved": "Form B4 Contingency + Python Interceptor (giữ nguyên trần 100tr)",
+          "profit_protection_impact": "Bảo vệ CAC Tháng 1 ở mức 812.500đ, cứu ~31 triệu doanh thu"
+        },
+        {
+          "week": "W7",
+          "redline_trigger": "Data Hub phát hiện 2 mã hàng chăm sóc cá nhân tồn kho quay vòng chậm (< 45 ngày hạn khuyến mãi).",
+          "automated_b4_action": "Tạo khẩn cấp Landing Page xả combo sỉ trong 21 giây + chuỗi 8 bài Flash Deal đại lý trong 10 phút.",
+          "modules_involved": "Data Hub SQL Alert + Landing Studio + Daily Content",
+          "profit_protection_impact": "Giải phóng 185 triệu hàng tồn mà không cần phá giá dòng chủ lực"
+        }
+      ]
+    },
+    {
+      "id": "kitelabs",
+      "name": "Kite Labs (Tech Product & Creative Digital Studio)",
+      "archetype": "Multi-Project B2B Tech & Creative Team",
+      "team_size": 20,
+      "monthly_budget_vnd": 150000000,
+      "quarterly_budget_vnd": 450000000,
+      "swot_csfs": {
+        "csfs_details": [
+          {
+            "factor_name": "Năng lực sáng tạo & công nghệ sản phẩm",
+            "weight_percentage": 30.0,
+            "score_1_to_10": 9,
+            "weighted_score": 2.7
+          },
+          {
+            "factor_name": "Tốc độ đóng gói Proposal + Landing Page",
+            "weight_percentage": 25.0,
+            "score_1_to_10": 5,
+            "weighted_score": 1.25
+          },
+          {
+            "factor_name": "Lưu giữ tri thức Brand DNA đa dự án",
+            "weight_percentage": 25.0,
+            "score_1_to_10": 5,
+            "weighted_score": 1.25
+          },
+          {
+            "factor_name": "Kỷ luật ngân sách chiến dịch B2B",
+            "weight_percentage": 20.0,
+            "score_1_to_10": 6,
+            "weighted_score": 1.2
+          }
+        ],
+        "total_relative_strength": 6.4,
+        "is_weight_valid": true
+      },
+      "market_gap_3m": {
+        "target_revenue": 6800000000,
+        "projected_baseline": 4860000000,
+        "gap_value": 1940000000,
+        "is_achievable_without_action": false,
+        "advice": "Tập trung chiến lược Ansoff để lấp đầy GAP."
+      },
+      "interceptor_sample_m1": {
+        "final_activities": {
+          "tactics_7ps": [
+            {
+              "p_name": "Product: Đóng gói Demo Interactive & Case Deck",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 30000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "MUST_HAVE"
+            },
+            {
+              "p_name": "Promotion: LinkedIn ABM & Google Search B2B",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 62000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "MUST_HAVE"
+            },
+            {
+              "p_name": "Place: Hệ thống Landing Page chuyển đổi theo ngành",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 28000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "SHOULD_HAVE"
+            },
+            {
+              "p_name": "People: Webinar chuyên gia C-level",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 22000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "SHOULD_HAVE"
+            },
+            {
+              "p_name": "Promotion: Tài trợ sự kiện offline ngoài tệp ICP",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 0,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "COULD_HAVE"
+            },
+            {
+              "p_name": "Physical Evidence: Quà tặng merchandise cao cấp",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 8000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "COULD_HAVE"
+            }
+          ],
+          "total_budget_used": 150000000,
+          "imc_phasing": null,
+          "push_pull_strategy": null,
+          "plan_5w1h": null,
+          "distribution_channels": null,
+          "omnichannel_crm_plan": null,
+          "task_ready_checklist": null
+        },
+        "raw_total": 179000000,
+        "final_total": 150000000,
+        "overflow_amount": 29000000,
+        "cut_items": [
+          "Cắt hẳn: Promotion: Tài trợ sự kiện offline ngoài tệp ICP (-25,000,000 VND)",
+          "Ép giá: Physical Evidence: Quà tặng merchandise cao cấp (-4,000,000 VND)"
+        ]
+      },
+      "monthly_progression": {
+        "baseline_before_brandflow": {
+          "time_to_plan_hours": 112.0,
+          "budget_overrun_pct": 18.2,
+          "data_reconciliation_hours": 40.0,
+          "landing_page_turnaround_days": 9.0,
+          "tone_consistency_pct": 68.0
+        },
+        "month_1": {
+          "focus": "Chuẩn hóa Brand DNA đa dự án & Tăng tốc Pitching",
+          "time_to_plan_minutes": 12.0,
+          "hours_saved_team": 135,
+          "data_hub_files_digitized": 45,
+          "data_readiness_score": 88,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 29000000,
+          "debate_score": 86,
+          "debate_rounds": 2,
+          "memory_rag_rules_learned": 15,
+          "content_assets_generated": 40,
+          "tone_consistency_pct": 92.0,
+          "slides_and_landings_built": {
+            "brand_decks": 6,
+            "landing_pages": 5
+          },
+          "custom_agents_deployed": 4,
+          "unit_economics": {
+            "CAC": 7500000,
+            "LTV": 24800000,
+            "LTV_CAC_Ratio": 3.31,
+            "New_Customers": 20,
+            "Total_Revenue_Generated": 360000000,
+            "Gross_Profit": 496000000,
+            "Health_Status": "Tuyệt vời (Scale ngay)"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": 65.24,
+            "Base_Case_ROI": 123.61,
+            "Best_Case_ROI": 182.36,
+            "Probability_of_Loss_Percent": 0.3,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        },
+        "month_2": {
+          "focus": "Sản xuất hàng loạt Landing Page 8 chương & Cô lập Agent theo dự án",
+          "time_to_plan_minutes": 9.5,
+          "hours_saved_team": 185,
+          "data_hub_files_digitized": 82,
+          "data_readiness_score": 95,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 21000000,
+          "debate_score": 91,
+          "debate_rounds": 1,
+          "memory_rag_rules_learned": 31,
+          "content_assets_generated": 75,
+          "tone_consistency_pct": 95.0,
+          "slides_and_landings_built": {
+            "brand_decks": 9,
+            "landing_pages": 8
+          },
+          "custom_agents_deployed": 7,
+          "unit_economics": {
+            "CAC": 5250000,
+            "LTV": 30439024,
+            "LTV_CAC_Ratio": 5.8,
+            "New_Customers": 28,
+            "Total_Revenue_Generated": 546000000,
+            "Gross_Profit": 852292682,
+            "Health_Status": "Tuyệt vời (Scale ngay)"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": 88.77,
+            "Base_Case_ROI": 153.23,
+            "Best_Case_ROI": 223.68,
+            "Probability_of_Loss_Percent": 0.1,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        },
+        "month_3": {
+          "focus": "Vận hành đồng bộ 20 nhân sự & Onboard nhân sự mới không mất tri thức",
+          "time_to_plan_minutes": 8.0,
+          "hours_saved_team": 224,
+          "data_hub_files_digitized": 118,
+          "data_readiness_score": 99,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 16000000,
+          "debate_score": 95,
+          "debate_rounds": 1,
+          "memory_rag_rules_learned": 48,
+          "content_assets_generated": 112,
+          "tone_consistency_pct": 97.8,
+          "slides_and_landings_built": {
+            "brand_decks": 12,
+            "landing_pages": 11
+          },
+          "custom_agents_deployed": 10,
+          "unit_economics": {
+            "CAC": 3854166,
+            "LTV": 36891891,
+            "LTV_CAC_Ratio": 9.57,
+            "New_Customers": 38,
+            "Total_Revenue_Generated": 798000000,
+            "Gross_Profit": 1401891891,
+            "Health_Status": "Tuyệt vời (Scale ngay)"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": 117.26,
+            "Base_Case_ROI": 199.38,
+            "Best_Case_ROI": 296.81,
+            "Probability_of_Loss_Percent": 0.0,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        }
+      },
+      "pnl_summary_vnd": {
+        "net_revenue": {
+          "baseline": 1500000000,
+          "m1": 1920000000,
+          "m2": 2280000000,
+          "m3": 2680000000,
+          "quarter_total": 6880000000
+        },
+        "gross_profit": {
+          "baseline": 930000000,
+          "m1": 1190400000,
+          "m2": 1459200000,
+          "m3": 1742000000,
+          "quarter_total": 4391600000
+        },
+        "gross_margin_pct": {
+          "baseline": 62.0,
+          "m1": 62.0,
+          "m2": 64.0,
+          "m3": 65.0
+        },
+        "campaign_spend_locked": {
+          "baseline": 177300000,
+          "m1": 150000000,
+          "m2": 150000000,
+          "m3": 150000000,
+          "quarter_total": 450000000
+        },
+        "brandflow_and_martech_cost": {
+          "baseline": 18000000,
+          "m1": 12000000,
+          "m2": 12000000,
+          "m3": 12000000,
+          "quarter_total": 36000000
+        },
+        "mkt_payroll_fixed": {
+          "baseline": 320000000,
+          "m1": 320000000,
+          "m2": 320000000,
+          "m3": 320000000,
+          "quarter_total": 960000000
+        },
+        "net_marketing_contribution_nmc": {
+          "baseline": 414700000,
+          "m1": 708400000,
+          "m2": 977200000,
+          "m3": 1260000000,
+          "quarter_total": 2945600000
+        },
+        "ebitda": {
+          "baseline": 154700000,
+          "m1": 438400000,
+          "m2": 697200000,
+          "m3": 970000000,
+          "quarter_total": 2105600000
+        },
+        "mer_ratio": {
+          "baseline": 7.68,
+          "m1": 11.85,
+          "m2": 14.07,
+          "m3": 16.54
+        }
+      },
+      "channel_attribution": [
+        {
+          "channel": "LinkedIn ABM & Thought Leadership Ads",
+          "funnel_role": "Tiếp cận C-level / Giám đốc",
+          "m1_spend": 62000000,
+          "m1_roas": 2.9,
+          "m2_spend": 65000000,
+          "m2_roas": 4.1,
+          "m3_spend": 68000000,
+          "m3_roas": 5.6,
+          "brandflow_mechanism": "Content Lab viết bài chuyên sâu đúng giọng chuyên gia (97,8% fit)"
+        },
+        {
+          "channel": "Google Search B2B Solution Keywords",
+          "funnel_role": "Thu hút khách đang tìm giải pháp",
+          "m1_spend": 45000000,
+          "m1_roas": 2.6,
+          "m2_spend": 46000000,
+          "m2_roas": 3.8,
+          "m3_spend": 48000000,
+          "m3_roas": 5.1,
+          "brandflow_mechanism": "Dẫn thẳng về 24 Landing Pages chuyên biệt cho từng ngành dọc"
+        },
+        {
+          "channel": "Executive Webinar & Demo Interactive",
+          "funnel_role": "Chuyển đổi MQL -> SQL -> Deal",
+          "m1_spend": 35000000,
+          "m1_roas": 2.2,
+          "m2_spend": 31000000,
+          "m2_roas": 3.6,
+          "m3_spend": 28000000,
+          "m3_roas": 4.9,
+          "brandflow_mechanism": "Design Studio sinh Slide 8 trang trong 11s phục vụ hội thảo & pitch"
+        },
+        {
+          "channel": "ABM Retargeting & Case Study Nurture",
+          "funnel_role": "Rút ngắn chu kỳ chốt hợp đồng",
+          "m1_spend": 8000000,
+          "m1_roas": 1.9,
+          "m2_spend": 8000000,
+          "m2_roas": 3.2,
+          "m3_spend": 6000000,
+          "m3_roas": 4.4,
+          "brandflow_mechanism": "Memory RAG cá nhân hóa luận điểm theo nỗi đau từng phân khúc"
+        }
+      ],
+      "gantt_12_weeks": [
+        {
+          "task_code": "KTL-01",
+          "task_name": "Hợp nhất 45 files báo cáo chiến dịch cũ & lịch sử báo giá B2B",
+          "brandflow_feature": "Data Hub (DuckDB)",
+          "owner_unit": "Ops & Analytics (3 NS)",
+          "old_sla": "6 ngày",
+          "new_sla": "30 phút",
+          "weeks_w1_to_w12": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Data Readiness 88/100; chuẩn hóa benchmark CPL từng ngành"
+        },
+        {
+          "task_code": "KTL-02",
+          "task_name": "Thiết lập Workspace 20 người & Quy trình trích xuất DNA từ Brief",
+          "brandflow_feature": "Onboarding + RBAC",
+          "owner_unit": "Account Team (5 NS)",
+          "old_sla": "2–3 ngày/dự án",
+          "new_sla": "12 phút/dự án",
+          "weeks_w1_to_w12": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Rút ngắn thời gian phản hồi khách hàng từ 72h xuống 2h"
+        },
+        {
+          "task_code": "KTL-03",
+          "task_name": "Chạy Boardroom Debate cho chiến dịch Quý & Khóa trần 150tr",
+          "brandflow_feature": "Debate + Interceptor",
+          "owner_unit": "Strategy Lead + CFO",
+          "old_sla": "2,5 tuần",
+          "new_sla": "12 phút",
+          "weeks_w1_to_w12": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Cắt hẳn 25tr tài trợ offline ngoài ICP; Điểm duyệt 86/100"
+        },
+        {
+          "task_code": "KTL-04",
+          "task_name": "Sản xuất 6 Brand Decks & 5 Landing Pages 8 chương (Tháng 1)",
+          "brandflow_feature": "Design & Landing Studio",
+          "owner_unit": "Creative Team (7 NS)",
+          "old_sla": "9 ngày/bộ",
+          "new_sla": "< 1 phút/bộ",
+          "weeks_w1_to_w12": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Cắt 100% chi phí thuê Freelance UI/Frontend bên ngoài (36tr/tháng)"
+        },
+        {
+          "task_code": "KTL-05",
+          "task_name": "Khởi tạo 7 Custom Agents cô lập riêng theo từng khách hàng lớn",
+          "brandflow_feature": "Agent Builder (Auth)",
+          "owner_unit": "Strategy + Copy (5 NS)",
+          "old_sla": "Dùng chung rủi ro",
+          "new_sla": "Cô lập 100%",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Không lộ system prompt/bí mật kinh doanh giữa các tài khoản"
+        },
+        {
+          "task_code": "KTL-06",
+          "task_name": "Xử lý cảnh báo thiếu đăng ký Webinar B2B ở Tuần 6 (Form B4)",
+          "brandflow_feature": "Form B4 Contingency",
+          "owner_unit": "Performance (5 NS)",
+          "old_sla": "Trễ sự kiện",
+          "new_sla": "Trong 12h",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Tung Landing Variant B + chuỗi DM LinkedIn, đạt 108% người dự"
+        },
+        {
+          "task_code": "KTL-07",
+          "task_name": "Mở rộng 8 Landing Pages theo ngành dọc + 75 tài nguyên ABM (T2)",
+          "brandflow_feature": "Landing + Content Lab",
+          "owner_unit": "Creative & Perf (12 NS)",
+          "old_sla": "4 tuần",
+          "new_sla": "Trong tuần",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Ký mới 28 hợp đồng B2B trong Tháng 2; CAC giảm còn 5,25tr"
+        },
+        {
+          "task_code": "KTL-08",
+          "task_name": "Onboard 2 chuyên viên mới bằng 48 quy tắc lưu sẵn trong RAG",
+          "brandflow_feature": "Memory RAG (ChromaDB)",
+          "owner_unit": "HR & Team Lead",
+          "old_sla": "3 tuần kèm cặp",
+          "new_sla": "1 ngày làm được",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "0% đứt gãy tiến độ dự án khi mở rộng hoặc luân chuyển nhân sự"
+        },
+        {
+          "task_code": "KTL-09",
+          "task_name": "Chiến dịch Scale Tháng 3: 11 Landing + 12 Deck + 112 bài B2B",
+          "brandflow_feature": "Toàn bộ 9 modules",
+          "owner_unit": "Toàn bộ 20 nhân sự",
+          "old_sla": "Không xuể",
+          "new_sla": "Đúng hạn 100%",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "deliverable_kpi": "38 hợp đồng mới ở T3; Doanh thu Quý cán mốc 6,88 tỷ VNĐ"
+        },
+        {
+          "task_code": "KTL-10",
+          "task_name": "Tổng kết P&L Quý & Đóng gói quy trình thành gói dịch vụ mới",
+          "brandflow_feature": "Form B5 P&L + D0 Report",
+          "owner_unit": "Ban Giám Đốc",
+          "old_sla": "1 tuần",
+          "new_sla": "15 phút",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "deliverable_kpi": "EBITDA Tháng 3 đạt 970 triệu VNĐ (ROS 36,2%)"
+        }
+      ],
+      "contingency_logs_b4": [
+        {
+          "week": "W6",
+          "redline_trigger": "72 giờ trước giờ G hội thảo C-level, lượng đăng ký mới đạt 62% mục tiêu do tiêu đề Landing A thiên về kỹ thuật khô khan.",
+          "automated_b4_action": "Kích hoạt Form B4: dùng Landing Studio xuất ngay phiên bản câu chuyện ROI trong 21s, kết hợp chuỗi tin nhắn ABM LinkedIn.",
+          "modules_involved": "Form B4 Contingency + Landing Studio + Content Lab",
+          "profit_protection_impact": "Lượng đăng ký chốt sổ đạt 108% KPI, mang về 9 hợp đồng ngay sau sự kiện"
+        },
+        {
+          "week": "W9",
+          "redline_trigger": "2 nhân sự Copywriter chuyển vị trí giữa lúc chạy song song 10 dự án, nguy cơ trễ SLA giao bài cho khách.",
+          "automated_b4_action": "Nhân sự kế cận truy cập thẳng Custom Agent dự án + 48 quy tắc Memory RAG để viết tiếp đúng 97,8% Tone-of-Voice.",
+          "modules_involved": "Memory RAG + Agent Builder + RBAC",
+          "profit_protection_impact": "100% dự án giao đúng hạn, giữ vững tỷ lệ gia hạn hợp đồng 63%"
+        }
+      ]
+    },
+    {
+      "id": "lamthao_sme",
+      "name": "Công ty TNHH Mỹ phẩm Thiên nhiên Lam Thảo (Đối chứng SME nhỏ)",
+      "archetype": "Lean SME without Dedicated Marketing Dept",
+      "team_size": 4,
+      "monthly_budget_vnd": 45000000,
+      "quarterly_budget_vnd": 135000000,
+      "swot_csfs": {
+        "csfs_details": [
+          {
+            "factor_name": "Chất lượng công thức lành tính & giấy phép",
+            "weight_percentage": 35.0,
+            "score_1_to_10": 8,
+            "weighted_score": 2.8
+          },
+          {
+            "factor_name": "Năng lực hoạch định IMC & phân bổ ngân sách",
+            "weight_percentage": 25.0,
+            "score_1_to_10": 4,
+            "weighted_score": 1.0
+          },
+          {
+            "factor_name": "Tần suất & chất lượng nội dung đa kênh",
+            "weight_percentage": 20.0,
+            "score_1_to_10": 5,
+            "weighted_score": 1.0
+          },
+          {
+            "factor_name": "Tỷ lệ mua lặp lại & giữ chân khách hàng",
+            "weight_percentage": 20.0,
+            "score_1_to_10": 7,
+            "weighted_score": 1.4
+          }
+        ],
+        "total_relative_strength": 6.2,
+        "is_weight_valid": true
+      },
+      "market_gap_3m": {
+        "target_revenue": 1650000000,
+        "projected_baseline": 1092000000,
+        "gap_value": 558000000,
+        "is_achievable_without_action": false,
+        "advice": "Tập trung chiến lược Ansoff để lấp đầy GAP."
+      },
+      "interceptor_sample_m1": {
+        "final_activities": {
+          "tactics_7ps": [
+            {
+              "p_name": "Promotion: TikTok & Meta Ads chuyển đổi dòng serum lành tính",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 22000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "MUST_HAVE"
+            },
+            {
+              "p_name": "Product: Minisize dùng thử giảm rào cản đơn đầu",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 10000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "MUST_HAVE"
+            },
+            {
+              "p_name": "Place: Tối ưu Landing Page & Gian hàng chính hãng",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 8000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "SHOULD_HAVE"
+            },
+            {
+              "p_name": "People: Thuê KOL hạng A vượt khả năng chi trả SME",
+              "action_bullet": "",
+              "kpi": "",
+              "budget_vnd": 5000000,
+              "budget_allocation_percent": 0.0,
+              "moscow_tag": "COULD_HAVE"
+            }
+          ],
+          "total_budget_used": 45000000,
+          "imc_phasing": null,
+          "push_pull_strategy": null,
+          "plan_5w1h": null,
+          "distribution_channels": null,
+          "omnichannel_crm_plan": null,
+          "task_ready_checklist": null
+        },
+        "raw_total": 54000000,
+        "final_total": 45000000,
+        "overflow_amount": 9000000,
+        "cut_items": [
+          "Ép giá: People: Thuê KOL hạng A vượt khả năng chi trả SME (-9,000,000 VND)"
+        ]
+      },
+      "monthly_progression": {
+        "baseline_before_brandflow": {
+          "time_to_plan_hours": 120.0,
+          "budget_overrun_pct": 22.0,
+          "data_reconciliation_hours": 18.0,
+          "landing_page_turnaround_days": 10.0,
+          "tone_consistency_pct": 55.0
+        },
+        "month_1": {
+          "focus": "Thay thế chi phí thuê Agency ngoài & Lập kế hoạch IMC chuẩn",
+          "time_to_plan_minutes": 8.0,
+          "hours_saved_team": 46,
+          "data_hub_files_digitized": 14,
+          "data_readiness_score": 82,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 9000000,
+          "debate_score": 79,
+          "debate_rounds": 3,
+          "memory_rag_rules_learned": 8,
+          "content_assets_generated": 32,
+          "tone_consistency_pct": 91.0,
+          "slides_and_landings_built": {
+            "brand_decks": 1,
+            "landing_pages": 2
+          },
+          "custom_agents_deployed": 1,
+          "unit_economics": {
+            "CAC": 486111,
+            "LTV": 635555,
+            "LTV_CAC_Ratio": 1.31,
+            "New_Customers": 92,
+            "Total_Revenue_Generated": 47840000,
+            "Gross_Profit": 58471111,
+            "Health_Status": "Ổn định"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": -12.67,
+            "Base_Case_ROI": 36.01,
+            "Best_Case_ROI": 93.02,
+            "Probability_of_Loss_Percent": 18.0,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        },
+        "month_2": {
+          "focus": "Đều đặn hóa lịch đăng Daily Content & Tối ưu giỏ hàng",
+          "time_to_plan_minutes": 7.0,
+          "hours_saved_team": 58,
+          "data_hub_files_digitized": 25,
+          "data_readiness_score": 92,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 6500000,
+          "debate_score": 87,
+          "debate_rounds": 2,
+          "memory_rag_rules_learned": 16,
+          "content_assets_generated": 48,
+          "tone_consistency_pct": 94.5,
+          "slides_and_landings_built": {
+            "brand_decks": 2,
+            "landing_pages": 3
+          },
+          "custom_agents_deployed": 2,
+          "unit_economics": {
+            "CAC": 360465,
+            "LTV": 804102,
+            "LTV_CAC_Ratio": 2.23,
+            "New_Customers": 124,
+            "Total_Revenue_Generated": 69440000,
+            "Gross_Profit": 99708717,
+            "Health_Status": "Ổn định"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": 21.16,
+            "Base_Case_ROI": 82.96,
+            "Best_Case_ROI": 147.4,
+            "Probability_of_Loss_Percent": 4.2,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        },
+        "month_3": {
+          "focus": "Đạt chuẩn LTV:CAC > 3.5x để tự tin mở rộng ngân sách Quý 2",
+          "time_to_plan_minutes": 6.5,
+          "hours_saved_team": 65,
+          "data_hub_files_digitized": 36,
+          "data_readiness_score": 96,
+          "budget_variance_pct": 0.0,
+          "interceptor_saved_vnd": 5000000,
+          "debate_score": 92,
+          "debate_rounds": 1,
+          "memory_rag_rules_learned": 23,
+          "content_assets_generated": 60,
+          "tone_consistency_pct": 96.5,
+          "slides_and_landings_built": {
+            "brand_decks": 2,
+            "landing_pages": 4
+          },
+          "custom_agents_deployed": 3,
+          "unit_economics": {
+            "CAC": 280000,
+            "LTV": 1006470,
+            "LTV_CAC_Ratio": 3.59,
+            "New_Customers": 160,
+            "Total_Revenue_Generated": 94400000,
+            "Gross_Profit": 161035294,
+            "Health_Status": "Tuyệt vời (Scale ngay)"
+          },
+          "monte_carlo_roi": {
+            "Worst_Case_ROI": 53.16,
+            "Base_Case_ROI": 134.86,
+            "Best_Case_ROI": 220.62,
+            "Probability_of_Loss_Percent": 0.7,
+            "Recommendation": "Dự án an toàn để giải ngân"
+          }
+        }
+      },
+      "pnl_summary_vnd": {
+        "net_revenue": {
+          "baseline": 350000000,
+          "m1": 460000000,
+          "m2": 560000000,
+          "m3": 665000000,
+          "quarter_total": 1685000000
+        },
+        "gross_profit": {
+          "baseline": 192500000,
+          "m1": 253000000,
+          "m2": 313600000,
+          "m3": 385700000,
+          "quarter_total": 952300000
+        },
+        "gross_margin_pct": {
+          "baseline": 55.0,
+          "m1": 55.0,
+          "m2": 56.0,
+          "m3": 58.0
+        },
+        "campaign_spend_locked": {
+          "baseline": 66500000,
+          "m1": 45000000,
+          "m2": 45000000,
+          "m3": 45000000,
+          "quarter_total": 135000000
+        },
+        "brandflow_saas_cost": {
+          "baseline": 0,
+          "m1": 1250000,
+          "m2": 1250000,
+          "m3": 1250000,
+          "quarter_total": 3750000
+        },
+        "mkt_payroll_fixed": {
+          "baseline": 36000000,
+          "m1": 36000000,
+          "m2": 36000000,
+          "m3": 36000000,
+          "quarter_total": 108000000
+        },
+        "net_marketing_contribution_nmc": {
+          "baseline": 90000000,
+          "m1": 170750000,
+          "m2": 231350000,
+          "m3": 303450000,
+          "quarter_total": 705550000
+        },
+        "ebitda": {
+          "baseline": 6000000,
+          "m1": 65750000,
+          "m2": 108350000,
+          "m3": 161450000,
+          "quarter_total": 335550000
+        },
+        "mer_ratio": {
+          "baseline": 5.26,
+          "m1": 9.95,
+          "m2": 12.11,
+          "m3": 14.38
+        }
+      },
+      "channel_attribution": [
+        {
+          "channel": "TikTok & Reels Short Video Ads",
+          "funnel_role": "Thu hút khách lẻ đơn đầu",
+          "m1_spend": 22000000,
+          "m1_roas": 2.5,
+          "m2_spend": 23000000,
+          "m2_roas": 3.4,
+          "m3_spend": 24000000,
+          "m3_roas": 4.3,
+          "brandflow_mechanism": "Daily Content tạo kịch bản video ngắn bắt trend thành phần lành tính"
+        },
+        {
+          "channel": "Chiến dịch Minisize Dùng thử",
+          "funnel_role": "Hạ rào cản mua lần đầu",
+          "m1_spend": 10000000,
+          "m1_roas": 1.9,
+          "m2_spend": 10000000,
+          "m2_roas": 2.9,
+          "m3_spend": 9000000,
+          "m3_roas": 3.8,
+          "brandflow_mechanism": "Boardroom Debate gợi ý phễu Minisize -> Fullsize thay vì giảm giá sâu"
+        },
+        {
+          "channel": "Landing Page Chẩn đoán Da & Gian hàng",
+          "funnel_role": "Tối ưu tỷ lệ chốt giỏ hàng",
+          "m1_spend": 8000000,
+          "m1_roas": 2.8,
+          "m2_spend": 7000000,
+          "m2_roas": 3.9,
+          "m3_spend": 7000000,
+          "m3_roas": 5.1,
+          "brandflow_mechanism": "Landing Studio tạo trang tư vấn routine không tốn tiền thuê code web"
+        },
+        {
+          "channel": "Micro-KOC trải nghiệm thật (Đã ép giá)",
+          "funnel_role": "Review chân thực đúng tệp",
+          "m1_spend": 5000000,
+          "m1_roas": 1.8,
+          "m2_spend": 5000000,
+          "m2_roas": 3.1,
+          "m3_spend": 5000000,
+          "m3_roas": 4.2,
+          "brandflow_mechanism": "Python Interceptor chặn đề xuất thuê KOL hạng A 14tr (cắt 9tr)"
+        }
+      ],
+      "gantt_12_weeks": [
+        {
+          "task_code": "LTH-01",
+          "task_name": "Số hóa 14 files đơn hàng Shopee, TikTok Shop & sổ thu chi",
+          "brandflow_feature": "Data Hub (DuckDB)",
+          "owner_unit": "Chủ DN + Kế toán (2 NS)",
+          "old_sla": "3 ngày",
+          "new_sla": "15 phút",
+          "weeks_w1_to_w12": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Data Readiness 82/100; tách bạch lãi gộp từng dòng serum"
+        },
+        {
+          "task_code": "LTH-02",
+          "task_name": "Lập kế hoạch IMC Quý thay thế gói thuê Agency 35 triệu",
+          "brandflow_feature": "Onboarding + Planner",
+          "owner_unit": "Chủ DN (1 NS)",
+          "old_sla": "Thuê ngoài 3 tuần",
+          "new_sla": "8 phút",
+          "weeks_w1_to_w12": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Chốt phễu Minisize -> Fullsize; Điểm duyệt 79/100"
+        },
+        {
+          "task_code": "LTH-03",
+          "task_name": "Python Interceptor cắt 9tr đề xuất thuê KOL hạng A quá sức",
+          "brandflow_feature": "Budget Interceptor",
+          "owner_unit": "Tự động bằng code",
+          "old_sla": "Dễ vung tay lố",
+          "new_sla": "Tức thì",
+          "weeks_w1_to_w12": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Khóa cứng ngân sách chiến dịch đúng 45.000.000đ/tháng"
+        },
+        {
+          "task_code": "LTH-04",
+          "task_name": "Dựng 2 Landing Pages Chẩn đoán Da 8 chương & 1 Brand Deck",
+          "brandflow_feature": "Design & Landing Studio",
+          "owner_unit": "NV Nội dung (1 NS)",
+          "old_sla": "10 ngày thuê web",
+          "new_sla": "21 giây/LP",
+          "weeks_w1_to_w12": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "CVR đặt hàng tăng từ 2,8% lên 3,6% ngay Tháng 1"
+        },
+        {
+          "task_code": "LTH-05",
+          "task_name": "Sản xuất 32–60 bài Daily Content/tháng có giờ đăng vàng",
+          "brandflow_feature": "Daily Content + Lab",
+          "owner_unit": "NV Nội dung + CSKH",
+          "old_sla": "Bí ý tưởng, đăng thưa",
+          "new_sla": "10 giây/bài",
+          "weeks_w1_to_w12": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "deliverable_kpi": "Tăng đều đặn traffic tự nhiên & tỷ lệ mua lại lên 66%"
+        },
+        {
+          "task_code": "LTH-06",
+          "task_name": "Kích hoạt dự phòng B4 ở Tuần 5 khi phí sàn tăng +2,5%",
+          "brandflow_feature": "Form B4 Contingency",
+          "owner_unit": "Chủ DN + AI CFO",
+          "old_sla": "Mất biên lãi",
+          "new_sla": "Trong 24h",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "deliverable_kpi": "Ghép combo Sữa rửa mặt + Serum nâng AOV từ 520k lên 560k"
+        },
+        {
+          "task_code": "LTH-07",
+          "task_name": "Huấn luyện Custom Agent Tư vấn Da liễu cho CSKH trực chat",
+          "brandflow_feature": "Agent Builder + RAG",
+          "owner_unit": "CSKH (2 NS)",
+          "old_sla": "Trả lời chậm/lệch",
+          "new_sla": "Chuẩn y khoa 96%",
+          "weeks_w1_to_w12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "deliverable_kpi": "Tỷ lệ chốt đơn inbox tăng +32%, LTV:CAC đạt 3,59x ở T3"
+        }
+      ],
+      "contingency_logs_b4": [
+        {
+          "week": "W5",
+          "redline_trigger": "Sàn TMĐT điều chỉnh tăng phí hoa hồng ngành làm đẹp thêm +2,5%, nguy cơ kéo biên lợi nhuận ròng xuống dưới ngưỡng an toàn.",
+          "automated_b4_action": "Kích hoạt Form B4: dừng trợ giá đơn lẻ, đẩy lưu lượng về Landing Page Combo Liệu Trình 2 món để nâng AOV bù phí sàn.",
+          "modules_involved": "Form B4 Contingency + Landing Studio + MathEngine",
+          "profit_protection_impact": "AOV tăng lên 560.000đ, bảo toàn biên gộp 56% và EBITDA Tháng 2 đạt +108,35tr"
+        }
+      ]
+    }
+  ]
+}
