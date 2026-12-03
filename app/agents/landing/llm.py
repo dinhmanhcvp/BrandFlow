@@ -22,7 +22,7 @@ class GeminiStructured:
     self.genai, self.model, self.temperature, self.timeout = genai, model or os.getenv("LANDING_LLM_MODEL", "gemini-2.5-flash"), temperature, timeout
 
   def call(self, system: str, user: str, schema: type[T]) -> T:
-    instruction = f"{system}\n\nChỉ trả về một đối tượng JSON đúng JSON Schema sau, không kèm chữ nào khác:\n{json.dumps(schema.model_json_schema(), ensure_ascii=False)}"
+    instruction = f"{system}\n\nChỉ trả về một đối tượng JSON đúng JSON Schema sau, không kèm chữ nào khác. Trích dẫn trong câu chữ dùng ngoặc kép cong “ ” (không dùng \" thẳng) để JSON không vỡ:\n{json.dumps(schema.model_json_schema(), ensure_ascii=False)}"
     m = self.genai.GenerativeModel(self.model, system_instruction=instruction, generation_config={"response_mime_type": "application/json", "temperature": self.temperature})
     prompt = user
     for attempt in range(2):  # sai cấu trúc thì gọi lại một lần kèm lỗi

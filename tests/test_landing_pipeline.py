@@ -173,3 +173,14 @@ def test_build_replaces_fonts_that_break_the_pairing():
   st = stage4(list(p.build(BNM_BRIEF, DM_OK, DIR_ONE, [], genome=g)))
   fams = {f["role"]: f["family"] for f in st.data["system"]["fonts"]}
   assert st.status == "warn" and (fams["display"], fams["text"]) == PAIRING_FONTS["sans+sans"]
+
+
+def test_build_keeps_going_when_the_assistant_fails_on_a_chapter():
+  # Gemini trả JSON hỏng hay hết quota ở một chương: chương đó dùng chữ tạm, trang vẫn dựng xong
+  p, _ = pipe([SYS_OK], [ValueError("Gemini không trả dữ liệu đúng cấu trúc"), CH2])
+  ev = list(p.build(BNM_BRIEF, DM_OK, DIR_TWO, []))
+  done = [e for e in ev if e.type == "chapter" and e.status != "start"]
+  assert [e.status for e in done] == ["warn", "ok"] and "trợ lý" in done[0].detail.lower()
+  assert ev[-1].type == "done" and ev[-1].data["html"].count("data-chapter=") == 2
+  html = done[0].data["html"]
+  assert "chờ bổ sung" in html and "Cá kho" not in html  # chữ tạm, không mượn chữ mẫu của Bếp Nhà Mộc

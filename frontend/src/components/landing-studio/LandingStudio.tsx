@@ -26,10 +26,9 @@ export default function LandingStudio({ dna }: { dna: Record<string, unknown> })
   const [seeding, setSeeding] = useState(wantsDemoSeed);
   useEffect(() => {
     if (!seeding || !ready) return;
-    // đã có phiên dở thì giữ nguyên, không đè
-    const load = useLandingStore.getState().brief ? Promise.resolve()
-      : fetch('/demo/landing-bnm.json').then(r => r.json()).then(demo => { useLandingStore.getState().set(demo); localStorage.setItem(DEMO_FLAG, '1'); });
-    load.catch(() => {}).finally(() => setSeeding(false));
+    // lần đầu luôn thay phiên cũ (có thể đang dở hoặc lỗi) bằng bản mẫu; cờ DEMO_FLAG giữ cho "Làm lại từ đầu" không nạp lại
+    fetch('/demo/landing-bnm.json').then(r => r.json()).then(demo => { useLandingStore.getState().set(demo); localStorage.setItem(DEMO_FLAG, '1'); })
+      .catch(() => {}).finally(() => setSeeding(false));
   }, [seeding, ready]);
   if (!ready || seeding) return null;
 

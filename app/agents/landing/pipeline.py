@@ -205,6 +205,12 @@ class LandingPipeline:
       copy[k] = _cut(v, f.max_chars)
     return spec.model_copy(update={"copy": copy})
 
+  def _placeholder_chapter(self, plan, system: DesignSystem, image_slots: list[str]) -> ChapterSpec:
+    """Chương chữ tạm khi trợ lý lỗi: tiêu đề lấy từ kế hoạch chương, trường bắt buộc ghi "chờ bổ sung" (không mượn chữ mẫu của thương hiệu khác)."""
+    fields = self.lib.sections[plan.section].fields
+    copy = {"title": plan.headline} if "title" in fields else {}
+    return self._repair_chapter(self._to_spec(ChapterDraft(variant="", texts=[KV(key=k, value=v) for k, v in copy.items()]), plan, system, image_slots))
+
   def chapter(self, brief: DnaBrief, system: DesignSystem, direction: Direction, plan, image_slots: list[str], extra: str = "") -> tuple[ChapterSpec, list[str]]:
     user = self._chapter_user(brief, system, direction, plan, extra)
     spec, errs = self._gated(6, user, ChapterDraft, lambda d: check_chapters([self._to_spec(d, plan, system, image_slots)], self.lib))
@@ -239,7 +245,11 @@ class LandingPipeline:
     # shortcut: gọi tuần tự từng chương để sự kiện ra đúng thứ tự; nếu quá 2 phút thì gọi trước song song rồi phát theo thứ tự
     for plan in direction.chapters:
       yield ev(type="chapter", stage=6, chapter=plan.id, status="start", title=plan.purpose)
-      spec, errs = self.chapter(brief, system, direction, plan, image_slots)
+      try:
+        spec, errs = self.chapter(brief, system, direction, plan, image_slots)
+      except Exception as e:  # JSON hỏng, hết quota…: một chương lỗi không được làm dừng cả trang
+        spec = self._placeholder_chapter(plan, system, image_slots)
+        errs = [f"Trợ lý chưa viết được chương này nên đang dùng chữ tạm, bấm làm lại chương sau ({str(e)[:140]})"]
       html = render_chapter(system, spec, self.lib)
       for layer in LAYERS:
         yield ev(type="layer", stage=6, chapter=plan.id, layer=layer, status="ok", title=layer, detail=self._layer_detail(layer, spec, system))
