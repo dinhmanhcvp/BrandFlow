@@ -82,7 +82,8 @@ def test_build_stream_parses_into_events(client):
 
 
 def test_build_stream_emits_error_event_on_llm_failure():
-  c = make_client({SystemDraft: [SYS_OK], ChapterDraft: [RuntimeError("Gemini hết giờ")]})
+  # lỗi ở bước hệ thống thiết kế vẫn dừng bản dựng; lỗi ở một chương thì dùng chữ tạm (test_landing_pipeline)
+  c = make_client({SystemDraft: [RuntimeError("Gemini hết giờ")]})
   ev = events(c.post("/api/v1/landing/build", json=BUILD_BODY).text)
   assert ev[-1]["type"] == "error" and ev[-1]["title"] and any(e["type"] == "stage" for e in ev[:-1])
 

@@ -125,7 +125,7 @@ test('build screen readable in light theme', async ({ page }) => {
 
 test('admin demo account opens a ready Bếp Nhà Mộc landing without calling the assistant', async ({ page }) => {
   let calls = 0;
-  await page.addInitScript(() => { localStorage.setItem('brandflow_token', 'mock_admin_token'); localStorage.setItem('brandflow_email', 'admin@brandflow.ai'); localStorage.setItem('brandflow-lang', 'vi'); });
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('brandflow-landing', JSON.stringify({ state: { screen: 'build', brief: { brand_name: 'Phiên cũ' } }, version: 0 })); } localStorage.setItem('brandflow_token', 'mock_admin_token'); localStorage.setItem('brandflow_email', 'admin@brandflow.ai'); localStorage.setItem('brandflow-lang', 'vi'); });
   await page.route('**/api/v1/landing/**', r => { calls++; return r.fulfill({ status: 500, body: '{}' }); });
   await page.goto('/design-studio?tab=landing');
   await expect(page.getByRole('button', { name: 'Tải HTML' })).toBeVisible({ timeout: 30000 });
