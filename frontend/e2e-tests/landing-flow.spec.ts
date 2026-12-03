@@ -122,3 +122,16 @@ test('build screen readable in light theme', async ({ page }) => {
   const lum = (c: string) => { const [r, g, b] = c.match(/\d+/g)!.map(Number); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   expect(lum(bg) - lum(ink)).toBeGreaterThan(120);
 });
+
+test('admin demo account opens a ready Bếp Nhà Mộc landing without calling the assistant', async ({ page }) => {
+  let calls = 0;
+  await page.addInitScript(() => { localStorage.setItem('brandflow_token', 'mock_admin_token'); localStorage.setItem('brandflow_email', 'admin@brandflow.ai'); localStorage.setItem('brandflow-lang', 'vi'); });
+  await page.route('**/api/v1/landing/**', r => { calls++; return r.fulfill({ status: 500, body: '{}' }); });
+  await page.goto('/design-studio?tab=landing');
+  await expect(page.getByRole('button', { name: 'Tải HTML' })).toBeVisible({ timeout: 30000 });
+  await expect(page.frameLocator('iframe[title="Bản xem trước"]').locator('body')).toContainText('Bếp Nhà Mộc', { timeout: 30000 });
+  expect(calls).toBe(0);
+  // làm lại từ đầu thì không bị nạp lại bản mẫu: luồng thật chạy như mọi tài khoản
+  await page.getByRole('button', { name: 'Làm lại từ đầu' }).click();
+  await expect(page.getByRole('button', { name: 'Tải HTML' })).toHaveCount(0);
+});
