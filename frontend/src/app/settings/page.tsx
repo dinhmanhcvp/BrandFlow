@@ -39,7 +39,7 @@ export default function SettingsPage() {
  <div className="section-card p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
  <div>
  <label className="block text-xs font-bold text-linear-text-muted mb-2 uppercase">{t('settings.org_name')}</label>
- <input key={org} type="text" defaultValue={org} placeholder={t('settings.org_name_ph')} className="input-field" />
+ <input key={org || email} type="text" defaultValue={org || (email === 'admin@brandflow.ai' ? 'BrandFlow Team Alpha' : '')} placeholder={t('settings.org_name_ph')} className="input-field" />
  </div>
  <div>
  <label className="block text-xs font-bold text-linear-text-muted mb-2 uppercase">{t('settings.admin_email')}</label>
