@@ -1,0 +1,15 @@
+# Radar Trend: mỗi 30 phút gọi backend quét trend cho người dùng đã kết nối Telegram và gửi cảnh báo.
+# Cần secret TREND_CRON_SECRET (trùng biến môi trường cùng tên trên Render). Thiếu secret → backend trả 503, job không fail.
+name: trend-cron
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger trend scan
+        env:
+          TREND_CRON_SECRET: ${{ secrets.TREND_CRON_SECRET }}
+        run: curl -sS --max-time 90 -X POST -H "X-Cron-Secret: $TREND_CRON_SECRET" https://brandflow-jfha.onrender.com/api/trends/cron || true

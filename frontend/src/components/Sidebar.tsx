@@ -10,7 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
  LayoutDashboard, MessageSquare, Briefcase, FolderGit2, Settings,
  Cpu, Network, PanelLeftClose, PenSquare, Palette, Shield,
- ChevronRight, Zap, ArrowRight, BookOpen, Printer, LineChart, Rocket, MonitorPlay, Database
+ ChevronRight, Zap, ArrowRight, BookOpen, Printer, LineChart, Rocket, MonitorPlay, Database, Radar
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -88,6 +88,7 @@ const MENU_ITEMS = [
  { id: 'daily-content', langKey: 'sidebar.daily_content', icon: PenSquare, href: '/daily-content', group: 'core', desc: { en: 'Posts & Captions', vi: 'Bài viết & Caption' } },
  { id: 'design-studio', langKey: 'sidebar.design_studio', icon: Palette, href: '/design-studio', group: 'core', desc: { en: 'Logo & Branding', vi: 'Logo & Nhận diện' } },
  { id: 'content-lab', langKey: 'sidebar.content_lab', icon: Cpu, href: '/content-lab', group: 'core', desc: { en: 'Advanced AI', vi: 'AI nâng cao' } },
+ { id: 'trends', langKey: 'sidebar.trends', icon: Radar, href: '/trends', group: 'core', desc: { en: 'Live market trends', vi: 'Trend & cảnh báo' } },
  { id: 'b2b', langKey: 'b2b.title', icon: Briefcase, href: '/planning', group: 'advanced', desc: { en: 'Marketing Plan', vi: 'Kế hoạch MKT' } },
  { id: 'dashboard', langKey: 'sidebar.dashboard', icon: LayoutDashboard, href: '/dashboard', group: 'advanced', desc: { en: 'Dashboards', vi: 'Bảng theo dõi' } },
  { id: 'data-hub', langKey: 'sidebar.data_hub', icon: Database, href: '/data-hub', group: 'advanced', desc: { en: 'Excel → AI-ready data', vi: 'Số hóa Excel cho AI' } },

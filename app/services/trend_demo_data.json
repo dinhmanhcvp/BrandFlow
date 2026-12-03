@@ -1,0 +1,954 @@
+{
+ "product": "Bếp Nhà Mộc",
+ "industry": "F&B",
+ "competitors": [
+  "Cơm Nhà Sóc",
+  "Quán Mâm Trưa",
+  "Cơm Niêu Phố Cổ"
+ ],
+ "google_trends": [
+  "thực đơn ăn trưa healthy",
+  "giá rau hôm nay",
+  "đặt cơm văn phòng"
+ ],
+ "crisis": [
+  {
+   "kind": "product",
+   "outlets": 3,
+   "daily": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6
+   ],
+   "is_new": true,
+   "topic": "demo-c1",
+   "title": "Dân văn phòng Cầu Giấy phàn nàn Bếp Nhà Mộc giao cơm trưa trễ 40 phút giờ cao điểm",
+   "source": "Group Review Ăn Trưa Hà Nội",
+   "action_24h": "Trả lời công khai trong 2 giờ, tặng voucher bù cho đơn trễ, công bố khung giao đảm bảo 11h–12h và thêm 2 shipper ca trưa.",
+   "hours_ago": 3
+  },
+  {
+   "kind": "tiktok",
+   "outlets": 2,
+   "daily": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   "is_new": true,
+   "topic": "demo-c2",
+   "title": "Video TikTok chê canh \"nhạt\" tại Bếp Nhà Mộc đạt 320 nghìn lượt xem",
+   "source": "Kenh14",
+   "action_24h": "Mời chính creator quay lại buổi nếm thử với bếp trưởng; chuẩn hoá công thức canh và đăng video \"phía sau nồi canh\".",
+   "hours_ago": 7
+  }
+ ],
+ "signals": [
+  {
+   "kind": "industry",
+   "outlets": 6,
+   "daily": [
+    1,
+    0,
+    1,
+    2,
+    2,
+    5,
+    9
+   ],
+   "is_new": true,
+   "topic": "demo-r1",
+   "title": "Cơm niêu đất \"hồi sinh\" giữa phố văn phòng, giới trẻ xếp hàng chờ chụp ảnh",
+   "source": "VnExpress",
+   "action_24h": "Quay video 15 giây cảnh đập niêu tại bếp, đăng TikTok + Reels trước 11h trưa mai; chạy thử 3 triệu đồng quảng cáo bán kính 3 km.",
+   "hours_ago": 5
+  },
+  {
+   "kind": "social_trend",
+   "outlets": 4,
+   "daily": [
+    0,
+    1,
+    1,
+    1,
+    3,
+    4,
+    7
+   ],
+   "topic": "demo-r2",
+   "title": "Trào lưu \"hộp cơm mẹ nấu\" phủ sóng TikTok, hơn 40 triệu lượt xem trong tuần",
+   "source": "Kenh14",
+   "action_24h": "Mời 3 khách quen kể \"món mẹ nấu\" họ nhớ nhất, ghép thành series 3 tập gắn hashtag trend.",
+   "hours_ago": 9
+  },
+  {
+   "kind": "product",
+   "outlets": 3,
+   "daily": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    5
+   ],
+   "is_new": true,
+   "topic": "demo-r3",
+   "title": "Bếp Nhà Mộc lọt top 10 quán cơm văn phòng được đặt nhiều nhất trên ShopeeFood tháng 11",
+   "source": "Thanh Niên",
+   "action_24h": "Gắn huy hiệu \"Top 10\" lên ảnh bìa app giao đồ ăn và Fanpage; cảm ơn khách bằng mã giảm 10% cuối tuần.",
+   "hours_ago": 14
+  },
+  {
+   "kind": "industry",
+   "outlets": 5,
+   "daily": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    4,
+    6
+   ],
+   "topic": "demo-r4",
+   "title": "Giá rau xanh tại Hà Nội tăng gần 20% sau đợt mưa lớn",
+   "source": "Tuổi Trẻ",
+   "action_24h": "Chốt giá nhập rau 2 tuần với nhà cung cấp; giữ nguyên giá bán, truyền thông \"giá không đổi\" như lợi thế.",
+   "hours_ago": 11
+  },
+  {
+   "kind": "competitor",
+   "outlets": 3,
+   "daily": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    6
+   ],
+   "topic": "demo-r5",
+   "title": "Quán Mâm Trưa tung thực đơn \"giảm dầu\", loạt KOL ẩm thực review",
+   "source": "Znews",
+   "action_24h": "Đưa thông tin lượng dầu, lượng rau mỗi suất lên menu; không chạy theo KOL, tập trung review thật của khách.",
+   "hours_ago": 18
+  },
+  {
+   "kind": "competitor",
+   "outlets": 3,
+   "daily": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    3,
+    5
+   ],
+   "topic": "demo-r6",
+   "title": "Cơm Nhà Sóc mở thêm 3 điểm bán tại Cầu Giấy, tung combo 45.000 đồng",
+   "source": "CafeF",
+   "action_24h": "Nhấn khác biệt \"nấu mẻ nhỏ, không hâm lại\" thay vì giảm giá đối đầu; giữ chân khách bằng thẻ tích điểm 10 suất.",
+   "hours_ago": 20
+  },
+  {
+   "kind": "industry",
+   "outlets": 3,
+   "daily": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1
+   ],
+   "topic": "demo-s1",
+   "title": "Khảo sát: 62% nhân viên văn phòng muốn bữa trưa ít dầu mỡ, đủ rau",
+   "source": "Tuổi Trẻ",
+   "action_24h": "Thêm nhãn \"≥150 g rau/suất\" vào ảnh sản phẩm trên app giao đồ ăn.",
+   "hours_ago": 30
+  },
+  {
+   "kind": "social_trend",
+   "outlets": 2,
+   "daily": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "topic": "demo-s2",
+   "title": "Trend \"ăn trưa 30 phút\" của dân công sở: gọi món nhanh, ăn ngon, kịp chợp mắt",
+   "source": "Znews",
+   "action_24h": "Ra combo \"đặt trước 10h, nhận đúng 11h45\" cho nhóm văn phòng từ 5 suất.",
+   "hours_ago": 34
+  },
+  {
+   "kind": "product",
+   "outlets": 2,
+   "daily": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "topic": "demo-s3",
+   "title": "Gợi ý 5 quán cơm nhà ngon dưới 60.000 đồng quanh Duy Tân",
+   "source": "Thanh Niên",
+   "action_24h": "Chia sẻ lại bài kèm lời cảm ơn, ghim trên Fanpage tuần này.",
+   "hours_ago": 52
+  },
+  {
+   "kind": "social_trend",
+   "outlets": 2,
+   "daily": [
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "topic": "demo-s4",
+   "title": "Giới trẻ rủ nhau \"mang cơm đi làm\" để tiết kiệm cuối năm",
+   "source": "Znews",
+   "action_24h": "Thử gói \"đặt cơm cả tuần\" giá cố định, truyền thông như lựa chọn tiết kiệm mà vẫn nóng hổi.",
+   "hours_ago": 70
+  },
+  {
+   "kind": "industry",
+   "outlets": 2,
+   "daily": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "topic": "demo-s5",
+   "title": "Chuyên gia dinh dưỡng: bữa trưa văn phòng nên đủ 3 nhóm rau, đạm, tinh bột",
+   "source": "Sức khỏe & Đời sống",
+   "action_24h": "Mời chuyên gia viết 1 bài khách mời về suất cơm cân bằng, dùng làm nội dung blog và email.",
+   "hours_ago": 80
+  },
+  {
+   "kind": "industry",
+   "outlets": 2,
+   "daily": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "topic": "demo-s6",
+   "title": "Giao đồ ăn trực tuyến tiếp tục tăng trưởng hai chữ số, phân khúc cơm văn phòng dẫn đầu",
+   "source": "VnEconomy",
+   "action_24h": "Ưu tiên ngân sách cho app giao đồ ăn thay vì in tờ rơi trong quý tới.",
+   "hours_ago": 96
+  },
+  {
+   "kind": "competitor",
+   "outlets": 2,
+   "daily": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2
+   ],
+   "topic": "demo-s8",
+   "title": "Cơm Niêu Phố Cổ giữ điểm 4,8 sao sau 2.000 đánh giá, khách khen \"niêu giòn cháy cạnh\"",
+   "source": "Foody",
+   "action_24h": "Khảo sát nhanh 50 khách về độ giòn cơm; nếu thua, thử niêu nung lâu hơn ở 1 chi nhánh.",
+   "hours_ago": 40
+  },
+  {
+   "kind": "competitor",
+   "outlets": 1,
+   "daily": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "topic": "demo-s7",
+   "title": "Cơm Niêu Phố Cổ tuyển 50 nhân sự bếp cho chi nhánh mới tại Thanh Xuân",
+   "source": "Tin tuyển dụng",
+   "action_24h": "Theo dõi ngày khai trương; chuẩn bị ưu đãi phản đòn cho khách khu Thanh Xuân.",
+   "hours_ago": 110
+  }
+ ],
+ "social": [
+  {
+   "kind": "youtube_trending",
+   "title": "Một ngày làm bếp cơm trưa cho 300 dân văn phòng",
+   "source": "Phố Ẩm Thực",
+   "views": 1240000,
+   "hours_ago": 40
+  },
+  {
+   "kind": "youtube",
+   "title": "Review cơm niêu văn phòng 55k: có đáng tiền?",
+   "source": "Ăn Cùng Hà Nội",
+   "views": 186400,
+   "hours_ago": 28
+  },
+  {
+   "kind": "youtube",
+   "title": "Thử 5 quán cơm nhà quanh Cầu Giấy, quán nào giao nhanh nhất?",
+   "source": "Đi Ăn Đi",
+   "views": 142900,
+   "hours_ago": 46
+  },
+  {
+   "kind": "youtube",
+   "title": "Hộp cơm mẹ nấu: 7 món ăn trưa dễ làm cho dân công sở",
+   "source": "Bếp Của Nhím",
+   "views": 98300,
+   "hours_ago": 60
+  },
+  {
+   "kind": "youtube",
+   "title": "Ăn trưa 50k ở Hà Nội năm nay được những gì?",
+   "source": "Hà Nội Ăn Gì",
+   "views": 64700,
+   "hours_ago": 90
+  }
+ ],
+ "facebook": [
+  {
+   "kind": "facebook",
+   "title": "Thứ 6 vui vẻ: mua 5 suất tặng 1 canh cua rau đay, chỉ trong khung 10h–11h",
+   "source": "Cơm Nhà Sóc",
+   "likes": 1830,
+   "comments": 412,
+   "shares": 96,
+   "hours_ago": 26
+  },
+  {
+   "kind": "facebook",
+   "title": "Khai trương 3 điểm mới Cầu Giấy: combo 45k suốt tuần đầu",
+   "source": "Cơm Nhà Sóc",
+   "likes": 2460,
+   "comments": 655,
+   "shares": 210,
+   "hours_ago": 72
+  },
+  {
+   "kind": "facebook",
+   "title": "Ra mắt thực đơn \"giảm dầu\" 7 món cho dân văn phòng",
+   "source": "Quán Mâm Trưa",
+   "likes": 940,
+   "comments": 128,
+   "shares": 41,
+   "hours_ago": 60
+  },
+  {
+   "kind": "facebook",
+   "title": "Food reviewer ghé Mâm Trưa: \"ít dầu mà vẫn đậm vị\"",
+   "source": "Quán Mâm Trưa",
+   "likes": 1210,
+   "comments": 233,
+   "shares": 58,
+   "hours_ago": 20
+  },
+  {
+   "kind": "facebook",
+   "title": "Cơm niêu đập tại bàn, mỗi ngày chỉ 80 niêu",
+   "source": "Cơm Niêu Phố Cổ",
+   "likes": 3120,
+   "comments": 498,
+   "shares": 177,
+   "hours_ago": 100
+  },
+  {
+   "kind": "facebook",
+   "title": "Tuyển gấp phụ bếp, bếp chính cho chi nhánh Thanh Xuân",
+   "source": "Cơm Niêu Phố Cổ",
+   "likes": 310,
+   "comments": 86,
+   "shares": 52,
+   "hours_ago": 44
+  }
+ ],
+ "script": [
+  {
+   "t": "06:12",
+   "src": "news",
+   "source": "Tuổi Trẻ",
+   "cluster": "demo-r4",
+   "text": "Mưa kéo dài, giá rau ở chợ đầu mối Long Biên tăng 15–20%"
+  },
+  {
+   "t": "06:20",
+   "src": "news",
+   "source": "Báo Mới",
+   "dupOf": "Tuổi Trẻ",
+   "text": "Mưa kéo dài, giá rau ở chợ đầu mối Long Biên tăng 15–20%"
+  },
+  {
+   "t": "06:41",
+   "src": "news",
+   "source": "VnExpress",
+   "drop": "Tai nạn, không dùng để làm marketing",
+   "text": "Cháy quán cơm bình dân trên phố Quang Trung, Hà Đông, không có thương vong"
+  },
+  {
+   "t": "07:05",
+   "src": "news",
+   "source": "Thanh Niên",
+   "cluster": "demo-r3",
+   "text": "Bếp Nhà Mộc vào top 10 quán cơm văn phòng được đặt nhiều nhất trên ShopeeFood tháng 11"
+  },
+  {
+   "t": "07:18",
+   "src": "fb_group",
+   "source": "Hội dân văn phòng Cầu Giấy",
+   "cluster": "demo-r3",
+   "text": "Thấy Bếp Nhà Mộc lên báo top 10. Phòng mình tuần nào cũng đặt 2–3 bữa, công nhận cơm ổn, giá không đổi từ đầu năm."
+  },
+  {
+   "t": "07:32",
+   "src": "news",
+   "source": "VnExpress",
+   "cluster": "demo-r4",
+   "text": "Rau muống, cải ngọt tăng giá gần gấp đôi sau mưa"
+  },
+  {
+   "t": "07:50",
+   "src": "news",
+   "source": "Dân Trí",
+   "drop": "Chỉ trùng chữ \"Mộc\", không liên quan",
+   "text": "Mộc Châu vào mùa hoa cải trắng, khách đổ về cuối tuần"
+  },
+  {
+   "t": "08:04",
+   "src": "news",
+   "source": "CafeF",
+   "cluster": "demo-r6",
+   "text": "Cơm Nhà Sóc mở thêm 3 điểm bán tại Cầu Giấy, tung combo 45.000 đồng"
+  },
+  {
+   "t": "08:10",
+   "src": "fanpage",
+   "source": "Cơm Nhà Sóc",
+   "engagement": [
+    1120,
+    264,
+    73
+   ],
+   "text": "Đếm ngược khai trương 3 điểm Cầu Giấy: 100 suất đầu tiên mỗi điểm tặng canh cua rau đay."
+  },
+  {
+   "t": "08:26",
+   "src": "news",
+   "source": "Người Lao Động",
+   "cluster": "demo-r3",
+   "text": "Danh sách quán cơm văn phòng được đặt nhiều nhất tháng 11: nhiều quán nhỏ góp mặt"
+  },
+  {
+   "t": "08:47",
+   "src": "news",
+   "source": "24h",
+   "dupOf": "CafeF",
+   "text": "Cơm Nhà Sóc mở thêm 3 điểm bán tại Cầu Giấy, tung combo 45.000 đồng"
+  },
+  {
+   "t": "09:02",
+   "src": "news",
+   "source": "Lao Động",
+   "cluster": "demo-r4",
+   "text": "Giá rau tăng, bếp ăn tập thể tính chuyện đổi thực đơn"
+  },
+  {
+   "t": "09:15",
+   "src": "news",
+   "source": "VnEconomy",
+   "cluster": "demo-r6",
+   "text": "Chuỗi cơm văn phòng tăng tốc mở điểm, cạnh tranh bằng giá ở Cầu Giấy"
+  },
+  {
+   "t": "09:20",
+   "src": "news",
+   "source": "Doanh Nghiệp & Tiếp Thị",
+   "cluster": "demo-r3",
+   "text": "Top quán cơm văn phòng tháng 11: quán nhỏ thắng nhờ giao đúng giờ"
+  },
+  {
+   "t": "09:38",
+   "src": "news",
+   "source": "VnExpress",
+   "cluster": "demo-r1",
+   "text": "Cơm niêu đất \"hồi sinh\" giữa phố văn phòng, giới trẻ xếp hàng chờ chụp ảnh"
+  },
+  {
+   "t": "09:44",
+   "src": "news",
+   "source": "VietNamNet",
+   "drop": "Tội phạm, không an toàn cho thương hiệu",
+   "text": "Bắt nhóm trộm xe máy của shipper giao cơm trưa"
+  },
+  {
+   "t": "10:02",
+   "src": "news",
+   "source": "Brands Vietnam",
+   "cluster": "demo-r3",
+   "text": "Bếp Nhà Mộc: quán cơm nhà 4 năm tuổi và bài toán giao đúng giờ"
+  },
+  {
+   "t": "10:11",
+   "src": "news",
+   "source": "Kenh14",
+   "cluster": "demo-r1",
+   "text": "Cơm niêu đập tại bàn: món trưa mới của dân văn phòng Hà Nội?"
+  },
+  {
+   "t": "10:19",
+   "src": "news",
+   "source": "Znews",
+   "cluster": "demo-r5",
+   "text": "Quán Mâm Trưa tung thực đơn giảm dầu, mời KOL ẩm thực review"
+  },
+  {
+   "t": "10:33",
+   "src": "news",
+   "source": "Báo Mới",
+   "dupOf": "Kenh14",
+   "text": "Cơm niêu đập tại bàn: món trưa mới của dân văn phòng Hà Nội?"
+  },
+  {
+   "t": "10:48",
+   "src": "news",
+   "source": "Znews",
+   "cluster": "demo-r1",
+   "text": "Vì sao cơm niêu đất được giới trẻ tìm lại"
+  },
+  {
+   "t": "10:55",
+   "src": "tiktok",
+   "source": "@diantrua.hn",
+   "cluster": "demo-r2",
+   "text": "Hộp cơm mẹ nấu ngày 47: cá kho tộ, canh chua, rau luộc. Ai cũng nhớ vị này không?"
+  },
+  {
+   "t": "11:04",
+   "src": "news",
+   "source": "Dân Trí",
+   "cluster": "demo-r1",
+   "text": "Một quán cơm niêu ở Cầu Giấy bán 300 niêu mỗi trưa"
+  },
+  {
+   "t": "11:12",
+   "src": "fanpage",
+   "source": "Quán Mâm Trưa",
+   "engagement": [
+    860,
+    141,
+    37
+   ],
+   "text": "Thực đơn giảm dầu tuần này: gà luộc lá chanh, đậu phụ sốt cà chua, bí xanh xào tỏi. Mỗi suất dưới 15 g dầu."
+  },
+  {
+   "t": "11:22",
+   "src": "fb_group",
+   "source": "Group Review Ăn Trưa Hà Nội",
+   "cluster": "demo-c1",
+   "text": "Đặt Bếp Nhà Mộc lúc 10h45, hẹn 11h30 mà giờ chưa thấy đâu, gọi hotline không ai nghe. Có ai bị giống mình không?"
+  },
+  {
+   "t": "11:28",
+   "src": "news",
+   "source": "Tiền Phong",
+   "cluster": "demo-r6",
+   "text": "Combo 45.000 đồng: cơm văn phòng vào cuộc đua giá"
+  },
+  {
+   "t": "11:36",
+   "src": "fb_group",
+   "source": "Hội dân văn phòng Cầu Giấy",
+   "cluster": "demo-c1",
+   "text": "Phòng mình đặt 8 suất Bếp Nhà Mộc, 11h55 vẫn chưa có. Hôm qua còn đúng giờ mà nay sao vậy."
+  },
+  {
+   "t": "11:41",
+   "src": "threads",
+   "source": "Threads · @ngan.lam",
+   "cluster": "demo-c1",
+   "text": "12h kém 15 rồi, đơn Bếp Nhà Mộc vẫn \"đang chuẩn bị\". 12h30 họp, chắc nhịn."
+  },
+  {
+   "t": "11:49",
+   "src": "fb_group",
+   "source": "Hội dân văn phòng Duy Tân",
+   "cluster": "demo-c1",
+   "text": "Tòa mình 3 phòng đặt Bếp Nhà Mộc, chưa phòng nào nhận được cơm."
+  },
+  {
+   "t": "11:53",
+   "src": "news",
+   "source": "VnExpress",
+   "drop": "Sự cố sức khỏe, không thuộc thương hiệu",
+   "text": "Hơn 20 công nhân nhập viện sau bữa trưa ở một công ty tại Bắc Ninh"
+  },
+  {
+   "t": "11:57",
+   "src": "fb_group",
+   "source": "Hội Nghiện Cơm Văn Phòng",
+   "dupOf": "Group Review Ăn Trưa Hà Nội",
+   "text": "Chia sẻ lại: \"Đặt Bếp Nhà Mộc lúc 10h45, hẹn 11h30 mà giờ chưa thấy đâu…\""
+  },
+  {
+   "t": "12:03",
+   "src": "maps",
+   "source": "Google Maps",
+   "cluster": "demo-c1",
+   "text": "1 sao. Giao trễ 50 phút, cơm nguội, canh đổ ra túi."
+  },
+  {
+   "t": "12:09",
+   "src": "tiktok",
+   "source": "@chillcungcomtrua",
+   "cluster": "demo-r1",
+   "text": "Đập niêu ăn trưa ở Cầu Giấy, 55k một suất, cháy cạnh giòn rụm."
+  },
+  {
+   "t": "12:18",
+   "src": "brand",
+   "source": "Bếp Nhà Mộc",
+   "cluster": "demo-c1",
+   "text": "Đã trả lời trong Group Review Ăn Trưa Hà Nội: xin lỗi, hoàn tiền các đơn trễ quá 20 phút hôm nay, thêm 2 shipper ca trưa từ mai."
+  },
+  {
+   "t": "12:26",
+   "src": "fb_group",
+   "source": "Group Review Ăn Trưa Hà Nội",
+   "cluster": "demo-c1",
+   "text": "Cập nhật: quán vừa gọi lại xin lỗi và hoàn tiền rồi. Cơm vẫn ngon, mong mai đúng giờ."
+  },
+  {
+   "t": "12:40",
+   "src": "news",
+   "source": "VTC News",
+   "cluster": "demo-r1",
+   "text": "Cơm niêu đất và cơn sốt check-in giờ nghỉ trưa"
+  },
+  {
+   "t": "12:45",
+   "src": "fb_group",
+   "source": "Hội dân văn phòng Cầu Giấy",
+   "cluster": "demo-r6",
+   "text": "Cơm Nhà Sóc mới mở gần tòa mình, 45k có canh, trưa nay xếp hàng ra tận vỉa hè."
+  },
+  {
+   "t": "12:52",
+   "src": "youtube",
+   "source": "Ăn Cùng Hà Nội",
+   "views": 48200,
+   "text": "Ăn thử quán cơm niêu đang hot ở Cầu Giấy: 55k có đáng không?"
+  },
+  {
+   "t": "13:05",
+   "src": "news",
+   "source": "VTV",
+   "cluster": "demo-r4",
+   "text": "Rau xanh tăng giá, người nội trợ chuyển sang rau củ"
+  },
+  {
+   "t": "13:14",
+   "src": "tiktok",
+   "source": "@review.antrua",
+   "cluster": "demo-r5",
+   "text": "Thử thực đơn giảm dầu của Mâm Trưa: gà luộc ổn, đậu sốt hơi ngọt, 65k hơi cao."
+  },
+  {
+   "t": "13:41",
+   "src": "news",
+   "source": "Tiền Phong",
+   "cluster": "demo-r1",
+   "text": "Từ niêu đất đến hộp cơm mẹ nấu: bữa trưa văn phòng đang đổi khác"
+  },
+  {
+   "t": "13:58",
+   "src": "news",
+   "source": "Shopee Blog",
+   "drop": "Trùng tên thương hiệu, khác ngành (nội thất)",
+   "text": "Nhà Mộc Decor giảm 30% đồ gỗ cuối năm"
+  },
+  {
+   "t": "14:12",
+   "src": "tiktok",
+   "source": "@nhacomvanphong",
+   "cluster": "demo-r2",
+   "text": "Mang cơm mẹ nấu đi làm 30 ngày, tiết kiệm được 1,6 triệu. Đây là 5 món mẹ mình hay làm."
+  },
+  {
+   "t": "14:20",
+   "src": "news",
+   "source": "Kenh14",
+   "cluster": "demo-r2",
+   "text": "Trào lưu \"hộp cơm mẹ nấu\" phủ sóng TikTok, hơn 40 triệu lượt xem trong tuần"
+  },
+  {
+   "t": "14:31",
+   "src": "fb_group",
+   "source": "Hội Healthy Văn Phòng",
+   "cluster": "demo-r5",
+   "text": "Ai ăn thực đơn giảm dầu bên Mâm Trưa rồi review thật giúp mình với, định đặt cho cả team."
+  },
+  {
+   "t": "14:45",
+   "src": "news",
+   "source": "Znews",
+   "cluster": "demo-s2",
+   "text": "Trend \"ăn trưa 30 phút\" của dân công sở: gọi nhanh, ăn ngon, kịp chợp mắt"
+  },
+  {
+   "t": "15:02",
+   "src": "tiktok",
+   "source": "@ruabatcomtrua",
+   "cluster": "demo-c2",
+   "text": "Canh ở Bếp Nhà Mộc hôm nay nhạt như nước lã. 55k mà canh thế này thì thôi."
+  },
+  {
+   "t": "15:20",
+   "src": "gtrends",
+   "source": "Google Trends VN",
+   "text": "cơm niêu đất"
+  },
+  {
+   "t": "15:26",
+   "src": "tiktok",
+   "source": "@hoicomnha",
+   "cluster": "demo-c2",
+   "text": "Stitch: mình ăn Bếp Nhà Mộc 2 năm, canh vẫn đậm mà. Chắc hôm nay lệch mẻ."
+  },
+  {
+   "t": "15:35",
+   "src": "news",
+   "source": "Kinh tế & Đô thị",
+   "cluster": "demo-r6",
+   "text": "Cơm văn phòng giá rẻ mở rộng ở quận Cầu Giấy"
+  },
+  {
+   "t": "15:47",
+   "src": "news",
+   "source": "Lao Động",
+   "cluster": "demo-r5",
+   "text": "Thực đơn giảm dầu: cách mới để quán cơm văn phòng giữ khách"
+  },
+  {
+   "t": "16:05",
+   "src": "news",
+   "source": "Dân Trí",
+   "cluster": "demo-r4",
+   "text": "Giá rau chưa hạ, quán ăn bình dân tính tăng giá suất"
+  },
+  {
+   "t": "16:18",
+   "src": "tiktok",
+   "source": "@meconcomnha",
+   "cluster": "demo-r2",
+   "text": "Hộp cơm mẹ nấu cho con gái đi làm, hôm nay có trứng đúc thịt."
+  },
+  {
+   "t": "16:30",
+   "src": "news",
+   "source": "Kenh14",
+   "cluster": "demo-c2",
+   "text": "Clip chê canh \"nhạt\" của Bếp Nhà Mộc hút hơn 300 nghìn lượt xem"
+  },
+  {
+   "t": "16:44",
+   "src": "news",
+   "source": "Saostar",
+   "drop": "Scandal người nổi tiếng",
+   "text": "Ca sĩ T. bị chỉ trích khi chê quán cơm 200 nghìn"
+  },
+  {
+   "t": "16:58",
+   "src": "news",
+   "source": "Thanh Niên",
+   "cluster": "demo-r5",
+   "text": "Quán cơm \"giảm dầu\" hút khách văn phòng"
+  },
+  {
+   "t": "17:10",
+   "src": "fanpage",
+   "source": "Cơm Niêu Phố Cổ",
+   "engagement": [
+    2040,
+    377,
+    119
+   ],
+   "text": "Chi nhánh Thanh Xuân mở cửa thứ Hai tuần sau, mỗi ngày 80 niêu, đặt trước qua inbox."
+  },
+  {
+   "t": "17:22",
+   "src": "fb_group",
+   "source": "Hội Nghiện Cơm Văn Phòng",
+   "cluster": "demo-r2",
+   "text": "Mình cũng mang cơm mẹ nấu, nhưng thứ Sáu thì cho phép đặt quán :))"
+  },
+  {
+   "t": "17:35",
+   "src": "fb_group",
+   "source": "Chợ Online Ba Đình",
+   "cluster": "demo-r4",
+   "text": "Rau muống chợ sáng nay 25k một mớ, tuần trước có 12k."
+  },
+  {
+   "t": "17:48",
+   "src": "tiktok",
+   "source": "@nhacomvanphong",
+   "cluster": "demo-c2",
+   "text": "Đi ăn kiểm chứng clip canh nhạt: canh cua vừa miệng, canh chua thì đúng là hơi nhạt."
+  },
+  {
+   "t": "18:02",
+   "src": "tiktok",
+   "source": "@beoanuong",
+   "cluster": "demo-r5",
+   "text": "Mâm Trưa giảm dầu: 3 món nên gọi, 1 món nên bỏ qua."
+  },
+  {
+   "t": "18:20",
+   "src": "youtube",
+   "source": "Hà Nội Ăn Gì",
+   "views": 31500,
+   "text": "5 quán cơm niêu ở Hà Nội đáng thử tháng 12"
+  },
+  {
+   "t": "18:40",
+   "src": "tiktok",
+   "source": "@diantrua.hn",
+   "cluster": "demo-r2",
+   "text": "Hộp cơm mẹ nấu ngày 48: thịt rang cháy cạnh, dưa cải."
+  },
+  {
+   "t": "19:05",
+   "src": "fb_group",
+   "source": "Group Review Ăn Trưa Hà Nội",
+   "cluster": "demo-c2",
+   "text": "Clip canh nhạt đang lan, ai ăn Bếp Nhà Mộc tuần này thấy sao?"
+  },
+  {
+   "t": "19:20",
+   "src": "news",
+   "source": "Tuổi Trẻ",
+   "cluster": "demo-s1",
+   "text": "Khảo sát: 62% nhân viên văn phòng muốn bữa trưa ít dầu mỡ, đủ rau"
+  },
+  {
+   "t": "19:34",
+   "src": "news",
+   "source": "Lao Động",
+   "cluster": "demo-r1",
+   "text": "Quán cơm niêu kín chỗ, khách phải đặt trước từ 10h"
+  },
+  {
+   "t": "19:50",
+   "src": "news",
+   "source": "Phụ Nữ Online",
+   "cluster": "demo-r2",
+   "text": "Hộp cơm mẹ nấu: khi bữa trưa là cách nói nhớ nhà"
+  },
+  {
+   "t": "20:05",
+   "src": "gtrends",
+   "source": "Google Trends VN",
+   "text": "hộp cơm mẹ nấu"
+  },
+  {
+   "t": "20:12",
+   "src": "news",
+   "source": "Znews",
+   "cluster": "demo-s4",
+   "text": "Giới trẻ rủ nhau mang cơm đi làm để tiết kiệm cuối năm"
+  },
+  {
+   "t": "20:28",
+   "src": "news",
+   "source": "Thanh Niên",
+   "cluster": "demo-r1",
+   "text": "Niêu đất Bát Tràng cháy hàng nhờ trào lưu cơm niêu"
+  },
+  {
+   "t": "20:40",
+   "src": "news",
+   "source": "Sức khỏe & Đời sống",
+   "cluster": "demo-s5",
+   "text": "Bữa trưa văn phòng nên đủ 3 nhóm: rau, đạm, tinh bột"
+  },
+  {
+   "t": "20:55",
+   "src": "news",
+   "source": "Báo Mới",
+   "dupOf": "Thanh Niên",
+   "text": "Niêu đất Bát Tràng cháy hàng nhờ trào lưu cơm niêu"
+  },
+  {
+   "t": "21:06",
+   "src": "news",
+   "source": "VnEconomy",
+   "cluster": "demo-s6",
+   "text": "Giao đồ ăn trực tuyến tăng trưởng hai chữ số, cơm văn phòng dẫn đầu"
+  },
+  {
+   "t": "21:15",
+   "src": "news",
+   "source": "Tin tuyển dụng",
+   "cluster": "demo-s7",
+   "text": "Cơm Niêu Phố Cổ tuyển 50 nhân sự bếp cho chi nhánh Thanh Xuân"
+  },
+  {
+   "t": "21:24",
+   "src": "maps",
+   "source": "Foody",
+   "cluster": "demo-s8",
+   "text": "Cơm Niêu Phố Cổ 4,8 sao: \"niêu giòn cháy cạnh, phục vụ nhanh\""
+  },
+  {
+   "t": "21:40",
+   "src": "maps",
+   "source": "Google Maps",
+   "cluster": "demo-s8",
+   "text": "5 sao cho Cơm Niêu Phố Cổ, đi 4 người gọi 3 niêu vẫn dư."
+  },
+  {
+   "t": "21:52",
+   "src": "news",
+   "source": "CafeF",
+   "drop": "Không liên quan (chỉ trùng từ khóa \"giá\")",
+   "text": "Giá vàng miếng SJC giảm nhẹ phiên chiều"
+  }
+ ]
+}

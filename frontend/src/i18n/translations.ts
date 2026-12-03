@@ -22,6 +22,7 @@ export const translations = {
   usage: { en: "Usage", vi: "Dung lượng sử dụng" },
   content_lab: { en: "Content Lab", vi: "Phòng Nội dung" },
   data_hub: { en: "Data Hub", vi: "Kho Dữ liệu" },
+  trends: { en: "Trend Radar", vi: "Radar Trend" },
  },
 
  // === B2B SIDEBAR ===

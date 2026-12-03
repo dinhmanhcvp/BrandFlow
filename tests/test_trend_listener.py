@@ -86,10 +86,13 @@ def test_marketable_keeps_only_ai_approved_and_fails_safe(monkeypatch):
     def invoke(self, prompt):
       if self._keep is None:
         raise RuntimeError("quota")
-      return type("R", (), {"keep": self._keep})()
+      return type("R", (), {"items": self._keep})()
 
-  monkeypatch.setattr(agents_core, "_get_review_llm", lambda temperature=0: FakeLLM([0, 2]))
-  assert [i["title"] for i in tl._marketable(items, "trà sữa", "")] == [items[0]["title"], items[2]["title"]]
+  pick = lambda i, use="marketing": type("P", (), {"index": i, "use": use, "action_24h": "Làm X"})()
+  monkeypatch.setattr(agents_core, "_get_review_llm", lambda temperature=0: FakeLLM([pick(0), pick(2), pick(9), pick(1, "crisis")]))
+  kept = tl._marketable(items, "trà sữa", "")
+  assert [i["title"] for i in kept] == [items[0]["title"], items[2]["title"]]  # index sai bỏ; crisis trên trend chung bỏ
+  assert kept[0]["use"] == "marketing" and kept[0]["action_24h"] == "Làm X"
 
   monkeypatch.setattr(agents_core, "_get_review_llm", lambda temperature=0: FakeLLM(None))
   assert tl._marketable(items, "trà sữa", "") == [items[0]]  # AI lỗi → bỏ trend MXH chung
@@ -166,3 +169,33 @@ def test_listen_reuses_facebook_for_6h_and_filters_it(monkeypatch):
   assert len(calls) == 1
   tl.listen("F&B", "trà sữa", pages=pages + [{"name": "Phúc Long", "url": "https://www.facebook.com/phuclong"}], force=True)
   assert len(calls) == 2  # đổi danh sách Page → quét lại
+
+
+def test_velocity_and_daily_from_dates():
+  ctx = tl._words("trà sữa")
+  raw = [("product", _item("Trà sữa matcha cháy hàng", f"u{i}", f"bao{i}", 0)) for i in range(3)]
+  raw += [("product", _item("Trà sữa matcha cháy hàng", "old", "bao9", 5)),
+          ("product", {"title": "Trà sữa matcha cháy hàng", "source": "x", "url": "nodate", "date": ""})]
+  g = tl._rank(raw, set(), ctx, NOW)[0]
+  assert g["daily"][-1] == 3 and g["daily"][1] == 1 and sum(g["daily"]) == 4  # tin không ngày: không tính vào ngày nào
+  assert g["velocity"] > 1 and g["rising"] is True
+
+
+def test_loose_grouping_merges_rewordings():
+  ctx = tl._words("trà sữa")
+  raw = [("product", _item("Trà sữa giảm đường lên ngôi", "a", "vnexpress")),
+         ("product", _item("Trà sữa giảm đường lên ngôi mạnh", "b", "kenh14"))]
+  ranked = tl._rank(raw, set(), ctx, NOW)
+  assert len(ranked) == 1 and ranked[0]["outlets"] == 2
+
+
+def test_crisis_split_from_signals(monkeypatch):
+  monkeypatch.setattr(tl, "_store", {})
+  monkeypatch.setattr(tl, "_google_news", lambda q, days=7: [_item("trà sữa X bị phạt", "bad"), _item("trà sữa matcha hot", "ok")] if q == "\"trà sữa\"" else [])
+  monkeypatch.setattr(tl, "_google_trends_vn", lambda: [])
+  monkeypatch.setattr(tl, "_marketable", lambda items, p, c: [
+    {**i, "use": "crisis" if i["url"] == "bad" and i["kind"] == "product" else "marketing", "action_24h": "Phản hồi"} for i in items])
+  snap = tl.listen("F&B", "trà sữa")
+  assert [s["url"] for s in snap["crisis"]] == ["bad"]
+  assert [s["url"] for s in snap["signals"]] == ["ok"]
+  assert "bị phạt" not in tl.to_prompt(snap)
