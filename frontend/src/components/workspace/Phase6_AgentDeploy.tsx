@@ -26,7 +26,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
     {
       id: 'init-1',
       sender: 'agent',
-      text: 'Dạ, Mộc chào anh/chị ạ! 🌿 Em là Trợ lý AI của Bếp Nhà Mộc, đã được đồng bộ 100% dữ liệu thực đơn di sản, chính sách suất ăn doanh nghiệp B2B và quy trình bếp trung tâm. Anh/chị có thể thử đặt câu hỏi kiểm tra nghiệp vụ bên dưới nhé!',
+      text: 'Dạ bếp chào anh/chị ạ. Em là trợ lý Zalo của Bếp Nhà Mộc, trả lời theo đúng hồ sơ bếp: thực đơn, bảng giá, đặt cơm nhóm văn phòng và quy tắc khuyến mãi. Anh/chị thử một câu hỏi bên dưới nhé.',
       timestamp: '11:00',
       sourceDoc: 'brand_dna_bep_nha_moc.json',
       confidence: 100
@@ -46,22 +46,22 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
   // Pre-configured questions
   const SAMPLE_QUESTIONS = [
     {
-      q: 'Tôi muốn đặt 40 suất cơm niêu cho công ty ở Keangnam trưa nay?',
-      ans: 'Dạ vâng ạ! 🌿 Với đơn 40 suất giao tới Keangnam Phạm Hùng (bán kính 1.8km), Bếp Nhà Mộc hoàn toàn đáp ứng được trọn vẹn trong khung giờ 11h15 - 11h45.\n\n🍱 Mộc áp dụng ưu đãi Đơn nhóm công ty:\n• Chiết khấu trực tiếp 15% trên giá thực đơn\n• Tặng kèm 40 phần canh cua mồng tơi & chè sen tráng miệng\n• Suất ăn đựng trong hộp bã mía sinh học 100% giữ nóng hổi 60°C.\n\nAnh/chị cho Mộc xin số Zalo để chuyên viên gửi menu chọn món và xuất hóa đơn đỏ VAT cho công ty ngay nhé ạ!',
-      source: 'chinh_sach_hop_dong_b2b.docx · Trang 2',
-      conf: 99.4
+      q: 'Công ty mình 12 người ở Hà Đông, đặt cơm trưa nay được không?',
+      ans: 'Dạ được ạ. Đơn nhóm 12 phần bếp nhận nếu chị nhắn trước 10h — bếp xác nhận trong 15 phút và giao lúc 11h–11h45, mỗi suất ghi tên người nhận.\n\nHôm nay có cơm gà rim gừng 55k, thịt kho trứng 50k, suất nhẹ gạo lứt – ức gà 65k. Nhóm từ 5 người bếp tặng trà tắc cho cả nhóm.\n\nChị nhắn số phần từng món để bếp chuẩn bị sẵn nhé.',
+      source: 'BepNhaMoc_BrandFlow.docx · Mục 4.5 (CTA) & 4.6 (khuyến mãi)',
+      conf: 97.2
     },
     {
-      q: 'Thực đơn trưa nay có món thanh đạm cho người ăn chay không?',
-      ans: 'Dạ có ạ! 🌾 Thực đơn Chữa Lành hôm nay nhà Mộc có món Đậu Hũ Sốt Nấm Niêu Đất và Canh Rong Biển Hạt Sen thanh ngọt. Cơm được nấu từ gạo lứt hoặc gạo ST25 mộc mạc nguyên cám.\n\nToàn bộ đồ chay của Mộc được nấu riêng bằng niêu gang độc lập, không dính dầu mỡ động vật nên anh/chị an tâm 100% nhé ạ!',
-      source: 'menu_thuc_don_mua_he.pdf · Trang 5',
-      conf: 98.8
+      q: 'Hôm qua đơn của mình giao trễ 40 phút, cơm nguội hết.',
+      ans: 'Dạ bếp rất tiếc về bữa trưa hôm qua của bạn — giờ cao điểm bếp nhận quá nhiều đơn và để bạn chờ lâu.\n\nBạn nhắn Zalo cho bếp số đơn để mình hỗ trợ trực tiếp nhé: bếp hoàn tiền suất hôm qua hoặc ưu tiên giao đơn tiếp theo của bạn trước 11h30.',
+      source: 'BepNhaMoc_BrandFlow.docx · Mục 4.7 (xử lý phàn nàn 3 bước)',
+      conf: 98.9
     },
     {
-      q: 'Bên bạn có xuất hóa đơn đỏ VAT và cho thanh toán cuối tháng không?',
-      ans: 'Dạ có đầy đủ 100% ạ! 📑 Bếp Nhà Mộc xuất hóa đơn điện tử VAT đầy đủ theo mã số thuế doanh nghiệp.\n\nVới các công ty ký Hợp đồng cung ứng cơm tháng (từ 20 suất/ngày trở lên), Mộc hỗ trợ chính sách đối soát công nợ linh hoạt vào ngày cuối cùng của tháng, kèm biên bản giao nhận suất ăn có chữ ký shipper nội bộ ạ.',
-      source: 'quy_che_phap_ly_b2b.pdf · Điều 4',
-      conf: 100
+      q: 'Có flash sale giảm 50% cuối tuần này không bếp?',
+      ans: 'Dạ bếp không chạy giảm giá sâu ạ. Thay vào đó cuối tuần có combo 2 người 180k (2 suất cơm, 1 canh, 2 đồ uống) và khách đặt qua Zalo được tặng thêm trà tắc.\n\nBạn muốn bếp giữ combo cho tối thứ 7 không ạ?',
+      source: 'BepNhaMoc_BrandFlow.docx · Mục 4.6 (không giảm sâu hơn 25%) & 4.10',
+      conf: 99.1
     }
   ];
 
@@ -87,7 +87,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
       const agentMsg: ChatMessage = {
         id: `agt-${Date.now()}`,
         sender: 'agent',
-        text: matched ? matched.ans : `Dạ Mộc đã ghi nhận câu hỏi của anh/chị về "${text}". 🌿\n\nToàn bộ thông tin thực đơn gạo ST25, hộp bã mía sinh học và chính sách giao cơm văn phòng bán kính 2km Duy Tân đều sẵn sàng phục vụ. Anh/chị có thể để lại số Zalo để Mộc hỗ trợ gửi menu chi tiết nhé ạ!`,
+        text: matched ? matched.ans : `Dạ bếp đã ghi nhận câu hỏi của anh/chị về "${text}".\n\nCâu này chưa có trong hồ sơ bếp, nên em chuyển cho chủ quán trả lời trực tiếp qua Zalo trong 15 phút (8h–13h, 17h–20h) để không trả lời sai ạ.`,
         timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
         sourceDoc: matched ? matched.source : 'knowledge_base_rag_master.json',
         confidence: matched ? matched.conf : 97.2
@@ -100,52 +100,28 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
 
   // ── Vector Knowledge Base ──
   const VECTOR_KNOWLEDGE = [
-    {
-      name: 'menu_bep_nha_moc_2026.pdf',
-      vectors: '68 Vectors',
-      accuracy: '99.4%',
-      status: 'Indexed & Ready',
-      desc: 'Menu cơm niêu 4 mùa, định lượng calo, thành phần món ăn'
-    },
-    {
-      name: 'quy_chuan_ve_sinh_an_toan_bep.pdf',
-      vectors: '42 Vectors',
-      accuracy: '100%',
-      status: 'Indexed & Ready',
-      desc: 'Quy trình kiểm thực 3 bước, nhiệt độ hộp bã mía 120°C'
-    },
-    {
-      name: 'chinh_sach_hop_dong_b2b_doanh_nghiep.docx',
-      vectors: '35 Vectors',
-      accuracy: '98.7%',
-      status: 'Indexed & Ready',
-      desc: 'Bảng giá chiết khấu 15%, hóa đơn VAT, thanh toán cuối tháng'
-    },
-    {
-      name: 'kich_ban_cs_khach_hang_zalo_oa.csv',
-      vectors: '110 Cặp Q&A',
-      accuracy: '99.8%',
-      status: 'Indexed & Ready',
-      desc: 'Xưng hô "Mộc", giọng điệu chữa lành, xử lý khiếu nại ship chậm'
-    }
+    { name: 'BepNhaMoc_BrandFlow.docx', vectors: '36 bảng · 9 chương', accuracy: 'Nguồn gốc', status: 'Indexed & Ready', desc: 'Hồ sơ doanh nghiệp, thực đơn & bảng giá, 3 persona, lịch sử chiến dịch' },
+    { name: 'quy_chuan_thuong_hieu (Mục 4)', vectors: '10 quy tắc', accuracy: 'Bắt buộc', status: 'Indexed & Ready', desc: 'Từ bị cấm, quy tắc CTA, khuyến mãi, xử lý phàn nàn 3 bước' },
+    { name: 'thoi_gian_phan_hoi_kenh.csv', vectors: '4 kênh', accuracy: 'Bắt buộc', status: 'Indexed & Ready', desc: 'Zalo 15 phút, Facebook 2 giờ, Google Maps 48 giờ, GrabFood 24 giờ' },
+    { name: 'mau_tra_loi_zalo.txt', vectors: 'Mẫu xác nhận đơn', accuracy: 'Tham khảo', status: 'Indexed & Ready', desc: 'Xưng "bếp", giọng ấm áp, thật thà, không hoa mỹ' }
   ];
 
   // ── Operational Guardrails ──
   const GUARDRAILS = [
     {
-      title: 'Khóa trần công suất bếp 120 suất/h',
+      title: 'Tối đa 4 đơn nhóm lớn mỗi ngày',
       status: 'Enforced',
-      rule: 'Nếu số lượng đơn trong khung giờ 11h15 - 12h00 chạm mốc 120 suất, AI tự động thông báo hẹn lùi 20 phút để bảo toàn chất lượng.'
+      rule: 'Bếp quá tải 11h15–12h45. Đơn nhóm 10+ người phải đặt trước 10h; đủ 4 đơn lớn trong ngày thì hẹn sang hôm sau.'
     },
     {
-      title: 'Giới hạn bán kính giao nhanh 3km',
+      title: 'Không giảm giá sâu, không áp lực giả',
       status: 'Enforced',
-      rule: 'Khách hàng ngoài bán kính 3km Duy Tân được thông báo nguy cơ giảm nhiệt độ cơm, đề xuất đặt trước tối thiểu 60 phút.'
+      rule: 'Không hứa giảm quá 25%, không dùng "flash sale", "chỉ hôm nay"; ưu tiên tặng đồ uống hoặc combo thay vì cắt giá.'
     },
     {
-      title: 'Chuyển tuyến B2B Concierge (> 30 suất)',
+      title: 'Phàn nàn: nhận lỗi → chuyển Zalo → giải pháp',
       status: 'Active',
-      rule: 'Đơn tiệc doanh nghiệp trên 2.000.000đ tự động tạo lead trên CRM và thông báo quản lý nhà hàng gọi điện tư vấn trực tiếp.'
+      rule: 'Không biện hộ, chuyển sang kênh riêng và đề xuất hoàn tiền, đổi món hoặc ưu tiên đơn sau; báo chủ quán mọi phàn nàn về an toàn thực phẩm.'
     }
   ];
 
@@ -163,7 +139,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
             Đóng Gói & Triển Khai Trợ Lý AI Doanh Nghiệp (Mộc Assistant)
           </h1>
           <p className="text-slate-600 dark:text-slate-400 mt-1.5 text-xs md:text-sm font-medium max-w-3xl leading-relaxed">
-            Mô hình ngôn ngữ tinh chỉnh chuyên sâu ngành F&B, đồng bộ 100% Brand DNA Bếp Nhà Mộc. Hệ thống tích hợp RAG truy xuất thực đơn thời gian thực và khóa an toàn nghiệp vụ chống quá tải bếp.
+            Trợ lý chăm sóc khách qua Zalo trả lời bằng chính hồ sơ Bếp Nhà Mộc vừa tải lên: thực đơn, bảng giá, quy tắc khuyến mãi và xử lý phàn nàn, kèm khoá nghiệp vụ chống quá tải bếp.
           </p>
         </div>
 

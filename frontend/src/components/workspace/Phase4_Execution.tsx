@@ -41,10 +41,11 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
   }, []);
 
   // ── Multi-Track Gantt Streams ──
+  // Cùng kế hoạch 35 triệu / 6 tuần với báo cáo D.0 (7Ps); nguồn: docs/BepNhaMoc_BrandFlow.docx
   const GANTT_STREAMS = [
     {
       id: 'stream-crm',
-      title: 'Luồng 1: Zalo O2O CRM & Mini App',
+      title: 'Luồng 1: Kéo khách app về Zalo (Place + Process)',
       owner: 'Trợ lý chiến lược & Vận hành',
       ownerAvatar: 'bg-blue-600',
       color: 'blue',
@@ -52,59 +53,59 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
         {
           id: 'm1',
           code: 'ZLO-01',
-          title: 'Khởi tạo Zalo OA Doanh Nghiệp & Mini App Menu',
-          weeks: 'Tuần 1 - 2',
+          title: 'Zalo OA + mẫu xác nhận đơn + sổ khách hàng chung',
+          weeks: 'Tuần 1',
           startWeek: 1,
-          spanWeeks: 2,
-          budget: 5500000,
+          spanWeeks: 1,
+          budget: 3000000,
           status: 'completed',
-          kpi: 'Menu O2O online, tích hợp thanh toán ZaloPay/VNPAY',
-          description: 'Xây dựng luồng đặt cơm nhóm cho dân công sở, tự động phân luồng suất ăn theo tòa nhà văn phòng và lưu trữ lịch sử đặt hàng.',
+          kpi: 'Trả lời Zalo trong 15 phút (8h–13h, 17h–20h)',
+          description: 'Mở Zalo OA cho cả hai chi nhánh, soạn mẫu xác nhận đơn và gom đơn app, đơn Zalo về một sổ khách hàng để biết ai quay lại.',
           deliverables: [
-            'Chứng thực Zalo Official Account tích vàng doanh nghiệp',
-            'Giao diện Mini App mobile-first tối ưu cho thời gian đặt món 11h-11h30',
-            'Đấu nối cổng thanh toán trực tuyến & mã voucher công ty'
+            'Zalo OA Bếp Nhà Mộc với thực đơn ngày ghim đầu trang',
+            'Mẫu tin xác nhận đơn và hẹn giờ giao',
+            'Sổ khách hàng chung (Google Sheet) cho đơn app và Zalo'
           ]
         },
         {
           id: 'm2',
           code: 'ZLO-02',
-          title: 'Vận hành kịch bản Automation ZNS & Đặt Cơm Nhóm',
-          weeks: 'Tuần 3 - 6',
-          startWeek: 3,
-          spanWeeks: 4,
-          budget: 4500000,
+          title: 'Thẻ QR “Đặt lại qua Zalo” trong mọi đơn app',
+          weeks: 'Tuần 1 - 6',
+          startWeek: 1,
+          spanWeeks: 6,
+          budget: 5000000,
           status: 'in_progress',
-          kpi: 'Tỷ lệ mở ZNS > 82%, 1.200 đơn cơm nhóm',
-          description: 'Tin nhắn ZNS nhắc lịch ăn trưa tự động lúc 10h45 sáng cho khách hàng đã quan tâm OA, đính kèm ưu đãi combo tuần.',
+          kpi: '30% khách app đặt lại qua Zalo',
+          description: 'Mỗi đơn GrabFood/ShopeeFood kèm một thẻ QR mời đặt lại trực tiếp qua Zalo. Mỗi thẻ in một mã riêng để đếm được chuyển đổi.',
           deliverables: [
-            '3 kịch bản tin nhắn chăm sóc tự động theo thời gian thực',
-            'Tính năng Gom Đơn Chung Tòa Nhà miễn phí ship',
-            'Báo cáo tỷ lệ chuyển đổi từ tin nhắn sang đơn hàng'
+            'Thẻ QR theo bảng màu thương hiệu, mã riêng theo tuần',
+            'Ưu đãi giữ giá trị: tặng trà tắc, không giảm sâu',
+            'Bảng đếm khách đặt lại theo mã thẻ'
           ]
         },
         {
           id: 'm3',
           code: 'ZLO-03',
-          title: 'Kích hoạt Thẻ Thành Viên Trả Trước (Prepaid Pass)',
-          weeks: 'Tuần 7 - 8',
-          startWeek: 7,
-          spanWeeks: 2,
-          budget: 2000000,
-          status: 'scheduled',
-          kpi: '350 thẻ thành viên tháng được kích hoạt',
-          description: 'Gói thẻ cơm trưa trả trước 20 ngày chiết khấu 15%, giữ chân nhân viên văn phòng ổn định cả tháng.',
+          title: 'Giới hạn đơn nhóm lớn để bếp không quá tải',
+          weeks: 'Tuần 2 - 6',
+          startWeek: 2,
+          spanWeeks: 5,
+          budget: 4000000,
+          status: 'in_progress',
+          kpi: 'Không lỗi đơn nhóm; tối đa 4 đơn nhóm lớn/ngày',
+          description: 'Bếp quá tải 11h15–12h45: chốt đơn nhóm trước 10h, giao sớm 11h–11h45 và nhận tối đa 4 đơn nhóm lớn mỗi ngày.',
           deliverables: [
-            'Hệ thống cấp mã thẻ ảo trên Zalo Mini App',
-            'Chính sách bù hủy linh hoạt nếu nhân viên nghỉ phép',
-            'Dashboard theo dõi dòng tiền trả trước của doanh nghiệp'
+            'Quy trình chốt đơn nhóm trước 10h00',
+            'Nhãn ghi tên người nhận cho từng suất',
+            'Lịch giao sớm cho văn phòng 5–30 người'
           ]
         }
       ]
     },
     {
       id: 'stream-media',
-      title: 'Luồng 2: Truyền Thông & Micro-KOLs Công Sở',
+      title: 'Luồng 2: Thực đơn ngày & quảng cáo văn phòng (Promotion)',
       owner: 'Trợ lý góc nhìn khách hàng',
       ownerAvatar: 'bg-amber-600',
       color: 'amber',
@@ -112,180 +113,160 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
         {
           id: 'm4',
           code: 'MED-01',
-          title: 'Booking 10 Micro-KOLs Văn Phòng Trải Nghiệm Thực Tế',
-          weeks: 'Tuần 1 - 3',
+          title: 'Chụp ảnh món thật & đăng thực đơn ngày trước 10h00',
+          weeks: 'Tuần 1 - 6',
           startWeek: 1,
-          spanWeeks: 3,
-          budget: 9000000,
+          spanWeeks: 6,
+          budget: 3000000,
           status: 'in_progress',
-          kpi: '1.5M views TikTok, 25.000 lượt lưu công thức/menu',
-          description: 'Hợp tác các bạn trẻ sáng tạo nội dung văn phòng Duy Tân - Cầu Giấy quay video unbox bữa trưa "chữa lành" bã mía tại bàn làm việc.',
+          kpi: 'Đăng đủ thực đơn mọi ngày thường trước 10h00',
+          description: 'Một buổi chụp món thật bằng ánh sáng tự nhiên, không ảnh stock hay ảnh AI. Thực đơn ngày đăng Facebook, Zalo trước 10h00.',
           deliverables: [
-            'Hợp đồng & brief cam kết không dùng kịch bản quảng cáo giả trân',
-            '10 video Reels / TikTok đạt tiêu chuẩn âm thanh ASMR giòn tan',
-            '2 bài PR định hướng trên chuyên mục Đời sống & Doanh nhân'
+            'Bộ ảnh 3 món chủ lực và suất cơm đủ món',
+            'Mẫu bài thực đơn ngày, một CTA mỗi bài',
+            'Lịch đăng 6 tuần'
           ]
         },
         {
           id: 'm5',
           code: 'MED-02',
-          title: 'Meta Ads Siêu Định Vị (Bán Kính 2km Duy Tân)',
+          title: 'Facebook Ads nhắm văn phòng bán kính 2km',
+          weeks: 'Tuần 2 - 6',
+          startWeek: 2,
+          spanWeeks: 5,
+          budget: 9000000,
+          status: 'in_progress',
+          kpi: 'Có số đơn / chi phí cho từng nhóm quảng cáo',
+          description: 'Quảng cáo khung 9h30–10h45 quanh hai chi nhánh Cầu Giấy và Hà Đông, dẫn về Zalo đặt cơm. Không chạy khuyến mãi trong giờ cao điểm.',
+          deliverables: [
+            '3 mẫu quảng cáo dùng ảnh món thật',
+            'Đường dẫn Zalo riêng cho quảng cáo để đo đơn',
+            'Báo cáo chi phí / đơn mỗi tuần'
+          ]
+        },
+        {
+          id: 'm6',
+          code: 'MED-03',
+          title: 'Xin review Google Maps & trả lời mọi review trong 48 giờ',
           weeks: 'Tuần 3 - 6',
           startWeek: 3,
           spanWeeks: 4,
-          budget: 5000000,
+          budget: 2000000,
           status: 'scheduled',
-          kpi: 'CPA < 22.000đ/lead đặt món, tần suất 3.2 lần/người',
-          description: 'Chiến dịch Meta Broad Ads tập trung quét bán kính 2km xung quanh 18 tòa nhà văn phòng cao tầng trong khung giờ 9h30 - 11h00.',
+          kpi: 'Giữ 4.3+ sao, 100% review được trả lời trong 48 giờ',
+          description: 'Mời khách quen để lại review sau bữa ăn; nhân viên trả lời theo quy trình phàn nàn 3 bước.',
           deliverables: [
-            'Bộ 6 creative hình ảnh mâm cơm niêu bốc khói kích thích vị giác',
-            'Custom Audience nhắm chọn nhân sự văn phòng độ tuổi 24 - 40',
-            'Tự động tắt quảng cáo sau 11h30 để tránh lãng phí ngân sách'
+            'Thẻ mời review đặt tại quầy',
+            'Mẫu trả lời review khen và chê',
+            'Quy trình phàn nàn 3 bước: nhận lỗi → chuyển Zalo → giải pháp cụ thể'
           ]
         }
       ]
     },
     {
       id: 'stream-b2b',
-      title: 'Luồng 3: B2B Corporate Sampling & Hợp Đồng Doanh Nghiệp',
+      title: 'Luồng 3: Món chủ lực & gói cơm văn phòng (Product + Price)',
       owner: 'Trợ lý chiến lược',
       ownerAvatar: 'bg-purple-600',
       color: 'purple',
       milestones: [
         {
-          id: 'm6',
-          code: 'B2B-01',
-          title: 'Chương Trình 150 Suất Ăn Thử (Tasting Event) Cho HR Managers',
-          weeks: 'Tuần 2 - 4',
-          startWeek: 2,
-          spanWeeks: 3,
-          budget: 4500000,
-          status: 'in_progress',
-          kpi: 'Tiếp cận 30 HR Managers, tỷ lệ hẹn gặp 40%',
-          description: 'Gửi hộp cơm mẫu kèm thiệp mời trân trọng tới ban nhân sự các công ty công nghệ tại Keangnam, FPT Tower và CMC Building.',
+          id: 'm7',
+          code: 'PRD-01',
+          title: 'Chọn 3 món chủ lực từ dữ liệu bán',
+          weeks: 'Tuần 1 - 2',
+          startWeek: 1,
+          spanWeeks: 2,
+          budget: 1000000,
+          status: 'completed',
+          kpi: '3 món chiếm 35% đơn trưa',
+          description: 'Chọn từ các món bán đều nhất (vd. cơm gà rim gừng, thịt kho trứng, canh cua) để khách nhớ tên quán qua món.',
           deliverables: [
-            'Bộ Presentation phúc lợi ăn trưa dinh dưỡng cho nhân sự',
-            'Mẫu hợp đồng pháp lý suất ăn văn phòng có hóa đơn VAT',
-            'Biên bản đánh giá vị giác thực tế của ban nhân sự'
+            'Danh sách 3 món chủ lực và câu chuyện từng món',
+            'Thẻ món đặt tại quầy và trên thực đơn Zalo'
           ]
         },
         {
-          id: 'm7',
-          code: 'B2B-02',
-          title: 'Ký Kết Hợp Đồng Cung Cấp Cơm Tháng Cho 12 Doanh Nghiệp',
-          weeks: 'Tuần 5 - 8',
-          startWeek: 5,
+          id: 'm8',
+          code: 'PRD-02',
+          title: 'Gói cơm văn phòng theo tháng cho nhóm 5+ người',
+          weeks: 'Tuần 3 - 6',
+          startWeek: 3,
           spanWeeks: 4,
-          budget: 1500000,
+          budget: 3000000,
           status: 'scheduled',
-          kpi: '12 hợp đồng B2B dài hạn (Doanh thu cam kết ~60M/tháng)',
-          description: 'Chốt hợp đồng cung ứng cố định từ 20 - 50 suất/ngày cho mỗi doanh nghiệp, đảm bảo doanh số nền tảng vững chắc.',
+          kpi: '10 nhóm đăng ký gói tháng; biên lợi nhuận ròng ≥ 12%',
+          description: 'Tăng giá trị thay vì giảm giá: một đầu mối, đổi món mỗi ngày, đối soát cuối tháng có hoá đơn. Giảm giá app tối đa 2 lần/tháng.',
           deliverables: [
-            'Bảng giá chiết khấu lũy tiến theo số lượng suất ăn',
-            'Cam kết chất lượng an toàn vệ sinh thực phẩm có bảo hiểm',
-            'Quy trình đối soát công nợ thanh toán cuối tháng'
+            '5 suất ăn thử cho nhóm mới',
+            'Bảng giá gói tháng, không giảm sâu hơn 25%',
+            'Mẫu đối soát cuối tháng'
           ]
         }
       ]
     },
     {
       id: 'stream-ops',
-      title: 'Luồng 4: Vận Hành Bếp & Đóng Gói Sinh Học',
+      title: 'Luồng 4: Nhận diện trên bao bì & con người (Physical + People)',
       owner: 'Trợ lý vận hành',
       ownerAvatar: 'bg-emerald-600',
       color: 'emerald',
       milestones: [
         {
-          id: 'm8',
+          id: 'm9',
           code: 'OPS-01',
-          title: 'Khống Chế Công Suất Bếp Trần 120 Suất/Giờ & Hộp Bã Mía',
-          weeks: 'Tuần 1 - 8',
-          startWeek: 1,
-          spanWeeks: 8,
+          title: 'Nhãn dán, túi đơn nhóm theo bảng màu thương hiệu',
+          weeks: 'Tuần 2 - 3',
+          startWeek: 2,
+          spanWeeks: 2,
           budget: 3000000,
           status: 'in_progress',
-          kpi: 'Thời gian giao trung bình 16 phút, 0 đơn vỡ hộp',
-          description: 'Kiểm soát chặt chẽ nhịp ra món của bếp trung tâm, ứng dụng hộp bã mía kháng dầu 120°C và tem niêm phong QR bảo mật.',
+          kpi: 'Khách nhắc tên Bếp Nhà Mộc trong review',
+          description: 'Khách đang nhớ "quán cơm sạch ở Cầu Giấy" chứ không nhớ tên: in tên quán lên nhãn dán và túi đơn nhóm, đơn gia đình.',
           deliverables: [
-            'Lô 5.000 hộp bã mía ép nhiệt tiêu chuẩn FDA',
-            'Tem dán niêm phong chống đổ canh tích hợp mã QR tích điểm',
-            'Đội ngũ 6 shipper nội bộ túc trực giờ cao điểm 11h15 - 12h00'
+            'Nhãn dán nâu đất #4A3728 / kho nâu đỏ #C4622D',
+            'Túi đơn nhóm có QR Zalo'
+          ]
+        },
+        {
+          id: 'm10',
+          code: 'OPS-02',
+          title: 'Hướng dẫn nhân viên phản hồi khách',
+          weeks: 'Tuần 1 - 2',
+          startWeek: 1,
+          spanWeeks: 2,
+          budget: 2000000,
+          status: 'completed',
+          kpi: 'Mọi phàn nàn được chuyển Zalo và xử lý trong ngày',
+          description: 'Một buổi hướng dẫn cho nhân viên hai chi nhánh về giọng thương hiệu và quy trình phàn nàn 3 bước.',
+          deliverables: [
+            'Tài liệu giọng thương hiệu một trang',
+            'Kịch bản trả lời 5 tình huống hay gặp'
           ]
         }
       ]
     }
   ];
 
-  // ── Financial Ledger Table Data ──
+  // ── Financial Ledger Table Data ── (khớp 7Ps ở báo cáo D.0, tổng 35.000.000đ)
   const BUDGET_LEDGER = [
-    {
-      category: 'Phát triển Zalo Mini App & Tích hợp cổng thanh toán',
-      allocated: 5500000,
-      percentage: '15.7%',
-      targetChannel: 'Zalo O2O Platform',
-      expectedKpi: 'Hoàn thiện luồng đặt cơm nhóm, 0 lỗi thanh toán',
-      status: 'audited'
-    },
-    {
-      category: 'Chiến dịch Automation ZNS & Thông báo nhắc lịch ăn trưa',
-      allocated: 4500000,
-      percentage: '12.9%',
-      targetChannel: 'Zalo ZNS Business',
-      expectedKpi: 'Tỷ lệ đọc 82%, 1.200 đơn hàng chuyển đổi',
-      status: 'audited'
-    },
-    {
-      category: 'Hợp tác 10 Micro-KOLs văn phòng & Bài PR Chữa lành',
-      allocated: 9000000,
-      percentage: '25.7%',
-      targetChannel: 'TikTok & Báo chí',
-      expectedKpi: '1.5M tiếp cận tự nhiên, 25.000 lượt lưu thực đơn',
-      status: 'audited'
-    },
-    {
-      category: 'Meta Ads Geofencing quét bán kính 2km Duy Tân',
-      allocated: 5000000,
-      percentage: '14.3%',
-      targetChannel: 'Facebook & Instagram Ads',
-      expectedKpi: 'CPA < 22.000đ/khách, quét đúng 18 tòa nhà văn phòng',
-      status: 'audited'
-    },
-    {
-      category: 'Bộ Tasting Box mẫu cho 150 HR Managers tòa nhà',
-      allocated: 4500000,
-      percentage: '12.9%',
-      targetChannel: 'B2B Direct Sampling',
-      expectedKpi: '30 cuộc hẹn đàm phán hợp đồng cung cấp suất ăn',
-      status: 'audited'
-    },
-    {
-      category: 'Thẻ thành viên trả trước & Đóng gói bao bì bã mía',
-      allocated: 3500000,
-      percentage: '10.0%',
-      targetChannel: 'In-house Packaging',
-      expectedKpi: '5.000 hộp bã mía sinh học, tỷ lệ hài lòng 98%',
-      status: 'audited'
-    },
-    {
-      category: 'Quỹ dự phòng phát sinh & Tối ưu chi phí thực địa',
-      allocated: 3000000,
-      percentage: '8.5%',
-      targetChannel: 'Contingency Reserve',
-      expectedKpi: 'Bảo toàn số dư an toàn trong suốt 8 tuần thực thi',
-      status: 'audited'
-    }
+    { category: 'Promotion — Facebook Ads 2km, chụp ảnh món thật, review Google Maps', allocated: 14000000, percentage: '40.0%', targetChannel: 'Facebook · Google Maps', expectedKpi: 'Có số đơn / chi phí mỗi kênh; giữ 4.3+ sao', status: 'audited' },
+    { category: 'Process — Zalo OA, sổ khách hàng chung, giới hạn đơn nhóm', allocated: 7000000, percentage: '20.0%', targetChannel: 'Zalo OA', expectedKpi: 'Không lỗi đơn nhóm; 80+ liên hệ Zalo mới', status: 'audited' },
+    { category: 'Place — Thẻ QR “Đặt lại qua Zalo” trong đơn app', allocated: 5000000, percentage: '14.3%', targetChannel: 'GrabFood · ShopeeFood → Zalo', expectedKpi: '30% khách app đặt lại qua Zalo', status: 'audited' },
+    { category: 'Product — 3 món chủ lực & gói cơm văn phòng theo tháng', allocated: 4000000, percentage: '11.4%', targetChannel: 'Thực đơn · Zalo', expectedKpi: '3 món chiếm 35% đơn trưa; 10 nhóm gói tháng', status: 'audited' },
+    { category: 'Physical Evidence — Nhãn dán, túi đơn nhóm theo màu thương hiệu', allocated: 3000000, percentage: '8.6%', targetChannel: 'Bao bì', expectedKpi: 'Khách nhắc tên Bếp Nhà Mộc trong review', status: 'audited' },
+    { category: 'People — Hướng dẫn phản hồi khách & review 48 giờ', allocated: 2000000, percentage: '5.7%', targetChannel: 'Nhân viên 2 chi nhánh', expectedKpi: '100% review được trả lời trong 48 giờ', status: 'audited' },
+    { category: 'Price — Tăng giá trị thay vì giảm giá (giảm giá app tối đa 2 lần/tháng)', allocated: 0, percentage: '0.0%', targetChannel: 'Chính sách giá', expectedKpi: 'Biên lợi nhuận ròng ≥ 12%', status: 'audited' }
   ];
 
-  // ── Growth Chart Data ──
+  // ── Growth Chart Data ── Ước tính: đơn Zalo lũy kế và doanh thu Zalo/tuần (triệu). Tuần 6 ≈ 10% doanh thu chuyển từ app.
   const chartData = [
-    { week: 'T1', reach: 60, orders: 57, revenue: 4, cpa: 28 },
-    { week: 'T2', reach: 180, orders: 114, revenue: 8, cpa: 26 },
-    { week: 'T3', reach: 420, orders: 229, revenue: 16, cpa: 24 },
-    { week: 'T4', reach: 780, orders: 400, revenue: 28, cpa: 23 },
-    { week: 'T5', reach: 1250, orders: 571, revenue: 40, cpa: 22 },
-    { week: 'T6', reach: 1800, orders: 714, revenue: 50, cpa: 21 },
-    { week: 'T7', reach: 2400, orders: 857, revenue: 60, cpa: 20 },
-    { week: 'T8', reach: 3100, orders: 1057, revenue: 74, cpa: 19 },
+    { week: 'T1', orders: 60, revenue: 3 },
+    { week: 'T2', orders: 150, revenue: 7 },
+    { week: 'T3', orders: 270, revenue: 11 },
+    { week: 'T4', orders: 420, revenue: 14 },
+    { week: 'T5', orders: 600, revenue: 16 },
+    { week: 'T6', orders: 800, revenue: 17 },
   ];
 
   const currentSelectedMilestone = GANTT_STREAMS
@@ -306,7 +287,7 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
             Kế Hoạch Thực Thi Tích Hợp (IMC Master Plan)
           </h1>
           <p className="text-slate-600 dark:text-slate-400 mt-1.5 text-xs md:text-sm font-medium max-w-3xl leading-relaxed">
-            Kế hoạch hành động 8 tuần đa luồng đã giải quyết trọn vẹn điểm nghẽn chiết khấu App 25%, chuyển dịch khách hàng sang kênh sở hữu Zalo O2O và bảo toàn biên lợi nhuận ròng F&B tối thiểu 22%.
+            Kế hoạch 6 tuần: kéo khách app sang đặt trực tiếp qua Zalo, bớt phụ thuộc hoa hồng 20–25% của app và nâng biên lợi nhuận ròng từ 8–12% lên 12–14%.
           </p>
         </div>
 
@@ -350,28 +331,28 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
         {/* Metric 2 */}
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <span>Doanh Thu Dự Phóng</span>
+            <span>Hoa Hồng App Bớt Được</span>
             <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
-            280 Triệu VNĐ
+            14–17 Triệu/tháng
           </div>
           <span className="text-[10px] text-slate-500 font-medium mt-1">
-            Mục tiêu 8 tuần (gấp 8 lần ngân sách)
+            Khi 10% doanh thu chuyển từ app sang Zalo
           </span>
         </div>
 
         {/* Metric 3 */}
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <span>CPA Đích (Chi phí/Khách)</span>
+            <span>Khách App → Zalo</span>
             <Target className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-blue-600 dark:text-blue-400 font-mono">
-            22.000đ
+            30%
           </div>
           <span className="text-[10px] text-emerald-600 font-bold mt-1">
-            Tiết kiệm 37% phí App
+            Đo bằng mã riêng trên thẻ QR
           </span>
         </div>
 
@@ -382,10 +363,10 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
             <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-amber-600 dark:text-amber-400 font-mono">
-            18 Ngày
+            2–3 Tháng
           </div>
           <span className="text-[10px] text-slate-500 font-medium mt-1">
-            Hòa vốn sau 1.420 suất cơm
+            Từ phần hoa hồng app bớt được
           </span>
         </div>
 
@@ -396,10 +377,10 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
             <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-purple-600 dark:text-purple-400 font-mono">
-            120 Suất/h
+            4 Đơn Nhóm/Ngày
           </div>
           <span className="text-[10px] text-emerald-600 font-bold mt-1">
-            ✓ Khóa trần an toàn vận hành
+            ✓ Trần đơn nhóm lớn để bếp không quá tải
           </span>
         </div>
 
@@ -466,8 +447,7 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
                   <span>Tuần 1-2</span>
                   <span>Tuần 3-4</span>
                   <span>Tuần 5-6</span>
-                  <span>Tuần 7-8</span>
-                </div>
+                                  </div>
               </div>
 
               {/* Streams */}
@@ -673,18 +653,18 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
               <div className="flex items-center justify-between mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
                   <h3 className="text-base font-black text-slate-900 dark:text-white">
-                    Mô Phỏng Doanh Thu & Đơn Hàng 8 Tuần
+                    Ước Tính Đơn & Doanh Thu Qua Zalo, 6 Tuần
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Đường cong tăng trưởng khi chuyển đổi thành công từ khách hàng vãng lai sang tệp khách cơm tuần Zalo OA.
+                    Đơn Zalo lũy kế và doanh thu Zalo mỗi tuần khi khách app chuyển sang đặt trực tiếp.
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-xs font-mono">
                   <span className="flex items-center gap-1.5 text-cyan-600">
-                    <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" /> Doanh thu (Triệu VNĐ)
+                    <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" /> Doanh thu Zalo/tuần (triệu)
                   </span>
                   <span className="flex items-center gap-1.5 text-emerald-600">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Đơn hàng lũy kế
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Đơn Zalo lũy kế
                   </span>
                 </div>
               </div>
@@ -708,15 +688,15 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
                     <RechartsTooltip 
                       contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #334155', borderRadius: '12px', fontSize: '12px', color: '#fff' }} 
                     />
-                    <Area type="monotone" dataKey="revenue" name="Doanh thu (Triệu VNĐ)" stroke="#06b6d4" strokeWidth={2.5} fillOpacity={1} fill="url(#colorRev)" />
-                    <Area type="monotone" dataKey="orders" name="Đơn hàng" stroke="#10b981" strokeWidth={2.5} fillOpacity={1} fill="url(#colorOrd)" />
+                    <Area type="monotone" dataKey="revenue" name="Doanh thu Zalo/tuần (triệu)" stroke="#06b6d4" strokeWidth={2.5} fillOpacity={1} fill="url(#colorRev)" />
+                    <Area type="monotone" dataKey="orders" name="Đơn Zalo lũy kế" stroke="#10b981" strokeWidth={2.5} fillOpacity={1} fill="url(#colorOrd)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
             <p className="text-[11px] text-slate-400 mt-4 text-center italic">
-              * Dựa trên tỷ lệ hoàn đơn 18% của khách hàng văn phòng và chu kỳ mua lại trung bình 3.2 lần/tuần.
+              * Ước tính theo giả định 10% doanh thu app (≈ 68 triệu/tháng) chuyển sang Zalo sau 6 tuần; chưa phải số đo thật.
             </p>
           </div>
 
@@ -727,16 +707,16 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
               </span>
               <ul className="space-y-3 text-xs leading-relaxed">
                 <li className="flex justify-between pb-2 border-b border-emerald-200/60 dark:border-emerald-900/40">
-                  <span className="text-slate-600 dark:text-slate-400">Chiết khấu App trước đây:</span>
-                  <strong className="text-rose-600 font-bold">-25% trên giá món</strong>
+                  <span className="text-slate-600 dark:text-slate-400">Hoa hồng app mỗi đơn:</span>
+                  <strong className="text-rose-600 font-bold">20–25%</strong>
                 </li>
                 <li className="flex justify-between pb-2 border-b border-emerald-200/60 dark:border-emerald-900/40">
-                  <span className="text-slate-600 dark:text-slate-400">Chi phí Zalo O2O mới:</span>
-                  <strong className="text-emerald-700 dark:text-emerald-300 font-black">~4.2% (Bao gồm Ads & ZNS)</strong>
+                  <span className="text-slate-600 dark:text-slate-400">Ngân sách đợt 1:</span>
+                  <strong className="text-emerald-700 dark:text-emerald-300 font-black">35 triệu / 6 tuần</strong>
                 </li>
                 <li className="flex justify-between pb-2 border-b border-emerald-200/60 dark:border-emerald-900/40">
-                  <span className="text-slate-600 dark:text-slate-400">Dòng tiền dôi dư giữ lại:</span>
-                  <strong className="text-emerald-700 dark:text-emerald-300 font-black">+245.000.000đ / 8 tuần</strong>
+                  <span className="text-slate-600 dark:text-slate-400">Hoa hồng giữ lại:</span>
+                  <strong className="text-emerald-700 dark:text-emerald-300 font-black">≈ 14–17 triệu/tháng</strong>
                 </li>
                 <li className="flex justify-between">
                   <span className="text-slate-600 dark:text-slate-400">Tệp dữ liệu khách hàng:</span>

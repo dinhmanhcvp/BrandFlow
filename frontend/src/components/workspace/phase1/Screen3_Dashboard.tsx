@@ -97,7 +97,7 @@ export default function Screen3_Dashboard({ onGoToHub, onGoToNext }: { onGoToHub
 
  const visualArchetype = visualDNA.visual_archetype || (language === 'vi' ? 'Mộc mạc, Ấm cúng, Chuyên nghiệp' : 'Rustic, Cozy, Professional');
  const primaryColors = visualDNA.primary_colors || ["#0F172A", "#D97706", "#059669"];
- const moodboardKeywords = visualDNA.moodboard_keywords || ["Healthy", "Mindful", "Corporate Lunch", "Organic"];
+ const moodboardKeywords = visualDNA.moodboard_keywords || ["Cơm nhà", "Ánh sáng tự nhiên", "Nền gỗ", "Bát gốm"];
 
  const weaknesses = audit.macro_environment_pestle?.slice(0, 2) || [
    language === 'vi' ? 'Cơ sở hạ tầng CRM yếu, chưa khai thác được dữ liệu khách hàng cũ' : 'Weak CRM infrastructure, unable to exploit existing customer data',

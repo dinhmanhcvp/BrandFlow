@@ -1,5 +1,6 @@
 "use client";
 
+import { BNM_EXTRACTED_ANSWERS, BNM_INTAKE_ANALYSIS } from '@/mocks/bepNhaMocProfile';
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UploadCloud, Link as LinkIcon, FileText, CheckCircle2, Globe, Share2, Plus, X, ShieldCheck, Lock, Server, Loader2, AlertCircle, ChevronDown, ChevronUp, MessageSquarePlus, CheckCircle, XCircle, HelpCircle, Eye, FileDigit, Sparkles, PieChart, BrainCircuit } from 'lucide-react';
@@ -286,7 +287,7 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
      <div className="flex flex-col gap-2.5 mt-1 w-full">
       <div className="flex items-center gap-2 text-slate-900 dark:text-foreground font-semibold bg-white dark:bg-linear-surface border border-slate-200 dark:border-linear-border rounded-lg px-3 py-2 w-full shadow-sm">
        <span className="truncate font-bold">BepNhaMoc_BrandFlow.docx</span>
-       <span className="text-xs text-slate-600 dark:text-linear-text-muted font-normal bg-slate-100 dark:bg-background px-2 py-0.5 rounded-full border border-slate-200 dark:border-linear-border shrink-0 ml-2">62 KB · 4 trang · 12.5k ký tự</span>
+       <span className="text-xs text-slate-600 dark:text-linear-text-muted font-normal bg-slate-100 dark:bg-background px-2 py-0.5 rounded-full border border-slate-200 dark:border-linear-border shrink-0 ml-2">62 KB · 9 chương · 36 bảng</span>
        <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-400/10 border border-emerald-300 dark:border-emerald-400/20 px-2 py-0.5 rounded shrink-0 ml-auto">
         AI Extracted
        </span>
@@ -297,54 +298,25 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
      </div>
     );
 
-    setExtractedAnswers({
-     "Tên doanh nghiệp": "Hệ thống F&B Bếp Nhà Mộc (Casual Dining)",
-     "Mô hình kinh doanh": "Dịch vụ F&B tập trung vào 'Therapeutic Dining Experience' (Ẩm thực chữa lành). Không chỉ cung cấp bữa ăn, mà bán không gian tái tạo năng lượng cho dân văn phòng.",
-     "Khách hàng mục tiêu": "Chuyên gia, Quản lý cấp trung (28-45 tuổi) tại các quận trung tâm. Đặc điểm: Thường xuyên chịu áp lực cao (Burnout), có xu hướng chi trả cao cho trải nghiệm yên tĩnh, cá nhân hóa.",
-     "Thực trạng Pain Points": "1. Khách hàng: Căng thẳng, thiếu thời gian nghỉ ngơi chất lượng. 2. Doanh nghiệp: Customer Acquisition Cost (CAC) tăng 42% y-o-y trên kênh Facebook. Churn Rate tháng 2 lên tới 68% do thiếu luồng chăm sóc (Retention Flow).",
-     "Mục tiêu Chiến lược": "Chuyển dịch ngân sách sang B2B Corporate (Gói ăn trưa doanh nghiệp). Tối ưu LTV:CAC Ratio > 3.0x. Triển khai AI CRM để tăng tỷ lệ khách quay lại (Retention) lên 45% trong Q4.",
-     "Ngân sách (OPEX)": "150,000,000 VND / tháng (Cần tái phân bổ gấp từ Broad Ads sang Direct Sales & Loyalty)."
-    });
+    setExtractedAnswers(BNM_EXTRACTED_ANSWERS);
 
-    setIntakeAnalysis({
-     company_name: "Bếp Nhà Mộc",
-     strategic_marketing_audit: {
-      trust_score: 85,
-      competitive_positioning: "Thương hiệu lâu đời (3 thế hệ), có nền tảng cốt lõi cực mạnh về chất lượng sản phẩm (Organic, No MSG). Tuy nhiên, đang đối mặt với sự già hóa tệp khách hàng và định vị mờ nhạt (hay bị nhầm với quán cơm bình dân).",
-      macro_environment_pestle: [
-       "Chưa tối ưu hóa trải nghiệm mượt mà trên môi trường Digital (App/Zalo).",
-       "Hình ảnh truyền thông mờ nhạt, bao bì take-away sơ sài làm giảm giá trị."
-      ],
-      core_competences: [
-       "Giải quyết nỗi đau 'Cơm văn phòng dầu mỡ' bằng chất lượng Organic.",
-       "Không gian kiến trúc 'Nhà gỗ cổ' độc bản, tạo trải nghiệm chữa lành."
-      ],
-      marketing_objectives: [
-       "Tái định vị thành 'Mindful Dining' cho tệp khách Gen Y/Z."
-      ]
-     },
-     visual_brand_dna: {
-      visual_archetype: "Rustic, Chữa Lành & Chân Thành",
-      primary_colors: ["#064E3B", "#B45309", "#FEF3C7"],
-      moodboard_keywords: ["Heritage", "Organic", "Mindfulness", "Warm Wood"]
-     }
-    });
+    setIntakeAnalysis(BNM_INTAKE_ANALYSIS);
 
     setCompleteness({
-     completeness_score: 98,
+     completeness_score: 92,
      status: "ready_to_plan",
      missing_fields: [],
      gap_questions: [],
      expert_review: {
       title: "Báo Cáo Thẩm Định Chiến Lược (Executive Audit)",
-      trust_score: 85,
-      financial_health: "Tỷ lệ LTV:CAC hiện tại (1.2x) đang ở vùng nguy hiểm đối với ngành F&B cao cấp (Benchmark ngành: 2.5x). Việc đốt tiền vào Facebook Ads diện rộng đang làm xói mòn 45% ngân sách OPEX vô ích.",
-      operational_bottlenecks: "Quy trình chăm sóc khách hàng sau bữa ăn đang bị bỏ ngỏ. Không có kịch bản kích thích Upsell/Cross-sell qua Zalo ZNS, dẫn tới Churn Rate cực kỳ cao (68%) ngay trong tháng thứ 2.",
-      strategic_recommendation: "Cắt ngay 100% ngân sách Facebook Broad Ads. Chuyển hướng sang 'Corporate Mindful Lunch' (B2B) và ra mắt Thẻ Thành Viên (Prepaid Loyalty Card) để chốt dòng tiền trước, cải thiện ngay Cash Flow trong ngắn hạn."
+      trust_score: BNM_INTAKE_ANALYSIS.strategic_marketing_audit.trust_score,
+      financial_health: BNM_INTAKE_ANALYSIS.expert_business_analysis.financial_health,
+      operational_bottlenecks: BNM_INTAKE_ANALYSIS.expert_business_analysis.operational_bottlenecks,
+      strategic_recommendation: BNM_INTAKE_ANALYSIS.expert_business_analysis.strategic_recommendation
      }
     });
 
-    appendRawIngestedContent(`\n--- TÀI LIỆU UPLOAD: BepNhaMoc_BrandFlow.docx ---\nThương hiệu: Bếp Nhà Mộc. Mô hình: Casual Dining / Therapeutic Dining Experience. Khách hàng: Dân văn phòng 28-45 tuổi. Pain Points: Căng thẳng, CAC tăng 42%, Churn 68%. Mục tiêu: B2B Corporate Lunch, AI CRM Loyalty, LTV:CAC > 3.0x.`);
+    appendRawIngestedContent(`\n--- TÀI LIỆU UPLOAD: BepNhaMoc_BrandFlow.docx ---\n${Object.entries(BNM_EXTRACTED_ANSWERS).map(([k, v]) => `${k}: ${v}`).join("\n")}`);
    }
   } catch (err) {
    console.error('Error selecting Bep Nha Moc file:', err);
@@ -366,7 +338,7 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
      <div className="flex flex-col gap-2.5 mt-1 w-full">
       <div className="flex items-center gap-2 text-foreground font-medium bg-linear-surface border border-linear-border rounded-lg px-3 py-2 w-full shadow-sm">
        <span className="truncate font-bold">bepnhamoc.docx</span>
-        <span className="text-xs text-slate-600 dark:text-linear-text-muted font-normal bg-slate-100 dark:bg-background px-2 py-0.5 rounded-full border border-slate-200 dark:border-linear-border shrink-0 ml-2">12.5k ký tự · 4 trang</span>
+        <span className="text-xs text-slate-600 dark:text-linear-text-muted font-normal bg-slate-100 dark:bg-background px-2 py-0.5 rounded-full border border-slate-200 dark:border-linear-border shrink-0 ml-2">9 chương · 36 bảng</span>
         <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-400/10 border border-emerald-300 dark:border-emerald-400/20 px-1.5 py-0.5 rounded shrink-0 ml-auto">AI Extracted</span>
       </div>
       <div className="flex items-center gap-2 text-cyan-400 font-medium text-[11px] uppercase tracking-wider bg-cyan-500/10 px-3 py-1.5 rounded-lg border border-cyan-500/20 w-fit">
@@ -376,53 +348,24 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
      </div>
     );
     
-    setExtractedAnswers({
-     "Tên doanh nghiệp": "Hệ thống F&B Bếp Nhà Mộc (Casual Dining)",
-     "Mô hình kinh doanh": "Dịch vụ F&B tập trung vào 'Therapeutic Dining Experience' (Ẩm thực chữa lành). Không chỉ cung cấp bữa ăn, mà bán không gian tái tạo năng lượng cho dân văn phòng.",
-     "Khách hàng mục tiêu": "Chuyên gia, Quản lý cấp trung (28-45 tuổi) tại các quận trung tâm. Đặc điểm: Thường xuyên chịu áp lực cao (Burnout), có xu hướng chi trả cao cho trải nghiệm yên tĩnh, cá nhân hóa.",
-     "Thực trạng Pain Points": "1. Khách hàng: Căng thẳng, thiếu thời gian nghỉ ngơi chất lượng. 2. Doanh nghiệp: Customer Acquisition Cost (CAC) tăng 42% y-o-y trên kênh Facebook. Churn Rate tháng 2 lên tới 68% do thiếu luồng chăm sóc (Retention Flow).",
-     "Mục tiêu Chiến lược": "Chuyển dịch ngân sách sang B2B Corporate (Gói ăn trưa doanh nghiệp). Tối ưu LTV:CAC Ratio > 3.0x. Triển khai AI CRM để tăng tỷ lệ khách quay lại (Retention) lên 45% trong Q4.",
-     "Ngân sách (OPEX)": "150,000,000 VND / tháng (Cần tái phân bổ gấp từ Broad Ads sang Direct Sales & Loyalty)."
-    });
+    setExtractedAnswers(BNM_EXTRACTED_ANSWERS);
     
     setCompleteness({ 
-     completeness_score: 98, 
+     completeness_score: 92, 
      status: "ready_to_plan", 
      missing_fields: [], 
      gap_questions: [],
      expert_review: {
       title: "Báo Cáo Thẩm Định Chiến Lược (Executive Audit)",
-      trust_score: 85,
-      financial_health: "Tỷ lệ LTV:CAC hiện tại (1.2x) đang ở vùng nguy hiểm đối với ngành F&B cao cấp (Benchmark ngành: 2.5x). Việc đốt tiền vào Facebook Ads diện rộng đang làm xói mòn 45% ngân sách OPEX vô ích.",
-      operational_bottlenecks: "Quy trình chăm sóc khách hàng sau bữa ăn đang bị bỏ ngỏ. Không có kịch bản kích thích Upsell/Cross-sell qua Zalo ZNS, dẫn tới Churn Rate cực kỳ cao (68%) ngay trong tháng thứ 2.",
-      strategic_recommendation: "Cắt ngay 100% ngân sách Facebook Broad Ads. Chuyển hướng sang 'Corporate Mindful Lunch' (B2B) và ra mắt Thẻ Thành Viên (Prepaid Loyalty Card) để chốt dòng tiền trước, cải thiện ngay Cash Flow trong ngắn hạn."
+      trust_score: BNM_INTAKE_ANALYSIS.strategic_marketing_audit.trust_score,
+      financial_health: BNM_INTAKE_ANALYSIS.expert_business_analysis.financial_health,
+      operational_bottlenecks: BNM_INTAKE_ANALYSIS.expert_business_analysis.operational_bottlenecks,
+      strategic_recommendation: BNM_INTAKE_ANALYSIS.expert_business_analysis.strategic_recommendation
      }
     });
     
     // Populate IntakeAnalysis so Screen3_Dashboard displays beautiful Brand DNA
-    setIntakeAnalysis({
-     company_name: "Bếp Nhà Mộc",
-     strategic_marketing_audit: {
-      trust_score: 85,
-      competitive_positioning: "Thương hiệu lâu đời (3 thế hệ), có nền tảng cốt lõi cực mạnh về chất lượng sản phẩm (Organic, No MSG). Tuy nhiên, đang đối mặt với sự già hóa tệp khách hàng và định vị mờ nhạt (hay bị nhầm với quán cơm bình dân).",
-      macro_environment_pestle: [
-       "Chưa tối ưu hóa trải nghiệm mượt mà trên môi trường Digital (App/Zalo).",
-       "Hình ảnh truyền thông mờ nhạt, bao bì take-away sơ sài làm giảm giá trị."
-      ],
-      core_competences: [
-       "Giải quyết nỗi đau 'Cơm văn phòng dầu mỡ' bằng chất lượng Organic.",
-       "Không gian kiến trúc 'Nhà gỗ cổ' độc bản, tạo trải nghiệm chữa lành."
-      ],
-      marketing_objectives: [
-       "Tái định vị thành 'Mindful Dining' cho tệp khách Gen Y/Z."
-      ]
-     },
-     visual_brand_dna: {
-      visual_archetype: "Rustic, Chữa Lành & Chân Thành",
-      primary_colors: ["#064E3B", "#B45309", "#FEF3C7"],
-      moodboard_keywords: ["Heritage", "Organic", "Mindfulness", "Warm Wood"]
-     }
-    });
+    setIntakeAnalysis(BNM_INTAKE_ANALYSIS);
     
     return;
    }

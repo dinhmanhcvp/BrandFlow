@@ -179,7 +179,7 @@ export const translations = {
   // Financial Risk Alert
   risk_warn: { en: "Warning", vi: "Cảnh báo Hệ thống" },
   risk_title: { en: "Financial Hallucination Risk", vi: "Rủi ro Sai lệch Ngân sách" },
-  risk_desc: { en: 'AI Agent "Tactical Budgeter" attempted to allocate $5,000 to an unverified channel. The Math Engine has blocked this transaction.', vi: 'Trợ lý "Lập ngân sách" vừa ghi nhận đề xuất phân bổ ngân quỹ 5,000 USD vào một kênh có rủi ro ROI kém. Máy tính Động lực (Math Engine) đã tự động tạm ngưng giao dịch để đảm bảo lợi nhuận ròng cho hệ thống.' },
+  risk_desc: { en: 'AI Agent "Tactical Budgeter" attempted to allocate $5,000 to an unverified channel. The Math Engine has blocked this transaction.', vi: 'Trợ lý chiến lược đề xuất 15 triệu cho TikTok, nhưng hồ sơ ghi chưa có người phụ trách kênh này và trần ngân sách là 15–25 triệu/tháng. Khoản chi đã được tạm giữ chờ chủ quán duyệt.' },
   risk_btn: { en: "Review Blocked Budget", vi: "Kiểm tra Dòng tiền Tạm ngưng" }
  },
  // === WORKSPACE FLOW ===

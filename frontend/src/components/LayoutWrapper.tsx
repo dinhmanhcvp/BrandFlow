@@ -8,6 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import AmbientParticles from "./AmbientParticles";
 import NodeNetworkCanvas from "./landing/NodeNetworkCanvas";
 import SystemIntro from "./landing/SystemIntro";
+import { useFormStore } from "@/store/useFormStore";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
  const pathname = usePathname();
@@ -49,6 +50,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   // có chủ đích: phiên khách phải được ghi vào localStorage trước khi trang con render và gọi API
   // eslint-disable-next-line react-hooks/set-state-in-effect
   setIsAuthenticated(!!token);
+  useFormStore.getState().seedDemoBrand();
 
   // Đã bỏ qua logic đá về trang login:
   // if (!token && !isPublicRoute) {

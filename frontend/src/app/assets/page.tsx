@@ -7,11 +7,11 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import SampleBadge from '@/components/shared/SampleBadge';
 
 const MOCK_FILES = [
- { id: 1, name: "brand_guidelines_2024.pdf", size: "4.2 MB", type: "pdf", date: "Oct 12, 2024" },
- { id: 2, name: "q3_financial_report.xlsx", size: "1.1 MB", type: "excel", date: "Sep 30, 2024" },
- { id: 3, name: "logo_master_vector.svg", size: "845 KB", type: "image", date: "Aug 15, 2024" },
- { id: 4, name: "competitor_swot_analysis.pdf", size: "2.5 MB", type: "pdf", date: "Oct 05, 2024" },
- { id: 5, name: "product_deck_v2.pptx", size: "12 MB", type: "deck", date: "Oct 20, 2024" }
+ { id: 1, name: "BepNhaMoc_BrandFlow.docx", size: "62 KB", type: "pdf", date: "Hồ sơ doanh nghiệp", href: "/docs/BepNhaMoc_BrandFlow.docx" },
+ { id: 2, name: "BepNhaMoc_DataHub_Demo.zip", size: "11 file Excel/CSV", type: "excel", date: "Dữ liệu bán hàng", href: "/demo-data/BepNhaMoc_DataHub_Demo.zip" },
+ { id: 3, name: "logo.jpg", size: "685 KB", type: "image", date: "Logo", href: "/assets/bep-nha-moc/logo.jpg" },
+ { id: 4, name: "banner.jpg", size: "957 KB", type: "image", date: "Ảnh món thật", href: "/assets/bep-nha-moc/banner.jpg" },
+ { id: 5, name: "avatar.jpg", size: "900 KB", type: "image", date: "Ảnh đại diện", href: "/assets/bep-nha-moc/avatar.jpg" }
 ];
 
 export default function AssetsPage() {
@@ -28,7 +28,7 @@ export default function AssetsPage() {
  {t('assets.title')}
  </h2>
  <p className="page-desc">{t('assets.desc')}</p>
- <div className="mt-2"><SampleBadge>Tài liệu mẫu · tải tài liệu thật của bạn lên để thay</SampleBadge></div>
+ <div className="mt-2"><SampleBadge>Tài liệu mẫu Bếp Nhà Mộc · tải tài liệu thật của bạn lên để thay</SampleBadge></div>
  </div>
  <div className="relative w-64 hidden md:block">
  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-linear-text-muted" />
@@ -86,7 +86,7 @@ export default function AssetsPage() {
  {file.type === 'deck' && <FileText className="w-5 h-5 text-orange-500" />}
  </div>
  <div className="opacity-0 group-hover:opacity-100 transition-opacity flex space-x-2">
- <button className="text-linear-text-muted hover:text-foreground bg-linear-surface/50 border border-linear-border hover:bg-slate-200 p-1.5 rounded-md transition-colors"><Download className="w-4 h-4" /></button>
+ <a href={file.href} download aria-label={`Tải ${file.name}`} className="text-linear-text-muted hover:text-foreground bg-linear-surface/50 border border-linear-border hover:bg-slate-200 p-1.5 rounded-md transition-colors"><Download className="w-4 h-4" /></a>
  <button className="text-linear-text-muted hover:text-red-600 bg-linear-surface/50 border border-linear-border hover:bg-red-50 p-1.5 rounded-md transition-colors"><Trash2 className="w-4 h-4" /></button>
  </div>
  </div>

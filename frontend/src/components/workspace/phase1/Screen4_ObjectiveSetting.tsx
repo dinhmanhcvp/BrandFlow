@@ -11,8 +11,8 @@ export default function Screen4_ObjectiveSetting({ onBack, onGoToWorkspace }: { 
  const { wizardAnswers, brandDNA, setWizardAnswer } = useFormStore();
  const isBepNhaMoc = brandDNA?.brand_name?.includes('Nhà Mộc') || wizardAnswers?.company_name?.includes('Nhà Mộc');
  
- const [objectives, setObjectives] = useState(isBepNhaMoc ? (language === 'vi' ? "Thương hiệu: Bếp Nhà Mộc\nTôi muốn xây dựng chiến lược truyền thông cực kỳ chi tiết về không gian ẩm thực chữa lành (Mindful Dining). Đối tượng là Gen Z và dân văn phòng đang kiệt sức (Burnout/Toxic Productivity). Cần kế hoạch cho PR, Social Media, Influencer, với mục tiêu bùng nổ doanh thu." : "Brand: Bếp Nhà Mộc\nI want to build an in-depth marketing campaign for a Mindful Dining concept targeting Gen Z and burned-out corporate professionals. Need a comprehensive plan for PR, Social Media, and Influencers to drive revenue growth.") : "");
- const [budget, setBudget] = useState("150,000,000");
+ const [objectives, setObjectives] = useState(isBepNhaMoc ? (language === 'vi' ? "Thương hiệu: Bếp Nhà Mộc\nQuán cơm gia đình ở Cầu Giấy và Hà Đông, doanh thu 600–770 triệu/tháng, một nửa qua app giao đồ ăn. Cần kế hoạch kéo khách về đặt trực tiếp qua Zalo, xây 3 món chủ lực và lịch đăng thực đơn mỗi ngày, trong ngân sách 15–25 triệu/tháng." : "Brand: Bếp Nhà Mộc\nFamily rice restaurant in Cau Giay and Ha Dong, 600–770M VND/month revenue, half via delivery apps. Need a plan to move guests to direct Zalo orders, build 3 signature dishes and a daily menu post, within 15–25M VND/month.") : "");
+ const [budget, setBudget] = useState(isBepNhaMoc ? "35,000,000" : "50,000,000");
 
  const handleContinue = () => {
   // Save to store
@@ -119,16 +119,16 @@ export default function Screen4_ObjectiveSetting({ onBack, onGoToWorkspace }: { 
           {/* Package 1: The Master Plan */}
           <div className="p-4 bg-slate-900/60 border border-emerald-500/30 hover:border-emerald-500/80 rounded-xl transition-all group">
            <div className="flex justify-between items-start mb-2">
-            <h4 className="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 1: Aggressive Scale" : "Package 1: Aggressive Scale"}</h4>
-            <span className="text-[9px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">350M VNĐ</span>
+            <h4 className="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 1: Zalo O2O & Cơm văn phòng" : "Package 1: Zalo O2O & Office Lunch"}</h4>
+            <span className="text-[9px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">35M VNĐ / 6 tuần</span>
            </div>
            <p className="text-xs text-slate-300 leading-relaxed mb-3">
-            {language === "vi" ? "Thống lĩnh ngách 'Mindful Dining' tại TP.HCM. Kích hoạt Corporate Lunch Combo, Zalo Mini App và Booking 30 KOLs. (Mục tiêu: Đạt 2.5 Tỷ MRR)." : "Dominate the 'Mindful Dining' niche in HCMC. Launch Corporate Lunch Combo, Zalo Mini App, and engage 30 key KOLs (Target: 2.5B VND MRR)."}
+            {language === "vi" ? "Thẻ QR trong mọi đơn app để kéo khách về Zalo, 3 món chủ lực, gói cơm văn phòng theo tháng cho nhóm 5+ người. Mục tiêu: 30% khách app đặt lại qua Zalo, +15% đơn trưa." : "QR card in every app order to move guests to Zalo, 3 signature dishes, monthly office-lunch plan for groups of 5+. Target: 30% of app guests reorder via Zalo, +15% lunch orders."}
            </p>
            <button 
             onClick={() => {
-             setObjectives(language === 'vi' ? "Tái định vị (Brand Repositioning) thương hiệu Bếp Nhà Mộc lọt Top 3 'Must-visit F&B' dành cho giới chuyên gia/quản lý tại trung tâm TP.HCM. Tập trung vào 'Corporate Lunch' và triển khai Loyalty App." : "Reposition Bếp Nhà Mộc brand into Top 3 'Must-visit F&B' for corporate professionals in downtown HCMC. Focus on 'Corporate Lunch' and deploy Loyalty App.");
-             setBudget("350,000,000");
+             setObjectives(language === 'vi' ? "Giảm phụ thuộc app giao đồ ăn: kéo 30% khách app sang đặt trực tiếp qua Zalo, ra gói cơm văn phòng theo tháng và 3 món chủ lực, tăng 15% đơn trưa ngày thường. Ngân sách trong trần 15–25 triệu/tháng." : "Cut delivery-app dependence: move 30% of app guests to direct Zalo orders, launch a monthly office-lunch plan and 3 signature dishes, +15% weekday lunch orders. Budget within the 15–25M/month ceiling.");
+             setBudget("35,000,000");
             }}
             className="w-full py-1.5 bg-emerald-500/10 hover:bg-emerald-500/30 border border-emerald-500/50 rounded-lg text-[10px] font-bold text-emerald-300 transition-colors"
            >
@@ -139,16 +139,16 @@ export default function Screen4_ObjectiveSetting({ onBack, onGoToWorkspace }: { 
           {/* Package 2: Retention Focus */}
           <div className="p-4 bg-slate-900/60 border border-blue-500/30 hover:border-blue-500/80 rounded-xl transition-all group">
            <div className="flex justify-between items-start mb-2">
-            <h4 className="text-[11px] text-blue-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 2: O2O & Loyalty" : "Package 2: O2O & Loyalty"}</h4>
-            <span className="text-[9px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-mono">150M VNĐ</span>
+            <h4 className="text-[11px] text-blue-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 2: Tết — Bữa cơm cuối năm" : "Package 2: Tet — Year-end Family Meal"}</h4>
+            <span className="text-[9px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-mono">22M VNĐ / 7 tuần</span>
            </div>
            <p className="text-xs text-slate-300 leading-relaxed mb-3">
-            {language === "vi" ? "Tập trung giảm CAC bằng cách xây dựng hệ thống Zalo Mini App (CRM) và quay 1 Video Cinematic mộc mạc để tối ưu Word-of-Mouth." : "Focus on lowering CAC via Zalo Mini App (CRM) and produce 1 Cinematic heritage video to optimize organic Word-of-Mouth."}
+            {language === "vi" ? "Kịch bản Tết trong hồ sơ: combo gia đình, tiệc nhỏ văn phòng 8–15 người, Zalo broadcast. Mục tiêu: +20% combo gia đình, 80+ liên hệ Zalo mới, gấp 3 đơn nhóm." : "The Tet scenario from the profile: family combos, office parties for 8–15, Zalo broadcast. Target: +20% family combos, 80+ new Zalo contacts, 3x group orders."}
            </p>
            <button 
             onClick={() => {
-             setObjectives(language === 'vi' ? "Mục tiêu chính là nén chi phí thu hút khách (CAC) và giữ chân khách hàng cũ (Retention Rate) thông qua Zalo O2O CRM. Ngừng giảm giá, tập trung vào Value-added." : "Primary goal: compress customer acquisition cost (CAC) and boost retention rate via Zalo O2O CRM. Stop discounts, focus on value-added services.");
-             setBudget("150,000,000");
+             setObjectives(language === 'vi' ? "Chiến dịch Tết 'Bữa cơm cuối năm, đừng để bếp nhà lạnh' (25/11–18/01): +20% đơn combo gia đình, 80+ liên hệ Zalo mới, gấp 3 đơn nhóm cuối năm. Tối đa 4 đơn nhóm lớn mỗi ngày, chốt đơn nhóm trước 8/1." : "Tet campaign 'Year-end meal, keep the home kitchen warm' (25/11–18/01): +20% family combos, 80+ new Zalo contacts, 3x year-end group orders. Max 4 large group orders a day, group orders confirmed before 8/1.");
+             setBudget("22,000,000");
             }}
             className="w-full py-1.5 bg-blue-500/10 hover:bg-blue-500/30 border border-blue-500/50 rounded-lg text-[10px] font-bold text-blue-300 transition-colors"
            >

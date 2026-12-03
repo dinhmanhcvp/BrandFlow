@@ -15,17 +15,17 @@ export default function DashboardPage() {
  const mounted = useMounted();
 
  const stats = [
-  { label: "Ngân sách Còn lại", value: "85,400,000đ", trend: "-12% (Đã tối ưu)", icon: DollarSign, color: "text-emerald-400" },
-  { label: "Dự phóng Doanh thu", value: "2.5 Tỷ", trend: "+18% vs Tháng trước", icon: TrendingUp, color: "text-blue-400" },
-  { label: "Chiến dịch Đang chạy", value: "3", trend: "Hoạt động ổn định", icon: Target, color: "text-purple-400" },
-  { label: "Tác vụ AI Xử lý (24h)", value: "142", trend: "Tiết kiệm 45 giờ làm việc", icon: Bot, color: "text-cyan-400" },
+  { label: "Ngân sách Còn lại", value: "20,400,000đ", trend: "Đã chi 14,6 / 35 triệu · tuần 3/6", icon: DollarSign, color: "text-emerald-400" },
+  { label: "Doanh thu Tháng", value: "685 triệu", trend: "Trong khoảng 600–770 triệu của hồ sơ", icon: TrendingUp, color: "text-blue-400" },
+  { label: "Chiến dịch Đang chạy", value: "3", trend: "Thẻ QR Zalo · Thực đơn ngày · Ads văn phòng", icon: Target, color: "text-purple-400" },
+  { label: "Khách app đặt lại qua Zalo", value: "18%", trend: "Mục tiêu 30% sau 6 tuần", icon: Bot, color: "text-cyan-400" },
  ];
 
  const agentLogs = [
-  { agent: "CFO", action: "Đã cắt giảm 15% ngân sách kênh Facebook Ads do ROAS < 2.0", time: "10 phút trước", color: "text-orange-400" },
-  { agent: "CMO", action: "Phê duyệt 3 nội dung video ngắn cho nền tảng TikTok", time: "45 phút trước", color: "text-blue-400" },
-  { agent: "Content", action: "Hoàn tất sinh kịch bản Hero Video 'Mùi Khói Bếp'", time: "2 giờ trước", color: "text-pink-400" },
-  { agent: "Sales", action: "Đề xuất tích hợp Zalo Mini App để giữ chân tệp khách cũ", time: "3 giờ trước", color: "text-emerald-400" },
+  { agent: "CFO", action: "Giữ Facebook Ads ở mức 9 triệu: chưa đủ 2 tuần số liệu chi phí/đơn để tăng ngân sách", time: "10 phút trước", color: "text-orange-400" },
+  { agent: "CMO", action: "Duyệt thực đơn ngày Thứ 5, hẹn đăng 9h30 trên Facebook và Zalo OA", time: "45 phút trước", color: "text-blue-400" },
+  { agent: "Content", action: "Viết xong 5 bài thực đơn tuần theo quy chuẩn: một CTA, không từ phóng đại", time: "2 giờ trước", color: "text-pink-400" },
+  { agent: "Sales", action: "Đề xuất gói cơm tháng cho 3 văn phòng ở Hà Đông đã đặt nhóm từ 3 lần", time: "3 giờ trước", color: "text-emerald-400" },
  ];
 
  if (!mounted) return null;
@@ -45,7 +45,7 @@ export default function DashboardPage() {
        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
        <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">All Systems Nominal</span>
       </div>
-      <div className="mb-3"><SampleBadge>Số liệu minh hoạ · chưa nối dữ liệu bán hàng và quảng cáo thật</SampleBadge></div>
+      <div className="mb-3"><SampleBadge>Số liệu mẫu theo kế hoạch Bếp Nhà Mộc · chưa nối dữ liệu bán hàng và quảng cáo thật</SampleBadge></div>
       <h1 className="text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-950 via-slate-800 to-slate-700 dark:from-white dark:to-slate-400 font-heading tracking-tight mb-2">
        Command Center
       </h1>
@@ -109,38 +109,37 @@ export default function DashboardPage() {
       <div className="glassbox-card !p-6 flex flex-col md:flex-row gap-8 bg-white/95 dark:bg-gradient-to-br dark:from-slate-900/80 dark:to-slate-800/50 border border-slate-200 dark:border-white/10 shadow-lg">
        <div className="flex-1">
         <h3 className="text-sm font-bold text-slate-800 dark:text-slate-300 uppercase tracking-widest mb-6 flex items-center gap-2">
-         <Target className="w-4 h-4 text-purple-400" /> Tiến độ Giải ngân vs ROI
+         <Target className="w-4 h-4 text-purple-400" /> Tiến độ Giải ngân (tuần 3/6)
         </h3>
         
         <div className="space-y-6">
          <div>
           <div className="flex justify-between text-sm mb-2">
-           <span className="font-bold text-slate-800 dark:text-slate-200">Chiến dịch Mùa Hè</span>
-           <span className="text-cyan-400 font-mono">65% / 80% ROI</span>
+           <span className="font-bold text-slate-800 dark:text-slate-200">Thẻ QR “Đặt lại qua Zalo”</span>
+           <span className="text-cyan-400 font-mono">Đã chi 7,2 / 12 triệu</span>
           </div>
           <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
-           <div className="h-full bg-cyan-500 w-[65%]" />
-           <div className="h-full bg-blue-500 w-[15%]" />
+           <div className="h-full bg-cyan-500 w-[60%]" />
           </div>
          </div>
          
          <div>
           <div className="flex justify-between text-sm mb-2">
-           <span className="font-bold text-slate-800 dark:text-slate-200">Zalo O2O Loyalty</span>
-           <span className="text-emerald-400 font-mono">30% / Đang test</span>
+           <span className="font-bold text-slate-800 dark:text-slate-200">Thực đơn ngày & 3 món chủ lực</span>
+           <span className="text-emerald-400 font-mono">Đã chi 3,4 / 7 triệu</span>
           </div>
           <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-           <div className="h-full bg-emerald-500 w-[30%]" />
+           <div className="h-full bg-emerald-500 w-[49%]" />
           </div>
          </div>
          
          <div>
           <div className="flex justify-between text-sm mb-2">
-           <span className="font-bold text-slate-800 dark:text-slate-200">Brand Awareness Q3</span>
-           <span className="text-pink-400 font-mono">90% / Hoàn tất</span>
+           <span className="font-bold text-slate-800 dark:text-slate-200">Facebook Ads văn phòng 2km</span>
+           <span className="text-pink-400 font-mono">Đã chi 4 / 11 triệu</span>
           </div>
           <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-           <div className="h-full bg-pink-500 w-[90%]" />
+           <div className="h-full bg-pink-500 w-[36%]" />
           </div>
          </div>
         </div>
@@ -148,12 +147,12 @@ export default function DashboardPage() {
 
        <div className="w-full md:w-64 border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8 flex flex-col justify-center">
          <div className="text-center mb-6">
-          <div className="text-4xl font-black text-slate-900 dark:text-white mb-2">248%</div>
-          <div className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">Average ROAS</div>
+          <div className="text-4xl font-black text-slate-900 dark:text-white mb-2">~5 triệu</div>
+          <div className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">Hoa hồng app bớt mỗi tháng (ước tính)</div>
          </div>
          <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-          <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Net Profit Của AI</span>
-          <span className="text-sm font-black text-emerald-400">+1.2 Tỷ</span>
+          <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Liên hệ Zalo mới</span>
+          <span className="text-sm font-black text-emerald-400">+46</span>
          </div>
        </div>
       </div>
@@ -208,13 +207,13 @@ export default function DashboardPage() {
        <div className="flex flex-col gap-4">
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-black/60 transition-colors">
          <div className="flex justify-between items-start mb-2">
-          <p className="text-sm font-bold text-slate-900 dark:text-white">Zalo Mini App O2O</p>
+          <p className="text-sm font-bold text-slate-900 dark:text-white">Gói cơm văn phòng theo tháng</p>
           <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400">High Priority</span>
          </div>
-         <p className="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">CFO Trợ lý AI đề xuất tăng 15% ngân sách do tỷ lệ chuyển đổi đang vượt mức kỳ vọng.</p>
+         <p className="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Trợ lý bán hàng đề xuất mở gói cơm tháng cho 3 văn phòng ở Hà Đông đã đặt nhóm từ 3 lần, dùng 5 triệu còn lại của đợt 1 (trong trần 35 triệu).</p>
          <div className="flex justify-between items-center text-xs">
            <span className="text-slate-600 dark:text-slate-500">Ngân sách mới:</span>
-           <span className="font-bold text-blue-400">65,000,000đ</span>
+           <span className="font-bold text-blue-400">5,000,000đ</span>
          </div>
         </div>
 

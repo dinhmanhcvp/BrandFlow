@@ -218,50 +218,50 @@ export default function ScreenBusinessIntent({ onNext }: { onNext: () => void })
              {/* Package 1 */}
              <div 
               onClick={() => {
-               setBudget(350_000_000);
+               setBudget(35_000_000);
                setCustomBudget('');
-               setGoal(language === 'vi' ? "Tái định vị (Brand Repositioning) thương hiệu Bếp Nhà Mộc lọt Top 3 'Must-visit F&B' dành cho giới chuyên gia/quản lý tại trung tâm TP.HCM. Tập trung vào 'Corporate Lunch' và triển khai Loyalty App." : "Reposition Bếp Nhà Mộc brand into Top 3 'Must-visit F&B' for corporate professionals in downtown HCMC. Focus on 'Corporate Lunch' and deploy Loyalty App.");
+               setGoal(language === 'vi' ? "Giảm phụ thuộc app giao đồ ăn: kéo 30% khách app sang đặt trực tiếp qua Zalo, ra gói cơm văn phòng theo tháng và 3 món chủ lực, tăng 15% đơn trưa ngày thường. Ngân sách trong trần 15–25 triệu/tháng." : "Cut delivery-app dependence: move 30% of app guests to direct Zalo orders, launch a monthly office-lunch plan and 3 signature dishes, +15% weekday lunch orders. Budget within the 15–25M/month ceiling.");
               }}
               className={`p-4 rounded-xl border cursor-pointer transition-all ${
-               budget === 350000000
+               budget === 35000000
                 ? 'bg-emerald-50 dark:bg-emerald-500/20 border-2 border-emerald-600 dark:border-emerald-500 shadow-md'
                 : 'bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-emerald-500/30 hover:border-emerald-400'
               }`}
              >
               <div className="flex justify-between items-start mb-2">
-               <h4 className="text-[11px] text-emerald-800 dark:text-emerald-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 1: Aggressive Scale" : "Package 1: Aggressive Scale"}</h4>
-               <span className="text-[9px] bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 px-2 py-0.5 rounded font-mono font-bold">350M VNĐ</span>
+               <h4 className="text-[11px] text-emerald-800 dark:text-emerald-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 1: Zalo O2O & Cơm văn phòng" : "Package 1: Zalo O2O & Office Lunch"}</h4>
+               <span className="text-[9px] bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 px-2 py-0.5 rounded font-mono font-bold">35M VNĐ / 6 tuần</span>
               </div>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mb-2 font-medium">
-               {language === "vi" ? "Thống lĩnh ngách 'Mindful Dining' tại TP.HCM. Kích hoạt Corporate Lunch Combo, Zalo Mini App và Booking 30 KOLs. (Mục tiêu: Đạt 2.5 Tỷ MRR)." : "Dominate the 'Mindful Dining' niche in HCMC. Launch Corporate Lunch Combo, Zalo Mini App, and engage 30 key KOLs (Target: 2.5B VND MRR)."}
+               {language === "vi" ? "Thẻ QR trong mọi đơn app để kéo khách về Zalo, 3 món chủ lực, gói cơm văn phòng theo tháng cho nhóm 5+ người. Mục tiêu: 30% khách app đặt lại qua Zalo, +15% đơn trưa." : "QR card in every app order to move guests to Zalo, 3 signature dishes, monthly office-lunch plan for groups of 5+. Target: 30% of app guests reorder via Zalo, +15% lunch orders."}
               </p>
               <div className="text-[10px] font-bold text-emerald-500 mt-2">
-               {budget === 350000000 ? (language === 'vi' ? '✓ Đang chọn' : '✓ Selected') : (language === 'vi' ? 'Nhấn để áp dụng' : 'Click to apply')}
+               {budget === 35000000 ? (language === 'vi' ? '✓ Đang chọn' : '✓ Selected') : (language === 'vi' ? 'Nhấn để áp dụng' : 'Click to apply')}
               </div>
              </div>
              
              {/* Package 2 */}
              <div 
               onClick={() => {
-               setBudget(150_000_000);
+               setBudget(22_000_000);
                setCustomBudget('');
-               setGoal(language === 'vi' ? "Mục tiêu chính là nén chi phí thu hút khách (CAC) và giữ chân khách hàng cũ (Retention Rate) thông qua Zalo O2O CRM. Ngừng giảm giá, tập trung vào Value-added." : "Primary goal: compress customer acquisition cost (CAC) and boost retention rate via Zalo O2O CRM. Stop discounts, focus on value-added services.");
+               setGoal(language === 'vi' ? "Chiến dịch Tết 'Bữa cơm cuối năm, đừng để bếp nhà lạnh' (25/11–18/01): +20% đơn combo gia đình, 80+ liên hệ Zalo mới, gấp 3 đơn nhóm cuối năm. Tối đa 4 đơn nhóm lớn mỗi ngày, chốt đơn nhóm trước 8/1." : "Tet campaign 'Year-end meal, keep the home kitchen warm' (25/11–18/01): +20% family combos, 80+ new Zalo contacts, 3x year-end group orders. Max 4 large group orders a day, group orders confirmed before 8/1.");
               }}
               className={`p-4 rounded-xl border cursor-pointer transition-all ${
-               budget === 150000000 
+               budget === 22000000 
                 ? 'bg-blue-500/20 border-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.2)]' 
                 : 'bg-slate-900/40 border-blue-500/30 hover:border-blue-500/80'
               }`}
              >
               <div className="flex justify-between items-start mb-2">
-               <h4 className="text-[11px] text-blue-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 2: O2O & Loyalty" : "Package 2: O2O & Loyalty"}</h4>
-               <span className="text-[9px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-mono">150M VNĐ</span>
+               <h4 className="text-[11px] text-blue-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 2: Tết — Bữa cơm cuối năm" : "Package 2: Tet — Year-end Family Meal"}</h4>
+               <span className="text-[9px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-mono">22M VNĐ / 7 tuần</span>
               </div>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mb-2 font-medium">
-               {language === "vi" ? "Tập trung giảm CAC bằng cách xây dựng hệ thống Zalo Mini App (CRM) và quay 1 Video Cinematic mộc mạc để tối ưu Word-of-Mouth." : "Focus on lowering CAC via Zalo Mini App (CRM) and produce 1 Cinematic heritage video to optimize organic Word-of-Mouth."}
+               {language === "vi" ? "Kịch bản Tết trong hồ sơ: combo gia đình, tiệc nhỏ văn phòng 8–15 người, Zalo broadcast. Mục tiêu: +20% combo gia đình, 80+ liên hệ Zalo mới, gấp 3 đơn nhóm." : "The Tet scenario from the profile: family combos, office parties for 8–15, Zalo broadcast. Target: +20% family combos, 80+ new Zalo contacts, 3x group orders."}
               </p>
               <div className="text-[10px] font-bold text-blue-500 mt-2">
-               {budget === 150000000 ? (language === 'vi' ? '✓ Đang chọn' : '✓ Selected') : (language === 'vi' ? 'Nhấn để áp dụng' : 'Click to apply')}
+               {budget === 22000000 ? (language === 'vi' ? '✓ Đang chọn' : '✓ Selected') : (language === 'vi' ? 'Nhấn để áp dụng' : 'Click to apply')}
               </div>
              </div>
             </div>

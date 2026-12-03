@@ -21,8 +21,8 @@ export default function ActivePlansCard() {
 
  <div className="space-y-3">
  {[
- { name: "Q3 Launch Campaign", budget: "$45,000", roi: "+24%", status: t('dashboard_home.plan_status1') },
- { name: "Brand Awareness", budget: "$12,000", roi: "+12%", status: t('dashboard_home.plan_status2') }
+ { name: "Đợt 1: Zalo & cơm văn phòng (6 tuần)", budget: "35.000.000đ", roi: "18% → 30%", status: t('dashboard_home.plan_status1') },
+ { name: "Tết: Bữa cơm cuối năm (7 tuần)", budget: "22.000.000đ", roi: "+20% combo", status: t('dashboard_home.plan_status2') }
  ].map((plan, idx) => (
  <div key={idx} className="flex items-center justify-between p-3 rounded-2xl bg-linear-surface border border-linear-border group-hover:border-cyan-500/30 transition-colors shadow-sm">
  <div className="flex items-center">

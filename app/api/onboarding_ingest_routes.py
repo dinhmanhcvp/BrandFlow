@@ -280,47 +280,48 @@ async def onboarding_upload(
             
             if all_text:
                 if has_bep_nha_moc:
+                    # số liệu theo hồ sơ mẫu docs/BepNhaMoc_BrandFlow.docx (cùng nội dung với frontend/src/mocks/bepNhaMocProfile.ts)
                     extracted_answers = {
                         "expert_business_analysis": {
-                            "financial_health": "Cảnh báo Đỏ (Red Flag): Doanh thu đi ngang ở mức 1.2 tỷ/tháng trong 18 tháng qua. Biên lợi nhuận ròng (Net Profit Margin) chỉ đạt 15% (thấp hơn mức trung bình ngành F&B là 22%). Dòng tiền đang bị kẹt do chi phí CAC (Customer Acquisition Cost) quá cao (~250k/khách mới).",
-                            "operational_bottlenecks": "Tỷ lệ lấp đầy bàn (Occupancy Rate) mất cân đối nghiêm trọng: Khung giờ trưa các ngày trong tuần chỉ đạt 35%, gây lãng phí định phí (mặt bằng, nhân sự). Hệ thống Delivery (GrabFood, ShopeeFood) chưa được tối ưu hóa, chiếm chưa tới 10% tổng doanh thu.",
-                            "brand_equity_assessment": "Thương hiệu đang bị định giá thấp (Undervalued) trong tâm trí khách hàng. Khách hàng đánh đồng Bếp Nhà Mộc với 'quán nhậu bình dân', dẫn đến việc không thể tăng giá bán (Premium Pricing) dù sử dụng nguyên liệu 100% hữu cơ đắt đỏ.",
-                            "strategic_recommendation": "Bắt buộc phải Rebranding lên phân khúc 'Mindful Dining' (Ẩm thực chữa lành) tầm trung-cao. Khai thác sức mua của tệp Gen Y và Gen Z thông qua câu chuyện di sản và không gian mộc mạc. Áp dụng ngay Zalo Mini App để đẩy tỷ lệ Retention lên 35% nhằm cứu vãn dòng tiền."
+                            "financial_health": "Doanh thu ổn định 600–770 triệu/tháng nhưng biên lợi nhuận ròng chỉ 8–12%. Khoảng 50% doanh thu đi qua GrabFood/ShopeeFood: mỗi đơn mất 20–25% hoa hồng và mỗi đợt giảm giá trên app lại dạy khách chờ khuyến mãi.",
+                            "operational_bottlenecks": "Bếp quá tải 11h15–12h45 (trễ đơn, lỗi đơn nhóm). Đơn app và đơn Zalo không chung một chỗ theo dõi. Khung tối và cuối tuần còn trống công suất.",
+                            "brand_equity_assessment": "Khách nhớ 'quán cơm sạch ở Cầu Giấy' chứ không nhớ tên Bếp Nhà Mộc. Chưa có món chủ lực; hình ảnh lẫn lộn giữa template Canva và ảnh điện thoại; lịch đăng bài chạy theo cảm hứng.",
+                            "strategic_recommendation": "1) Dừng giảm giá app làm mặc định (tối đa 2 lần/tháng). 2) Mỗi đơn app kèm thẻ QR mời đặt lại qua Zalo. 3) Chọn 3 món chủ lực và đăng thực đơn ngày trước 10h00. 4) Ra gói cơm văn phòng theo tháng cho nhóm 5+ người."
                         },
                         "strategic_marketing_audit": {
                             "macro_environment_pestle": [
-                                "Kinh tế: Người tiêu dùng cân nhắc chi tiêu nhưng sẵn sàng chi cho sức khỏe (Mindful Dining).",
-                                "Xã hội: Xu hướng Nostalgia Marketing (Marketing hoài niệm) bùng nổ ở Gen Z và Millennials.",
-                                "Công nghệ: Sự dịch chuyển mạnh lên TikTok và Food Delivery Apps."
+                                "Dân văn phòng thắt chặt chi tiêu nhưng vẫn đòi hỏi vệ sinh an toàn thực phẩm.",
+                                "Khuyến mãi trên app giao đồ ăn đã bão hoà, hoa hồng nền tảng 20–25%.",
+                                "Một phần khách trẻ quan tâm nguyên liệu sạch, trình bày đẹp và câu chuyện thương hiệu."
                             ],
-                            "competitive_positioning": "Niche Player (Người chơi ngách) - Tập trung vào phân khúc 'Ẩm thực chữa lành' & 'Không gian hoài niệm' thay vì đối đầu về giá.",
+                            "competitive_positioning": "Ở giữa quán cơm bình dân và nhà hàng: sạch hơn, đúng chất cơm nhà hơn, giá vừa phải. Đang bị kéo vào cuộc đua giá trên app với các quán cơm văn phòng quanh Cầu Giấy, Hà Đông.",
                             "core_competences": [
-                                "Nguồn nguyên liệu 100% hữu cơ (Organic), chuẩn VietGAP.",
-                                "Công thức nấu ăn gia truyền 3 đời độc bản.",
-                                "Tài sản vật lý: Không gian nhà gỗ cổ cải tạo độc đáo."
+                                "Hương vị cơm nhà ăn được nhiều ngày liên tiếp, ít dầu mỡ.",
+                                "Nguyên liệu nhập buổi sáng, chế biến trong ngày.",
+                                "Chăm sóc riêng từng nhóm văn phòng đặt qua Zalo."
                             ],
                             "marketing_objectives": [
-                                "Tái định vị (Rebranding) từ 'quán nhậu bình dân' sang 'Nhà hàng Ẩm thực chữa lành (Mid-High end)'.",
-                                "Tăng độ phủ sóng ở tệp khách hàng Gen Y và Gen Z (tăng trưởng 40%).",
-                                "Tăng 30% tỷ trọng doanh thu (Online & Delivery)."
+                                "Ít nhất 30% khách từ app promo chuyển sang đặt Zalo lần sau.",
+                                "Xây nhận diện cho 3 món chủ lực.",
+                                "Google Maps giữ 4.3+ sao, phản hồi mọi review trong 48 giờ."
                             ],
-                            "trust_score": 85
+                            "trust_score": 82
                         },
                         "visual_brand_dna": {
-                            "primary_colors": ["#4A5D23 (Xanh Lá Chuối)", "#8B4513 (Nâu Trầm Hương)", "#F5DEB3 (Be Đất Sét)"],
-                            "typography_style": "Classic Serif (Cổ điển) kết hợp Minimalist Sans (Tối giản)",
-                            "visual_archetype": "The Caregiver (Người chăm sóc) & The Innocent (Kẻ hoài niệm)",
-                            "moodboard_keywords": ["Mộc mạc", "Ấm áp", "Chữa lành", "Di sản", "Xanh"]
+                            "primary_colors": ["#4A3728 (Đất nâu ấm)", "#C4622D (Kho nâu đỏ)", "#6B8F5E (Rau xanh)", "#F5F0E8 (Trắng ngà)"],
+                            "typography_style": "Serif cho tiêu đề (Playfair Display), Sans cho nội dung (Be Vietnam Pro)",
+                            "visual_archetype": "The Caregiver (Người chăm sóc) & The Everyman (Người hàng xóm gần gũi)",
+                            "moodboard_keywords": ["Bát gốm", "Khay mây", "Ánh sáng cửa sổ buổi sáng", "Nền gỗ", "Suất cơm đủ món"]
                         },
                         "company_name": "Bếp Nhà Mộc",
-                        "industry": "F&B (Casual Dining)",
-                        "target_audience": "Người trẻ 22-35 tuổi (Gen Y & Z) làm việc tại đô thị lớn, quan tâm đến ăn uống lành mạnh (eat-clean) và tìm kiếm không gian yên tĩnh, hoài cổ.",
+                        "industry": "F&B — Nhà hàng cơm gia đình Việt (Hà Nội, 2 chi nhánh)",
+                        "target_audience": "Dân văn phòng và gia đình ở Cầu Giấy, Hà Đông: Minh (cơm trưa qua app), Lan (đặt cơm nhóm qua Zalo), Thảo (người trẻ thích cơm lành mạnh).",
                         "core_usps": [
-                            "Món ăn chuẩn vị gia truyền nấu từ nguyên liệu Organic",
-                            "Không gian nhà gỗ cổ mộc mạc mang cảm giác như được 'về nhà'",
-                            "Trải nghiệm ăn uống chánh niệm (Mindful Dining)"
+                            "Đúng chất cơm nhà: ít dầu mỡ, không quá mặn, ăn nhiều ngày không ngán",
+                            "Rau nhập buổi sáng, chế biến trong ngày",
+                            "Đặt nhóm văn phòng qua Zalo được chăm sóc riêng"
                         ],
-                        "tone_of_voice": "Gần gũi, ân cần, chân thành và mang đậm chất thơ của một người kể chuyện hoài niệm."
+                        "tone_of_voice": "Ấm áp, thật thà, thực dụng, gần gũi — như người bạn kể hôm nay có gì ăn."
                     }
                     print(f"✅ Bếp Nhà Mộc Mock Data Injected.")
                 else:

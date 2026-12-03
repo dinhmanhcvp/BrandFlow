@@ -1,72 +1,47 @@
-# 🚀 KỊCH BẢN DEMO BRANDFLOW - CASE STUDY BẾP NHÀ MỘC
+# Kịch bản demo BrandFlow — Bếp Nhà Mộc (tài khoản admin)
 
-**ĐỐI TƯỢNG NGHE PITCH:** CEO, CMO, CFO của các chuỗi F&B, nhà đầu tư.
-**MỤC TIÊU:** Chứng minh năng lực "Đọc hiểu dữ liệu thô" -> "Tính toán chiến lược" -> "Đóng gói báo cáo chuẩn McKinsey" của BrandFlow chỉ trong 5 phút.
+**Người xem:** mentor, CEO/CMO/CFO chuỗi F&B.
+**Ý chính:** từ một hồ sơ doanh nghiệp thật, BrandFlow ra một kế hoạch có số liệu khớp hồ sơ, đúng luật thương hiệu, và người trình bày giải thích được mọi con số.
+**Nguồn số liệu duy nhất:** `docs/BepNhaMoc_BrandFlow.docx` (cũng tải được ở trang Tài liệu). Nội dung demo trong app lấy từ `frontend/src/mocks/bepNhaMocProfile.ts`, viết theo file này.
 
----
+## Chuẩn bị (2 phút trước buổi demo)
+1. Chạy backend (cổng 8000) và frontend (cổng 3000).
+2. Đăng nhập `admin@brandflow.ai`. Tài khoản demo có sẵn Brand DNA Bếp Nhà Mộc ở mọi màn; màn chào chỉ hiện một lần mỗi phiên trình duyệt.
+3. Mở sẵn file `BepNhaMoc_BrandFlow.docx` để kéo vào Onboarding.
 
-## 🎬 GIAI ĐOẠN 1: ONBOARDING & DATA INGESTION (Màn hình Upload Tài liệu)
+## Câu chuyện cần nhớ (đều có trong hồ sơ)
+- Nhà hàng cơm gia đình Việt, Hà Nội, 2 chi nhánh (Cầu Giấy, Hà Đông), 28 nhân sự, từ 2019. Suất trưa 45–65k.
+- Doanh thu 600–770 triệu/tháng, biên lợi nhuận ròng 8–12%. Khoảng 50% doanh thu qua app giao đồ ăn, hoa hồng 20–25%.
+- Khách nhớ "quán cơm sạch ở Cầu Giấy", không nhớ tên. Chưa có món chủ lực, chưa đo lường, chưa có CRM. Bếp quá tải 11h15–12h45.
+- Ngân sách marketing 15–25 triệu/tháng, chủ duyệt mọi khoản.
+- Luật thương hiệu: không từ phóng đại, không flash sale, mỗi bài một CTA, thực đơn ngày trước 10h00, không giảm sâu quá 25%, không ảnh stock/ảnh AI món ăn.
 
-### Bước 1: Khởi động (Storytelling)
-**🗣️ Lời dẫn:** 
-*"Chào các anh/chị. Thông thường để làm một bản kế hoạch Marketing từ đầu, một Agency sẽ mất từ 2-3 tuần để thu thập brief, nghiên cứu đối thủ, và tính toán số liệu. Hôm nay, em sẽ chứng minh BrandFlow có thể làm khối lượng công việc 3 tuần đó trong đúng 3 phút."*
+## 1. Onboarding — đọc hồ sơ (1 phút)
+Kéo `BepNhaMoc_BrandFlow.docx` vào ô tải lên → "Bắt đầu trích xuất".
+**Nói:** "Hệ thống đọc 9 chương, 36 bảng của hồ sơ và tách ra mô hình kinh doanh, khách hàng, điểm nghẽn, mục tiêu và ngân sách."
+Chỉ vào thẻ thẩm định: điểm tin cậy 82, khuyến nghị 4 việc (dừng giảm giá app làm mặc định, thẻ QR mời đặt lại qua Zalo, 3 món chủ lực, gói cơm văn phòng theo tháng).
 
-### Bước 2: Tải file dữ liệu thô (Upload)
-👉 **Hành động:** 
-1. Mở màn hình **Upload Tài Liệu (Onboarding)**.
-2. Kéo và thả file có tên `bepnhamoc_brandflow.docx` vào vùng Upload.
-3. Bấm **Bắt đầu Trích xuất AI**.
+## 2. Mục tiêu & ngân sách (30 giây)
+Chọn **Gói 1: Zalo O2O & Cơm văn phòng — 35 triệu / 6 tuần**. Gói 2 (Tết — Bữa cơm cuối năm, 22 triệu / 7 tuần) để dành cho mùa Tết.
+**Nói:** "35 triệu chia 6 tuần là khoảng 25 triệu/tháng — đúng trần trên ngân sách hồ sơ cho phép, khoảng 3,7% doanh thu."
 
-**🗣️ Lời dẫn trong lúc chờ (1.5s delay):** 
-*"Hệ thống Multi-Agent của chúng em hiện tại đang quét hàng chục trang dữ liệu thô từ file Word này. AI sẽ tự động bóc tách đâu là nỗi đau của khách hàng (Pain Points), đâu là mục tiêu tài chính, và đâu là lợi thế cạnh tranh cốt lõi."*
+## 3. Workspace — tranh luận và thực thi (2 phút)
+- Phiên tranh luận: các trợ lý (chiến lược, CFO, góc nhìn khách hàng, vận hành) phản biện nhau trước khi chốt.
+- Chiến thuật (Phase 3): 4 trụ nội dung — Thực đơn hôm nay trước 10h00; Đặt nhóm không rắc rối; Bếp làm thật; Về lại với bếp qua Zalo.
+- Thực thi (Phase 4): 4 luồng, 10 đầu việc, cộng đúng 35 triệu, khớp 7Ps của báo cáo D.0. Trần 4 đơn nhóm lớn/ngày để bếp không quá tải.
+**Nói về tiền:** "Nếu 10% doanh thu (khoảng 68 triệu/tháng) chuyển từ app sang Zalo, quán bớt 14–17 triệu hoa hồng mỗi tháng, hoàn vốn đợt 1 trong 2–3 tháng. Đây là ước tính, chưa phải số đo — vì thế mỗi thẻ QR có mã riêng để đo."
 
-### Bước 3: Show-off Bảng Phân Tích Brand DNA (Mới)
-👉 **Hành động:** Ngay sau khi trích xuất xong, màn hình sẽ tự động chuyển sang Bảng điều khiển **Brand DNA**. Chỉ vào biểu đồ nhện (Radar Chart) và các thẻ phân tích.
-**🗣️ Lời dẫn:** 
-*"Nhưng đó chưa phải là tất cả. BrandFlow lập tức dùng dữ liệu đó để vẽ ra một bảng X-quang toàn diện về Bếp Nhà Mộc. Anh/chị có thể thấy AI phân tích VRIO, chấm điểm sức mạnh cạnh tranh, và định vị lõi là 'Food Therapy' (Ẩm thực chữa lành). Không một thực tập sinh nào làm được điều này trong vài phút."*
+## 4. Nội dung & thiết kế (2 phút)
+- **Bài viết & Caption:** gọi trợ lý AI thật. Nếu mạng chậm, app hiện bài mẫu có ghi rõ "Bài mẫu soạn theo quy chuẩn hồ sơ".
+- **Content Lab:** phân tích nguồn nội dung bằng AI thật; chỉ dùng báo cáo mẫu khi trợ lý không trả lời.
+- **Design Studio:** case study và brand deck 5 slide dùng bảng màu hồ sơ (#4A3728, #E8D5B0, #6B8F5E, #C4622D, #F5F0E8) và ảnh món thật.
+- **Trợ lý CSKH (Phase 6):** hỏi "Công ty mình 12 người ở Hà Đông đặt cơm trưa được không?" — câu trả lời trích mục trong hồ sơ; câu ngoài hồ sơ thì chuyển chủ quán.
 
-### Bước 4: Cấu hình Ngân sách bằng AI (AI Budget Recommendations)
-👉 **Hành động:** Bấm `Tiếp tục` từ màn hình Brand DNA để sang màn hình **Thiết lập Mục tiêu & Ngân sách**. Bấm vào nút `Áp dụng Gói này (Apply)` ở Gói "Gói 1: Aggressive Scale (350M VNĐ)" bên cột phải.
-**🗣️ Lời dẫn:** 
-*"Phần đỉnh cao nhất của Onboarding là đây. Dựa trên bản DNA vừa rồi, AI CMO tự động mớm sẵn 2 gói ngân sách phù hợp nhất cho Bếp Nhà Mộc. Một gói 150 Triệu tập trung giữ chân khách, và một gói 350 Triệu đánh thâm nhập thị trường Corporate Lunch. CEO chỉ cần bấm 1 chạm, toàn bộ mục tiêu phức tạp và ngân sách sẽ tự động điền vào Form mà không cần gõ một chữ nào."*
+## 5. Dashboard & báo cáo D.0 (1 phút)
+- **Dashboard:** số liệu mẫu theo kế hoạch (tuần 3/6, đã chi 14,6/35 triệu), có nhãn "Số liệu mẫu" — nói rõ là chưa nối dữ liệu bán hàng thật.
+- **Lập kế hoạch → D.0:** báo cáo đầy đủ: sứ mệnh, mục tiêu tài chính, 3 persona (Minh, Lan, Thảo), 7Ps 35 triệu, thư CFO, 3 rủi ro (bếp quá tải, giá thịt tháng 1, QR không hiệu quả). "Tải PDF" để xuất.
 
----
-
-## 🎬 GIAI ĐOẠN 2: TACTICAL GANTT CHART (Phase 3 - Bảng tiến độ Chiến thuật)
-
-👉 **Hành động:** Chuyển sang màn hình **Phase 3 (Tactics & Gantt)**.
-**🗣️ Lời dẫn:** 
-*"Sau khi đã hiểu bài toán, thay vì đưa ra các chiến lược chung chung, AI của BrandFlow lập tức xuất ra một bảng tiến độ (Gantt Chart) chi tiết đến từng đầu việc và ngân sách."*
-
-👉 **Hành động:** Chỉ vào bảng Table cực đẹp trên màn hình.
-**🗣️ Lời dẫn:** 
-*"Như anh chị thấy: Tháng 1 là Sản xuất Hero Video trị giá 50M. Tháng 2 là Booking 30 KOLs (100M). Điểm đặc biệt là AI biết phân bổ cho đúng Agent phụ trách (@TechLead, @CreativeDir). Bản kế hoạch này không nằm trên giấy, nó là một dự án thực thi."*
-
----
-
-## 🎬 GIAI ĐOẠN 3: FINANCIAL MATH ENGINE (Phase 4 - Tính toán Dòng tiền)
-
-👉 **Hành động:** Chuyển sang màn hình **Phase 4 (Execution & Math Engine)**.
-**🗣️ Lời dẫn:** 
-*"Nhưng làm Marketing mà không đo lường được dòng tiền thì không CFO nào duyệt. Đây là trái tim của BrandFlow: Khối Động cơ Tài chính (Math Engine)."*
-
-👉 **Hành động:** Nhấn chạy mô phỏng, đợi Terminal chạy code và xuất ra Biểu đồ (Recharts LineChart).
-**🗣️ Lời dẫn:** 
-*"Hệ thống đang chạy mô phỏng Monte Carlo để tìm điểm hòa vốn. Mời anh chị xem biểu đồ: Đường màu xanh lá (MRR) liên tục đi lên và đạt 2.5 Tỷ ở tháng thứ 6. Trong khi đó, đường màu xanh dương (CAC) giảm dần từ 250k xuống 145k. Đây chính là 'Điểm Ngọt' (Sweet Spot) mà mọi doanh nghiệp thèm khát."*
-
----
-
-## 🎬 GIAI ĐOẠN 4: FINAL MASTER PLAN (Phase D.0 - Bản Cáo Bạch)
-
-👉 **Hành động:** Mở **Mục D.0 (Marketing Plan Report)** ở Menu bên trái và bấm tổ hợp phím **Ctrl + P** (hoặc Cmd + P).
-**🗣️ Lời dẫn:** 
-*"Cuối cùng, tất cả các con số, biểu đồ, chiến lược vừa rồi sẽ được tự động đóng gói thành một bản Cáo bạch mang tiêu chuẩn của McKinsey / Bain."*
-
-👉 **Hành động:** Trượt (Scroll) qua 3 mặt giấy A4 đang hiện trên màn hình Print.
-**🗣️ Lời dẫn:** 
-*"Trang 1 là Định vị và Sứ mệnh (Food Therapy). Trang 2 là Phân bổ ngân sách Zero-Based. Trang 3 là Biểu đồ Lợi nhuận và khu vực Ký duyệt (Sign-off) dành cho CEO & CMO. Mọi thứ đã sẵn sàng để xuất ra PDF, đi gọi vốn hoặc họp HĐQT ngay lập tức."*
-
-*"Anh/chị thấy sao? Chúng ta có thể bắt đầu với dữ liệu của chính công ty anh/chị ngay bây giờ!"*
-
----
-*(HẾT DEMO - CHÚC BẠN CHỐT DEAL THÀNH CÔNG!)*
+## Câu hỏi hay gặp
+- **"CAC bao nhiêu?"** — Hồ sơ chưa đo. Kế hoạch đo từ tuần 1 bằng mã QR và đường dẫn Zalo riêng cho quảng cáo.
+- **"Số trên dashboard là thật?"** — Không, là số mẫu theo kế hoạch; nối dữ liệu bán hàng là bước tiếp theo (trang Data Hub có bộ dữ liệu mẫu).
+- **"Nếu AI không trả lời?"** — App gọi AI thật trước; chỉ tài khoản demo mới rơi về bài mẫu, và bài mẫu luôn có nhãn.

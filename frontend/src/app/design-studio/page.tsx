@@ -152,30 +152,31 @@ export default function DesignStudioPage() {
      banner_url: "/assets/bep-nha-moc/banner.jpg",
      avatar_url: "/assets/bep-nha-moc/avatar.jpg",
      color_palette: [
-      { hex: "#064E3B", name: "Deep Forest (Chính)" },
-      { hex: "#B45309", name: "Amber Wood (Nhấn)" },
-      { hex: "#FEF3C7", name: "Warm Cream (Nền)" },
-      { hex: "#F3F4F6", name: "Slate 100" }
+      { hex: "#4A3728", name: "Đất nâu ấm (Chính)" },
+      { hex: "#C4622D", name: "Kho nâu đỏ (Nhấn)" },
+      { hex: "#6B8F5E", name: "Rau xanh (Hỗ trợ)" },
+      { hex: "#F5F0E8", name: "Trắng ngà (Nền)" }
      ],
-     typography: { heading: "Playfair Display, serif", body: "Inter, sans-serif" }
+     typography: { heading: "Playfair Display, serif", body: "Be Vietnam Pro, sans-serif" }
     };
+    // nội dung lấy từ hồ sơ docs/BepNhaMoc_BrandFlow.docx: không số liệu hay lời khen tự nghĩ ra
     const bnmBlocks = [
-     { type: 'HeroBlock', title: 'Bếp Nhà Mộc', subtitle: 'Mindful Dining & Tiệc doanh nghiệp', image_url: bnmAssets.banner_url, primary_color: '#064E3B' },
-     { type: 'MissionBlock', headline: 'Từ Quán Ăn đến Trạm Sạc Chữa Lành', body_text: 'Bếp Nhà Mộc không chỉ bán những hộp cơm trưa. Chúng tôi cung cấp giải pháp xoa dịu áp lực (Burn-out) cho giới văn phòng thông qua triết lý Mindful Dining. Sử dụng hộp bã mía thân thiện môi trường và nguyên liệu tươi mới.', accent_color: '#064E3B', features: [
-       { title: 'Nguyên liệu sạch (Farm-to-Table)', desc: '100% rau củ hữu cơ, không sử dụng chất bảo quản hay bột ngọt công nghiệp.' },
-       { title: 'Thiết kế bền vững', desc: 'Bao bì 100% phân hủy sinh học, giảm thiểu rác thải nhựa tại văn phòng.' }
+     { type: 'HeroBlock', title: 'Bếp Nhà Mộc', subtitle: 'Cơm nhà sạch, tiện, đáng tin — Cầu Giấy & Hà Đông', image_url: bnmAssets.banner_url, primary_color: '#4A3728' },
+     { type: 'MissionBlock', headline: 'Từ "quán cơm sạch ở Cầu Giấy" đến một cái tên được nhớ', body_text: 'Khách khen bếp sạch và đúng vị cơm nhà, nhưng chỉ nhớ "quán cơm sạch ở Cầu Giấy". Bộ nhận diện này giúp khách gọi đúng tên Bếp Nhà Mộc: cùng một giọng, một bảng màu, một cách chụp món trên mọi bài đăng và túi đơn.', accent_color: '#4A3728', features: [
+       { title: 'Đúng chất cơm nhà', desc: 'Ít dầu mỡ, không quá mặn, ăn được nhiều ngày trong tuần mà không ngán.' },
+       { title: 'Rau nhập buổi sáng', desc: 'Nguyên liệu nhập mỗi sáng, chế biến trong ngày, từ nhà cung cấp quen lâu năm.' }
      ]},
-     { type: 'StatsBlock', headline: 'Dấu ấn 2025', background_color: '#B45309', accent_color: '#FEF3C7', stats: [
-       { value: '50K+', label: 'Bữa trưa phục vụ' },
-       { value: '100%', label: 'Hộp bã mía (Không nhựa)' },
-       { value: '25+', label: 'Đối tác Corporate' },
-       { value: '4.9★', label: 'Khách hàng đánh giá' },
+     { type: 'StatsBlock', headline: 'Bếp Nhà Mộc hôm nay', background_color: '#C4622D', accent_color: '#F5F0E8', stats: [
+       { value: '2019', label: 'Năm mở bếp' },
+       { value: '2', label: 'Chi nhánh (Cầu Giấy, Hà Đông)' },
+       { value: '28', label: 'Nhân sự' },
+       { value: '45–65k', label: 'Suất cơm văn phòng' },
      ]},
-     { type: 'PaletteBlock', colors: ['#064E3B', '#166534', '#B45309', '#D97706', '#FEF3C7'], description: 'Bảng màu lấy cảm hứng từ thiên nhiên: Màu xanh của lá, màu nâu của đất, và màu vàng ấm của ánh nắng len lỏi qua ô cửa sổ Bếp Nhà Mộc.' },
-     { type: 'TypographyBlock', heading_font: 'Playfair Display', body_font: 'Inter', rationale: 'Playfair Display mang lại sự tinh tế, chậm rãi và sang trọng mang tính di sản. Inter đảm bảo độ đọc tối ưu trên các ứng dụng giao thức ăn và Zalo Mini App.' },
-     { type: 'BeforeAfterBlock', headline: 'Bao bì: Bước nhảy vọt về nhận diện', before_text: 'Hộp xốp nhựa trong - Đơn điệu, không giữ nhiệt tốt và gây hại môi trường.', after_text: 'Hộp bã mía thiết kế tối giản có bọc đai giấy Kraft in Logo Bếp Nhà Mộc, mang lại trải nghiệm "Unbox" cao cấp.', accent_color: '#166534' },
-     { type: 'TestimonialBlock', quote: 'Từ khi công ty đặt cơm trưa của Bếp Nhà Mộc, nhân sự phòng tôi không còn cảm giác buồn ngủ (Food coma) đầu giờ chiều nữa. Cơm dẻo, thức ăn thanh đạm rất hợp lý.', author: 'Chị Mai Nguyễn', role: 'HR Manager - VinaTech', background_color: '#F3F4F6', text_color: '#064E3B' },
-     { type: 'GalleryBlock', screen_url: 'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=1200&h=800&fit=crop', app_name: 'Zalo Mini App - Corporate Lunch Interface' }
+     { type: 'PaletteBlock', colors: ['#4A3728', '#C4622D', '#6B8F5E', '#E8D5B0', '#F5F0E8'], description: 'Bảng màu trong quy chuẩn thương hiệu: nâu đất cho chữ và logo, kho nâu đỏ cho nhãn giá và lời kêu gọi (thay cho đỏ thuần), rau xanh cho suất lành mạnh, gạo và trắng ngà làm nền.' },
+     { type: 'TypographyBlock', heading_font: 'Playfair Display', body_font: 'Be Vietnam Pro', rationale: 'Một serif cho tiêu đề, một sans cho nội dung, tối đa 2 font và 3 màu mỗi bài — đúng quy chuẩn bố cục trong hồ sơ, đọc rõ trên Zalo và điện thoại.' },
+     { type: 'BeforeAfterBlock', headline: 'Hình ảnh: từ lẫn lộn đến nhất quán', before_text: 'Template Canva mỗi bài một kiểu, ảnh chụp nhanh bằng điện thoại, ánh sáng và góc chụp không đồng đều.', after_text: 'Ánh sáng cửa sổ buổi sáng, nền gỗ hoặc khay mây, chụp đủ set cơm – món – rau – canh; mỗi loại bài một template; logo nhỏ góc dưới phải.', accent_color: '#6B8F5E' },
+     { type: 'TestimonialBlock', quote: 'Người bạn đáng tin trong bữa cơm hàng ngày — ấm áp, thật thà, không hoa mỹ.', author: 'Câu định vị giọng nói', role: 'Quy chuẩn thương hiệu Bếp Nhà Mộc', background_color: '#F5F0E8', text_color: '#4A3728' },
+     { type: 'GalleryBlock', screen_url: bnmAssets.banner_url, app_name: 'Ảnh món thật tại bếp — không dùng ảnh stock' }
     ];
     
     setActiveAgent('System');
@@ -305,61 +306,62 @@ export default function DesignStudioPage() {
    const isBepNhaMoc = masterDNA.brand_name?.toLowerCase().includes('bếp nhà mộc') || masterDNA.brand_name?.toLowerCase().includes('bep nha moc');
    if (isBepNhaMoc) {
     await new Promise(r => setTimeout(r, 2000));
+    // số liệu theo hồ sơ docs/BepNhaMoc_BrandFlow.docx
     const bnmSlides = [
      {
       id: "slide_1",
       type: "title",
-      title: "BẾP NHÀ MỘC: GIẢI PHÁP CORPORATE LUNCH",
-      subtitle: deckTemplate === 'pitch_deck' ? "Pitch Deck: Chiến lược B2B Catering 2026" : "Brand & Marketing Proposal 2026",
-      speakerNotes: "Mở đầu với hình ảnh một mâm cơm ấm cúng. Gợi nhắc về giá trị cốt lõi: Ẩm thực là để chữa lành."
+      title: "BẾP NHÀ MỘC: CƠM NHÀ SẠCH, TIỆN, ĐÁNG TIN",
+      subtitle: deckTemplate === 'pitch_deck' ? "Kế hoạch tăng đơn trực tiếp & cơm văn phòng 2026" : "Brand & Marketing Proposal 2026",
+      speakerNotes: "Mở bằng ảnh suất cơm thật chụp tại bếp. Câu định vị: người bạn đáng tin trong bữa cơm hàng ngày."
      },
      {
       id: "slide_2",
       type: "content",
-      title: "Vấn Đề: Khủng Hoảng 'Food Coma' Chốn Văn Phòng",
+      title: "Vấn Đề: Bán Được Nhưng Không Được Nhớ Tên",
       content: [
-       "Thực trạng: 68% nhân sự văn phòng phàn nàn về mệt mỏi, buồn ngủ (Food Coma) sau giờ nghỉ trưa.",
-       "Nguyên nhân: Cơm trưa nhiều tinh bột xấu, chiên xào nhiều dầu mỡ từ các quán ăn bình dân.",
-       "Hệ quả: Giảm 30% hiệu suất làm việc buổi chiều của toàn doanh nghiệp."
+       "Doanh thu 600–770 triệu/tháng, biên lợi nhuận ròng chỉ 8–12%.",
+       "~50% doanh thu qua GrabFood/ShopeeFood: hoa hồng cao, dữ liệu khách nằm ở nền tảng.",
+       "Khách nhớ \"quán cơm sạch ở Cầu Giấy\", không nhớ tên; chưa có món chủ lực."
       ],
-      speakerNotes: "Nhấn mạnh nỗi đau của khối Corporate để nêu bật tầm quan trọng của giải pháp Bếp Nhà Mộc."
+      speakerNotes: "Tất cả số liệu lấy từ hồ sơ doanh nghiệp, mục 1.4 và 9.2."
      },
      {
       id: "slide_3",
       type: "content",
-      title: "Giải Pháp: Hệ Sinh Thái 'Mindful Dining'",
+      title: "Giải Pháp: Kéo Khách Về Đặt Thẳng Với Bếp",
       content: [
-       "Sản phẩm: Mâm cơm dinh dưỡng chuẩn khoa học, Gạo ST25 nguyên cám, nấu bằng dầu Olive.",
-       "Trải nghiệm: Đóng gói hộp Bã mía 100% an toàn lò vi sóng. Khăn giấy ướt tinh dầu xả chanh.",
-       "Vận hành: Zalo Mini App dành riêng cho Doanh nghiệp, cho phép nhân sự tự chọn món trước 10h sáng."
+       "Thẻ QR \"Đặt lại qua Zalo\" trong mọi đơn app, mỗi kênh một mã để đo.",
+       "3 món chủ lực + thực đơn ngày đăng trước 10h00 mỗi ngày thường.",
+       "Gói cơm văn phòng theo tháng cho nhóm 5+ người (persona Lan)."
       ],
-      speakerNotes: "Trình bày 3 trụ cột của Bếp Nhà Mộc."
+      speakerNotes: "Tăng giá trị thay vì giảm giá — đúng quy tắc khuyến mãi mục 4.6."
      },
      {
       id: "slide_4",
       type: "metric",
-      title: "Tài Chính & Chỉ Tiêu Đạt Được (KPIs)",
+      title: "Chỉ Tiêu 3–6 Tháng (KPIs)",
       metrics: [
-       { label: "Mục tiêu Ký kết B2B", value: "30+ Doanh nghiệp" },
-       { label: "Doanh thu Đều đặn (MRR)", value: "1.2 Tỷ/Tháng" },
-       { label: "Lợi Nhuận Gộp (Gross Margin)", value: "45%" }
+       { label: "Khách app đặt lại qua Zalo", value: "≥ 30%" },
+       { label: "Đơn trưa ngày thường", value: "+15%" },
+       { label: "Google Maps", value: "4.3+ sao" }
       ],
-      speakerNotes: "Các con số dự phóng để thuyết phục C-level và nhà đầu tư rót vốn cho xưởng Bếp Trung tâm (Central Kitchen)."
+      speakerNotes: "Mỗi 10% doanh thu chuyển từ app sang Zalo bớt khoảng 14–17 triệu hoa hồng mỗi tháng."
      },
      {
       id: "slide_5",
       type: "content",
-      title: "Timeline Triển Khai",
+      title: "Lộ Trình 6 Tuần — Ngân Sách 35 Triệu",
       content: [
-       "Tháng 1: Hoàn thiện Central Kitchen & Quy trình Đóng gói Bã mía.",
-       "Tháng 2: Khởi chạy Zalo Mini App. Tung chương trình Sampling (Ăn thử miễn phí) cho 50 Công ty.",
-       "Tháng 3: Chính thức chốt Hợp đồng nguyên tắc (MOU). Kích hoạt Loyalty System."
+       "Tuần 1–2: Chọn 3 món chủ lực, chụp ảnh món buổi sáng, in thẻ QR.",
+       "Tuần 3–4: Facebook Ads quanh văn phòng 2km, mời review Google Maps.",
+       "Tuần 5–6: Mời 30 văn phòng ăn thử, mở gói cơm tháng; đo tỷ lệ dùng mã QR."
       ],
-      speakerNotes: "Lộ trình rõ ràng cho 3 tháng tới."
+      speakerNotes: "Ngân sách nằm trong trần 15–25 triệu/tháng, chủ duyệt từng khoản."
      }
     ];
     setDeckSlides(bnmSlides.map((slide, i) => generateSlideElements(slide, i)));
-    addLog("System", `[Mock Mode] Đã sinh 4 slides cực kỳ chi tiết cho Bếp Nhà Mộc.`, "success");
+    addLog("System", `[Demo] Đã sinh 5 slide Bếp Nhà Mộc theo hồ sơ doanh nghiệp.`, "success");
     setDeckLoading(false);
     return;
    }
@@ -912,7 +914,7 @@ export default function DesignStudioPage() {
             </div>
             <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">{masterDNA?.brand_name}</h2>
             <p className="text-lg md:text-xl text-slate-300 font-light max-w-3xl leading-relaxed mb-10">
-              Thiết kế nhận diện được xây dựng trên triết lý <strong className="text-white font-medium">Mindful Dining</strong>. Chúng tôi kết hợp các sắc độ của thiên nhiên (Earth Tones) để mang lại cảm giác bình yên, xoa dịu áp lực (Burn-out) cho giới văn phòng.
+              Thiết kế nhận diện xây dựng trên định vị: <strong className="text-white font-medium">{masterDNA?.goal}</strong>
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -1058,12 +1060,11 @@ export default function DesignStudioPage() {
                  </div>
                </div>
                <div className="px-4 text-[15px] text-black dark:text-[#E4E6EB] leading-relaxed mb-3">
-                 🌿 Bữa trưa nay, hãy để chúng tôi chăm sóc bạn! 🌿<br/><br/>
-                 Thay vì những món chiên xào nặng bụng, {masterDNA?.brand_name} mang đến cho khối Corporate một giải pháp Mindful Dining với cơm ST25 dẻo thơm, rau củ thanh mát và hộp bã mía tự hủy hoàn toàn.<br/><br/>
-                 Gửi gắm sự an yên vào từng bữa ăn trưa. Inbox ngay để nhận Set cơm trải nghiệm (Sampling) cho Doanh nghiệp của bạn!
+                 {masterDNA?.goal}<br/><br/>
+                 {(masterDNA?.core_usps || []).slice(0, 2).join(' · ')}
                </div>
                <div className="w-full aspect-[4/3] overflow-hidden relative group mt-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                 <img src="https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=1200&q=80" className="w-full h-full object-cover" />
+                 <img src={result?.banner_url || "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=1200&q=80"} className="w-full h-full object-cover" />
                </div>
                <div className="px-4 py-2 mt-2">
                  <div className="flex justify-between items-center text-[15px] text-slate-500 dark:text-[#B0B3B8] border-b border-slate-200 dark:border-slate-700 pb-3">

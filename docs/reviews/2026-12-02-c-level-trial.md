@@ -52,7 +52,12 @@ Một agency có thể mở ChatGPT hay Claude và hỏi "viết bài Facebook c
 | 5 | Dashboard và Tài liệu gắn nhãn "Số liệu minh hoạ" / "Tài liệu mẫu"; Cài đặt hiện email và tên thương hiệu của tài khoản đang đăng nhập | Kiểm tra kiểu, lint |
 | 6 | Landing Studio bớt chữ: thẻ hướng kể chuyện mỗi hướng một màu, chương hiện bằng dải biểu tượng, chương chỉ hướng đó có được làm nổi; gen thị giác chỉ còn tên → giá trị (căn cứ ẩn sau "Xem căn cứ từ DNA"); quyết định thiết kế hiện 3 cái đầu; bỏ cảnh báo DNA trùng ở tab Landing để nút đi tiếp nằm trong màn hình đầu | Ảnh chụp; e2e landing 14/14 |
 | 9 | Mọi file dùng chung một `apiBase()` | Kiểm tra kiểu, build |
+| P0-2 | Backend nhận đúng hai token demo (`mock_admin_token`, `mock_bepnhamoc_token`) như một tenant riêng, giống token khách; không có quyền admin ở backend. Token `mock_*` khác vẫn bị từ chối | `tests/test_demo_mode.py`; `/api/v1/agents/`, `/api/v1/forms/projects` trả 200 |
+| P1-7 | Brand DNA Bếp Nhà Mộc tự nạp cho tài khoản demo (`seedDemoBrand`), từ một hồ sơ chung `mocks/bepNhaMocProfile.ts` viết theo `docs/BepNhaMoc_BrandFlow.docx` | Ảnh chụp: Cài đặt, Design Studio, Content Lab hiện "Bếp Nhà Mộc" |
+| 10 | Nội dung demo Bếp Nhà Mộc khớp hồ sơ ở mọi màn: Onboarding, gói ngân sách (35 triệu/6 tuần; Tết 22 triệu/7 tuần), Chiến thuật, Thực thi (4 luồng cộng đúng 35 triệu, khớp 7Ps của D.0), Sáng tạo, Trợ lý CSKH, Dashboard, Tài liệu (file thật tải được), D.0. Bỏ "Mindful Dining / chữa lành", biên 22%, ROI 250% | Kiểm tra kiểu, lint, ảnh chụp |
+| 11 | Content Lab và Bài viết gọi AI thật trước; chỉ phiên demo mới rơi về bài mẫu, và bài mẫu có nhãn | Đọc mã, ảnh chụp |
+| 12 | Màn chào chỉ hiện một lần mỗi phiên trình duyệt; D.0 không còn bị khung nhận xét che | Ảnh chụp 1440px |
 
 ## Chưa sửa
-- **P0-2 (tài khoản demo bị chặn ở 56 route):** cách sửa là cho `get_current_user` nhận token demo `mock_*` như đang nhận token khách `guest_*`. Đây là thay đổi về xác thực nên cần chủ sản phẩm quyết định; chưa làm.
-- P1-7 (Brand DNA không đi theo tài khoản demo), P1-8 (Workspace chặn 80 giây), P1-10 (planner gọi Gemini kiểu cũ), P1-11 (Kho tri thức ngành nền sáng), màn chờ đầu trang, nút "Đăng bài".
+- P1-8 (Workspace chặn 80 giây), P1-10 (planner gọi Gemini kiểu cũ), P1-11 (Kho tri thức ngành nền sáng), nút "Đăng bài".
+- Bộ dữ liệu mẫu Data Hub (`mocks/bepNhaMocDataHubDemo.ts`, `public/demo-data/*.zip`) và `mock_data/bep_nha_moc_strategy.md` của backend vẫn kể câu chuyện cũ (15,5 tỷ/11 tháng, "Combo Chữa Lành"). Các trang A.5 SWOT, B.6 Gantt, C.1 còn hằng số cũ.

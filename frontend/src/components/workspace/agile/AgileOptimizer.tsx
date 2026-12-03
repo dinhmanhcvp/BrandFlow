@@ -50,7 +50,7 @@ export default function AgileOptimizer() {
        expected_impact: "Tiết kiệm 45% ngân sách OPEX lãng phí"
       },
       {
-       name: "Corporate Mindful Lunch",
+       name: "Gói cơm văn phòng theo tháng",
        description: "Chào bán thẻ thành viên trả trước (Prepaid Loyalty Card) cho khối văn phòng xung quanh bán kính 3km.",
        expected_impact: "Tăng 60% doanh thu từ tệp Corporate"
       },

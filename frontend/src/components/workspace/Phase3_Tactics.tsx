@@ -33,36 +33,36 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
  const contentMock = isBepNhaMoc ? {
   pillars: [
    {
-    title: "Trạm Sạc Chữa Lành (Mindful Dining)",
-    angle: "Cơm trưa không chỉ để no bụng, mà là khoảnh khắc 'ngắt kết nối' để xoa dịu áp lực (burn-out) chốn công sở.",
-    tone: "Nhẹ nhàng, thấu hiểu, mang tính trị liệu",
-    formats: ["Cinematic Video", "ASMR Reels", "Photo Quotes"],
-    channels: ["TikTok", "Instagram", "Facebook"],
-    example: "POV: 11h30 trưa sếp dí 3 cái deadline... nhưng bụng thì réo rắt. Ngồi xuống hít một hơi thật sâu, mở hộp cơm bã mía bốc khói, cảm nhận hương vị thân thuộc của mâm cơm nhà mẹ nấu. Mọi muộn phiền tan biến."
+    title: "Thực đơn hôm nay (trước 10h00)",
+    angle: "Thói quen quan trọng nhất trong hồ sơ: mỗi sáng ngày thường kể hôm nay bếp có gì, tên món thật, giá thật.",
+    tone: "Thoải mái, trực tiếp, câu ngắn — như người bạn kể hôm nay có gì ăn",
+    formats: ["Ảnh suất cơm thật", "Zalo broadcast", "Story"],
+    channels: ["Facebook", "Zalo OA", "Google Maps"],
+    example: "Hôm nay có cơm gà rim gừng — gà ta, nước kho đậm vừa, ăn với dưa cải. 55k ship về văn phòng. Đặt qua Zalo: reply '1'."
    },
    {
-    title: "Corporate Wellness (B2B Approach)",
-    angle: "Bữa trưa dinh dưỡng là phúc lợi thiết thực nhất, giúp tăng 30% hiệu suất làm việc buổi chiều của nhân sự.",
-    tone: "Chuyên nghiệp, khoa học, đáng tin cậy",
-    formats: ["Infographic", "PR Article", "LinkedIn Carousel"],
-    channels: ["LinkedIn", "Zalo OA", "Báo chí"],
-    example: "HR Managers có biết: 70% nhân sự thừa nhận họ bị buồn ngủ và mất tập trung vào lúc 2h chiều do bữa trưa nhiều tinh bột và bột ngọt? Khám phá giải pháp Tiệc doanh nghiệp từ Bếp Nhà Mộc."
+    title: "Đặt nhóm không rắc rối (cho Lan)",
+    angle: "Người đặt cơm cho cả nhóm sợ nhất là lỗi đơn và trễ giờ. Kể cách bếp xác nhận đơn, đóng gói và giao đúng giờ.",
+    tone: "Đáng tin, cụ thể, không hoa mỹ",
+    formats: ["Ảnh đóng gói đơn nhóm", "Bài giới thiệu gói tháng", "Tin nhắn Zalo mẫu"],
+    channels: ["Zalo OA", "Facebook"],
+    example: "Nhóm 8 người ở Hà Đông? Nhắn số phần trước 10h, bếp xác nhận trong 15 phút và giao lúc 11h45. Gói cơm văn phòng theo tháng: một đầu mối Zalo, không phải đặt lại mỗi ngày."
    },
    {
-    title: "Xanh & Bền Vững (Eco-friendly)",
-    angle: "100% sử dụng hộp bã mía phân huỷ sinh học. Ăn ngon nhưng vẫn phải có trách nhiệm với môi trường.",
-    tone: "Truyền cảm hứng, tích cực, kêu gọi hành động",
-    formats: ["Behind the scenes", "Minigame", "UGC Reviews"],
-    channels: ["Facebook Group", "Zalo Mini App"],
-    example: "Thử thách 7 ngày ăn trưa không rác thải nhựa cùng Bếp Nhà Mộc! Chụp ảnh hộp bã mía sau khi dùng xong để nhận ngay mã FREESHIP cho tuần tới."
+    title: "Bếp làm thật (nguyên liệu & con người)",
+    angle: "Kể chuyện bằng việc thật: rau nhập buổi sáng, nồi kho, người đầu bếp. Không nói 'sạch 100%' hay 'làm bằng cả trái tim'.",
+    tone: "Thực tế, ấm áp, thật thà",
+    formats: ["Ảnh hậu trường buổi sáng", "Video ngắn quay bằng điện thoại", "Bài kể chuyện"],
+    channels: ["Facebook", "Instagram (khi có người phụ trách)"],
+    example: "Rau nhập lúc 6h sáng, nhặt xong trước 9h. Canh cua đồng bữa nay chuẩn vị nhà — thêm rau rút tươi từ sáng sớm."
    },
    {
-    title: "Tinh Hoa Nguyên Bản (Heritage Ingredients)",
-    angle: "Tôn vinh nguồn gốc nguyên liệu bản địa, từ hạt gạo ST25 đến nước mắm cốt nhĩ cá cơm 40 độ đạm.",
-    tone: "Tự hào, hoài niệm, chân thực",
-    formats: ["Documentary Short", "Macro Photography", "Kể chuyện thương hiệu Series"],
-    channels: ["YouTube Shorts", "Instagram", "Website"],
-    example: "Bạn có biết bí mật đằng sau thố cơm niêu giòn rụm? Đó là sự kết hợp của hạt gạo lúa tôm Sóc Trăng và chiếc niêu đất nung thủ công từ làng gốm Bàu Trúc. 120 phút lửa than đượm nồng chỉ để đổi lấy nụ cười của bạn."
+    title: "Về lại với bếp qua Zalo",
+    angle: "Biến khách app thành khách quen: thẻ QR trong túi đơn, ưu đãi tặng đồ uống ở đơn Zalo đầu tiên — tăng giá trị thay vì giảm giá.",
+    tone: "Hữu ích, không tạo áp lực",
+    formats: ["Thẻ QR trong túi đơn", "Tin nhắn cảm ơn", "Ưu đãi khách Zalo thân thiết"],
+    channels: ["GrabFood / ShopeeFood (túi đơn)", "Zalo OA"],
+    example: "Cảm ơn bạn đã đặt Bếp Nhà Mộc trên app. Lần sau đặt thẳng qua Zalo, bếp tặng thêm trà tắc. Quét mã trên thẻ để lưu số bếp."
    }
   ]
  } : {
@@ -73,19 +73,19 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
 
  const designMock = isBepNhaMoc ? {
   colors: [
-   { hex: "#064E3B", name: "Deep Forest", usage: "Primary Brand, Logo, CTA" },
-   { hex: "#B45309", name: "Amber Wood", usage: "Accents, Highlights" },
-   { hex: "#FEF3C7", name: "Warm Cream", usage: "Backgrounds, Canvas" },
-   { hex: "#166534", name: "Fresh Leaf", usage: "Icons, Secondary" }
+   { hex: "#4A3728", name: "Đất nâu ấm", usage: "Text chính, viền, logo" },
+   { hex: "#C4622D", name: "Kho nâu đỏ", usage: "CTA, nhãn giá, tiêu đề nổi bật" },
+   { hex: "#E8D5B0", name: "Gạo", usage: "Nền ấm, panel làm nổi bật" },
+   { hex: "#6B8F5E", name: "Rau xanh", usage: "Ký hiệu healthy, nhãn theo mùa" }
   ],
   typography: {
-   heading: "Playfair Display (Serif) - Sang trọng, chậm rãi, mang tính di sản.",
-   body: "Inter (Sans-serif) - Rõ ràng, hiện đại, tối ưu đọc trên app Zalo/Mobile."
+   heading: "Playfair Display / EB Garamond (Serif) — tiêu đề, tối đa 2 font mỗi bài.",
+   body: "Be Vietnam Pro / DM Sans (Sans-serif) — nội dung, đọc rõ trên Zalo và điện thoại."
   },
   guidelines: [
-   "Luôn sử dụng ánh sáng vàng ấm (Warm sunset/Golden hour) trong nhiếp ảnh.",
-   "Food styling phải tự nhiên, mộc mạc, không dùng đạo cụ nhựa.",
-   "Khoảng trắng (White space) chiếm tối thiểu 40% layout để tạo cảm giác 'thở'."
+   "Chỉ dùng ánh sáng tự nhiên, chụp gần cửa sổ buổi sáng; không flash, không filter nặng.",
+   "Nền gỗ, khay mây hoặc bát gốm; không khay nhựa. Chụp đủ set: cơm, món chính, rau, đồ uống.",
+   "Logo nhỏ góc dưới phải; không neon, không phối đỏ–vàng, không ảnh stock hay ảnh AI của món ăn."
   ]
  } : {
   colors: [{ hex: "#000", name: "Black", usage: "Primary" }], typography: { heading: "Arial", body: "Arial" }, guidelines: ["Minimalism"]
@@ -95,25 +95,25 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
   {
    role: "Content Strategist Trợ lý AI",
    avatar: "bg-pink-500",
-   description: "Phân tích tâm lý dân văn phòng, lập ma trận nội dung đa nền tảng. Viết kịch bản ASMR TikTok và bài PR chuyên sâu trên LinkedIn.",
+   description: "Phân tích tâm lý dân văn phòng, lập ma trận nội dung đa nền tảng. Lên lịch thực đơn ngày trước 10h00 và bài kể chuyện bếp theo đúng giọng thương hiệu.",
    status: "Active"
   },
   {
    role: "Creative Director Trợ lý AI",
    avatar: "bg-purple-500",
-   description: "Quản lý Visual DNA. Đảm bảo mọi ấn phẩm thiết kế, packaging (hộp bã mía) và photography (chụp ảnh món ăn) tuân thủ đúng mood & tone 'Chữa lành'.",
+   description: "Quản lý Visual DNA. Đảm bảo mọi ấn phẩm thiết kế, packaging (hộp bã mía) và photography (chụp ảnh món ăn) tuân thủ quy chuẩn hình ảnh trong hồ sơ: ánh sáng tự nhiên, nền gỗ, bảng màu nâu đất.",
    status: "Active"
   },
   {
    role: "Performance Lead Trợ lý AI",
    avatar: "bg-blue-500",
-   description: "Tối ưu ngân sách chạy Ads. Setup phễu chuyển đổi (Conversion Funnel) từ Facebook/Zalo Ads đổ về Zalo Mini App. Theo dõi CPA và ROAS.",
+   description: "Tối ưu ngân sách chạy Ads. Setup phễu chuyển đổi (Conversion Funnel) từ Facebook/Zalo Ads đổ về Zalo OA. Đo chi phí mỗi đơn bằng mã riêng cho từng kênh.",
    status: "Active"
   },
   {
    role: "B2B Growth Trợ lý AI",
    avatar: "bg-emerald-500",
-   description: "Crawl data và tiếp cận HR Managers của các doanh nghiệp lớn. Xây dựng chương trình dùng thử (Sampling) và chiết khấu Tiệc doanh nghiệp.",
+   description: "Tìm các văn phòng 5–30 người quanh Cầu Giấy, Hà Đông; mời dùng thử và chào gói cơm văn phòng theo tháng.",
    status: "Active"
   }
  ];
@@ -121,68 +121,68 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
  const planMock = isBepNhaMoc ? [
   { 
    id: "TSK-01",
-   name: "Tích hợp Zalo Mini App (Loyalty & CRM)", 
-   phase: "Tháng 1-2", 
+   name: "Thẻ QR 'Đặt lại qua Zalo' & Zalo OA", 
+   phase: "Tuần 1-6", 
    lead: "Performance Lead", 
-   budget: `${formatCurrency(totalBudget * 0.15)}`, 
+   budget: `${formatCurrency(totalBudget * 0.35)}`, 
    status: "Executing",
-   progress: 65,
-   kpis: "Giảm Churn Rate 20% | 5,000 users",
-   details: "Hệ thống Zalo Mini App dành riêng cho Bếp Nhà Mộc. Tích hợp tính năng đặt cơm nhóm, tự động hóa tin nhắn ZNS nhắc lịch ăn trưa.",
+   progress: 60,
+   kpis: "30% khách app đặt lại qua Zalo | 80+ liên hệ mới",
+   details: "Mọi đơn GrabFood/ShopeeFood kèm thẻ QR mã riêng. Zalo OA trả lời trong 15 phút (8h–13h, 17h–20h), mẫu xác nhận đơn, sổ khách hàng chung cho app và Zalo.",
    subtasks: [
-    { name: "Đăng ký Zalo OA Doanh nghiệp & Xác thực", done: true },
-    { name: "Thiết kế UI/UX luồng đặt món (O2O)", done: true },
-    { name: "Tích hợp cổng thanh toán (ZaloPay/VNPAY)", done: false },
-    { name: "Thiết lập kịch bản Automation ZNS", done: false }
+    { name: "Xác thực Zalo OA & mẫu tin xác nhận đơn", done: true },
+    { name: "In 2.000 thẻ QR, mỗi kênh một mã", done: true },
+    { name: "Sổ khách hàng chung (đơn app + Zalo)", done: false },
+    { name: "Đo tỷ lệ dùng mã sau 3 tuần", done: false }
    ]
   },
   { 
    id: "TSK-02",
-   name: "Chiến dịch Hero Video: 'Trạm Sạc Chữa Lành'", 
-   phase: "Tháng 1", 
+   name: "3 món chủ lực & thực đơn ngày trước 10h00", 
+   phase: "Tuần 1-2", 
    lead: "Creative Director", 
-   budget: `${formatCurrency(totalBudget * 0.35)}`, 
+   budget: `${formatCurrency(totalBudget * 0.20)}`, 
    status: "Planning",
-   progress: 25,
-   kpis: "1M Views | 5% CTR | 200 Booking",
-   details: "Sản xuất Cinematic Video khai thác câu chuyện 'Food Coma' chốn công sở. Phân phối trên TikTok & FB Reels.",
+   progress: 30,
+   kpis: "3 món chiếm 35% đơn trưa | Đăng đủ 100% ngày thường",
+   details: "Chọn 3 món từ số liệu bán (cơm gà rim gừng, thịt kho trứng, canh cua), 1 buổi chụp ảnh món thật bằng ánh sáng tự nhiên, lịch đăng thực đơn ngày trước 10h00.",
    subtasks: [
-    { name: "Duyệt kịch bản Storyboard (AI Generated)", done: true },
-    { name: "Casting diễn viên & Chốt bối cảnh", done: false },
-    { name: "Production (Quay phim 2 ngày)", done: false },
-    { name: "Post-Production & Phân phối Ads", done: false }
+    { name: "Chọn 3 món chủ lực từ dữ liệu POS", done: true },
+    { name: "Chủ duyệt tên món & giá", done: false },
+    { name: "Buổi chụp ảnh buổi sáng (1 buổi)", done: false },
+    { name: "Mẫu Canva cho thực đơn ngày", done: false }
    ]
   },
   { 
    id: "TSK-03",
-   name: "Booking 50 Lifestyle Micro-KOLs", 
-   phase: "Tháng 2-3", 
+   name: "Facebook Ads văn phòng bán kính 2km & Google Maps", 
+   phase: "Tuần 3-6", 
    lead: "Content Strategist", 
-   budget: `${formatCurrency(totalBudget * 0.40)}`, 
+   budget: `${formatCurrency(totalBudget * 0.31)}`, 
    status: "Queued",
    progress: 0,
-   kpis: "Reach 2M | 150 UGC | Tương tác 50K",
-   details: "Tổ chức chiến dịch Review chân thực thông qua tệp Micro-KOLs là dân văn phòng. Tạo hiệu ứng truyền miệng tại các toà nhà văn phòng lớn.",
+   kpis: "Có chi phí/đơn cho từng nhóm quảng cáo | 4.3+ sao",
+   details: "Quảng cáo có mục tiêu đo được (số đơn, chi phí/đơn, tỷ lệ khách mới) quanh Cầu Giấy và Hà Đông; mời khách quen review Google Maps, phản hồi mọi review trong 48 giờ.",
    subtasks: [
-    { name: "Crawl & Lọc list 100 KOLs tiềm năng", done: false },
-    { name: "Gửi brief và hộp quà trải nghiệm (Seeding Kit)", done: false },
-    { name: "Theo dõi lịch lên bài & Đo lường hiệu quả", done: false }
+    { name: "Đặt KPI tối thiểu cho mỗi nhóm quảng cáo", done: false },
+    { name: "Gắn mã đặt hàng riêng cho quảng cáo", done: false },
+    { name: "Quy trình phản hồi review 48 giờ", done: false }
    ]
   },
   { 
    id: "TSK-04",
-   name: "B2B Corporate Lunch Activation", 
-   phase: "Tháng 3-4", 
+   name: "Gói cơm văn phòng theo tháng", 
+   phase: "Tuần 4-6", 
    lead: "B2B Growth", 
-   budget: `${formatCurrency(totalBudget * 0.10)}`, 
+   budget: `${formatCurrency(totalBudget * 0.14)}`, 
    status: "Queued",
    progress: 0,
-   kpis: "Ký kết 15 Hợp đồng | LTV tăng 35%",
-   details: "Chạy chiến dịch LinkedIn InMail tiếp cận phòng Nhân sự quy mô 50+. Cung cấp gói ăn trưa định kỳ (Corporate Subscription).",
+   kpis: "10 nhóm đăng ký | Không lỗi đơn nhóm",
+   details: "Gói cho nhóm 5+ người, nhận đơn trước 10h, giao 11h–11h45 để tránh giờ quá tải; tối đa 4 đơn nhóm lớn mỗi ngày. Nhãn dán và túi đơn nhóm theo màu thương hiệu.",
    subtasks: [
-    { name: "Xây dựng Sales Deck (B2B Proposal)", done: false },
-    { name: "Chạy LinkedIn Lead Gen Form", done: false },
-    { name: "Tổ chức Tasting Event cho HR Managers", done: false }
+    { name: "Bảng giá gói tháng (chủ duyệt)", done: false },
+    { name: "Mời 30 văn phòng quanh bếp dùng thử", done: false },
+    { name: "Nhãn dán & túi đơn nhóm", done: false }
    ]
   }
  ] : [
@@ -196,7 +196,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
    setIsGenerating(true);
    setGeneratingStepText('1/3. Trợ lý chiến lược đang bóc tách kết luận phòng họp & ngân sách 35 triệu Bếp Nhà Mộc...');
    const t1 = setTimeout(() => {
-    setGeneratingStepText('2/3. Trợ lý nội dung đang cấu trúc trụ cột Mindful Dining & chân dung khách hàng F&B...');
+    setGeneratingStepText('2/3. Trợ lý nội dung đang cấu trúc trụ cột nội dung & 3 persona Minh, Lan, Thảo...');
    }, 800);
    const t2 = setTimeout(() => {
     setGeneratingStepText('3/3. Đang lập ma trận thực thi đa kênh & tối ưu cấu trúc chi phí...');
@@ -440,8 +440,8 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex items-end p-6">
              <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
               <span className="px-2 py-1 bg-purple-500/20 text-purple-300 text-[10px] font-black uppercase tracking-widest rounded mb-3 inline-block border border-purple-500/30 backdrop-blur-md">Concept</span>
-              <h5 className="text-white font-black text-xl tracking-wide">Cinematic Sunset Lighting</h5>
-              <p className="text-slate-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Khắc hoạ không gian ấm cúng, chữa lành với tông màu vàng nắng chiều.</p>
+              <h5 className="text-white font-black text-xl tracking-wide">Ánh sáng cửa sổ buổi sáng</h5>
+              <p className="text-slate-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Suất cơm đủ món trên nền gỗ, ánh sáng tự nhiên, chỉ tăng nhẹ độ ấm.</p>
              </div>
             </div>
            </div>

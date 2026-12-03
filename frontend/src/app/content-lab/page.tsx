@@ -1,5 +1,6 @@
 "use client";
 
+import { isDemoSession } from '@/mocks/bepNhaMocProfile';
 import React, { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
@@ -20,8 +21,8 @@ export default function ContentLabPage() {
  const [selectedSourceIdx, setSelectedSourceIdx] = useState<number | null>(null);
  const [activeTab, setActiveTab] = useState<'report' | 'chat'>('report');
 
- const handleIngest = async (e: React.FormEvent) => {
-  e.preventDefault();
+ const handleIngest = async (e?: React.FormEvent, useSample = false) => {
+  e?.preventDefault();
   if (!urlInput.trim()) return;
 
   setIsIngesting(true);
@@ -29,7 +30,8 @@ export default function ContentLabPage() {
    // DEMO MOCK: Bếp Nhà Mộc
    const companyName = wizardAnswers?.["Tên doanh nghiệp"] || wizardAnswers?.company_name || "";
    const isBepNhaMoc = companyName.toLowerCase().includes('bếp nhà mộc') || companyName.toLowerCase().includes('bep nha moc');
-   if (isBepNhaMoc) {
+   // bản mẫu chỉ dùng khi trợ lý thật lỗi trong phiên demo
+   if (isBepNhaMoc && useSample) {
     await new Promise(r => setTimeout(r, 1200));
     const bnmMockSrc = {
      url: urlInput,
@@ -77,13 +79,14 @@ export default function ContentLabPage() {
     alert("Lỗi: " + (data.detail || data.message));
    }
   } catch (err: any) {
+   if (!useSample && isDemoSession()) { await handleIngest(undefined, true); return; }
    alert(`Lỗi Ingest: ${err.message || 'Lỗi kết nối Server'}`);
   } finally {
    setIsIngesting(false);
   }
  };
 
- const handleAnalyzeVibe = async (targetIdx: number | null = selectedSourceIdx) => {
+ const handleAnalyzeVibe = async (targetIdx: number | null = selectedSourceIdx, useSample = false) => {
   const idx = targetIdx !== null ? targetIdx : (selectedSourceIdx !== null ? selectedSourceIdx : (sources.length > 0 ? 0 : null));
   if (idx === null || sources.length === 0) return;
   
@@ -94,30 +97,30 @@ export default function ContentLabPage() {
    // DEMO MOCK: Bếp Nhà Mộc
    const companyName = wizardAnswers?.["Tên doanh nghiệp"] || wizardAnswers?.company_name || "";
    const isBepNhaMoc = companyName.toLowerCase().includes('bếp nhà mộc') || companyName.toLowerCase().includes('bep nha moc');
-   if (isBepNhaMoc) {
+   if (isBepNhaMoc && useSample) {
     await new Promise(r => setTimeout(r, 2000));
     const bnmMockReport = {
-     vibe_summary: 'Chữa lành, Ấm cúng & Chân thành',
-     vibe_keywords: ['Mindfulness', 'Heritage', 'Organic', 'Stress-relief'],
+     vibe_summary: 'Ấm áp, thật thà & gần gũi',
+     vibe_keywords: ['Cơm nhà', 'Món thật', 'Đặt nhóm văn phòng', 'Không hoa mỹ'],
      vibe_analysis: 'Nội dung sử dụng ngôn ngữ giàu cảm xúc, tập trung vào việc khơi gợi các giác quan (mùi khói bếp, vị ngọt của rau củ) để tạo cảm giác "về nhà".',
-     vibe_and_tone: 'Ấm áp, chân thành, xoa dịu tâm hồn.',
+     vibe_and_tone: 'Ấm áp, thật thà, thực dụng — như người bạn kể hôm nay có gì ăn.',
      visual_style: 'Rustic & Warm Tone',
-     visual_colors: ['Amber Wood', 'Forest Green', 'Warm Yellow'],
+     visual_colors: ['Đất nâu ấm #4A3728', 'Kho nâu đỏ #C4622D', 'Trắng ngà #F5F0E8'],
      visual_analysis: 'Sử dụng ánh sáng vàng ấm, background gỗ mộc và các góc chụp cận cảnh chất liệu tự nhiên, tạo độ tin cậy và cảm giác an toàn.',
      copywriting_hooks: [
       'Bắt đầu bằng một kỷ niệm quen thuộc thuở ấu thơ.',
-      'Nêu bật sự mệt mỏi của cuộc sống văn phòng để tạo sự đồng cảm.',
-      'Kêu gọi hành động nhẹ nhàng: "Ghé Bếp, uống bát canh cho mát lòng."'
+      'Mở bằng tên món thật và giá thật thay vì tính từ.',
+      'Một CTA duy nhất: "Reply 1 để đặt" hoặc "Đặt qua Zalo".'
      ],
      target_audience: [
-      'Dân văn phòng đang gặp tình trạng Burnout (25-35 tuổi).',
-      'Các cặp đôi/gia đình trẻ tìm kiếm không gian yên tĩnh cuối tuần.',
-      'Chuyên gia, Quản lý cấp trung cần nơi tiếp khách mang tính văn hóa.'
+      'Minh — dân văn phòng Cầu Giấy đặt cơm trưa gần như mỗi ngày.',
+      'Lan — người đặt cơm nhóm cho văn phòng và bữa tối gia đình ở Hà Đông.',
+      'Thảo — người trẻ tìm cơm lành mạnh, khám phá quán qua video ngắn.'
      ],
      learning_actions: [
-      'Thử nghiệm chuỗi Video ASMR âm thanh nấu ăn mộc mạc trên TikTok.',
+      'Đăng thực đơn ngày trước 10h00 đều đặn — thói quen quan trọng nhất.',
       'Ra mắt chuyên mục "Câu chuyện Thực Khách" trên Fanpage.',
-      'Thiết kế lại Menu theo phong cách viết tay truyền thống.'
+      'Chỉ mở TikTok khi có người phụ trách cố định.'
      ],
      community_feedback: {
       sentiment: "Tích cực & Xúc động",
@@ -125,7 +128,7 @@ export default function ContentLabPage() {
       audience_quotes: ["Xem video xong muốn về quê ăn cơm mẹ nấu quá", "Quán ở đâu vậy ạ? Nhìn chill quá!"]
      },
      deep_transcript_analysis: [
-      "Giọng đọc trầm ấm, nhịp điệu chậm (ASMR) tạo cảm giác healing.",
+      "Giọng kể đời thường, nói về nguyên liệu và người nấu thật.",
       "Không dùng từ ngữ giật tít, thay vào đó là lối kể chuyện rỉ rả tâm tình."
      ]
     };
@@ -188,6 +191,7 @@ export default function ContentLabPage() {
     alert("Lỗi: " + (data.detail || data.message));
    }
   } catch (err: any) {
+   if (!useSample && isDemoSession()) { await handleAnalyzeVibe(idx, true); return; }
    alert(`Lỗi Analyze: ${err.message || 'Lỗi kết nối Server'}`);
   } finally {
    setIsAnalyzing(false);

@@ -21,14 +21,14 @@ export default function PageA1Mission() {
  
  // State cục bộ (tránh lag khi gõ)
  const [localData, setLocalData] = useState<any>({
-  role: "Tiên phong tạo ra không gian 'Mindful Dining' (Ẩm thực chánh niệm) tại TP.HCM.",
-  business_def: "Mang đến trải nghiệm xoa dịu tâm hồn qua mâm cơm truyền thống và không gian tĩnh lặng, giải quyết vấn đề Burnout của người trẻ.",
-  purpose: "Thơm Khói Bếp - Ấm Tình Nhà: Chữa lành người thị dân bằng hương vị nguyên bản.",
-  competency: "Sở hữu hệ sinh thái Farm-to-Table 100% Organic và kiến trúc nhà gỗ độc bản tạo môi trường trị liệu tâm lý.",
+  role: "Bếp cơm nhà cho dân văn phòng và gia đình ở Cầu Giấy, Hà Đông.",
+  business_def: "Bữa cơm nhà sạch sẽ, dễ ăn, giá vừa phải — ăn được cả tuần mà không ngán.",
+  purpose: "Người bạn đáng tin trong bữa cơm hàng ngày.",
+  competency: "Hương vị cơm nhà ít dầu mỡ, rau nhập buổi sáng, chăm sóc riêng đơn nhóm qua Zalo.",
   directions: [
-   { type: 'will_do', text: 'Chỉ phục vụ tối đa 50 khách/tối để đảm bảo sự yên tĩnh tuyệt đối.' },
+   { type: 'will_do', text: 'Nhận tối đa 4 đơn nhóm lớn mỗi ngày để giữ chất lượng giờ cao điểm.' },
    { type: 'never_do', text: 'Tuyệt đối không chạy đua giảm giá sâu (Deep Discounting) phá vỡ định vị.' },
-   { type: 'might_do', text: 'Mở rộng bán các sản phẩm Organic đóng gói (trà, gạo) mang thương hiệu Bếp Nhà Mộc.' }
+   { type: 'might_do', text: 'Mở chi nhánh thứ 3 sau khi Hà Đông ổn định.' }
   ]
  });
  const userHasEdited = useRef(false);

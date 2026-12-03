@@ -6,105 +6,106 @@ import { Target, Briefcase, Zap, TrendingUp, ShieldAlert, BarChart3, Layers, Mes
 
 const COLORS = ['#0f766e', '#0369a1', '#b45309', '#4338ca', '#be185d', '#0f172a', '#3f6212', '#9f1239'];
 
+// Bản kế hoạch mẫu cho Bếp Nhà Mộc: mọi số liệu đối chiếu được với hồ sơ docs/BepNhaMoc_BrandFlow.docx
+// (Hà Nội, 2 chi nhánh, 28 nhân sự, doanh thu 600–770 triệu/tháng, marketing 15–25 triệu/tháng).
 const DEMO_EXPERT_DATA = {
  "goal_setting": {
-  "mission_statement": "Kiến tạo Bếp Nhà Mộc thành 'Thánh địa Mindful Dining' (Ẩm thực chánh niệm) tiên phong tại Sài Gòn phồn hoa. Không chỉ bán một bữa ăn, chúng ta trao đi 'Liệu pháp Chữa Lành' qua mâm cơm di sản và không gian 100+ năm tuổi để giải tỏa hội chứng Burnout của giới trẻ thành thị, đồng thời bảo tồn hệ giá trị văn hóa bản địa đang dần mai một.",
+  "mission_statement": "Đưa Bếp Nhà Mộc từ \"quán cơm sạch ở Cầu Giấy\" thành thương hiệu cơm nhà được gọi đúng tên ở Cầu Giấy và Hà Đông: bữa cơm sạch, tiện, đáng tin mà dân văn phòng và gia đình đặt thẳng với bếp, không cần chờ mã giảm giá trên app.",
   "core_competencies": [
-   { "competency": "Lợi thế Độc quyền (VRIO): Kiến trúc nhà cổ Bắc Bộ nguyên bản 120 năm tuổi giữa lòng Sài Gòn tạo ra 'Môi trường trị liệu' tĩnh lặng tuyệt đối, rào cản gia nhập thị trường (Barrier to Entry) gần như tuyệt đối do tính khan hiếm của bất động sản.", "is_vrio": true },
-   { "competency": "Chuỗi cung ứng Vertical Integration: Nguồn cung 100% Organic khép kín từ 3 Farm vệ tinh tại Đà Lạt và Củ Chi. Khẳng định triết lý 'Farm to Table', công thức di sản 3 đời hoàn toàn không sử dụng bột ngọt (No MSG), không chất bảo quản.", "is_vrio": true },
-   { "competency": "Intellectual Property (IP): Bộ nhận diện 'Mộc' đã đăng ký bảo hộ độc quyền. Quy trình chuẩn hóa (SOPs) dịch vụ khách hàng 'Từ Tâm' đã được hệ thống hóa, sẵn sàng cho lộ trình nhượng quyền (Franchise) hoặc gọi vốn (Series A).", "is_vrio": false },
-   { "competency": "First-Mover Advantage: Khai phá đại dương xanh trong ngách 'Wellness Dining', kết hợp hoàn hảo giữa ẩm thực hoài niệm và mô hình O2O Loyalty hiện đại, đi trước đối thủ ít nhất 18 tháng.", "is_vrio": true },
-   { "competency": "Talent Acquisition: Đội ngũ Bếp trưởng xuất thân từ nghệ nhân ẩm thực Hoàng gia Huế, kết hợp cùng đội ngũ R&D trẻ am hiểu sâu sắc về dinh dưỡng hiện đại (Macro/Micro Nutrients).", "is_vrio": false }
+   { "competency": "Hương vị cơm nhà ăn được nhiều ngày liền: ít dầu mỡ, không quá mặn — khách đánh giá sạch và đúng vị nhà hơn các quán bình dân cùng khu (hồ sơ doanh nghiệp, mục 3.2).", "is_vrio": true },
+   { "competency": "Quan hệ trực tiếp với nhóm văn phòng qua Zalo: 12% doanh thu đặt thẳng với giá trị đơn TB 220.000đ, 8% đơn nhóm 350–900 nghìn — kênh duy nhất bếp giữ được dữ liệu khách.", "is_vrio": true },
+   { "competency": "Giá ở giữa: suất trưa 45–65k, không phải rẻ nhất, cũng không phải nhà hàng — dư địa tăng giá trị mà không phải giảm giá.", "is_vrio": false },
+   { "competency": "Nguyên liệu nhập buổi sáng, chế biến trong ngày; nhà cung cấp quen lâu năm.", "is_vrio": false }
   ],
   "objectives": {
    "financial_goals": [
-    "Vượt đỉnh trì trệ (1.2 tỷ/tháng). Tăng trưởng Net Revenue lên mốc 2.5 tỷ VNĐ/tháng (+108%) trong Quý 1, hướng tới 3.8 tỷ vào Quý 3/2026.",
-    "Tối ưu hóa Food Cost (Giá vốn) xuống dưới 26.5% bằng cách bao tiêu nông sản, đẩy Gross Margin lên mức 73.5%.",
-    "EBITDA dự phóng đạt 28.4% (Mức xuất sắc trong ngành F&B) tương đương 1.07 tỷ VNĐ/tháng thông qua tối ưu hóa vận hành khung giờ thấp điểm (Idle Time Optimization)."
+    "Giữ doanh thu 600–770 triệu/tháng nhưng kéo tỷ trọng app giao đồ ăn từ ~50% xuống 40% trong 6 tháng. Mỗi 10% doanh thu (~68 triệu) chuyển sang Zalo tiết kiệm khoảng 14–17 triệu hoa hồng/tháng (20–25%).",
+    "Nâng biên lợi nhuận ròng từ 8–12% lên 12–14% nhờ bớt hoa hồng app và bỏ giảm giá app làm mặc định (tối đa 2 lần/tháng).",
+    "Tăng 15% số đơn suất trưa ngày thường trong 3–6 tháng mà không vượt công suất bếp giờ cao điểm."
    ],
    "marketing_goals": [
-    "Thống lĩnh Share of Voice (SOV) ngách 'Ẩm thực chữa lành'. Lọt Top 3 điểm check-in Cinematic nhất do các tạp chí Lifestyle bình chọn trong 2 quý liên tiếp.",
-    "Xây dựng tệp khách hàng trung thành: Thu thập 35,000+ First-Party Data qua Zalo Mini App. Nâng Retention Rate từ 15% lên 55%.",
-    "Tối ưu hóa phễu chuyển đổi (Funnel): Giảm CAC (Chi phí thu hút 1 khách mới) từ 250,000đ xuống dưới 35,000đ bằng chiến lược Referral Marketing và UGC (User Generated Content)."
+    "Ít nhất 30% khách đến từ khuyến mãi app đặt lại qua Zalo ở lần sau (đo bằng mã Zalo riêng in trên thẻ QR).",
+    "Xây nhận diện cho 3 món chủ lực; đăng thực đơn ngày trước 10h00 mọi ngày thường.",
+    "Google Maps đạt và giữ 4.3+ sao, phản hồi 100% review trong 48 giờ."
    ],
-   "cac_ltv_analysis": "Chiến lược Unit Economics: Tối đa hóa LTV (Life-Time Value) bằng mô hình thẻ thành viên 'Hạt Gạo'. Tỷ lệ LTV:CAC kỳ vọng đạt ngưỡng > 8:1 (Khách hàng quay lại trung bình 4 lần/tháng)."
+   "cac_ltv_analysis": "Hồ sơ chưa có số đo CAC và tỷ lệ quay lại (mục 8.1). Kế hoạch không bịa con số: tháng đầu gắn mã riêng cho mỗi kênh (thẻ QR trong đơn app, tờ rơi văn phòng, Facebook Ads) để có CAC và tỷ lệ quay lại thật, rồi mới quyết định tăng ngân sách."
   },
   "red_lines": [
-   "Brand Equity Protection: Tuyệt đối KHÔNG chạy đua 'Deep Discounting' (Giảm giá sâu, Flash Sale) hay cạnh tranh về giá trên các nền tảng Food Delivery (GrabFood, ShopeeFood).",
-   "Service Quality Ceiling: Giới hạn tối đa 60 khách/tối để bảo toàn tính độc quyền (Exclusivity), sự tĩnh lặng của không gian và chất lượng phục vụ 1:1.",
-   "Authenticity First: Không thỏa hiệp với chất lượng nguyên liệu. Mọi chiến dịch quảng cáo phải dựa trên sự thật (Truth in Advertising). Tuyệt đối không seeding đánh giá giả mạo.",
-   "Acoustic Integrity: Không phát nhạc trẻ, nhạc EDM, chỉ sử dụng âm thanh trị liệu (Tiếng nước chảy, đàn tranh, tiếng chuông gió) được đo lường dưới 45dB."
+   "Ngân sách marketing trong trần 15–25 triệu/tháng; chủ duyệt mọi khoản trước khi chi.",
+   "Không giảm giá sâu hơn 25%, không giảm cùng một món 2 tuần liền, không chạy khuyến mãi trong giờ cao điểm.",
+   "Không dùng từ phóng đại (ngon nhất, số 1), không tạo áp lực giả (flash sale, chỉ hôm nay), không tuyên bố \"sạch 100%/hữu cơ\" khi không có nguồn gốc.",
+   "Không mở kênh mới (TikTok, Instagram) khi chưa có người phụ trách cố định — bài học từ lần thử TikTok dừng sau 1 tháng."
   ]
  },
  "situation_audit": {
   "target_segments": [
    {
-    "segment_name": "Core: Urban Healers (Gen Z/Y, 22-35T, Thu nhập Khá+)",
+    "segment_name": "Cốt lõi: Minh — dân văn phòng đặt cơm trưa (Cầu Giấy, 29 tuổi)",
     "dmu_profiles": [
      {
-      "role": "Decider (Người quyết định)",
-      "pain_points": ["Hội chứng Burnout do KPI/Deadline kéo dài", "Ám ảnh thực phẩm bẩn, chán ngán Fastfood", "Cần không gian trốn áp lực MXH, detox tâm trí"],
-      "decision_drivers": ["Kiến trúc Cinematic để check-in chữa lành", "Cam kết 100% Organic, No MSG", "Kể chuyện thương hiệu thương hiệu chân thật, chạm đến cảm xúc"]
+      "role": "Người quyết định & người dùng",
+      "pain_points": ["Hay đặt trễ giờ nghỉ trưa", "Ăn mãi một chỗ thấy chán", "Không muốn mất thời gian tìm quán mới"],
+      "decision_drivers": ["Giá hợp lý, giao đúng giờ", "Phần ăn vừa đủ no", "Đã ăn thử thấy ổn"]
      }
     ],
-    "value_proposition": "Food Therapy: Mâm cơm nhà chuẩn vị di sản trong không gian nhà gỗ mộc mạc, giúp xoa dịu áp lực phố thị và tái tạo năng lượng từ gốc.",
-    "data_sources": ["Phân tích 500+ Google Reviews", "Báo cáo nội bộ AI Intake Trợ lý AI"]
+    "value_proposition": "Cơm trưa đúng giờ, đổi món mỗi ngày, đặt lại một chạm qua Zalo.",
+    "data_sources": ["Hồ sơ doanh nghiệp — Persona 1", "Cơ cấu kênh bán: app ~50% doanh thu"]
    },
    {
-    "segment_name": "Secondary: Corporate Executives (35-50T, Thu nhập Cao)",
+    "segment_name": "Giá trị cao nhất: Lan — admin đặt cơm nhóm văn phòng & bữa tối gia đình (Hà Đông, 34 tuổi)",
     "dmu_profiles": [
      {
-      "role": "Buyer (Người mua - Thư ký/Trợ lý) / User (Giám đốc)",
-      "pain_points": ["Cần không gian riêng tư, đẳng cấp để tiếp khách", "Yêu cầu khắt khe về an toàn vệ sinh thực phẩm", "Chế độ ăn kiêng đặc biệt (Vegan, Keto)"],
-      "decision_drivers": ["Phòng VIP cách âm hoàn toàn", "Dịch vụ Butler (Quản gia) phục vụ riêng", "Menu thiết kế cá nhân hóa theo khẩu vị"]
+      "role": "Người mua cho cả nhóm",
+      "pain_points": ["Chịu trách nhiệm bữa trưa của cả nhóm", "Từng bị lỗi đơn nhóm, trễ giờ", "Nhạy cảm với an toàn thực phẩm"],
+      "decision_drivers": ["Quán đáng tin, không lỗi đơn", "Đặt nhóm qua Zalo được hỗ trợ riêng", "Vệ sinh an toàn thực phẩm"]
      }
     ],
-    "value_proposition": "Executive Mindfulness: Đẳng cấp ẩm thực di sản kết hợp với không gian bảo mật, nâng tầm vị thế chủ nhà trong mọi cuộc gặp gỡ đối tác.",
-    "data_sources": ["CRM Data Analysis", "Phỏng vấn sâu 20 khách hàng B2B"]
+    "value_proposition": "Gói cơm văn phòng theo tháng: xác nhận đơn trong 15 phút, giao đúng giờ, một đầu mối Zalo.",
+    "data_sources": ["Hồ sơ doanh nghiệp — Persona 2", "Đơn nhóm 350–900 nghìn/đơn"]
    },
    {
-    "segment_name": "Niche: Expatriates & Tourists (Người nước ngoài)",
+    "segment_name": "Lan toả: Thảo — người trẻ sống lành mạnh (Thanh Xuân, 26 tuổi)",
     "dmu_profiles": [
      {
-      "role": "Initiator (Người khởi xướng)",
-      "pain_points": ["Khó tìm kiếm trải nghiệm văn hóa Việt Nam nguyên bản", "Sợ các bẫy du lịch (Tourist traps)", "Rào cản ngôn ngữ trong việc hiểu nguyên liệu"],
-      "decision_drivers": ["Menu song ngữ chi tiết câu chuyện nguyên liệu", "Review từ các cộng đồng Expat uy tín", "Trải nghiệm văn hóa đa giác quan"]
+      "role": "Người khởi xướng & lan toả",
+      "pain_points": ["Giờ ăn thất thường", "Muốn ăn healthy nhưng lười nấu", "Thấy thương hiệu trông \"bình dân\""],
+      "decision_drivers": ["Ảnh món ăn thật, đẹp", "Câu chuyện đằng sau món ăn", "Phần cơm lành mạnh rõ ràng"]
      }
     ],
-    "value_proposition": "Authentic Vietnam: Hành trình xuyên không gian và thời gian, nếm trọn tinh hoa văn hóa Việt qua từng nguyên liệu bản địa được kể chuyện tinh tế.",
-    "data_sources": ["TripAdvisor Trends", "Vietnam Tourism Report 2025"]
+    "value_proposition": "Cơm gạo lứt, ức gà, rau luộc 59–79k với ảnh thật chụp tại bếp.",
+    "data_sources": ["Hồ sơ doanh nghiệp — Persona 3"]
    }
   ],
   "directional_policy": {
-   "market_attractiveness": "Rất Cao (9.2/10) — Xu hướng Mindful Dining và Wellness đang tăng trưởng 45% YoY toàn cầu, đặc biệt bùng nổ sau đại dịch.",
-   "business_strength": "Mạnh (8.5/10) — Sở hữu 'Concept lõi' cực mạnh, kiến trúc độc bản. Tuy nhiên cần hệ thống hóa công nghệ quản trị (ERP/CRM).",
-   "investment_decision": "Invest & Expand (Ô Star) — Rót vốn mạnh vào Digital Transformation, O2O và mở rộng sang phân khúc Corporate B2B."
+   "market_attractiveness": "Trung bình (6/10) — nhu cầu cơm ngày thường ổn định ở khu văn phòng, nhưng rất đông đối thủ và cạnh tranh chủ yếu bằng giá trên app.",
+   "business_strength": "Trung bình khá (6.5/10) — sản phẩm được khen sạch và đúng vị nhà, nhưng định vị mờ, chưa có món chủ lực, dữ liệu khách phân mảnh, phụ thuộc vào chủ.",
+   "investment_decision": "Tăng trưởng chọn lọc — dồn nguồn lực vào kênh trực tiếp (Zalo) và đơn nhóm văn phòng; ổn định Hà Đông trước khi mở thêm điểm."
   }
  },
  "strategy": {
-  "ansoff_matrix_choice": "Chiến lược Tái định vị (Market Penetration) & Khai phá Sản phẩm mới (Product Development - Corporate Eco Lunch, Wellness Gift Box).",
-  "positioning_statement": "Blue Ocean Strategy: Bếp Nhà Mộc không chỉ là nhà hàng, mà là 'Điểm trú ẩn tâm lý' duy nhất kết hợp Ẩm thực di sản, Trị liệu không gian và Công nghệ cá nhân hóa tại trung tâm Sài Gòn.",
-  "expected_roi_justification": "Ngân sách đầu tư Phase 1: 1.5 Tỷ VNĐ. Incremental Revenue dự kiến: +1.8 Tỷ VNĐ/tháng. Break-even point (Điểm hòa vốn) của chiến dịch: 45 ngày. ROI ước tính 214% sau 6 tháng triển khai."
+  "ansoff_matrix_choice": "Thâm nhập thị trường (khách hiện tại ở Cầu Giấy, Hà Đông) + Phát triển sản phẩm nhẹ (gói cơm văn phòng theo tháng, 3 món chủ lực).",
+  "positioning_statement": "Với dân văn phòng và gia đình ở Cầu Giấy, Hà Đông, Bếp Nhà Mộc là bữa cơm nhà sạch, tiện, đáng tin — ăn được cả tuần mà không ngán, vì nấu kiểu nhà, ít dầu mỡ, rau nhập buổi sáng.",
+  "expected_roi_justification": "Ngân sách đợt 1: 35 triệu trong 6 tuần (trong trần 15–25 triệu/tháng). Nếu 30% khách app chuyển sang Zalo, khoảng 10% doanh thu đổi kênh, bớt 14–17 triệu hoa hồng mỗi tháng — đợt 1 hoàn vốn trong khoảng 2–3 tháng, chưa tính đơn nhóm tăng thêm."
  },
  "tactics": {
   "tactics_7ps": [
-   { "p_name": "Product", "action_bullet": "Quy hoạch Menu: Giữ Cơm Niêu làm Core, Launch 'Corporate Eco Lunch' & 'Mindful Omakase'.", "kpi": "Tăng 45% doanh thu 11h-14h.", "budget_vnd": 120000000, "budget_allocation_percent": 8.0, "moscow_tag": "MUST_HAVE" },
-   { "p_name": "Price", "action_bullet": "Áp dụng Premium Value Pricing (+25%) tương xứng định vị mới. Không giảm giá, chỉ Add-on giá trị.", "kpi": "Gross Margin > 73.5%.", "budget_vnd": 0, "budget_allocation_percent": 0.0, "moscow_tag": "MUST_HAVE" },
-   { "p_name": "Promotion", "action_bullet": "Cinematic Brand Film 'Về nhà ăn cơm' & Phủ sóng 50+ Micro-Influencers Lifestyle/Wellness.", "kpi": "5M+ Views, 4000+ Bookings.", "budget_vnd": 450000000, "budget_allocation_percent": 30.0, "moscow_tag": "MUST_HAVE" },
-   { "p_name": "Place", "action_bullet": "O2O Lead Gen: Chạy Performance Ads đa kênh (TikTok, FB, Zalo) điều hướng về Booking Engine riêng.", "kpi": "CAC < 35K VNĐ.", "budget_vnd": 350000000, "budget_allocation_percent": 23.3, "moscow_tag": "MUST_HAVE" },
-   { "p_name": "Physical Evid.", "action_bullet": "Rebranding Visuals: Nâng cấp Ánh sáng Art-lighting, Bao bì Eco bã mía 100%, Đồng phục Linen thêu tay.", "kpi": "Tăng 60% UGC Check-in.", "budget_vnd": 280000000, "budget_allocation_percent": 18.7, "moscow_tag": "SHOULD_HAVE" },
-   { "p_name": "Process", "action_bullet": "Launch Zalo Mini App 'Hạt Gạo' tích hợp AI CRM (Loyalty, Real-time Booking, Habit Tracking).", "kpi": "Retention > 55%.", "budget_vnd": 200000000, "budget_allocation_percent": 13.3, "moscow_tag": "MUST_HAVE" },
-   { "p_name": "People", "action_bullet": "Chương trình 'Mindful Host': Đào tạo nhân viên kỹ năng thiền trà và nghệ thuật kể chuyện (Kể chuyện thương hiệu).", "kpi": "Customer CSAT > 4.8/5.", "budget_vnd": 100000000, "budget_allocation_percent": 6.7, "moscow_tag": "COULD_HAVE" }
+   { "p_name": "Product", "action_bullet": "Chọn 3 món chủ lực từ dữ liệu bán (vd. cơm gà rim gừng, thịt kho trứng, canh cua); ra gói cơm văn phòng theo tháng cho nhóm 5+ người.", "kpi": "3 món chiếm 35% đơn trưa; 10 nhóm đăng ký gói tháng.", "budget_vnd": 4000000, "budget_allocation_percent": 11.4, "moscow_tag": "MUST_HAVE" },
+   { "p_name": "Price", "action_bullet": "Tăng giá trị thay vì giảm giá: tặng đồ uống kèm suất, combo 2 người 180k; giảm giá app tối đa 2 lần/tháng.", "kpi": "Biên lợi nhuận ròng ≥ 12%.", "budget_vnd": 0, "budget_allocation_percent": 0.0, "moscow_tag": "MUST_HAVE" },
+   { "p_name": "Promotion", "action_bullet": "Đăng thực đơn ngày trước 10h00; Facebook Ads nhắm văn phòng bán kính 2km (9 triệu); 1 buổi chụp ảnh món thật bằng ánh sáng tự nhiên (3 triệu); xin review Google Maps (2 triệu).", "kpi": "Có số đơn/chi phí cho mỗi kênh; 4.3+ sao.", "budget_vnd": 14000000, "budget_allocation_percent": 40.0, "moscow_tag": "MUST_HAVE" },
+   { "p_name": "Place", "action_bullet": "Thẻ QR \"Đặt lại qua Zalo\" trong mọi đơn GrabFood/ShopeeFood, mỗi thẻ một mã riêng để đo chuyển đổi.", "kpi": "30% khách app đặt lại qua Zalo.", "budget_vnd": 5000000, "budget_allocation_percent": 14.3, "moscow_tag": "MUST_HAVE" },
+   { "p_name": "Physical Evid.", "action_bullet": "Nhãn dán và túi cho đơn nhóm, đơn gia đình theo bảng màu thương hiệu (nâu đất #4A3728, kho nâu đỏ #C4622D).", "kpi": "Khách nhắc tên Bếp Nhà Mộc trong review.", "budget_vnd": 3000000, "budget_allocation_percent": 8.6, "moscow_tag": "SHOULD_HAVE" },
+   { "p_name": "Process", "action_bullet": "Zalo OA trả lời trong 15 phút (8h–13h, 17h–20h), mẫu xác nhận đơn; sổ khách hàng chung cho đơn app và Zalo; tối đa 4 đơn nhóm lớn mỗi ngày.", "kpi": "Không lỗi đơn nhóm; 80+ liên hệ Zalo mới.", "budget_vnd": 7000000, "budget_allocation_percent": 20.0, "moscow_tag": "MUST_HAVE" },
+   { "p_name": "People", "action_bullet": "Hướng dẫn nhân viên quy trình xử lý phàn nàn 3 bước (nhận lỗi → chuyển Zalo → giải pháp cụ thể) và phản hồi review trong 48 giờ.", "kpi": "100% review được phản hồi trong 48 giờ.", "budget_vnd": 2000000, "budget_allocation_percent": 5.7, "moscow_tag": "COULD_HAVE" }
   ],
-  "total_budget_used": 1500000000,
-  "task_ready_checklist": ["Duyệt Storyboard 'Về nhà ăn cơm'", "Chốt Hợp đồng 3 Farm vệ tinh Độc quyền", "Launch Zalo Mini App Phase 1 (Core CRM)", "Sản xuất bao bì Eco & Đồng phục mới", "Thi công hệ thống Art-lighting không gian"]
+  "total_budget_used": 35000000,
+  "task_ready_checklist": ["Chủ duyệt 3 món chủ lực và giá gói tháng", "In 2.000 thẻ QR mã riêng", "Lịch đăng thực đơn ngày trước 10h00", "Mẫu trả lời Zalo và quy trình phàn nàn 3 bước", "Đặt lịch 1 buổi chụp ảnh món buổi sáng"]
  },
  "cfo_risk": {
-  "cfo_comment": "Từ góc nhìn Tài chính & Quản trị Rủi ro (CFO/CRO): Đòn bẩy 1.5 tỷ VNĐ (chiếm 15% dòng tiền thặng dư dự phóng) là mức đầu tư hoàn toàn nằm trong vùng an toàn (Safe Zone). Cơ cấu phân bổ ngân sách rất hợp lý khi dồn 53.3% vào Growth (Promotion + Place) để tạo lực đẩy doanh thu ngắn hạn, trong khi vẫn dành 46.7% cho Capability Building (Process, People, Physical) tạo hào nước bảo vệ dài hạn.",
+  "cfo_comment": "Đợt 1 chi 35 triệu trong 6 tuần, tức khoảng 25 triệu/tháng — đúng trần trên 15–25 triệu của hồ sơ, bằng khoảng 3,7% doanh thu. 74% ngân sách đi vào các khoản đo được bằng mã riêng (quảng cáo, thẻ QR, Zalo). Chưa duyệt bất kỳ khoản nào cần designer hay đội content chuyên trách vì doanh nghiệp chưa có.",
   "risk_assessment": [
-   { "risk_scenario": "Rủi ro Vận hành (Operational Risk): Quá tải công suất bếp & dịch vụ (Overload) do Marketing tạo hiệu ứng Viral vượt dự kiến.", "trigger_point_metric": "Thời gian lên món (TAT) vượt quá 22 phút (Chuẩn là 15p) & Tỷ lệ hủy bàn > 5%.", "contingency_plan_b": "Kích hoạt Scarcity Mode ngay lập tức: 100% Booking qua Zalo App, đóng hoàn toàn tính năng Walk-in khách vãng lai, tăng giá Surge Pricing 15% vào giờ cao điểm." },
-   { "risk_scenario": "Rủi ro Chuỗi cung ứng (Supply Chain Risk): Đứt gãy nguồn nguyên liệu hữu cơ (do thời tiết, logistics), giá nông sản leo thang ảnh hưởng biên lợi nhuận.", "trigger_point_metric": "Food Cost (COGS) vượt trần 29% trong 2 tuần liên tiếp (Chuẩn mục tiêu là 26.5%).", "contingency_plan_b": "Kích hoạt hợp đồng bao tiêu rủi ro (Hedging Contracts) với 3 Farm vệ tinh, đồng thời có sẵn menu linh hoạt (Dynamic Menu) chuyển đổi món dựa trên nguyên liệu dồi dào." },
-   { "risk_scenario": "Rủi ro Truyền thông (Reputation Risk): Đối thủ cạnh tranh tung tin đồn thất thiệt về nguồn gốc nguyên liệu thực phẩm, khủng hoảng mạng xã hội.", "trigger_point_metric": "Sentiment Score trên Social Media rớt xuống dưới mức trung lập (< 50) trong 24h.", "contingency_plan_b": "Kích hoạt giao thức Crisis Management: Công bố minh bạch (Real-time Live Camera) toàn bộ quá trình thu hoạch tại Farm và quy trình Bếp mở. Kêu gọi báo chí uy tín đính chính." }
+   { "risk_scenario": "Quá tải bếp giờ cao điểm 11h15–12h45 khi đơn nhóm tăng.", "trigger_point_metric": "Trễ đơn trên 15 phút hoặc hơn 4 đơn nhóm lớn (10+ người) trong một ngày.", "contingency_plan_b": "Nhận đơn nhóm đặt trước từ 10h00, giao sớm 11h00; ngừng nhận đơn nhóm mới khi đủ 4 đơn/ngày." },
+   { "risk_scenario": "Giá thịt heo, gà tăng giữa tháng 1 làm giảm biên lợi nhuận combo Tết.", "trigger_point_metric": "Giá nguyên liệu chính tăng hơn 10% so với lúc báo giá.", "contingency_plan_b": "Chốt giá với nhà cung cấp trước 28/12 cho các đơn đã xác nhận; đổi món trong combo theo nguyên liệu sẵn có." },
+   { "risk_scenario": "Khách app không chuyển sang Zalo, ngân sách thẻ QR không hiệu quả.", "trigger_point_metric": "Dưới 10% mã QR được dùng sau 3 tuần.", "contingency_plan_b": "Đổi ưu đãi trên thẻ (tặng đồ uống ở đơn Zalo đầu tiên), dồn phần còn lại sang đơn nhóm văn phòng." }
   ]
  }
 };
@@ -151,7 +152,7 @@ export default function ExecutiveReport() {
  ];
 
  // Modern McKinsey/BCG aesthetic report class
- const pageClass = "w-full sm:w-[210mm] mx-auto bg-white text-slate-900 shadow-2xl print:shadow-none print:m-0 relative overflow-hidden font-inter mb-12 print:mb-0 print:break-after-page rounded-sm border border-slate-200/60";
+ const pageClass = "w-full max-w-[210mm] mx-auto bg-white text-slate-900 shadow-2xl print:shadow-none print:m-0 relative overflow-hidden font-inter mb-12 print:mb-0 print:break-after-page rounded-sm border border-slate-200/60";
  const innerPageClass = "p-[15mm] sm:p-[20mm] flex flex-col h-full";
  
  const LoraFont = 'font-lora';

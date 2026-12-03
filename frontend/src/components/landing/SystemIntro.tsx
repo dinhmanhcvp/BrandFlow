@@ -1,17 +1,28 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
+
+// Chỉ chào một lần mỗi phiên trình duyệt: chuyển trang, đăng nhập hay tải lại trong buổi demo không hiện lại.
+const SEEN_KEY = 'brandflow_intro_seen';
+let seenAtLoad: boolean | undefined;
+let playedThisLoad = false;
+const getSeen = () => playedThisLoad || (seenAtLoad ??= sessionStorage.getItem(SEEN_KEY) === '1');
+const noopSubscribe = () => () => {};
 
 export default function SystemIntro() {
+ const seen = useSyncExternalStore(noopSubscribe, getSeen, () => false);
  const [stage, setStage] = useState<'intro' | 'zoom' | 'hidden'>('intro');
 
  useEffect(() => {
   // Hold the "hello" screen for 2.5 seconds, then zoom out
+  if (seen) return;
+  sessionStorage.setItem(SEEN_KEY, '1');
   const zoomTimer = setTimeout(() => {
    setStage('zoom');
   }, 2500);
 
   const hideTimer = setTimeout(() => {
+   playedThisLoad = true;
    setStage('hidden');
   }, 4000);
 
@@ -19,9 +30,9 @@ export default function SystemIntro() {
    clearTimeout(zoomTimer);
    clearTimeout(hideTimer);
   };
- }, []);
+ }, [seen]);
 
- if (stage === 'hidden') return null;
+ if (seen || stage === 'hidden') return null;
 
  return (
   <div 

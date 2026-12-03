@@ -16,7 +16,7 @@ export default function Phase5_Creative({ onNext, onBack }: { onNext: () => void
   const [copiedColor, setCopiedColor] = useState<string | null>(null);
   const [copiedText, setCopiedText] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const [specimenText, setSpecimenText] = useState('Bếp Nhà Mộc · Cơm Niêu Chữa Lành Cho Dân Công Sở');
+  const [specimenText, setSpecimenText] = useState('Bếp Nhà Mộc · Cơm nhà sạch, tiện, đáng tin');
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -43,161 +43,112 @@ export default function Phase5_Creative({ onNext, onBack }: { onNext: () => void
 
   // ── 1. Heritage Color System ──
   const COLOR_PALETTE = [
-    {
-      name: 'Nâu Gụ Mộc',
-      enName: 'Teak Heritage Brown',
-      hex: '#4A2E18',
-      role: 'Màu nhận diện chủ đạo (Primary Dark)',
-      usage: 'Logo, tiêu đề thực đơn, viền niêu đất nung',
-      rgb: 'RGB(74, 46, 24)',
-      bgClass: 'bg-[#4A2E18]'
-    },
-    {
-      name: 'Men Gốm Phù Lãng',
-      enName: 'Terra Cotta Amber',
-      hex: '#C2410C',
-      role: 'Màu nhấn cảm xúc (Warm Accent)',
-      usage: 'Huy hiệu ưu đãi, màu cá kho tộ, nút CTA đặt món',
-      rgb: 'RGB(194, 65, 12)',
-      bgClass: 'bg-[#C2410C]'
-    },
-    {
-      name: 'Lá Chuối Tươi',
-      enName: 'Banana Leaf Green',
-      hex: '#15803D',
-      role: 'Biểu trưng tươi ngon (Fresh Organic)',
-      usage: 'Cam kết xanh, bao bì sinh học, huy hiệu sạch 100%',
-      rgb: 'RGB(21, 128, 61)',
-      bgClass: 'bg-[#15803D]'
-    },
-    {
-      name: 'Vàng Nếp Mùa',
-      enName: 'Golden Grain Yellow',
-      hex: '#D97706',
-      role: 'Màu kích thích vị giác (Appetite Warm)',
-      usage: 'Cơm cháy giòn, hạt gạo mùa vàng, thẻ hội viên VIP',
-      rgb: 'RGB(217, 119, 6)',
-      bgClass: 'bg-[#D97706]'
-    },
-    {
-      name: 'Trắng Men Bát Tràng',
-      enName: 'Ceramic Ivory White',
-      hex: '#FDFBF7',
-      role: 'Màu nền thoáng đãng (Surface Light)',
-      usage: 'Nền hộp bã mía, khoảng thở giao diện, thiệp mời B2B',
-      rgb: 'RGB(253, 251, 247)',
-      bgClass: 'bg-[#FDFBF7]'
-    }
+    { name: 'Đất nâu ấm', enName: 'Warm Earth Brown', hex: '#4A3728', role: 'Màu chính (Primary)', usage: 'Text chính, viền, yếu tố logo', rgb: 'RGB(74, 55, 40)', bgClass: 'bg-[#4A3728]' },
+    { name: 'Kho nâu đỏ', enName: 'Braise Red-Brown', hex: '#C4622D', role: 'Màu nhấn (Accent)', usage: 'CTA, nhãn giá, tiêu đề nổi bật — thay cho đỏ thuần', rgb: 'RGB(196, 98, 45)', bgClass: 'bg-[#C4622D]' },
+    { name: 'Rau xanh', enName: 'Vegetable Green', hex: '#6B8F5E', role: 'Màu hỗ trợ (Support)', usage: 'Ký hiệu suất lành mạnh, nhãn theo mùa', rgb: 'RGB(107, 143, 94)', bgClass: 'bg-[#6B8F5E]' },
+    { name: 'Gạo', enName: 'Rice Beige', hex: '#E8D5B0', role: 'Nền phụ (Warm Surface)', usage: 'Nền ấm, panel làm nổi bật', rgb: 'RGB(232, 213, 176)', bgClass: 'bg-[#E8D5B0]' },
+    { name: 'Trắng ngà', enName: 'Ivory White', hex: '#F5F0E8', role: 'Nền cơ bản (Surface Light)', usage: 'Nền bài đăng, cảm giác bao bì', rgb: 'RGB(245, 240, 232)', bgClass: 'bg-[#F5F0E8]' }
   ];
 
   // ── 2. Content Templates by Platform ──
   const PLATFORM_CONTENT = {
     zalo: {
-      platformName: 'Zalo Mini App & OA Feed',
-      audience: 'Dân văn phòng bán kính 2km Duy Tân · Khung giờ 10h30 - 11h15',
-      copy: `🌿 11h15 rồi, đừng để deadline "nuốt chửng" bữa trưa của bạn!
+      platformName: 'Zalo OA Broadcast',
+      audience: 'Khách quen đã lưu số bếp · gửi trước 10h00 ngày thường',
+      copy: `Hôm nay bếp có:
+• Cơm gà rim gừng — gà ta, nước kho đậm vừa, ăn với dưa cải · 55k
+• Cơm thịt kho trứng · 50k
+• Canh cua rau rút (rau nhập sáng nay)
 
-Bỏ lại màn hình máy tính chói mắt và tiếng gõ phím rào rào, hãy ngồi xuống thưởng thức niêu cơm thơm lừng gạo ST25 cùng cá bống kho tộ đậm vị mộc mạc từ Bếp Nhà Mộc.
+Đặt từ 5 phần trở lên cho văn phòng, bếp giao lúc 11h45.
 
-🍱 100% món ăn được giữ nóng hổi trong hộp bã mía sinh học kháng nhiệt 120°C, ship tận bàn làm việc chỉ trong 16 phút.
-
-🎁 ĐẶC QUYỀN TRÊN ZALO MINI APP:
-• Giảm ngay 15% cho đơn nhóm từ 3 phần
-• Miễn phí canh cua mồng tơi & tráng miệng chè sen
-• Tích điểm tự động đổi voucher cơm tuần
-
-Bấm nút bên dưới để chọn món ngay trước giờ cao điểm kẻo hết cơm niêu nhé bạn ơi!`,
-      hashtags: '#BepNhaMoc #ComNieuChuaLanh #ZaloMiniApp #ComTruaVanPhong',
-      cta: 'Đặt Cơm Trưa Ngay · Giảm 15%',
-      likes: '1.4K',
-      comments: '342',
-      shares: '89',
-      toneScores: { mindful: 96, authentic: 94, ctaStrength: 90 }
+Reply "1" để đặt — bếp xác nhận trong 15 phút.`,
+      hashtags: '#BepNhaMoc #ComNhaCauGiay #ThucDonHomNay',
+      cta: 'Reply "1" để đặt',
+      likes: '64',
+      comments: '23',
+      shares: '5',
+      toneScores: { warm: 94, authentic: 96, ctaStrength: 90 }
     },
     facebook: {
-      platformName: 'Facebook Sponsored Feed',
-      audience: 'Nhân sự 24 - 40 tuổi, Tòa nhà Keangnam, FPT Tower, CMC Building',
-      copy: `[GỬI DÂN CÔNG SỞ DUY TÂN] Bạn có đang ăn trưa trong vội vã chỉ để kịp chấm công?
+      platformName: 'Facebook Feed · Thực đơn ngày',
+      audience: 'Dân văn phòng 24–40 tuổi, bán kính 2km quanh Cầu Giấy và Hà Đông',
+      copy: `Trưa nay ăn gì ở Cầu Giấy?
 
-Khoa học chứng minh: 70% cảm giác uể oải, buồn ngủ lúc 14h00 xuất phát từ những bữa trưa dầu mỡ và bột ngọt.
+Cơm cá kho — cá kho riềng, nước kho cô đặc, thịt mềm không bở. Kèm rau luộc chấm kho quẹt và canh rau ngót. 55k, ship tận văn phòng.
 
-Tại Bếp Nhà Mộc, chúng mình không bán một hộp cơm công nghiệp. Chúng mình mang đến một "khoảng lặng chữa lành" giữa ngày làm việc:
-👉 Cơm niêu nấu từ gạo ST25 dẻo thơm từng hạt
-👉 Cá kho tộ, thịt rang cháy cạnh chuẩn vị mâm cơm mẹ nấu
-👉 Đựng trong hộp bã mía tự nhiên, an toàn tuyệt đối cho sức khỏe
+Rau nhập buổi sáng, chế biến trong ngày.
 
-Ăn ngon để tái tạo năng lượng. Đặt một bữa cơm trưa tử tế cho chính mình ngay hôm nay!`,
-      hashtags: '#BepNhaMoc #MindfulDining #ComNieuGiaDinh #AnTruaLanhManh',
-      cta: 'Xem Thực Đơn Hôm Nay',
-      likes: '2.8K',
-      comments: '516',
-      shares: '174',
-      toneScores: { mindful: 92, authentic: 96, ctaStrength: 86 }
+Đặt qua Zalo bếp: 09xx xxx xxx`,
+      hashtags: '#BepNhaMoc #ComVanPhong #ComNha',
+      cta: 'Đặt qua Zalo',
+      likes: '182',
+      comments: '31',
+      shares: '12',
+      toneScores: { warm: 90, authentic: 97, ctaStrength: 86 }
     },
     tiktok: {
-      platformName: 'TikTok Script & Storyboard',
-      audience: 'Gen Z & Millennial Professionals · ASMR & Cinematic Foodie',
-      copy: `🎬 KỊCH BẢN VIDEO ASMR (Thời lượng: 30 giây):
+      platformName: 'Video ngắn (chỉ chạy khi có người phụ trách cố định)',
+      audience: 'Persona Thảo · người trẻ thích cơm lành mạnh, khám phá quán qua video',
+      copy: `KỊCH BẢN 20 GIÂY — quay bằng điện thoại, ánh sáng cửa sổ buổi sáng:
 
-[00:00 - 00:05] Cận cảnh âm thanh: Tiếng gõ bàn phím dồn dập → Âm thanh bụng đói cồn cào → Chuyển cảnh tiếng bốc khói xèo xèo của niêu cơm cá bống.
-[00:06 - 00:15] Visual chữa lành: Đôi bàn tay người đầu bếp mộc mạc rắc hành hoa tươi, múc từng muỗng canh cua mồng tơi xanh mướt vào hộp bã mía sinh học.
-[00:16 - 00:24] Unboxing tại văn phòng: Mở nắp hộp bã mía bốc khói ngun ngút tại bàn làm việc giữa giờ trưa. Tiếng cắn miếng cơm cháy giòn rụm "RỘM!".
-[00:25 - 00:30] Voiceover ấm áp: "Bão deadline ngoài kia cứ để sau. Giờ này là của mâm cơm mẹ nấu. Bếp Nhà Mộc - Chữa lành từng bữa trưa."
+[00:00–00:05] 6h sáng: thùng rau vừa nhập, tay nhặt rau rút.
+[00:06–00:12] Nồi gà rim gừng sôi lăn tăn, cận cảnh nước kho.
+[00:13–00:18] Suất cơm đủ món trên khay gỗ: cơm, gà, rau, canh.
+[00:19–00:20] Chữ trên màn hình: "Cơm nhà, nấu mỗi sáng. Bếp Nhà Mộc — Cầu Giấy."
 
-🔗 Ghé bio đặt cơm để nhận voucher 20k cho đơn đầu tiên!`,
-      hashtags: '#ASMRFood #BepNhaMoc #POVVanPhong #ComNieu #AnNgonMoiNgay',
-      cta: 'Ghé Zalo OA Nhận Voucher',
-      likes: '14.2K',
-      comments: '1.2K',
-      shares: '890',
-      toneScores: { mindful: 98, authentic: 90, ctaStrength: 88 }
+Ghi chú từ hồ sơ: lần thử TikTok trước dừng sau 1 tháng vì không có người phụ trách. Chỉ bắt đầu khi đã có người đăng đều 3 video/tuần.`,
+      hashtags: '#BepNhaMoc #ComNha #HaNoiAnGi',
+      cta: 'Link đặt cơm trong bio',
+      likes: '—',
+      comments: '—',
+      shares: '—',
+      toneScores: { warm: 88, authentic: 95, ctaStrength: 80 }
     },
     linkedin: {
-      platformName: 'LinkedIn B2B Article',
-      audience: 'HR Managers, Operations Directors, Corporate Welfare Leaders',
-      copy: `Bữa trưa công sở: Phúc lợi nhân sự bị bỏ quên hay đòn bẩy tăng 30% hiệu suất làm việc?
+      platformName: 'Thư chào gói cơm văn phòng (gửi qua Zalo / email)',
+      audience: 'Người phụ trách bữa trưa ở văn phòng 5–30 người (persona Lan)',
+      copy: `Chào chị,
 
-Kính gửi các anh/chị phụ trách Nhân sự & Vận hành doanh nghiệp,
+Bếp Nhà Mộc nấu cơm trưa cho văn phòng quanh Cầu Giấy và Hà Đông từ năm 2019. Gói cơm văn phòng theo tháng giúp chị khỏi phải đặt lại mỗi ngày:
 
-Theo khảo sát sức khỏe nghề nghiệp 2025, hơn 65% nhân sự thừa nhận năng suất buổi chiều sụt giảm nghiêm trọng sau những bữa ăn ngoài thiếu kiểm soát vệ sinh và chứa nhiều phụ gia thực phẩm.
+1. Nhắn số phần trước 10h, bếp xác nhận trong 15 phút.
+2. Giao 11h–11h45, mỗi suất ghi tên người nhận.
+3. Thực đơn đổi mỗi ngày, có suất nhẹ gạo lứt – ức gà.
+4. Một đầu mối Zalo, đối soát cuối tháng, có hoá đơn.
 
-Bếp Nhà Mộc hân hạnh giới thiệu giải pháp "Bữa Cơm Đồng Nghiệp - Corporate Dining":
-1. Dinh dưỡng cân bằng: Thực đơn luân phiên 30 ngày, tối ưu protein sạch và chất xơ.
-2. Tiêu chuẩn Xanh (ESG): 100% sử dụng bao bì bã mía sinh học, không rác thải nhựa tại văn phòng.
-3. Hóa đơn VAT & Pháp lý đầy đủ: Đối soát công nợ linh hoạt cuối tháng.
-
-Chúng tôi dành tặng 10 gói Tasting Event (Ăn thử miễn phí 20 suất) cho các doanh nghiệp quy mô trên 50 nhân sự tại Hà Nội trong tháng này.`,
-      hashtags: '#CorporateWellness #HRVietnam #EmployeeBenefit #ESG #BepNhaMoc',
-      cta: 'Đăng Ký Tasting Event Doanh Nghiệp',
-      likes: '840',
-      comments: '112',
-      shares: '68',
-      toneScores: { mindful: 88, authentic: 95, ctaStrength: 94 }
+Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
+      hashtags: '#BepNhaMoc #ComVanPhong',
+      cta: 'Nhắn Zalo để nhận 5 suất ăn thử',
+      likes: '—',
+      comments: '—',
+      shares: '—',
+      toneScores: { warm: 86, authentic: 95, ctaStrength: 92 }
     }
   };
 
   // ── 3. Packaging Specs Data ──
   const PACKAGING_SPECS = [
     {
-      title: 'Hộp Cơm Bã Mía 3 Ngăn Ép Nhiệt',
-      subtitle: 'Quy cách sinh học tiêu chuẩn FDA',
-      tag: 'Kháng dầu 120°C',
-      detail: 'Sản xuất từ 100% bã mía tự nhiên, tự phân hủy sinh học trong 45 ngày. Giữ nhiệt độ cơm nóng hổi 60°C trong suốt 45 phút giao hàng.',
-      features: ['Ngăn riêng biệt không lẫn vị', 'An toàn lò vi sóng 3 phút', 'Thân thiện môi trường 100%']
+      title: 'Thẻ QR "Đặt lại qua Zalo"',
+      subtitle: 'Bỏ vào mọi túi đơn GrabFood / ShopeeFood',
+      tag: 'Mỗi kênh một mã',
+      detail: 'Thẻ 9×5,5 cm, nền trắng ngà, chữ nâu đất. Mỗi lô in một mã riêng để đo bao nhiêu khách app quay lại đặt thẳng với bếp.',
+      features: ['Ưu đãi tặng đồ uống ở đơn Zalo đầu tiên', 'Không giảm giá', 'Đo được tỷ lệ chuyển đổi']
     },
     {
-      title: 'Tem Niêm Phong Chống Đổ Canh QR Code',
-      subtitle: 'Bảo mật ẩm thực & Tích điểm O2O',
-      tag: 'Tamper-Evident Seal',
-      detail: 'Tem dán mép hộp bã mía có rãnh xé một chiều, cam kết đơn hàng nguyên vẹn từ tay đầu bếp đến bàn làm việc. Quét mã QR để nhận điểm thưởng.',
-      features: ['Chống mở nắp dọc đường', 'Mã QR cấp mã voucher tức thì', 'In mực thực phẩm từ đậu nành']
+      title: 'Nhãn dán đơn nhóm văn phòng',
+      subtitle: 'Ghi tên người nhận trên từng suất',
+      tag: 'Giảm lỗi đơn nhóm',
+      detail: 'Nhãn tròn 5 cm màu kho nâu đỏ, ghi tên người nhận và món. Logo nhỏ góc dưới phải theo quy chuẩn.',
+      features: ['Đúng tên, đúng món', 'Theo bảng màu thương hiệu', 'In theo lô nhỏ, chi phí thấp']
     },
     {
-      title: 'Thẻ Thành Viên "Bữa Cơm Đồng Nghiệp"',
-      subtitle: 'Thẻ trả trước (Prepaid Pass) B2B',
-      tag: 'Tiết kiệm 15%',
-      detail: 'Gói thẻ cơm trưa 20 ngày dành cho nhóm đồng nghiệp. Thiết kế kỹ thuật số mô phỏng vân gỗ khắc laser, lưu trữ trực tiếp trong Zalo Ví.',
-      features: ['Chia sẻ số dư trong nhóm', 'Bảo lưu ngày nếu nghỉ phép', 'Tặng món tráng miệng thứ 6']
+      title: 'Gói cơm văn phòng theo tháng',
+      subtitle: 'Dành cho nhóm từ 5 người',
+      tag: 'Một đầu mối Zalo',
+      detail: 'Đặt trước 10h, giao 11h–11h45 để tránh giờ bếp quá tải. Tối đa 4 đơn nhóm lớn mỗi ngày để giữ chất lượng.',
+      features: ['Đối soát cuối tháng', 'Bảo lưu ngày nghỉ', 'Có suất nhẹ gạo lứt – ức gà']
     }
   ];
 
@@ -217,7 +168,7 @@ Chúng tôi dành tặng 10 gói Tasting Event (Ăn thử miễn phí 20 suất)
             Creative & Content Studio
           </h1>
           <p className="text-slate-600 dark:text-slate-400 mt-1.5 text-xs md:text-sm font-medium max-w-3xl leading-relaxed">
-            Hệ thống nhận diện thương hiệu di sản F&B kết hợp mô phỏng nội dung truyền thông đa kênh theo thời gian thực. Đảm bảo mọi điểm chạm từ bài đăng Zalo đến hộp cơm bã mía đều đồng nhất 100% Brand DNA.
+            Hệ thống nhận diện theo quy chuẩn trong hồ sơ Bếp Nhà Mộc, kết hợp mô phỏng nội dung truyền thông đa kênh theo thời gian thực. Đảm bảo mọi điểm chạm từ bài đăng Zalo đến túi đơn đều cùng giọng, cùng màu với Brand DNA.
           </p>
         </div>
 
@@ -301,7 +252,7 @@ Chúng tôi dành tặng 10 gói Tasting Event (Ăn thử miễn phí 20 suất)
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-black text-xs md:text-sm text-slate-900 dark:text-white">
-                        Bếp Nhà Mộc · Cơm Niêu Chữa Lành
+                        Bếp Nhà Mộc · Cơm nhà sạch, tiện, đáng tin
                       </span>
                       <span className="w-3.5 h-3.5 rounded-full bg-blue-500 text-white flex items-center justify-center text-[9px] font-black">
                         ✓
@@ -347,10 +298,10 @@ Chúng tôi dành tặng 10 gói Tasting Event (Ăn thử miễn phí 20 suất)
                 
                 <div className="max-w-md">
                   <span className="text-[11px] uppercase tracking-widest text-amber-400 font-mono font-bold block mb-1">
-                    Gạo ST25 · Cá Bống Kho Tộ · Canh Cua Mồng Tơi
+                    Cơm gà rim gừng · Thịt kho trứng · Canh cua rau rút
                   </span>
                   <h4 className="text-lg md:text-xl font-serif font-black tracking-tight leading-tight">
-                    Mâm Cơm Niêu Chữa Lành
+                    Suất cơm nhà đủ món
                   </h4>
                   <p className="text-xs text-slate-300 mt-1 line-clamp-2">
                     Nấu thủ công từng niêu gang, thơm giòn lớp cháy đáy nồi, đượm vị mộc mạc của gian bếp xưa.
@@ -384,9 +335,9 @@ Chúng tôi dành tặng 10 gói Tasting Event (Ăn thử miễn phí 20 suất)
             {/* Live Copywriting Quality Audit Score */}
             <div className="mt-5 grid grid-cols-3 gap-3">
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">Chữa Lành (Mindful)</span>
+                <span className="text-[10px] uppercase font-bold text-slate-500 block">Ấm áp (Warm)</span>
                 <span className="text-base font-black text-emerald-600 dark:text-emerald-400 font-mono">
-                  {currentPlatformData.toneScores.mindful}%
+                  {currentPlatformData.toneScores.warm}%
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 text-center">
@@ -505,14 +456,14 @@ Chúng tôi dành tặng 10 gói Tasting Event (Ăn thử miễn phí 20 suất)
               {/* Body Specimen */}
               <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center justify-between mb-1.5 text-[10px] text-slate-500 font-bold uppercase font-mono">
-                  <span>Secondary Body: Inter / Sans-Serif</span>
+                  <span>Secondary Body: Be Vietnam Pro / Sans-Serif</span>
                   <span>UI & Body Text</span>
                 </div>
                 <p className="text-xs text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
-                  Gạo ST25 chuẩn thơm dẻo, cá bống kho tiêu cay nồng trong niêu đất, canh cua mồng tơi ngọt lành giải nhiệt ngày hè oi ả.
+                  Hôm nay có cơm gà rim gừng — gà ta, nước kho đậm vừa, ăn với dưa cải. 55k ship về văn phòng.
                 </p>
                 <span className="text-[10px] text-slate-400 mt-1 block">
-                  Tối ưu đọc rõ ràng trên Zalo Mini App và thiết bị di động.
+                  Tối ưu đọc rõ ràng trên Zalo và điện thoại.
                 </span>
               </div>
 

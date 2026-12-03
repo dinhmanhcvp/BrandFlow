@@ -36,8 +36,8 @@ const RECOVERY_DATA = [
 
 export default function PageC4Dashboard() {
  const { saveStatus } = useAutoSaveForm('c4-dashboard', { items: [] });
- // tài khoản mẫu Bếp Nhà Mộc đọc từ localStorage (máy chủ luôn coi là không phải)
- const isBepNhaMoc = useSyncExternalStore(() => () => {}, () => localStorage.getItem('brandflow_user_id') === 'bepnhamoc_001', () => false);
+ // tài khoản demo (admin, Bếp Nhà Mộc) đọc từ localStorage (máy chủ luôn coi là không phải)
+ const isBepNhaMoc = useSyncExternalStore(() => () => {}, () => (localStorage.getItem('brandflow_token') || '').startsWith('mock_'), () => false);
  const [scenario, setScenario] = useState<'normal' | 'shock' | 'recovery'>('normal');
 
  const chartData = scenario === 'normal' ? NORMAL_DATA : scenario === 'shock' ? SHOCK_DATA : RECOVERY_DATA;
@@ -63,7 +63,7 @@ export default function PageC4Dashboard() {
        </div>
        <div>
         <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Demo Workspace</div>
-        <div className="text-lg font-black text-white">Bếp Nhà Mộc - F&B / Mindful Dining</div>
+        <div className="text-lg font-black text-white">Bếp Nhà Mộc — Cơm gia đình · Cầu Giấy & Hà Đông</div>
        </div>
       </div>
       {scenario === 'normal' && (

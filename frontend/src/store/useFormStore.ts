@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { BEP_NHA_MOC_FORMS_MOCK } from './bep_nha_moc_forms_mock';
+import { BNM_BRAND_DNA, BNM_EXTRACTED_ANSWERS, BNM_INTAKE_ANALYSIS, isDemoSession } from '@/mocks/bepNhaMocProfile';
 import { apiBase } from '@/lib/landing/api';
 
 const PROJECT_NAME = "BrandFlow Strategy Plan";
@@ -65,6 +66,8 @@ interface FormStore {
  rawIngestedContent: string;
  appendRawIngestedContent: (text: string) => void;
  generateAndSaveDNA: (documentContent?: string) => Promise<void>;
+ /** Tài khoản demo: nạp sẵn Brand DNA Bếp Nhà Mộc để mọi màn dùng chung một trí nhớ thương hiệu. */
+ seedDemoBrand: () => void;
 
  // Vietnam Market — Business Intent
  businessIntent: {
@@ -101,6 +104,15 @@ export const useFormStore = create<FormStore>((set, get) => ({
  setIntakeAnalysis: (data) => set({ intakeAnalysis: data }),
  appendRawIngestedContent: (text) => set((state) => ({ rawIngestedContent: state.rawIngestedContent + "\n" + text })),
  setBusinessIntent: (intent) => set((state) => ({ businessIntent: { ...state.businessIntent, ...intent } })),
+ seedDemoBrand: () => {
+  if (!isDemoSession() || get().brandDNA) return;
+  set((state) => ({
+   brandDNA: BNM_BRAND_DNA,
+   intakeAnalysis: state.intakeAnalysis || BNM_INTAKE_ANALYSIS,
+   extractedAnswers: { ...BNM_EXTRACTED_ANSWERS, ...state.extractedAnswers },
+   wizardAnswers: { company_name: 'Bếp Nhà Mộc', 'Tên doanh nghiệp': 'Bếp Nhà Mộc', ...state.wizardAnswers },
+  }));
+ },
 
  initializeProject: async () => {
   if (get().initialized) return;
@@ -324,7 +336,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
    set({ marketResearchStatus: 'done', marketResearchData: realData });
    await get().updateForm('market_research', realData);
   } catch (e) {
-   console.error("Market research failed.", e);
+   console.warn("Market research fell back to sample data.", e);
    const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
    const isNhaMoc = !comp || comp.includes("Nhà Mộc");
    
@@ -337,10 +349,11 @@ export const useFormStore = create<FormStore>((set, get) => ({
      tam_sam_som: {
       TAM: "30.000 Tỷ VNĐ", SAM: "5.000 Tỷ VNĐ", SOM: "10 Tỷ VNĐ", CAGR: "25%"
      },
-     market_gap: "Phân khúc F&B bình dân đang bão hòa. Tuy nhiên, có một khoảng trống lớn (Market Gap) cho mô hình 'Mindful Dining' (Ẩm thực chữa lành) kết hợp không gian hoài niệm mộc mạc dành cho dân văn phòng và Gen Z.",
+     market_gap: "Cơm văn phòng ở Cầu Giấy, Hà Đông đang cạnh tranh bằng giá và tốc độ giao trên app. Khoảng trống: một thương hiệu 'cơm nhà sạch, tiện, đáng tin' cho đơn nhóm văn phòng và bữa tối gia đình, đặt trực tiếp qua Zalo thay vì săn mã giảm giá.",
      competitors: [
-      { name: "Chuỗi Cơm Niêu Truyền Thống", strengths: "Hệ thống rộng, độ nhận diện cao", pain_points: "Ồn ào, dịch vụ công nghiệp, thiếu không gian thư giãn (Aesthetic)" },
-      { name: "Nhà Hàng Chay Cao Cấp", strengths: "Lành mạnh, yên tĩnh", pain_points: "Mức giá quá cao, kén khách, thực đơn thiếu sự đậm đà của bữa cơm gia đình" }
+      { name: "Quán cơm văn phòng bình dân (Cầu Giấy, Hà Đông)", strengths: "Giá rẻ, đông khách quen, có mặt trên mọi app", pain_points: "Dầu mỡ, chất lượng không đều, giao trễ giờ cao điểm" },
+      { name: "Thương hiệu cơm bowl healthy", strengths: "Hình ảnh đẹp, hút khách trẻ trên TikTok/Instagram", pain_points: "Giá cao, khẩu vị lạ, khó ăn thường xuyên như cơm nhà" },
+      { name: "Cửa hàng tiện lợi & căng-tin nội bộ", strengths: "Tiện, nhanh, ngay trong toà nhà", pain_points: "Đơn điệu, không phải bữa cơm nóng đủ món" }
      ]
     };
     set({ marketResearchStatus: 'done', marketResearchData: mockData });
@@ -389,7 +402,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
     });
    }
   } catch (error) {
-   console.error("Debate API failed:", error);
+   console.warn("Debate API fell back to sample plan:", error);
    const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
    const isNhaMoc = !comp || comp.includes("Nhà Mộc");
    
@@ -471,44 +484,8 @@ export const useFormStore = create<FormStore>((set, get) => ({
    if (isNhaMoc) {
     // Giả lập thời gian phân tích tài liệu
     await new Promise(resolve => setTimeout(resolve, 3000));
-    const mockBrandDNA = {
-     brand_name: "Bếp Nhà Mộc",
-     core_value: "Cơm nhà nấu (Authentic Home-cooked) - Đáng tin cậy (Reliable) - Sạch sẽ & An toàn (Hygienic)",
-     positioning: "Định vị là 'Bếp nhà của người bận rộn' (The busy urbanite's home kitchen). Khách hàng tìm đến vì cảm giác quen thuộc, an tâm và nhanh gọn.",
-     brand_archetype: "The Caregiver (Người Chăm sóc Tận tụy) kết hợp The Everyman (Người Hàng xóm Gần gũi)"
-    };
-    const mockIntakeAnalysis = {
-     expert_business_analysis: {
-      financial_health: "Cảnh báo Lợi nhuận (Margin Warning): Doanh thu ổn định ở mức 685 triệu VNĐ/tháng nhưng Biên lợi nhuận ròng (Net Margin) đang suy giảm, chỉ còn 9%. Phụ thuộc quá nhiều vào các nền tảng giao đồ ăn thu phí hoa hồng cao (GrabFood, ShopeeFood) lên đến 20-25%.",
-      operational_bottlenecks: "Nút thắt Vận hành (Bottleneck): Quá tải giờ cao điểm trưa (11:30 - 12:30). Không có phần mềm điều phối đồng bộ giữa các đơn App và Zalo, dẫn đến sai sót và trả đơn chậm. Khung giờ tối và cuối tuần mặt bằng và nhân sự gần như không được tận dụng tối đa (Idle capacity).",
-      brand_equity_assessment: "Định vị Mờ nhạt (Brand Obscurity): Thiếu Món Chủ Lực (Sản phẩm chủ lực). Khách hàng gọi đây là 'quán cơm sạch' thay vì nhớ tên thương hiệu Bếp Nhà Mộc. Thiếu chiến lược nội dung đồng bộ trên mạng xã hội.",
-      strategic_recommendation: "Khuyến nghị Cấp bách từ Ban Chiến lược: 1) Dừng ngay lập tức các chương trình Flash Sale trên App. 2) Chạy chiến dịch phát Flyer chuyển đổi tệp khách hàng App sang đặt hàng qua Zalo OA. 3) Phát triển gói Cơm Doanh nghiệp (Subscription) để đa dạng hóa luồng doanh thu."
-     },
-     strategic_marketing_audit: {
-      trust_score: 82,
-      competitive_positioning: "Bếp Nhà Mộc sở hữu lợi thế lớn về chất lượng 'chuẩn cơm nhà', ít dầu mỡ, phù hợp cho việc ăn liên tục nhiều ngày. Tuy nhiên, quán đang rơi vào 'bẫy giá rẻ' (Price trap) khi phải cạnh tranh với hàng loạt quán cơm bình dân khác trên App.",
-      core_competences: [
-       "Hương vị chuẩn truyền thống, không lạm dụng chất điều vị",
-       "Sự chu đáo và cá nhân hóa khi tương tác qua Zalo",
-       "Sự ổn định từ nguồn cung cấp nguyên liệu sạch lâu năm"
-      ],
-      marketing_objectives: [
-       "Dịch chuyển 30% doanh thu từ App giao hàng sang Zalo OA trong 6 tháng tới",
-       "Xây dựng thành công nhận diện cho 3 món Signature Dishes",
-       "Ký kết thành công 10 hợp đồng Cơm văn phòng theo tháng (B2B Catering)"
-      ],
-      macro_environment_pestle: [
-       "Sự bão hòa của các chương trình khuyến mãi trên nền tảng giao đồ ăn",
-       "Dân văn phòng thắt chặt chi tiêu nhưng vẫn yêu cầu vệ sinh an toàn thực phẩm",
-       "Xu hướng chuyển dịch từ ăn vặt sang các bữa ăn dinh dưỡng đầy đủ"
-      ]
-     },
-     visual_brand_dna: {
-      visual_archetype: "Ấm áp, Chân thật, Đơn giản, Hoài niệm",
-      primary_colors: ["#C4622D", "#F9F5F0", "#3E523A"],
-      moodboard_keywords: ["Bát gốm mộc mạc", "Ánh sáng tự nhiên buổi sáng", "Khay gỗ", "Gần gũi", "Chân thật"]
-     }
-    };
+    const mockBrandDNA = BNM_BRAND_DNA;
+    const mockIntakeAnalysis = BNM_INTAKE_ANALYSIS;
     set({ brandDNA: mockBrandDNA, intakeAnalysis: mockIntakeAnalysis });
     await get().updateForm('brand_dna', mockBrandDNA);
    } else {

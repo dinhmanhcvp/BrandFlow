@@ -116,11 +116,11 @@ export default function PlanningLayout({ children }: { children: React.ReactNode
         <div className="grid grid-cols-2 gap-2">
          <div className="bg-slate-800/80 rounded px-2 py-1.5">
           <div className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Budget</div>
-          <div className="text-xs font-bold text-slate-200">140M</div>
+          <div className="text-xs font-bold text-slate-200">35M · 6 tuần</div>
          </div>
          <div className="bg-slate-800/80 rounded px-2 py-1.5">
-          <div className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Proj. ROI</div>
-          <div className="text-xs font-bold text-emerald-400">250%</div>
+          <div className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Hoàn vốn</div>
+          <div className="text-xs font-bold text-emerald-400">2–3 tháng</div>
          </div>
         </div>
        </div>
