@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
 import { type LandingScreen, useLandingStore } from '@/store/useLandingStore';
@@ -11,13 +11,27 @@ import PreviewScreen from './PreviewScreen';
 import { GhostButton } from './ui';
 
 const STEPS: LandingScreen[] = ['brief', 'directions', 'build', 'preview'];
+const DEMO_FLAG = 'bf_landing_demo_seeded';
+
+/** Tài khoản admin demo (trình diễn cho ban giám khảo) mở sẵn trang Bếp Nhà Mộc đã dựng, một lần; "Làm lại từ đầu" thì chạy luồng thật. */
+function wantsDemoSeed(): boolean {
+  try { return localStorage.getItem('brandflow_token') === 'mock_admin_token' && !localStorage.getItem(DEMO_FLAG); } catch { return false; }
+}
 
 export default function LandingStudio({ dna }: { dna: Record<string, unknown> }) {
   const { t } = useLanguage();
   const { screen, reset } = useLandingStore();
   // store đọc từ localStorage: chờ nạp xong để không lệch giữa máy chủ và trình duyệt
   const ready = useSyncExternalStore(useLandingStore.persist.onFinishHydration, () => useLandingStore.persist.hasHydrated(), () => false);
-  if (!ready) return null;
+  const [seeding, setSeeding] = useState(wantsDemoSeed);
+  useEffect(() => {
+    if (!seeding || !ready) return;
+    // đã có phiên dở thì giữ nguyên, không đè
+    const load = useLandingStore.getState().brief ? Promise.resolve()
+      : fetch('/demo/landing-bnm.json').then(r => r.json()).then(demo => { useLandingStore.getState().set(demo); localStorage.setItem(DEMO_FLAG, '1'); });
+    load.catch(() => {}).finally(() => setSeeding(false));
+  }, [seeding, ready]);
+  if (!ready || seeding) return null;
 
   return (
     <div className="flex flex-col gap-4 h-full min-h-0 overflow-y-auto no-scrollbar pb-4">
