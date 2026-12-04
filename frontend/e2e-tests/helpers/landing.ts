@@ -2,7 +2,7 @@ import type { Page, Route } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-// Bếp Nhà Mộc dựng từ thư viện, sinh bằng: python -m app.agents.landing.fixtures frontend/e2e-tests/fixtures/landing-bnm.json
+// Bếp Nhà Mộc dựng từ thư viện, sinh bằng: python -m app.agents.landing.fixtures frontend/e2e-tests/fixtures/landing-bnm.json frontend/public/demo/landing-bnm.json
 export const BNM = JSON.parse(readFileSync(path.join(__dirname, '..', 'fixtures', 'landing-bnm.json'), 'utf-8'));
 
 // fixture chỉ có hướng A: dựng thêm B, C khác trình tự chương để màn Chọn hướng có đủ 3 thẻ

@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
+import { isAdminDemo, isDemoReplay } from '@/lib/landing/api';
 import { type LandingScreen, useLandingStore } from '@/store/useLandingStore';
 import BriefScreen from './BriefScreen';
 import BuildScreen from './BuildScreen';
@@ -11,11 +12,11 @@ import PreviewScreen from './PreviewScreen';
 import { GhostButton } from './ui';
 
 const STEPS: LandingScreen[] = ['brief', 'directions', 'build', 'preview'];
-const DEMO_FLAG = 'bf_landing_demo_seeded';
+const DEMO_FLAG = 'bf_landing_demo_v2';
 
-/** Tài khoản admin demo (trình diễn cho ban giám khảo) mở sẵn trang Bếp Nhà Mộc đã dựng, một lần; "Làm lại từ đầu" thì chạy luồng thật. */
-function wantsDemoSeed(): boolean {
-  try { return localStorage.getItem('brandflow_token') === 'mock_admin_token' && !localStorage.getItem(DEMO_FLAG); } catch { return false; }
+/** Phiên demo: lần đầu mở tab thì xoá phiên cũ (kể cả bản xem trước dựng sẵn trước đây) để buổi trình diễn đi đủ các bước từ đầu. */
+function freshDemoStart(): boolean {
+  try { return isAdminDemo() && !localStorage.getItem(DEMO_FLAG); } catch { return false; }
 }
 
 export default function LandingStudio({ dna }: { dna: Record<string, unknown> }) {
@@ -23,14 +24,15 @@ export default function LandingStudio({ dna }: { dna: Record<string, unknown> })
   const { screen, reset } = useLandingStore();
   // store đọc từ localStorage: chờ nạp xong để không lệch giữa máy chủ và trình duyệt
   const ready = useSyncExternalStore(useLandingStore.persist.onFinishHydration, () => useLandingStore.persist.hasHydrated(), () => false);
-  const [seeding, setSeeding] = useState(wantsDemoSeed);
+  const [resetting, setResetting] = useState(freshDemoStart);
   useEffect(() => {
-    if (!seeding || !ready) return;
-    // lần đầu luôn thay phiên cũ (có thể đang dở hoặc lỗi) bằng bản mẫu; cờ DEMO_FLAG giữ cho "Làm lại từ đầu" không nạp lại
-    fetch('/demo/landing-bnm.json').then(r => r.json()).then(demo => { useLandingStore.getState().set(demo); localStorage.setItem(DEMO_FLAG, '1'); })
-      .catch(() => {}).finally(() => setSeeding(false));
-  }, [seeding, ready]);
-  if (!ready || seeding) return null;
+    if (!resetting || !ready) return;
+    useLandingStore.getState().reset();
+    localStorage.setItem(DEMO_FLAG, '1');
+    queueMicrotask(() => setResetting(false));
+  }, [resetting, ready]);
+  if (!ready || resetting) return null;
+  const replay = isDemoReplay((dna.brandDNA as { brand_name?: string } | null)?.brand_name);
 
   return (
     <div className="flex flex-col gap-4 h-full min-h-0 overflow-y-auto no-scrollbar pb-4">
@@ -46,6 +48,11 @@ export default function LandingStudio({ dna }: { dna: Record<string, unknown> })
         </ol>
         <GhostButton onClick={reset}>{t('landing_studio.restart')}</GhostButton>
       </div>
+      {replay && (
+        <p data-testid="demo-replay-note" className="-mt-1 text-[11.5px] text-linear-text-muted">
+          <span className="font-semibold text-amber-500">Phiên demo</span> · phát lại một lần dựng đã ghi cho Bếp Nhà Mộc, theo đúng các bước của trợ lý. Thương hiệu khác sẽ gọi trợ lý thật.
+        </p>
+      )}
       {screen === 'brief' && <BriefScreen dna={dna} />}
       {screen === 'directions' && <DirectionsScreen />}
       {screen === 'build' && <BuildScreen />}

@@ -35,6 +35,13 @@ Chọn **Gói 1: Zalo O2O & Cơm văn phòng — 35 triệu / 6 tuần**. Gói 2
 - **Bài viết & Caption:** gọi trợ lý AI thật. Nếu mạng chậm, app hiện bài mẫu có ghi rõ "Bài mẫu soạn theo quy chuẩn hồ sơ".
 - **Content Lab:** phân tích nguồn nội dung bằng AI thật; chỉ dùng báo cáo mẫu khi trợ lý không trả lời.
 - **Design Studio:** case study và brand deck 5 slide dùng bảng màu hồ sơ (#4A3728, #E8D5B0, #6B8F5E, #C4622D, #F5F0E8) và ảnh món thật.
+- **Design Studio → Landing page (khoảng 1–2 phút):** mở lần đầu trong phiên admin thì luồng bắt đầu lại từ đầu, có ghi chú "Phiên demo · phát lại một lần dựng đã ghi". Đi đủ 4 bước:
+  1. Đọc Brand DNA: 8 quyết định và "gen thị giác", mỗi gen trích nguyên câu trong hồ sơ.
+  2. Chọn 1 trong 3 hướng: A "Một ngày của bếp", B "Cơm trưa văn phòng", C "Bữa tối cả nhà".
+  3. Xem trợ lý dựng từng chương, từng lớp.
+  4. Kiểm tra QA ở 3 cỡ màn hình, rồi "Tải HTML".
+
+  **Nói:** "Một CTA duy nhất 'Đặt cơm qua Zalo', đúng bảng màu và 2 font của hồ sơ. Ô ảnh để 'ảnh tạm' vì luật thương hiệu cấm ảnh stock/AI — quán chụp ảnh thật rồi tải vào." Muốn xem lại thì bấm "Làm lại từ đầu". "Làm lại chương" gọi trợ lý thật nên cần backend.
 - **Trợ lý CSKH (Phase 6):** hỏi "Công ty mình 12 người ở Hà Đông đặt cơm trưa được không?" — câu trả lời trích mục trong hồ sơ; câu ngoài hồ sơ thì chuyển chủ quán.
 
 ## 5. Dashboard & báo cáo D.0 (1 phút)

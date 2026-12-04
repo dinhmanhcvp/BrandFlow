@@ -21,9 +21,9 @@ test('brief shows visual genome with sources', async ({ page }) => {
   const card = page.getByTestId('genome-card');
   await expect(card).toBeVisible({ timeout: 20000 });
   await expect(card.getByTestId('genome-row')).toHaveCount(9);
-  await expect(card).not.toContainText('“Mộc mạc, hoài niệm”'); // căn cứ ẩn mặc định cho đỡ chữ
+  await expect(card).not.toContainText('“Ánh sáng cửa sổ buổi sáng”'); // căn cứ ẩn mặc định cho đỡ chữ
   await card.getByRole('button', { name: 'Xem căn cứ từ DNA' }).click();
-  await expect(card).toContainText('“Mộc mạc, hoài niệm”');
+  await expect(card).toContainText('“Ánh sáng cửa sổ buổi sáng”');
   await expect(card).toContainText('biên tập lệch');
   await page.getByRole('button', { name: /Xem hướng/ }).click();
   await expect(page.getByTestId('direction-card')).toHaveCount(3);
@@ -123,15 +123,21 @@ test('build screen readable in light theme', async ({ page }) => {
   expect(lum(bg) - lum(ink)).toBeGreaterThan(120);
 });
 
-test('admin demo account opens a ready Bếp Nhà Mộc landing without calling the assistant', async ({ page }) => {
+test('admin demo account replays the assistant build for Bếp Nhà Mộc without calling the backend', async ({ page }) => {
+  test.setTimeout(240000);
   let calls = 0;
-  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('brandflow-landing', JSON.stringify({ state: { screen: 'build', brief: { brand_name: 'Phiên cũ' } }, version: 0 })); } localStorage.setItem('brandflow_token', 'mock_admin_token'); localStorage.setItem('brandflow_email', 'admin@brandflow.ai'); localStorage.setItem('brandflow-lang', 'vi'); });
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('brandflow-landing', JSON.stringify({ state: { screen: 'preview', brief: { brand_name: 'Phiên cũ' } }, version: 0 })); } localStorage.setItem('brandflow_token', 'mock_admin_token'); localStorage.setItem('brandflow_email', 'admin@brandflow.ai'); localStorage.setItem('brandflow-lang', 'vi'); });
   await page.route('**/api/v1/landing/**', r => { calls++; return r.fulfill({ status: 500, body: '{}' }); });
   await page.goto('/design-studio?tab=landing');
-  await expect(page.getByRole('button', { name: 'Tải HTML' })).toBeVisible({ timeout: 30000 });
-  await expect(page.frameLocator('iframe[title="Bản xem trước"]').locator('body')).toContainText('Bếp Nhà Mộc', { timeout: 30000 });
+  // phiên cũ bị xoá: bắt đầu lại từ bước đọc Brand DNA, có ghi chú phát lại
+  await expect(page.getByTestId('demo-replay-note')).toBeVisible({ timeout: 30000 });
+  await page.getByRole('button', { name: /hướng/i }).last().click({ timeout: 60000 });
+  await expect(page.getByTestId('direction-card')).toHaveCount(3, { timeout: 30000 });
+  await page.getByTestId('direction-card').first().click();
+  await page.getByTestId('image-slot').first().waitFor({ timeout: 30000 });
+  await page.locator('button:not([disabled])', { hasText: /→/ }).last().click();
+  await expect(page.getByTestId('build-screen')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByTestId('preview-screen')).toBeVisible({ timeout: 150000 });
+  await expect(page.frameLocator('iframe[title="Bản xem trước"]').locator('body')).toContainText('Đặt cơm qua Zalo', { timeout: 30000 });
   expect(calls).toBe(0);
-  // làm lại từ đầu thì không bị nạp lại bản mẫu: luồng thật chạy như mọi tài khoản
-  await page.getByRole('button', { name: 'Làm lại từ đầu' }).click();
-  await expect(page.getByRole('button', { name: 'Tải HTML' })).toHaveCount(0);
 });

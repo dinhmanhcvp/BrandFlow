@@ -158,7 +158,8 @@ def test_build_system_carries_genome_and_pairing_fonts():
   st = stage4(list(p.build(BNM_BRIEF, DM_OK, DIR_ONE, [], genome=BNM_GENOME)))
   assert st.data["system"]["genome"]["grid"] == "editorial"
   display = next(f["family"] for f in st.data["system"]["fonts"] if f["role"] == "display")
-  assert display in PAIRING_FONTS["serif+sans"] and "editorial" in fake.prompts[0]
+  # font trợ lý chọn được giữ khi hợp gen serif+sans (tiêu đề là serif)
+  assert LIB.font(display)["category"] == "serif" and "editorial" in fake.prompts[0]
 
 
 def test_build_without_genome_derives_one():

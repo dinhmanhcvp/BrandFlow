@@ -26,7 +26,7 @@ RESTAURANT_HINTS = ("f&b", "nhà hàng", "ẩm thực", "quán", "cafe", "cà ph
 def _placeholder(slot: str, ratio: str) -> str:
   w, h = {"4:5": (800, 1000), "16:9": (1600, 900), "1:1": (900, 900), "1200x630": (1200, 630)}.get(ratio, (800, 1000))
   svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><rect width="100%" height="100%" fill="#8c8c8c" fill-opacity=".25"/>'
-         f'<text x="50%" y="50%" text-anchor="middle" font-family="sans-serif" font-size="{w // 22}" fill="#555">ảnh tạm · {slot}</text></svg>')
+         f'<text x="50%" y="50%" text-anchor="middle" font-family="sans-serif" font-size="{w // 48}" fill="#555" fill-opacity=".7">ảnh tạm · {slot}</text></svg>')
   return "data:image/svg+xml;base64," + b64encode(svg.encode("utf-8")).decode()
 
 

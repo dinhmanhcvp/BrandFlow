@@ -18,6 +18,7 @@ export const BNM_BRAND_DNA = {
     'Rau nhập buổi sáng, chế biến trong ngày',
     'Đặt nhóm văn phòng qua Zalo được chăm sóc riêng',
   ],
+  target_audience: 'Dân văn phòng và gia đình trẻ quanh Cầu Giấy, Hà Đông, Thanh Xuân: cơm trưa văn phòng, đặt nhóm qua Zalo, cơm tối gia đình',
   color_palette: ['#4A3728', '#E8D5B0', '#6B8F5E', '#C4622D', '#F5F0E8'],
   strict_rules: [
     'Không dùng từ phóng đại: ngon nhất, số 1, tuyệt vời nhất',
@@ -74,6 +75,7 @@ export const BNM_INTAKE_ANALYSIS = {
   visual_brand_dna: {
     visual_archetype: 'Ấm áp, chân thật, mộc mạc — ánh sáng tự nhiên, nền gỗ, bát gốm',
     primary_colors: ['#4A3728', '#C4622D', '#6B8F5E', '#F5F0E8'],
+    typography_style: 'Serif Playfair Display cho tiêu đề, Sans Be Vietnam Pro cho nội dung, tối đa 2 font',
     moodboard_keywords: ['Bát gốm', 'Khay mây', 'Ánh sáng cửa sổ buổi sáng', 'Nền gỗ', 'Suất cơm đủ món'],
   },
 };

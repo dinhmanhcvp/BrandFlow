@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
-import { postAssemble, postChapter } from '@/lib/landing/api';
+import { isDemoReplay, postAssemble, postChapter } from '@/lib/landing/api';
 import { exportHtml } from '@/lib/landing/export';
 import { getImageBlob, listSlots } from '@/lib/landing/images';
 import { failingChapters, runQa } from '@/lib/landing/qa';
@@ -18,6 +18,7 @@ export default function PreviewScreen() {
   const { t } = useLanguage();
   const { brief, directions, chosen, imagePlan, system, chapters, html, qa, set } = useLandingStore();
   const direction = directions.find(d => d.id === chosen);
+  const replay = isDemoReplay(brief?.brand_name);
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [phase, setPhase] = useState<'idle' | 'checking' | 'fixing'>('idle');
   const [round, setRound] = useState(0);
@@ -52,7 +53,8 @@ export default function PreviewScreen() {
         const reports = await runQa(page);
         set({ qa: reports });
         const failing = failingChapters(reports);
-        if (manual || !Object.keys(failing).length || r >= AUTO_ROUNDS) break;
+        // bản phát lại không có trợ lý để viết lại chương: chỉ báo lỗi, người dùng tự bấm làm lại
+        if (manual || replay || !Object.keys(failing).length || r >= AUTO_ROUNDS) break;
         setPhase('fixing');
         ({ specs, html: page } = await regenerate(failing, specs));
       }
