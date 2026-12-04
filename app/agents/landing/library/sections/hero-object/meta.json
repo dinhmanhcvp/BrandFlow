@@ -1,5 +1,6 @@
 {
   "type": "hero-object",
+  "label": "Mở đầu với vật thể",
   "variants": ["vessel", "image"],
   "fields": {
     "title": {"max_chars": 40},

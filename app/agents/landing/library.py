@@ -19,6 +19,7 @@ class FieldSpec(BaseModel):
 
 class SectionMeta(BaseModel):
   type: SectionType
+  label: str = ""  # tên tiếng Việt hiện ở màn dựng
   variants: list[str]
   fields: dict[str, FieldSpec]
   slots: dict[str, str] = Field(default_factory=dict)  # ô ảnh → tỉ lệ
@@ -32,6 +33,7 @@ class SectionMeta(BaseModel):
 
 class MaterialMeta(BaseModel):
   name: str
+  label: str = ""
   industries: list[str] = Field(default_factory=list)
   perf_cost: str = "low"
   example_colors: dict = Field(default_factory=dict)

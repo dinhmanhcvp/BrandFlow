@@ -1,5 +1,6 @@
 {
   "type": "cta-footer",
+  "label": "Lời mời và chân trang",
   "variants": [
     "invite"
   ],

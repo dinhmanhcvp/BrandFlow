@@ -714,7 +714,7 @@ export default function DesignStudioPage() {
      </div>
      <div>
       <h1 className="page-title">Design Studio</h1>
-      <p className="page-desc text-[11px]">AI-powered Visual Identity · Case Study · Brand Deck</p>
+      <p className="page-desc text-[11px]">Visual Identity · Case Study · Brand Deck · Landing page</p>
      </div>
     </div>
     

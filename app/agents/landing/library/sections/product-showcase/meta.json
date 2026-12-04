@@ -1,5 +1,6 @@
 {
   "type": "product-showcase",
+  "label": "Trưng bày sản phẩm",
   "variants": ["studio"],
   "fields": {
     "label": {"max_chars": 24},

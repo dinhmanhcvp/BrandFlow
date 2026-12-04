@@ -1,5 +1,6 @@
 {
   "name": "genome-texture",
+  "label": "hoạ tiết gen",
   "industries": ["*"],
   "perf_cost": "low",
   "example_colors": {}

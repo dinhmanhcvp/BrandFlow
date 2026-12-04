@@ -1,5 +1,6 @@
 {
   "type": "space-gallery",
+  "label": "Không gian",
   "variants": ["frame"],
   "fields": {
     "label": {"max_chars": 24},

@@ -1,5 +1,6 @@
 {
   "type": "manifesto",
+  "label": "Tuyên ngôn",
   "variants": ["rings", "orb"],
   "fields": {
     "label_left": {"max_chars": 24},

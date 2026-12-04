@@ -1,5 +1,6 @@
 {
   "type": "testimonials",
+  "label": "Lời khách",
   "variants": [
     "notes"
   ],

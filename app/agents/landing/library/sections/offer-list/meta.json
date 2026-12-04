@@ -1,5 +1,6 @@
 {
   "type": "offer-list",
+  "label": "Danh sách món, dịch vụ",
   "variants": [
     "handwritten"
   ],

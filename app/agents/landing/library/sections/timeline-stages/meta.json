@@ -1,5 +1,6 @@
 {
   "type": "timeline-stages",
+  "label": "Các mốc trong ngày",
   "variants": ["film"],
   "fields": {
     "label_left": {"max_chars": 24},

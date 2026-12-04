@@ -20,6 +20,8 @@ NO_TEXT = "no text, no letters, no logos, no watermark"
 NEUTRAL = ("plain-grain", "soft-light")
 FALLBACK_FONTS = {"display": "Brygada 1918", "text": "Be Vietnam Pro"}
 MIN_EDGE = {"16:9": 1600, "4:5": 1200, "1:1": 1000, "1200x630": 1200}
+_FONT_ROLE = {"display": "tiêu đề", "text": "nội dung", "hand": "viết tay"}
+_COLOR_ROLE = {"background": "nền", "ink": "chữ", "accent": "nhấn", "secondary": "phụ", "highlight": "làm nổi"}
 # cặp chữ mặc định theo gen type.pairing (display, text) — đều có trong danh mục đã kiểm dấu
 PAIRING_FONTS = {"serif+sans": ("Brygada 1918", "Be Vietnam Pro"), "sans+sans": ("Space Grotesk", "Be Vietnam Pro"),
                  "serif+serif": ("Playfair Display", "Lora"), "display+sans": ("Fraunces", "Be Vietnam Pro")}
@@ -220,10 +222,14 @@ class LandingPipeline:
       errs = check_chapters([spec], self.lib) or errs  # còn lỗi (vd. từ cấm) thì báo; đã sửa được thì vẫn báo cảnh báo
     return spec, errs
 
+  def _material(self, name: str) -> str:
+    m = self.lib.materials.get(name)
+    return (m.label if m and m.label else name)
+
   def _layer_detail(self, layer: str, spec: ChapterSpec, system: DesignSystem) -> str:
     font = next((f.family for f in system.fonts if f.role == "display"), "")
     meta = self.lib.sections[spec.section]
-    return {"layout": f"{spec.section} · {spec.variant}", "material": spec.material, "type": f"{font} · {len(spec.copy)} trường chữ",
+    return {"layout": meta.label or spec.section, "material": self._material(spec.material), "type": f"{font} · {len(spec.copy)} trường chữ",
             "media": f"{len(meta.slots)} ô ảnh" if meta.slots else "không có ảnh", "motion": {"slow": "nhịp chậm", "calm": "nhịp thong thả", "lively": "nhịp sinh động"}[system.motion]}[layer]
 
   def build(self, brief: DnaBrief, decisions: DecisionMap, direction: Direction, image_slots: list[str], genome: VisualGenome | None = None) -> Iterator[BuildEvent]:
@@ -232,11 +238,11 @@ class LandingPipeline:
     yield ev(type="stage", stage=4, status="start", title="Hệ thống thiết kế")
     system, errs = self.design_system(brief, decisions, direction, genome)
     for f in system.fonts:
-      yield ev(type="decision", stage=4, status="ok", title=f"Chữ {f.role}: {f.family}")
+      yield ev(type="decision", stage=4, status="ok", title=f"Chữ {_FONT_ROLE.get(f.role, f.role)}: {f.family}")
     for c in system.colors:
-      yield ev(type="decision", stage=4, status="ok", title=f"Màu {c.name} · {c.role}", detail=f"{c.hex} · {c.share}%")
+      yield ev(type="decision", stage=4, status="ok", title=f"Màu {c.name} · {_COLOR_ROLE.get(c.role, c.role)}", detail=f"{c.hex} · {c.share}%")
     for cid, m in system.materials.items():
-      yield ev(type="decision", stage=4, status="ok", title=f"Chương {cid}: chất liệu {m}")
+      yield ev(type="decision", stage=4, status="ok", title=f"Chương {cid}: chất liệu {self._material(m)}")
     yield ev(type="stage", stage=4, status="warn" if errs else "ok", title="Hệ thống thiết kế", detail="; ".join(errs), data={"system": system.model_dump()})
 
     shell = render_shell(brief, system, {c.section for c in direction.chapters}, set(system.materials.values()), self.lib, build_mode=True)

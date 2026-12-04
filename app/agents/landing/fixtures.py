@@ -66,7 +66,7 @@ BNM_DECISIONS = DecisionMap(decisions=[
   Decision(source="type_hint", quote="Playfair Display", decision="Tiêu đề Playfair Display, chữ thường Be Vietnam Pro: đúng 2 font như quy chuẩn", applies_to="type"),
   Decision(source="colors", quote="#4A3728", decision="Nền kem #F5F0E8, mực nâu đất #4A3728, nút cam kho #C4622D, xanh rau #6B8F5E cho nhãn", applies_to="color"),
   Decision(source="rules", quote="Mỗi bài đăng chỉ một CTA", decision="Cả trang chỉ một hành động: Đặt cơm qua Zalo", applies_to="interaction"),
-  Decision(source="usps", quote="Rau nhập buổi sáng, chế biến trong ngày", decision="Kể một ngày của bếp: chợ sáng, thực đơn trước 10 giờ, giao trưa 11h45", applies_to="object"),
+  Decision(source="usps", quote="Rau nhập buổi sáng, chế biến trong ngày", decision="Kể một ngày của bếp: rau nhập buổi sáng, thực đơn trước 10 giờ, cơm giao giờ trưa", applies_to="object"),
   Decision(source="audience", quote="đặt nhóm qua Zalo", decision="Tương tác chọn suất cho cả phòng rồi gửi một đơn nhóm", applies_to="interaction"),
   Decision(source="rules", quote="Không dùng ảnh stock hay ảnh AI của món ăn", decision="Ô ảnh để trống chờ ảnh món thật, không dùng ảnh tạo bằng AI", applies_to="material"),
   Decision(source="rules", quote="Không tạo áp lực giả", decision="Không đếm ngược, không flash sale; giá ghi rõ, nhịp cuộn thong thả", applies_to="motion"),
@@ -99,102 +99,104 @@ _MATERIAL = {"hero-object": "leaf-shadow", "timeline-stages": "film-rails", "spl
              "offer-list": "linen", "interactive-picker": "straw-mat", "testimonials": "limewash", "cta-footer": "dusk-leaves"}
 
 BNM_CTA = {"primary": "Đặt cơm qua Zalo", "nav": "Đặt cơm", "submit": "Gửi cho bếp", "form_label": "Phiếu đặt cơm",
-           "form_title": "Nhắn bếp số suất, bếp xác nhận trong 15 phút.", "tagline": "Cơm nhà sạch, giá vừa phải"}
+           "form_title": "Nhắn bếp số suất, bếp xác nhận trong 15 phút.", "tagline": "Cơm nhà sạch, tiện, đáng tin"}
 
-# câu chữ từng loại chương; {n} là số thứ tự chương trong hướng đang dựng
+# câu chữ từng loại chương; {n} là số thứ tự chương trong hướng đang dựng.
+# Mọi chi tiết lấy từ hồ sơ docs/BepNhaMoc_BrandFlow.docx: món, khung giá, giờ Zalo, câu chuyện chị Mai Anh.
+# Điều hồ sơ chưa có (giờ giao, địa chỉ, ảnh, đánh giá thật) không bịa: để trống hoặc ghi rõ "chờ bổ sung".
 _COPY: dict[str, dict[str, str]] = {
   "hero-object": {
     "title": "Bếp Nhà Mộc", "wordmark_left": "M", "wordmark_right": "C", "eyebrow_left": "Nº {n} — Cơm nhà", "eyebrow_right": "Cầu Giấy · Hà Đông",
-    "foot_left": "Từ 2019 · Hai bếp", "foot_right": "Nấu trong ngày", "greeting": "Trưa nay về ăn cơm nhà nhé.", "say": "Mở nắp, cơm vừa chín.",
-    "cue": "Cuộn để mở nắp", "lede": "Cơm nhà sạch sẽ, dễ ăn, giá vừa phải cho dân văn phòng và gia đình. Rau nhập buổi sáng, nấu trong ngày.",
+    "foot_left": "Từ 2019 · Hai bếp", "foot_right": "Nấu trong ngày", "greeting": "Hôm nay có cơm gà rim gừng.", "say": "Mở nắp, cơm vừa chín.",
+    "cue": "Cuộn để mở nắp", "lede": "Cơm nhà sạch sẽ, dễ ăn, giá vừa phải cho dân văn phòng và gia đình ở Cầu Giấy, Hà Đông.",
     "seal": "MỘC", "seal_top": "BẾP NHÀ", "profile": "pot",
   },
   "timeline-stages": {
-    "label_left": "Nº {n} — Một ngày của bếp", "label_right": "Sáng · trưa · tối", "title_a": "Một ngày,", "title_b": "ba lần đỏ lửa.",
-    "stage_1_label": "6h00 · Chợ sáng", "stage_1_caption": "Rau, thịt nhập buổi sáng. Món nào cũng nấu trong ngày, không để qua đêm.",
-    "stage_1_fig": "Hình 01 · Thùng rau vừa nhập",
-    "stage_2_label": "10h00 · Thực đơn", "stage_2_caption": "Thực đơn hôm nay lên Zalo, Facebook trước 10 giờ. Nhóm văn phòng chốt suất.",
-    "stage_2_fig": "Hình 02 · Bảng thực đơn ngày",
-    "stage_3_label": "11h45 · Giao trưa", "stage_3_caption": "Mỗi suất ghi tên người nhận, giao tận văn phòng trước giờ nghỉ trưa.",
-    "stage_3_fig": "Hình 03 · Khay cơm đủ món", "note": "“Nêm vừa miệng thôi, để mai ăn vẫn không ngán.”", "counter_label": "Mốc",
+    "label_left": "Nº {n} — Một ngày của bếp", "label_right": "Sáng · trưa · tối", "title_a": "Rau nhập sáng,", "title_b": "cơm kịp bữa trưa.",
+    "stage_1_label": "Sáng sớm · Nhập rau", "stage_1_caption": "Rau, thịt nhập buổi sáng, chế biến trong ngày.",
+    "stage_1_fig": "Hình 01 · Rau vừa nhập buổi sáng",
+    "stage_2_label": "Trước 10h · Thực đơn", "stage_2_caption": "Thực đơn hôm nay lên Zalo, Facebook trước 10 giờ, ngày thường nào cũng vậy.",
+    "stage_2_fig": "Hình 02 · Thực đơn ngày trên Zalo",
+    "stage_3_label": "Giờ trưa · Giao cơm", "stage_3_caption": "Bếp nhắn xác nhận tên món và giờ giao. Cần ít mặn, không hành thì nhắn ngay.",
+    "stage_3_fig": "Hình 03 · Suất cơm đủ món", "note": "“Dạ bếp nhận đơn rồi ạ.”", "counter_label": "Mốc",
   },
   "split-stats": {
     "label": "Nº {n} — Cơm nhà, giá vừa phải", "word": "CƠM", "fact_1_key": "Mở bếp", "fact_1_value": "Từ 2019", "fact_2_key": "Chi nhánh",
-    "fact_2_value": "02", "fact_3_key": "Người làm", "fact_3_value": "28", "title_a": "Ít dầu mỡ,", "title_b": "không quá mặn.",
-    "body": "Đúng chất cơm nhà: ăn nhiều ngày liên tiếp vẫn không ngán. Rau nhập buổi sáng, chế biến trong ngày.",
+    "fact_2_value": "02", "fact_3_key": "Người làm", "fact_3_value": "28", "title_a": "Giá vừa phải,", "title_b": "suất vừa đủ no.",
+    "body": "Không rẻ nhất, cũng không phải nhà hàng sang: ở giữa, và đáng đồng tiền. Thực đơn quen, ăn nhiều ngày trong tuần vẫn không ngán.",
     "big_number": "45", "big_suffix": "k", "big_caption": "một suất trưa, từ 45k đến 65k",
-    "stat_1_value": "2", "stat_1_label": "bếp: Cầu Giấy và Hà Đông", "stat_2_value": "", "stat_2_label": "món trong thực đơn hôm nay",
-    "marquee": "Gà rim gừng · Thịt kho trứng · Canh cua rau rút · Rau muống luộc · Đậu sốt cà · Gạo lứt ức gà · Trà tắc",
+    "stat_1_value": "2", "stat_1_label": "bếp: Cầu Giấy và Hà Đông", "stat_2_value": "15", "stat_2_label": "phút, bếp trả lời tin Zalo",
+    "marquee": "Cơm gà rim gừng · Cơm thịt kho trứng · Cơm cá kho · Cơm bò xào cần tỏi · Canh cua · Rau luộc kho quẹt · Đậu phụ sốt cà",
   },
   "manifesto": {
-    "label_left": "Nº {n} — Ăn cả tuần", "label_right": "Ảnh · Khay cơm trưa", "line_a": "Ít dầu.", "line_b": "Vừa mặn.",
+    "label_left": "Nº {n} — Vì sao có bếp", "label_right": "Ảnh · Suất cơm trưa", "line_a": "Ít dầu.", "line_b": "Vừa mặn.",
     "em": "ăn cả tuần không ngán.", "stat_1_value": "45", "stat_1_suffix": "k", "stat_1_label": "suất trưa thấp nhất",
     "stat_2_value": "02", "stat_2_suffix": "", "stat_2_label": "bếp: Cầu Giấy, Hà Đông", "stat_3_value": "2019", "stat_3_suffix": "",
-    "stat_3_label": "năm bếp đỏ lửa", "breath_on": "Nồi sôi…", "breath_off": "Hạ lửa…",
-    "breath_note": "Nấu vừa lửa, nêm vừa miệng: bữa trưa nhẹ bụng để chiều còn làm việc.",
+    "stat_3_label": "năm mở bếp", "breath_on": "Nồi sôi…", "breath_off": "Hạ lửa…",
+    "breath_note": "Chị Mai Anh mở bếp vì thấy dân văn phòng Cầu Giấy ăn trưa dầu mỡ, đơn điệu.",
   },
   "space-gallery": {
-    "label": "Nº {n} — Hai bếp", "title": "Hai bếp nhỏ,", "title_em": "gần văn phòng bạn.",
-    "body": "Bếp Cầu Giấy và bếp Hà Đông nấu cùng thực đơn, giao gần để cơm trưa còn nóng.",
-    "room_1_name": "Bếp Cầu Giấy", "room_1_note": "nơi nhóm văn phòng hay đặt", "room_2_name": "Bếp Hà Đông", "room_2_note": "cơm trưa và cơm tối gia đình",
-    "room_3_name": "Quầy giao đơn", "room_3_note": "mỗi suất ghi tên người nhận", "room_4_name": "Bàn ăn tại chỗ", "room_4_note": "ghé ăn nhanh giữa giờ trưa",
-    "need_note": "Ảnh thật hai chi nhánh: chờ bổ sung",
+    "label": "Nº {n} — Hai bếp", "title": "Hai bếp,", "title_em": "một thực đơn quen.",
+    "body": "Cầu Giấy là bếp chính, Hà Đông là bếp thứ hai. Ăn tại quán, đặt qua Zalo hoặc app giao đồ ăn.",
+    "room_1_name": "Bếp Cầu Giấy", "room_1_note": "bếp chính, mở từ 2019", "room_2_name": "Bếp Hà Đông", "room_2_note": "cơm trưa và cơm tối gia đình",
+    "room_3_name": "Quầy đóng gói", "room_3_note": "đơn Zalo, đơn nhóm và đơn app", "room_4_name": "Bàn ăn tại quán", "room_4_note": "ghé ăn giữa giờ trưa",
+    "need_note": "Ảnh thật và địa chỉ hai bếp: chờ bổ sung",
   },
   "offer-list": {
     "label": "Nº {n} — Hôm nay bếp có gì?", "tab_1": "Bữa trưa", "tab_2": "Bữa tối", "title": "Thực đơn", "title_em": "đăng trước 10 giờ.",
-    "item_1_name": "Cơm gà rim gừng", "item_1_desc": "gà ta, nước kho đậm vừa", "item_1_price": "55k · giá mẫu",
-    "item_2_name": "Cơm thịt kho trứng", "item_2_desc": "kho lửa nhỏ, trứng thấm màu", "item_2_price": "50k · giá mẫu",
-    "item_3_name": "Suất gạo lứt ức gà", "item_3_desc": "rau luộc, ít dầu, nhẹ bụng", "item_3_price": "65k · giá mẫu",
-    "item_4_name": "Canh cua rau rút", "item_4_desc": "có trong mọi suất trưa", "item_4_price": "kèm suất · mẫu",
-    "item_5_name": "Rau muống luộc", "item_5_desc": "chấm trứng dầm nước mắm", "item_5_price": "kèm suất · mẫu",
-    "item_6_name": "Combo 2 người", "item_6_desc": "món gia đình cho bữa tối", "item_6_price": "180k · giá mẫu",
-    "item_7_name": "Đậu sốt cà", "item_7_desc": "món chay, đưa cơm", "item_7_price": "kèm suất · mẫu",
-    "item_8_name": "Trà tắc", "item_8_desc": "pha mỗi sáng, uống kèm cơm", "item_8_price": "10k · giá mẫu",
-    "foot_note": "Thực đơn đổi mỗi ngày, đăng trên Zalo trước 10h00.", "need_note": "Thực đơn mẫu · chờ thực đơn và giá thật",
+    "item_1_name": "Cơm gà rim gừng", "item_1_desc": "gà ta, nước kho đậm vừa, ăn với dưa cải", "item_1_price": "55k · mẫu",
+    "item_2_name": "Cơm thịt kho trứng", "item_2_desc": "nước kho cô đặc, thịt mềm không bở", "item_2_price": "45–65k · mẫu",
+    "item_3_name": "Cơm gạo lứt ức gà", "item_3_desc": "ức gà áp chảo, rau củ luộc", "item_3_price": "59–79k · mẫu",
+    "item_4_name": "Cơm cá kho", "item_4_desc": "suất trưa văn phòng", "item_4_price": "45–65k · mẫu",
+    "item_5_name": "Canh cua rau rút", "item_5_desc": "món gia đình cho bữa tối", "item_5_price": "65–120k · mẫu",
+    "item_6_name": "Combo 2 người", "item_6_desc": "món gia đình, cơm, canh cho hai người", "item_6_price": "180k · mẫu",
+    "item_7_name": "Đậu phụ sốt cà", "item_7_desc": "món gia đình, đưa cơm", "item_7_price": "65–120k · mẫu",
+    "item_8_name": "Trà tắc, nước sấu", "item_8_desc": "có cả trà đá, nước mơ", "item_8_price": "10–25k · mẫu",
+    "foot_note": "Món đổi theo ngày. Thực đơn hôm nay lên Zalo trước 10h00.", "need_note": "Món và giá mẫu, theo bảng giá tham khảo của bếp",
   },
   "interactive-picker": {
     "label": "Nº {n} — Đặt cơm nhóm", "label_right": "Chọn món cho cả phòng", "title": "Chọn suất", "title_em": "cho cả phòng.",
-    "count_label": "suất đã chọn", "status_empty": "Chưa có suất nào. Chọn món cho từng người, bếp gom thành một đơn.",
-    "status_more": "Thêm suất cho đồng nghiệp?", "status_full": "Đủ một đơn nhóm rồi.", "cta": "Gửi đơn nhóm qua Zalo",
+    "count_label": "suất đã chọn", "status_empty": "Chưa có suất nào. Chọn món cho từng người, bếp gom lại thành một đơn.",
+    "status_more": "Thêm suất cho đồng nghiệp?", "status_full": "Đủ món cho cả phòng rồi.", "cta": "Đặt cơm qua Zalo",
     # tên ngắn (≤ 10 ký tự) để vòng món quanh khay không tràn trên điện thoại
-    "option_1_name": "Gà rim", "option_2_name": "Thịt kho", "option_3_name": "Gạo lứt", "option_4_name": "Canh cua",
-    "option_5_name": "Rau luộc", "option_6_name": "Đậu sốt cà", "option_7_name": "Trà tắc", "option_8_name": "",
+    "option_1_name": "Gà rim", "option_2_name": "Thịt kho", "option_3_name": "Cá kho", "option_4_name": "Bò xào",
+    "option_5_name": "Gạo lứt", "option_6_name": "Đậu sốt cà", "option_7_name": "Trà tắc", "option_8_name": "",
   },
   "testimonials": {
-    "label": "Nº {n} — Khách nói gì", "label_right": "Lời khách mẫu", "title": "Ăn trưa cả tuần,", "title_em": "vẫn chưa thấy ngán.",
-    "note_1_quote": "“Cơm không nhiều dầu mỡ, chiều làm việc không buồn ngủ.”", "note_1_who": "Khách văn phòng",
-    "note_2_quote": "“Đặt cho cả phòng 12 người qua Zalo, bếp ghi tên từng suất.”", "note_2_who": "Admin văn phòng",
-    "note_3_quote": "“Tối lười nấu thì đặt combo hai người, ăn như cơm nhà.”", "note_3_who": "Khách bữa tối",
-    "note_4_quote": "“Suất gạo lứt vừa đủ no, không bị ngấy.”", "note_4_who": "Khách ăn lành mạnh", "hint": "Vuốt để đọc tiếp →",
-    "sample_note": "Lời khách mẫu · thay bằng đánh giá thật từ Google Maps trước khi đăng",
+    "label": "Nº {n} — Khách nói gì", "label_right": "Lời khách mẫu", "title": "Khách nhớ bếp", "title_em": "theo cách riêng.",
+    "note_1_quote": "“Quán cơm sạch ở Cầu Giấy ấy.”", "note_1_who": "Cách khách quen gọi bếp",
+    "note_2_quote": "“Sạch hơn, đúng chất cơm nhà hơn quán bình dân.”", "note_2_who": "Nhận xét khách hay gửi",
+    "note_3_quote": "“Đặt cho cả nhóm qua Zalo, không phải nhắc lại.”", "note_3_who": "Admin văn phòng · mẫu",
+    "note_4_quote": "“Gạo lứt, rau tươi, ăn không thấy đơn điệu.”", "note_4_who": "Khách ăn nhẹ · mẫu", "hint": "Vuốt để đọc tiếp →",
+    "sample_note": "Lời khách mẫu · thay bằng đánh giá thật trên Google Maps trước khi đăng",
   },
   "cta-footer": {
-    "label": "Nº {n} — Đặt cơm", "label_right": "Một lời mời", "title_a": "Trưa nay", "title_em": "ăn cơm nhà", "title_b": "ở gần bạn?",
-    "cta": "Đặt cơm qua Zalo", "invite": "Nhắn bếp số suất trước 10h00. Bếp xác nhận trong 15 phút và giao lúc 11h00–11h45.",
-    "signature": "thương, Bếp Nhà Mộc", "footer_1_head": "Hai bếp", "footer_1_body": "Cầu Giấy · Hà Đông (địa chỉ chờ bổ sung)",
-    "footer_2_head": "Giờ nhận đơn", "footer_2_body": "Zalo trả lời 8h–13h và 17h–20h", "footer_3_head": "Đặt cơm", "footer_3_body": "Zalo OA Bếp Nhà Mộc",
-    "footer_4_head": "Theo dõi bếp", "footer_4_body": "Facebook · TikTok · Zalo OA", "wordmark": "BẾP NHÀ MỘC",
-    "base_tagline": "Cơm nhà sạch · Dễ ăn · Giá vừa phải",
+    "label": "Nº {n} — Đặt cơm", "label_right": "Một lời mời", "title_a": "Trưa nay", "title_em": "về ăn", "title_b": "cơm nhà nhé?",
+    "cta": "Đặt cơm qua Zalo", "invite": "Nhắn số phần, bếp chuẩn bị sẵn. Cần ít mặn, không hành thì ghi luôn trong tin nhắn.",
+    "signature": "Mai Anh và các bếp", "footer_1_head": "Hai bếp", "footer_1_body": "Cầu Giấy · Hà Đông (địa chỉ chờ bổ sung)",
+    "footer_2_head": "Giờ trả lời", "footer_2_body": "Zalo trong 15 phút, 8h–13h và 17h–20h", "footer_3_head": "Thực đơn", "footer_3_body": "Lên Zalo trước 10h00 mỗi ngày thường",
+    "footer_4_head": "Theo dõi bếp", "footer_4_body": "Zalo OA · Facebook · Google Maps", "wordmark": "BẾP NHÀ MỘC",
+    "base_tagline": "Cơm nhà sạch, tiện, đáng tin",
   },
 }
 _VARIANT = {"hero-object": "vessel", "split-stats": "botanical", "manifesto": "rings"}
 
 # ba hướng kể chuyện: khác trình tự chương, cùng một bộ câu chữ đã kiểm
 _DIRECTIONS = [
-  ("A", "Một ngày của bếp", "Đi theo một ngày của bếp: chợ sáng, thực đơn trước 10 giờ, khay cơm giao tận văn phòng, rồi đặt nhóm qua Zalo.",
+  ("A", "Một ngày của bếp", "Đi theo một ngày của bếp: rau nhập buổi sáng, thực đơn lên Zalo trước 10 giờ, cơm giao giờ trưa, rồi đặt nhóm qua Zalo.",
    "Nồi cơm mở nắp thành chữ Ô của MỘC", "Chọn suất cho cả phòng rồi gửi một đơn nhóm qua Zalo", "Giấy kraft, gỗ và khay mây của bếp",
    [("hero-object", "Mở nắp, cơm vừa chín"), ("timeline-stages", "Một ngày của bếp"), ("split-stats", "Cơm nhà, giá vừa phải"),
-    ("manifesto", "Ăn cả tuần không ngán"), ("space-gallery", "Hai bếp gần văn phòng"), ("offer-list", "Thực đơn hôm nay"),
+    ("manifesto", "Vì sao có bếp"), ("space-gallery", "Hai bếp, một thực đơn"), ("offer-list", "Thực đơn hôm nay"),
     ("interactive-picker", "Đặt cơm nhóm"), ("testimonials", "Khách nói gì"), ("cta-footer", "Đặt cơm qua Zalo")]),
-  ("B", "Cơm trưa văn phòng", "Vào thẳng thực đơn và đặt nhóm: một đầu mối cơm trưa cho admin văn phòng, khỏi đặt lại mỗi ngày.",
+  ("B", "Cơm trưa văn phòng", "Vào thẳng thực đơn và đặt nhóm, cho người lo cơm trưa cả phòng: giá rõ, một tin Zalo là xong đơn.",
    "Nồi cơm mở nắp thành chữ Ô của MỘC", "Chọn suất cho cả phòng rồi gửi một đơn nhóm qua Zalo", "Vải lanh và khay mây",
    [("hero-object", "Trưa nay ăn gì?"), ("offer-list", "Thực đơn hôm nay"), ("interactive-picker", "Đặt cơm nhóm"),
-    ("split-stats", "Giá rõ, suất đủ"), ("timeline-stages", "Đặt trước 10h, nhận lúc 11h45"), ("testimonials", "Admin văn phòng nói gì"),
+    ("split-stats", "Giá rõ, suất đủ"), ("timeline-stages", "Thực đơn trước 10h, cơm giờ trưa"), ("testimonials", "Admin văn phòng nói gì"),
     ("cta-footer", "Đặt cơm qua Zalo")]),
-  ("C", "Bữa tối cả nhà", "Chậm và ấm hơn: cơm nhà ăn cả tuần không ngán, hai bếp gần nhà, combo hai người cho bữa tối.",
+  ("C", "Bữa tối cả nhà", "Chậm và ấm hơn, cho chị Lan đặt cơm tối cho nhà: vì sao có bếp, thực đơn trưa và tối, combo hai người 180k.",
    "Nồi cơm mở nắp thành chữ Ô của MỘC", "Xem thực đơn theo bữa trưa và bữa tối", "Giấy kraft và tường gỗ",
-   [("hero-object", "Về ăn cơm nhà"), ("manifesto", "Ăn cả tuần không ngán"), ("offer-list", "Thực đơn trưa và tối"),
-    ("space-gallery", "Hai bếp gần nhà"), ("testimonials", "Khách nói gì"), ("cta-footer", "Đặt cơm qua Zalo")]),
+   [("hero-object", "Về ăn cơm nhà"), ("manifesto", "Vì sao có bếp"), ("offer-list", "Thực đơn trưa và tối"),
+    ("space-gallery", "Hai bếp, một thực đơn"), ("testimonials", "Khách nói gì"), ("cta-footer", "Đặt cơm qua Zalo")]),
 ]
 
 
@@ -225,18 +227,18 @@ def system_for(direction: Direction) -> DesignSystem:
 def chapters_for(direction: Direction, system: DesignSystem) -> list[ChapterSpec]:
   lib = load_library()
   return [ChapterSpec(id=c.id, section=c.section, variant=_VARIANT.get(c.section, lib.sections[c.section].variants[0]),
-                      copy={k: v.replace("{n}", f"{i:02d}") for k, v in _COPY[c.section].items()}, images={},
-                      material=system.materials[c.id], motion=system.motion) for i, c in enumerate(direction.chapters)]
+                      copy={k: v.replace("{n}", c.id) for k, v in _COPY[c.section].items()}, images={},
+                      material=system.materials[c.id], motion=system.motion) for c in direction.chapters]
 
 
 BNM_SYSTEM = system_for(BNM_DIRECTION)
 BNM_CHAPTERS = chapters_for(BNM_DIRECTION, BNM_SYSTEM)
 
-_SHOT = "Ảnh thật chụp bằng điện thoại cạnh cửa sổ buổi sáng, nền gỗ hoặc khay mây, không filter nặng"
+_SHOT = "Ảnh thật, ánh sáng cửa sổ buổi sáng, không flash; nền gỗ, khay mây hoặc bát gốm, không khay nhựa; không filter nặng, chỉ ấm thêm chút"
 _SLOT_DESC = {
-  "object-still": "Nồi cơm vừa mở nắp, hơi nóng bốc lên", "stage-1": "Thùng rau vừa nhập lúc 6h sáng", "stage-2": "Bảng thực đơn ngày viết tay",
-  "stage-3": "Khay cơm đủ món ghi tên người nhận", "photo": "Khay cơm trưa trên bàn làm việc", "space-1": "Mặt tiền bếp Cầu Giấy",
-  "space-2": "Bếp Hà Đông giờ cơm tối", "space-3": "Quầy giao đơn giờ trưa", "space-4": "Bàn ăn tại chỗ",
+  "object-still": "Nồi cơm vừa mở nắp, hơi nóng bốc lên", "stage-1": "Rau vừa nhập buổi sáng", "stage-2": "Thực đơn ngày đăng trên Zalo",
+  "stage-3": "Suất cơm đủ bộ: cơm, món chính, rau, đồ uống, góc chụp 45–60 độ", "photo": "Suất cơm trưa đủ bộ trên nền gỗ", "space-1": "Mặt tiền bếp Cầu Giấy",
+  "space-2": "Bếp Hà Đông giờ cơm tối", "space-3": "Quầy đóng gói giờ trưa", "space-4": "Bàn ăn tại chỗ",
   **{f"dish-{i}": f"Món: {_COPY['offer-list'][f'item_{i}_name']}" for i in range(1, 9)},
   **{f"pick-{i}": f"Món: {_COPY['interactive-picker'][f'option_{i}_name'] or 'Suất cơm đủ món'}" for i in range(1, 9)},
 }

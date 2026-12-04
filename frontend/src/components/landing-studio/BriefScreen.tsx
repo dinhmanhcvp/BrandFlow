@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
 import { postBrief, postDirections } from '@/lib/landing/api';
-import { geneValue } from '@/lib/landing/genome';
+import { codeLabel, geneValue } from '@/lib/landing/genome';
 import { GENES } from '@/lib/landing/types';
 import { useLandingStore } from '@/store/useLandingStore';
 import { Chip, GhostButton, Label, Panel, PrimaryButton, Spinner } from './ui';
@@ -76,10 +76,10 @@ export default function BriefScreen({ dna }: { dna: Record<string, unknown> }) {
             <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {GENES.map(g => { const b = genome.basis.find(x => x.gene === g);
                 return (
-                  <li key={g} data-testid="genome-row" title={b ? `“${b.quote}” · ${b.source}` : undefined} className="rounded-lg border border-linear-border p-2.5">
+                  <li key={g} data-testid="genome-row" title={b ? `“${b.quote}” · ${codeLabel('src', b.source, t)}` : undefined} className="rounded-lg border border-linear-border p-2.5">
                     <p className="text-[11px] text-linear-text-muted">{t(`landing_studio.g_${g}` as TranslationKey)}</p>
                     <p className="text-[13px] font-semibold text-foreground mt-0.5">{geneValue(genome, g, t)}</p>
-                    {b && showBasis && <p className="text-[11px] text-linear-text-muted mt-1 line-clamp-2">“{b.quote}” · {b.source}</p>}
+                    {b && showBasis && <p className="text-[11px] text-linear-text-muted mt-1 line-clamp-2">“{b.quote}” · {codeLabel('src', b.source, t)}</p>}
                   </li>
                 ); })}
             </ul>
@@ -89,8 +89,8 @@ export default function BriefScreen({ dna }: { dna: Record<string, unknown> }) {
         <ol className="flex flex-col gap-2">
           {decisions?.decisions.slice(0, allDecisions ? undefined : 3).map((d, i) => (
             <li key={i} className="grid grid-cols-[1fr_auto] gap-3 rounded-lg border border-linear-border p-3">
-              <div><p className="text-[13px] text-foreground">{d.decision}</p><p className="text-[11.5px] text-linear-text-muted mt-1">“{d.quote}” · {d.source}</p></div>
-              <Chip>{d.applies_to}</Chip>
+              <div><p className="text-[13px] text-foreground">{d.decision}</p><p className="text-[11.5px] text-linear-text-muted mt-1">“{d.quote}” · {codeLabel('src', d.source, t)}</p></div>
+              <Chip>{codeLabel('ap', d.applies_to, t)}</Chip>
             </li>
           ))}
         </ol>

@@ -30,11 +30,10 @@ function SlotCard({ slot }: { slot: ImageSlot }) {
       <label className="relative w-[72px] h-[72px] rounded-md overflow-hidden border border-dashed border-linear-border grid place-items-center text-[10.5px] text-linear-text-muted cursor-pointer hover:border-cyan-400/60">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {url ? <img src={url} alt={slot.description} className="w-full h-full object-cover" /> : <span className="text-center px-1">{t('landing_studio.upload')}</span>}
-        <input type="file" accept="image/*" className="sr-only" aria-label={`${t('landing_studio.upload')} ${slot.slot}`} onChange={e => upload(e.target.files?.[0])} />
+        <input type="file" accept="image/*" className="sr-only" aria-label={`${t('landing_studio.upload')}: ${slot.description || slot.slot}`} onChange={e => upload(e.target.files?.[0])} />
       </label>
       <div className="min-w-0">
-        <div className="flex items-center gap-2 flex-wrap"><b className="text-[12.5px] text-foreground">{slot.slot}</b><Chip>{slot.ratio}</Chip>{warn && <Chip tone="warn">{t(warn === 'small' ? 'landing_studio.warn_small' : 'landing_studio.warn_unsupported')}</Chip>}</div>
-        <p className="text-[12px] text-linear-text-muted mt-1">{slot.description}</p>
+        <div className="flex items-center gap-2 flex-wrap"><b className="text-[12.5px] text-foreground">{slot.description || slot.slot}</b><Chip>{slot.slot}</Chip><Chip>{slot.ratio}</Chip>{warn && <Chip tone="warn">{t(warn === 'small' ? 'landing_studio.warn_small' : 'landing_studio.warn_unsupported')}</Chip>}</div>
         <div className="flex items-start gap-2 mt-2">
           <code className="flex-1 min-w-0 text-[11px] text-linear-text-muted bg-black/10 rounded px-2 py-1 line-clamp-2">{slot.prompt}</code>
           <button type="button" onClick={copy} className="shrink-0 text-[11.5px] font-semibold text-cyan-500 hover:text-cyan-400">{copied ? t('landing_studio.copied') : t('landing_studio.copy_prompt')}</button>

@@ -1,5 +1,6 @@
 {
   "type": "split-stats",
+  "label": "Con số chia đôi",
   "variants": [
     "plain",
     "botanical"
