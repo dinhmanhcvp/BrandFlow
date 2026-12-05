@@ -26,21 +26,21 @@
   "perf_cost": "mid",
   "example": {
     "copy": {
-      "label_left": "Nº 01 — Ba đời",
-      "label_right": "Thời gian · màu ảnh",
-      "title_a": "Một công thức.",
-      "title_b": "ba đôi tay.",
-      "stage_1_label": "Đời thứ nhất",
-      "stage_1_caption": "Lửa than, nồi đất, và những bữa cơm đợi người đi làm về.",
-      "stage_1_fig": "Hình 01 · Bếp than, nồi đất",
-      "stage_2_label": "Đời thứ hai",
-      "stage_2_caption": "Công thức không ghi vào sổ. Nó được nhớ bằng tay.",
-      "stage_2_fig": "Hình 02 · Bà đứng bếp",
-      "stage_3_label": "Đời thứ ba",
-      "stage_3_caption": "Mở cánh cửa gỗ, mời người lạ vào ăn như người nhà.",
-      "stage_3_fig": "Hình 03 · Đôi tay hôm nay",
-      "note": "“Lửa nhỏ thôi con, nấu chậm thì mới ngọt.”",
-      "counter_label": "Đời"
+      "label_left": "Nº 02 — Một ngày của bếp",
+      "label_right": "Sáng · trưa · tối",
+      "title_a": "Rau nhập sáng,",
+      "title_b": "cơm kịp bữa trưa.",
+      "stage_1_label": "Sáng sớm · Nhập rau",
+      "stage_1_caption": "Rau, thịt nhập buổi sáng, chế biến trong ngày.",
+      "stage_1_fig": "Hình 01 · Rau vừa nhập buổi sáng",
+      "stage_2_label": "Trước 10h · Thực đơn",
+      "stage_2_caption": "Thực đơn hôm nay lên Zalo, Facebook trước 10 giờ, ngày thường nào cũng vậy.",
+      "stage_2_fig": "Hình 02 · Thực đơn ngày trên Zalo",
+      "stage_3_label": "Giờ trưa · Giao cơm",
+      "stage_3_caption": "Bếp nhắn xác nhận tên món và giờ giao. Cần ít mặn, không hành thì nhắn ngay.",
+      "stage_3_fig": "Hình 03 · Suất cơm đủ món",
+      "note": "“Dạ bếp nhận đơn rồi ạ.”",
+      "counter_label": "Mốc"
     }
   }
 }

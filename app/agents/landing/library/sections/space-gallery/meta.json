@@ -20,15 +20,19 @@
   "perf_cost": "mid",
   "example": {
     "copy": {
-      "label": "Nº 04 — Gian nhà gỗ",
-      "title": "Một gian nhà gỗ,",
-      "title_em": "giữa phố đông.",
-      "body": "Cột gỗ, mái ngói, cửa sổ song. Ngồi xuống là thấy mọi thứ chậm lại.",
-      "room_1_name": "Cửa gỗ", "room_1_note": "bước qua là về tới nhà",
-      "room_2_name": "Gian giữa", "room_2_note": "đèn vàng, bàn gỗ dài",
-      "room_3_name": "Bên cửa sổ", "room_3_note": "nghe tiếng phố ở rất xa",
-      "room_4_name": "Góc lặng", "room_4_note": "cho những bữa cơm một mình",
-      "need_note": "Ảnh thật của gian nhà: chờ bổ sung"
+      "label": "Nº 05 — Hai bếp",
+      "title": "Hai bếp,",
+      "title_em": "một thực đơn quen.",
+      "body": "Cầu Giấy là bếp chính, Hà Đông là bếp thứ hai. Ăn tại quán, đặt qua Zalo hoặc app giao đồ ăn.",
+      "room_1_name": "Bếp Cầu Giấy",
+      "room_1_note": "bếp chính, mở từ 2019",
+      "room_2_name": "Bếp Hà Đông",
+      "room_2_note": "cơm trưa và cơm tối gia đình",
+      "room_3_name": "Quầy đóng gói",
+      "room_3_note": "đơn Zalo, đơn nhóm và đơn app",
+      "room_4_name": "Bàn ăn tại quán",
+      "room_4_note": "ghé ăn giữa giờ trưa",
+      "need_note": "Ảnh, địa chỉ hai bếp: chờ bổ sung"
     }
   }
 }

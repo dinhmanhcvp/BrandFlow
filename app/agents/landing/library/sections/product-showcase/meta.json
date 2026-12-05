@@ -25,19 +25,19 @@
   "object_pose": {"anchor": ".ps-dock", "lid": 0.4, "steam": 0.6, "ember": 0.3, "shadow": 0.7, "spin": 0.5},
   "example": {
     "copy": {
-      "label": "Nº 03 — Món làm nên tên",
-      "title": "Nồi cá kho",
-      "title_em": "ba tiếng lửa riu riu.",
-      "body": "Cá đồng làm sạch, ướp nước mắm cốt và đường thắng, kho trong nồi đất đến khi thịt săn và nước sánh lại.",
-      "point_1_title": "Nồi đất nung",
-      "point_1_body": "Giữ nhiệt đều, kho lâu mà cá không nát, nước kho thấm tới xương.",
-      "point_2_title": "Nước mắm cốt",
-      "point_2_body": "Mắm nhĩ lần đầu, mặn mà và thơm, không thêm bột ngọt.",
-      "point_3_title": "Lửa than nhỏ",
-      "point_3_body": "Ba tiếng canh lửa, đảo nhẹ hai lần cho màu cánh gián đều.",
-      "point_4_title": "Ăn kèm cơm niêu",
-      "point_4_body": "Cơm nấu niêu riêng từng mâm, cháy giòn dưới đáy.",
-      "cta": "Giữ một nồi cho bữa tối"
+      "label": "Nº 03 — Món hay được gọi",
+      "title": "Cơm gà rim gừng",
+      "title_em": "55k ship về văn phòng",
+      "body": "Gà ta rim gừng, nước kho đậm vừa, ăn với dưa cải. Một suất trong nhóm cơm văn phòng bán chạy nhất của bếp.",
+      "point_1_title": "Gà ta",
+      "point_1_body": "Rim với gừng đến khi nước kho đậm vừa, không gắt.",
+      "point_2_title": "Dưa cải ăn kèm",
+      "point_2_body": "Chua nhẹ cho đỡ ngấy, đúng kiểu mâm cơm nhà.",
+      "point_3_title": "Nấu trong ngày",
+      "point_3_body": "Rau, thịt nhập buổi sáng, chế biến trong ngày.",
+      "point_4_title": "Ít mặn được",
+      "point_4_body": "Cần ít mặn, không hành thì ghi luôn khi nhắn đặt.",
+      "cta": "Đặt cơm qua Zalo"
     }
   }
 }

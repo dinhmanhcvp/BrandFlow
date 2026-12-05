@@ -207,48 +207,9 @@ def extract_document_summary(raw_text: str) -> dict:
   _is_bep_nha_moc = ("bepnhamoc" in _text_lower or "bếp nhà mộc" in _text_lower) and len(raw_text) > 100
   if _is_bep_nha_moc:
     print("🕵️‍♂️ [MOCK MODE] extract_document_summary intercepted for Bếp Nhà Mộc")
-    return {
-      "expert_business_analysis": {
-        "financial_health": "Cảnh báo Đỏ (Red Flag): Doanh thu đi ngang ở mức 1.2 tỷ/tháng trong 18 tháng qua. Biên lợi nhuận ròng (Net Profit Margin) chỉ đạt 15% (thấp hơn mức trung bình ngành F&B là 22%). Dòng tiền đang bị kẹt do chi phí CAC (Customer Acquisition Cost) quá cao (~250k/khách mới).",
-        "operational_bottlenecks": "Tỷ lệ lấp đầy bàn (Occupancy Rate) mất cân đối nghiêm trọng: Khung giờ trưa các ngày trong tuần chỉ đạt 35%, gây lãng phí định phí (mặt bằng, nhân sự). Hệ thống Delivery (GrabFood, ShopeeFood) chưa được tối ưu hóa, chiếm chưa tới 10% tổng doanh thu.",
-        "brand_equity_assessment": "Thương hiệu đang bị định giá thấp (Undervalued) trong tâm trí khách hàng. Khách hàng đánh đồng Bếp Nhà Mộc với 'quán nhậu bình dân', dẫn đến việc không thể tăng giá bán (Premium Pricing) dù sử dụng nguyên liệu 100% hữu cơ đắt đỏ.",
-        "strategic_recommendation": "Bắt buộc phải Rebranding lên phân khúc 'Mindful Dining' (Ẩm thực chữa lành) tầm trung-cao. Khai thác sức mua của tệp Gen Y và Gen Z thông qua câu chuyện di sản và không gian mộc mạc. Áp dụng ngay Zalo Mini App để đẩy tỷ lệ Retention lên 35% nhằm cứu vãn dòng tiền."
-      },
-      "strategic_marketing_audit": {
-        "macro_environment_pestle": [
-          "Kinh tế: Người tiêu dùng cân nhắc chi tiêu nhưng sẵn sàng chi cho sức khỏe (Mindful Dining).",
-          "Xã hội: Xu hướng Nostalgia Marketing (Marketing hoài niệm) bùng nổ ở Gen Z và Millennials.",
-          "Công nghệ: Sự dịch chuyển mạnh lên TikTok và Food Delivery Apps."
-        ],
-        "competitive_positioning": "Niche Player (Người chơi ngách) - Tập trung vào phân khúc 'Ẩm thực chữa lành' & 'Không gian hoài niệm' thay vì đối đầu về giá.",
-        "core_competences": [
-          "Nguồn nguyên liệu 100% hữu cơ (Organic), chuẩn VietGAP.",
-          "Công thức nấu ăn gia truyền 3 đời độc bản.",
-          "Tài sản vật lý: Không gian nhà gỗ cổ cải tạo độc đáo."
-        ],
-        "marketing_objectives": [
-          "Tái định vị (Rebranding) từ 'quán nhậu bình dân' sang 'Nhà hàng Ẩm thực chữa lành (Mid-High end)'.",
-          "Tăng độ phủ sóng ở tệp khách hàng Gen Y và Gen Z (tăng trưởng 40%).",
-          "Tăng 30% tỷ trọng doanh thu (Online & Delivery)."
-        ],
-        "trust_score": 85
-      },
-      "visual_brand_dna": {
-        "primary_colors": ["#4A5D23 (Xanh Lá Chuối)", "#8B4513 (Nâu Trầm Hương)", "#F5DEB3 (Be Đất Sét)"],
-        "typography_style": "Classic Serif (Cổ điển) kết hợp Minimalist Sans (Tối giản)",
-        "visual_archetype": "The Caregiver (Người chăm sóc) & The Innocent (Kẻ hoài niệm)",
-        "moodboard_keywords": ["Mộc mạc", "Ấm áp", "Chữa lành", "Di sản", "Xanh"]
-      },
-      "company_name": "Bếp Nhà Mộc",
-      "industry": "F&B (Casual Dining)",
-      "target_audience": "Người trẻ 22-35 tuổi (Gen Y & Z) làm việc tại đô thị lớn, quan tâm đến ăn uống lành mạnh.",
-      "core_usps": [
-        "Món ăn chuẩn vị gia truyền nấu từ nguyên liệu Organic",
-        "Không gian nhà gỗ cổ mộc mạc mang cảm giác như được 'về nhà'",
-        "Trải nghiệm ăn uống chánh niệm (Mindful Dining)"
-      ],
-      "tone_of_voice": "Gần gũi, ân cần, chân thành và mang đậm chất thơ của một người kể chuyện hoài niệm."
-    }
+    from app.agents.intake.bnm_profile import bnm_intake
+
+    return bnm_intake()
 
   from langchain_groq import ChatGroq
   from langchain_core.messages import SystemMessage, HumanMessage

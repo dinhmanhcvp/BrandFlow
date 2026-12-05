@@ -22,7 +22,8 @@ async function runOne(html: string, [w, h]: [number, number], perfSteps: number)
     const win = f.contentWindow as ProbeWin, doc = f.contentDocument!;
     // chờ màn chờ và chuyển cảnh bậc thang của trang tắt (tối đa 4 giây)
     for (let i = 0; i < 40 && doc.getElementById('loader') && win.getComputedStyle(doc.getElementById('loader')!).display !== 'none'; i++) await wait(100);
-    await wait(700);
+    // chờ hiệu ứng chữ mở đầu chạy xong (tối đa 1,4s + so le): quét sớm sẽ bắt nhầm chữ đang trồi lên là chữ đè
+    await wait(1800);
     const issues: QaIssue[] = [];
     const scrollTo = (y: number) => { const l = win.LS?.ctx.lenis; if (l) { l.resize(); l.scrollTo(y, { immediate: true, force: true }); } else win.scrollTo(0, y); };
     for (const ch of [...doc.querySelectorAll<HTMLElement>('[data-chapter]')]) {

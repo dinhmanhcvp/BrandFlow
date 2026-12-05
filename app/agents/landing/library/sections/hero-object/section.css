@@ -48,3 +48,8 @@ html.g-grid-modular .h-block{padding:calc(22px * var(--g-gap,1)) calc(30px * var
 html.g-grid-split .h-pin::after{content:'';position:absolute;top:0;bottom:0;left:50%;right:0;pointer-events:none;background:color-mix(in srgb,var(--c-accent) 12%,transparent)}
 html.g-grid-split .h-say{left:54vw;max-width:40vw}
 }
+/* không có WebGL và chưa có ảnh thật: hiện chữ bị vật thể thay (wordmark_mid), không có thì vẽ vòng chữ O, thay cho ô xám */
+.s-hero-object.no-gl .oslot img[src^="data:image/svg"]{opacity:0}
+.s-hero-object.no-gl .oslot:has(img[src^="data:image/svg"])::after{content:"";position:absolute;left:50%;bottom:.01em;width:.62em;height:.62em;transform:translateX(-50%);border:.1em solid var(--c-ink);border-radius:50%;box-sizing:border-box}
+.s-hero-object.no-gl .oslot[data-glyph]:has(img[src^="data:image/svg"]){width:auto;height:auto}
+.s-hero-object.no-gl .oslot[data-glyph]:has(img[src^="data:image/svg"])::after{content:attr(data-glyph);position:static;transform:none;width:auto;height:auto;border:0;border-radius:0}

@@ -8,7 +8,7 @@
     {% if obj_kind == "kinetic-type" %}
     <h1 class="h-mark h-kinetic" style="--n:{{ [c.title|length * 0.62, 3.5]|max }}"><span data-split>{{ c.title }}</span></h1>
     {% else %}
-    <h1 class="h-mark" aria-label="{{ c.title }}" style="--n:{{ (c.wordmark_left|length) + (c.wordmark_right|length) + 1.6 }}"><span class="L" data-split>{{ c.wordmark_left }}</span><span class="oslot" data-layer="media" data-box="Vật thể">{% if obj_kind == "cutout" or variant == "image" %}{{ slot("object-still", "1:1", c.title, "h-obj") }}{% else %}{{ slot("object-still", "1:1", c.title, "h-still") }}{% endif %}</span><span class="R" data-split>{{ c.wordmark_right }}</span></h1>
+    <h1 class="h-mark" aria-label="{{ c.title }}" style="--n:{{ (c.wordmark_left|length) + (c.wordmark_right|length) + 1.6 }}"><span class="L" data-split>{{ c.wordmark_left }}</span><span class="oslot" data-layer="media" data-box="Vật thể"{% if c.wordmark_mid %} data-glyph="{{ c.wordmark_mid }}"{% endif %}>{% if obj_kind == "cutout" or variant == "image" %}{{ slot("object-still", "1:1", c.title, "h-obj") }}{% else %}{{ slot("object-still", "1:1", c.title, "h-still") }}{% endif %}</span><span class="R" data-split>{{ c.wordmark_right }}</span></h1>
     {% endif %}
     <div class="h-row mono"><span>{{ c.foot_left }}</span><span>{{ c.foot_right }}</span></div>
   </div>

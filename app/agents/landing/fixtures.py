@@ -106,7 +106,7 @@ BNM_CTA = {"primary": "Đặt cơm qua Zalo", "nav": "Đặt cơm", "submit": "G
 # Điều hồ sơ chưa có (giờ giao, địa chỉ, ảnh, đánh giá thật) không bịa: để trống hoặc ghi rõ "chờ bổ sung".
 _COPY: dict[str, dict[str, str]] = {
   "hero-object": {
-    "title": "Bếp Nhà Mộc", "wordmark_left": "M", "wordmark_right": "C", "eyebrow_left": "Nº {n} — Cơm nhà", "eyebrow_right": "Cầu Giấy · Hà Đông",
+    "title": "Bếp Nhà Mộc", "wordmark_left": "M", "wordmark_mid": "Ộ", "wordmark_right": "C", "eyebrow_left": "Nº {n} — Cơm nhà", "eyebrow_right": "Cầu Giấy · Hà Đông",
     "foot_left": "Từ 2019 · Hai bếp", "foot_right": "Nấu trong ngày", "greeting": "Hôm nay có cơm gà rim gừng.", "say": "Mở nắp, cơm vừa chín.",
     "cue": "Cuộn để mở nắp", "lede": "Cơm nhà sạch sẽ, dễ ăn, giá vừa phải cho dân văn phòng và gia đình ở Cầu Giấy, Hà Đông.",
     "seal": "MỘC", "seal_top": "BẾP NHÀ", "profile": "pot",
@@ -140,7 +140,7 @@ _COPY: dict[str, dict[str, str]] = {
     "body": "Cầu Giấy là bếp chính, Hà Đông là bếp thứ hai. Ăn tại quán, đặt qua Zalo hoặc app giao đồ ăn.",
     "room_1_name": "Bếp Cầu Giấy", "room_1_note": "bếp chính, mở từ 2019", "room_2_name": "Bếp Hà Đông", "room_2_note": "cơm trưa và cơm tối gia đình",
     "room_3_name": "Quầy đóng gói", "room_3_note": "đơn Zalo, đơn nhóm và đơn app", "room_4_name": "Bàn ăn tại quán", "room_4_note": "ghé ăn giữa giờ trưa",
-    "need_note": "Ảnh thật và địa chỉ hai bếp: chờ bổ sung",
+    "need_note": "Ảnh, địa chỉ hai bếp: chờ bổ sung",
   },
   "offer-list": {
     "label": "Nº {n} — Hôm nay bếp có gì?", "tab_1": "Bữa trưa", "tab_2": "Bữa tối", "title": "Thực đơn", "title_em": "đăng trước 10 giờ.",

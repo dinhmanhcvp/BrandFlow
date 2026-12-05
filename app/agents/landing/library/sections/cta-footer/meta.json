@@ -94,21 +94,24 @@
   },
   "example": {
     "copy": {
-      "label": "Nº 08 — Ghé bếp",
+      "label": "Nº 09 — Đặt cơm",
       "label_right": "Một lời mời",
-      "title_a": "Còn",
-      "title_em": "một chỗ",
-      "title_b": "bên mâm cơm?",
-      "cta": "Giữ cho tôi một chỗ",
-      "invite": "Gọi về nhà trước một chút, bếp sẽ để dành cho bạn một chỗ ngồi gần cửa sổ gỗ.",
-      "signature": "thương, Bếp Nhà Mộc",
-      "footer_1_head": "Ghé bếp",
-      "footer_2_head": "Giờ mở cửa",
-      "footer_3_head": "Gọi về nhà",
+      "title_a": "Trưa nay",
+      "title_em": "về ăn",
+      "title_b": "cơm nhà nhé?",
+      "cta": "Đặt cơm qua Zalo",
+      "invite": "Nhắn số phần, bếp chuẩn bị sẵn. Cần ít mặn, không hành thì ghi luôn trong tin nhắn.",
+      "signature": "Mai Anh và các bếp",
+      "footer_1_head": "Hai bếp",
+      "footer_1_body": "Cầu Giấy · Hà Đông (địa chỉ chờ bổ sung)",
+      "footer_2_head": "Giờ trả lời",
+      "footer_2_body": "Zalo trong 15 phút, 8h–13h và 17h–20h",
+      "footer_3_head": "Thực đơn",
+      "footer_3_body": "Lên Zalo trước 10h00 mỗi ngày thường",
       "footer_4_head": "Theo dõi bếp",
-      "footer_4_body": "Facebook · TikTok · Zalo OA",
+      "footer_4_body": "Zalo OA · Facebook · Google Maps",
       "wordmark": "BẾP NHÀ MỘC",
-      "base_tagline": "Gia truyền ba đời · Ẩm thực chữa lành"
+      "base_tagline": "Cơm nhà sạch, tiện, đáng tin"
     }
   }
 }

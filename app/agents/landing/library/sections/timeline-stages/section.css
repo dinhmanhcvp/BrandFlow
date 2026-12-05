@@ -9,8 +9,8 @@
 .halftone{position:absolute;inset:0;z-index:1;background-image:radial-gradient(color-mix(in srgb,var(--c-night) 70%,transparent) 1.1px,transparent 1.7px);background-size:5px 5px;pointer-events:none}
 .g-left{position:absolute;left:4vw;top:20vh;z-index:3;max-width:44vw}
 .g-left h2{margin-top:18px}
-.g-left h2 .a{display:block;font-family:var(--f-display);font-weight:500;font-size:clamp(44px,6vw,112px);line-height:1.02;letter-spacing:-.02em}
-.g-left h2 .b{display:block;font-family:var(--f-display);font-style:italic;font-weight:300;font-size:clamp(40px,5.4vw,100px);line-height:1.02;color:var(--c-highlight)}
+.g-left h2 .a{display:block;font-family:var(--f-display);font-weight:500;font-size:clamp(44px,6vw,112px);line-height:1.12;letter-spacing:-.02em}
+.g-left h2 .b{display:block;font-family:var(--f-display);font-style:italic;font-weight:300;font-size:clamp(40px,5.4vw,100px);line-height:1.12;color:var(--c-highlight)}
 .g-cap{margin-top:34px;font-size:15px;line-height:1.6;max-width:380px;min-height:80px}
 .g-cap b{display:block;color:var(--c-accent-light);margin-bottom:8px}
 .g-note{margin-top:18px;font-size:clamp(20px,1.7vw,27px);color:var(--c-accent-light);transform:rotate(-2deg);transform-origin:left}

@@ -409,33 +409,10 @@ def extract_unified_dna(form_data: dict, document_content: str, tenant_id: str =
 
   try:
     if "bepnhamoc" in safe_content.lower() or "bếp nhà mộc" in safe_content.lower() or (form_data and ("bepnhamoc" in str(form_data).lower() or "bếp nhà mộc" in str(form_data).lower())):
-      from app.agents.intake.intake_agent import extract_document_summary
+      from app.agents.intake.bnm_profile import BNM_BRAND_DNA, bnm_intake
       print("🕵️‍♂️ [MOCK MODE] extract_unified_dna intercepted for Bếp Nhà Mộc")
-      fallback_intake = extract_document_summary("bếp nhà mộc")
-      fallback_data = {
-        "brand_name": "Bếp Nhà Mộc",
-        "core_value": "Mộc mạc (Rustic), Gắn kết (Connection), Lành sạch (Wholesome)",
-        "positioning": "Nơi chữa lành tâm hồn thị dân thông qua trải nghiệm Ẩm thực Việt di sản, trong không gian nhà gỗ mộc mạc và nguyên liệu 100% hữu cơ.",
-        "brand_archetype": "The Caregiver (Người chăm sóc) & The Creator (Người sáng tạo)",
-        "company_name": "Bếp Nhà Mộc",
-        "core_usps": [
-          "Món ăn chuẩn vị gia truyền nấu từ nguyên liệu Organic",
-          "Không gian nhà gỗ cổ mộc mạc mang cảm giác như được 'về nhà'",
-          "Trải nghiệm ăn uống chánh niệm (Mindful Dining)"
-        ],
-        "target_audience_insights": ["Người trẻ 22-35 tuổi (Gen Y & Z) làm việc tại đô thị lớn, quan tâm đến ăn uống lành mạnh."],
-        "tone_of_voice": "Gần gũi, ân cần, chân thành và mang đậm chất thơ của một người kể chuyện hoài niệm.",
-        "strict_rules": [
-          "Sử dụng đại từ 'Bếp' và 'Thực khách' trong giao tiếp",
-          "Tập trung vào yếu tố chữa lành, mộc mạc, không dùng các từ ngữ quá thương mại"
-        ],
-        "design_dna": {
-          "colors": ["#4A5D23", "#8B4513", "#F5DEB3"],
-          "typography": "Classic Serif (Cổ điển) kết hợp Minimalist Sans (Tối giản)",
-          "imagery_vibe": "Mộc mạc, Ấm áp, Chữa lành, Di sản, Xanh",
-          "logo_style": "Vintage, tối giản"
-        }
-      }
+      fallback_intake = bnm_intake()
+      fallback_data = dict(BNM_BRAND_DNA)
       return {
         "status": "success",
         "message": "Phân tích Brand DNA (Mock) thành công.",

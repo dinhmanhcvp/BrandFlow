@@ -29,17 +29,23 @@
   "object_pose": {"x": 0.48, "x2": 1.15, "y": 1.08, "y2": 0.25, "h": 0.3, "lid": 0.4, "steam": 1.6, "ember": 0.6, "shadow": 0, "spin": 1.6, "tilt": -0.55, "m": {"x": 0.88, "x2": 1.25, "y2": 0.3, "h": 0.15}},
   "example": {
     "copy": {
-      "label_left": "Nº 03 — Nhịp bếp nhà",
-      "label_right": "Hình 04 · Đôi tay",
-      "line_a": "Nấu chậm.",
-      "line_b": "Ăn chậm.",
-      "em": "cho người về nhà.",
-      "stat_1_value": "100", "stat_1_suffix": "%", "stat_1_label": "rau củ hữu cơ",
-      "stat_2_value": "03", "stat_2_suffix": "", "stat_2_label": "đời giữ lửa",
-      "stat_3_value": "01", "stat_3_suffix": "", "stat_3_label": "gian nhà gỗ cổ",
-      "breath_on": "Hít vào…",
-      "breath_off": "Thở ra…",
-      "breath_note": "Thở cùng bếp một nhịp. Ăn chậm cũng là một cách nghỉ ngơi."
+      "label_left": "Nº 04 — Vì sao có bếp",
+      "label_right": "Ảnh · Suất cơm trưa",
+      "line_a": "Ít dầu.",
+      "line_b": "Vừa mặn.",
+      "em": "ăn cả tuần không ngán.",
+      "stat_1_value": "45",
+      "stat_1_suffix": "k",
+      "stat_1_label": "suất trưa thấp nhất",
+      "stat_2_value": "02",
+      "stat_2_suffix": "",
+      "stat_2_label": "bếp: Cầu Giấy, Hà Đông",
+      "stat_3_value": "2019",
+      "stat_3_suffix": "",
+      "stat_3_label": "năm mở bếp",
+      "breath_on": "Nồi sôi…",
+      "breath_off": "Hạ lửa…",
+      "breath_note": "Chị Mai Anh mở bếp vì thấy dân văn phòng Cầu Giấy ăn trưa dầu mỡ, đơn điệu."
     }
   }
 }

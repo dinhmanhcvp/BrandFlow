@@ -97,21 +97,23 @@
   "perf_cost": "mid",
   "example": {
     "copy": {
-      "label": "Nº 06 — Bày mâm",
-      "label_right": "Bấm món quanh mâm",
-      "title": "Bày mâm",
-      "title_em": "cơm của bạn.",
-      "count_label": "món trên mâm",
-      "status_empty": "Mâm còn trống. Bạn cứ chọn thong thả, món sẽ tự về mâm.",
-      "status_more": "Thêm món nữa không?",
-      "status_full": "Đủ một mâm cơm nhà rồi.",
-      "cta": "Giữ chỗ cho mâm này",
-      "option_1_name": "Món kho",
-      "option_2_name": "Đậu sốt cà",
-      "option_3_name": "Rau luộc",
-      "option_4_name": "Canh nóng",
-      "option_5_name": "Thịt rim",
-      "option_6_name": "Cơm nhà"
+      "label": "Nº 07 — Đặt cơm nhóm",
+      "label_right": "Chọn món cho cả phòng",
+      "title": "Chọn suất",
+      "title_em": "cho cả phòng.",
+      "count_label": "suất đã chọn",
+      "status_empty": "Chưa có suất nào. Chọn món cho từng người, bếp gom lại thành một đơn.",
+      "status_more": "Thêm suất cho đồng nghiệp?",
+      "status_full": "Đủ món cho cả phòng rồi.",
+      "cta": "Đặt cơm qua Zalo",
+      "option_1_name": "Gà rim",
+      "option_2_name": "Thịt kho",
+      "option_3_name": "Cá kho",
+      "option_4_name": "Bò xào",
+      "option_5_name": "Gạo lứt",
+      "option_6_name": "Đậu sốt cà",
+      "option_7_name": "Trà tắc",
+      "option_8_name": ""
     }
   }
 }

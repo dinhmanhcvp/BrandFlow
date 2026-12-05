@@ -130,20 +130,25 @@
   "perf_cost": "low",
   "example": {
     "copy": {
-      "label": "Nº 05 — Mâm theo mùa",
-      "title": "Bộ sưu tập",
-      "title_em": "mâm cơm mùa này.",
-      "item_1_name": "Mâm cá kho",
-      "item_1_note": "cá kho tộ, canh chua, rau luộc",
-      "item_2_name": "Mâm thịt rim",
-      "item_2_note": "thịt rim, canh rau ngót, cà pháo",
-      "item_3_name": "Mâm cơm niêu",
-      "item_3_note": "cơm niêu cháy giòn, cá kho riềng",
-      "item_4_name": "Mâm chay",
-      "item_4_note": "đậu sốt cà, nấm kho, canh bí",
-      "item_5_name": "Mâm ngày mưa",
-      "item_5_note": "canh cua rau đay, cà muối",
-      "need_note": "Bộ sưu tập mẫu · chờ ảnh thật và giá thật"
+      "label": "Nº 05 — Món theo mùa",
+      "title": "Món theo mùa,",
+      "title_em": "nấu khi đúng vụ.",
+      "item_1_name": "Canh măng",
+      "item_1_note": "mùa mưa, canh nóng cho bữa tối",
+      "item_1_price": "",
+      "item_2_name": "Lẩu nhỏ",
+      "item_2_note": "combo tối theo mùa, ăn tại quán",
+      "item_2_price": "250–390k · mẫu",
+      "item_3_name": "Bún riêu",
+      "item_3_note": "món theo mùa, nấu số lượng có hạn",
+      "item_3_price": "",
+      "item_4_name": "Chè đậu đen",
+      "item_4_note": "món ngọt theo mùa",
+      "item_4_price": "",
+      "item_5_name": "Nước sấu, mơ đá",
+      "item_5_note": "đồ uống mùa hè",
+      "item_5_price": "10–25k · mẫu",
+      "need_note": "Món theo mùa mẫu · chờ ảnh thật và giá thật"
     }
   }
 }
