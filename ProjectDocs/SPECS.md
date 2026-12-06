@@ -103,7 +103,7 @@ Cơ sở: `https://<render-host>`; tài liệu OpenAPI tại `/docs`. `GET /heal
 | Auth | `/api/v1/auth` | register, login, social, users/me (delete/export), admin/* |
 | Form CRUD | `/api/v1/forms` | users, projects (CRUD), `projects/{id}/forms` (+`/{form_key}` PUT/GET/DELETE, `/bulk`), `brand-dna` (POST/GET) |
 | Onboarding | `/api/v1/onboarding` | `interview`, `upload` (PDF/DOCX/Excel/CSV; Excel/CSV của user đăng nhập đi qua Data Foundry), `test-upload`, `upload-url`, `test-url`, `extract-summary`, `stats` |
-| Planning | `/api/v1/planning` | `contracts/week1`, `telemetry/usage`, `wizard/submit`, `wizard/validate`, `execute`, `orchestration/mock-run`, `intake`, `analyze-gaps`, `generate-forms` (AI sinh 23 form), `refine`, `micro-execute`, `history` |
+| Planning | `/api/v1/planning` | `contracts/week1`, `telemetry/usage`, `wizard/submit`, `wizard/validate`, `execute`, `orchestration/mock-run`, `intake`, `analyze-gaps`, `generate-forms` (AI sinh 23 form), `refine`, `history` |
 | Industry advisor | `/api/v1/industry-advisor` | gợi ý mô hình marketing & form hiển thị theo ngành + quy mô |
 | Research | `/api/v1/research` | `market`, `extract-dna` |
 | Design | `/api/v1/design` | `generate-prompts`, `generate-assets`, `revise-assets`, `generate-case-study`, `revise-block`, `generate-slides`, `export-pptx`; ngoài ra `POST /api/v1/design/generate` |

@@ -33,13 +33,6 @@ class RefineRequest(BaseModel):
   feedback: str = Field(..., description="Yêu cầu thay đổi từ CEO")
   tenant_id: str = Field("default", description="Mã định danh phiên làm việc của người dùng")
 
-class MicroExecuteRequest(BaseModel):
-  brand_dna: str = Field(..., description="Master Brand DNA")
-  usp: str = Field(..., description="Master Brand USP")
-  persona_prompt: str = Field(..., description="Target Persona Prompt")
-  command: str = Field(..., description="Lệnh viết content (VD: Viết bài FB)")
-
-
 class OrchestrationMockRequest(BaseModel):
   goal: str = Field(..., description="Mục tiêu chiến dịch")
   industry: str = Field("General", description="Ngành nghề")
