@@ -442,7 +442,7 @@ export default function DataHubPage() {
        : asking
        ? 'Mình đang chạy truy vấn SQL trên kho DuckDB nội bộ và kiểm tra dòng nguồn (lineage)…'
        : demoMode && demoState.brief.files > 0
-       ? 'Kho dữ liệu Bếp Nhà Mộc (2 chi nhánh Duy Tân & Mỗ Lao + Bếp Trung Tâm) đã sẵn sàng: 18 file nguồn, 148.640 dòng đã chuẩn hóa. Bạn có thể xác nhận ánh xạ cột hoặc hỏi bất kỳ số liệu tài chính, thực đơn, kênh bán, công nợ B2B nào.'
+       ? `Kho dữ liệu Bếp Nhà Mộc (Cầu Giấy & Hà Đông) đã sẵn sàng: ${demoState.catalog.files} file, ${demoState.catalog.data_rows.toLocaleString('vi-VN')} dòng đã chuẩn hóa. Bạn có thể xác nhận ánh xạ cột hoặc hỏi về món, kênh bán, khách Zalo, marketing và đánh giá.`
        : demoMode
        ? 'Kéo thả thư mục Excel/CSV của Bếp Nhà Mộc vào bên dưới (hoặc bấm "Số hóa tự động bộ mẫu" trên thanh Admin) để xem mình tự dọn bảng lộn xộn, tháo ma trận tháng, chặn file trùng và nối dữ liệu chuẩn.'
        : 'Gửi mình file Excel hoặc CSV. Mình dọn dữ liệu, nối các bảng và chuẩn bị để các trợ lý khác trả lời bằng số thật của bạn.'
@@ -461,8 +461,8 @@ export default function DataHubPage() {
           {!demoMode
            ? (lang === 'vi' ? 'Đang dùng: Kho dữ liệu thật (Backend)' : 'Using: Live Backend Warehouse')
            : demoState.brief.files > 0
-           ? (lang === 'vi' ? 'Đã số hóa: Bếp Nhà Mộc (148.640+ dòng · Cô lập an toàn)' : 'Digitized: Bếp Nhà Mộc (148,640+ rows · Isolated)')
-           : (lang === 'vi' ? 'Sẵn sàng kéo thả Demo: Bếp Nhà Mộc (11 file Excel/CSV mẫu)' : 'Ready for Live Upload: Bếp Nhà Mộc (11 sample Excel/CSV files)')}
+           ? (lang === 'vi' ? `Đã số hóa: Bếp Nhà Mộc (${demoState.catalog.data_rows.toLocaleString('vi-VN')} dòng · chỉ trong phiên demo)` : `Digitized: Bếp Nhà Mộc (${demoState.catalog.data_rows.toLocaleString('en-US')} rows · demo session only)`)
+           : (lang === 'vi' ? `Sẵn sàng kéo thả Demo: Bếp Nhà Mộc (${DEMO_INITIAL_UPLOAD_REPORTS.length} file Excel/CSV mẫu)` : `Ready for Live Upload: Bếp Nhà Mộc (${DEMO_INITIAL_UPLOAD_REPORTS.length} sample Excel/CSV files)`)}
          </span>
         </div>
         <p className="text-xs text-slate-700 dark:text-slate-300">
@@ -513,8 +513,8 @@ export default function DataHubPage() {
             >
              <Play className="w-3.5 h-3.5" />
              {demoState.batchLoaded
-              ? (lang === 'vi' ? 'Nạp lại lô 6 file T12' : 'Re-run Dec 6-file batch')
-              : (lang === 'vi' ? 'Thả thêm 6 file T12/2026' : 'Drop 6 more Dec files')}
+              ? (lang === 'vi' ? 'Gửi lại lô tuần 01–06/12' : 'Resend the Dec 1–6 batch')
+              : (lang === 'vi' ? `Thả lô tuần 01–06/12 (${DEMO_SAMPLE_UPLOAD_REPORTS.length} file)` : `Drop the Dec 1–6 batch (${DEMO_SAMPLE_UPLOAD_REPORTS.length} files)`)}
             </button>
             <button
              type="button"

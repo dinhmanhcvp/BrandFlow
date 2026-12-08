@@ -1,0 +1,4770 @@
+{
+ "reports": [
+  {
+   "filename": "01_POS_CauGiay_T6-T11_2026.xlsx",
+   "status": "digitized",
+   "data_rows": 12180,
+   "empty_sheets": [
+    "Sheet2"
+   ],
+   "tables": [
+    {
+     "table_name": "raw_0001_chitiet_hoadon",
+     "sheet": "ChiTiet_HoaDon",
+     "range": "A4:K12184",
+     "entity": "sales_line",
+     "data_rows": 12180,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "02_POS_HaDong_T6-T11_2026.xlsx",
+   "status": "digitized",
+   "data_rows": 7205,
+   "empty_sheets": [
+    "Sheet2"
+   ],
+   "tables": [
+    {
+     "table_name": "raw_0002_sobanhang",
+     "sheet": "SoBanHang",
+     "range": "A3:I7214",
+     "entity": "sales_line",
+     "data_rows": 7205,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+   "status": "digitized",
+   "data_rows": 21464,
+   "empty_sheets": [],
+   "tables": [
+    {
+     "table_name": "raw_0003_sheet_03_grabfood_doisoa",
+     "sheet": "03_GrabFood_DoiSoat_T6-T11_2026",
+     "range": "A1:J21465",
+     "entity": "sales_line",
+     "data_rows": 21464,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+   "status": "digitized",
+   "data_rows": 12504,
+   "empty_sheets": [],
+   "tables": [
+    {
+     "table_name": "raw_0004_donhoantat",
+     "sheet": "DonHoanTat",
+     "range": "A3:J12507",
+     "entity": "sales_line",
+     "data_rows": 12504,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+   "status": "digitized",
+   "data_rows": 9003,
+   "empty_sheets": [],
+   "tables": [
+    {
+     "table_name": "raw_0005_donzalo_dienthoai_2026",
+     "sheet": "DonZalo_DienThoai_2026",
+     "range": "A1:J7852",
+     "entity": "sales_line",
+     "data_rows": 7851,
+     "issues": []
+    },
+    {
+     "table_name": "raw_0006_danhba_khachquen",
+     "sheet": "DanhBa_KhachQuen",
+     "range": "A1:D1153",
+     "entity": "customer",
+     "data_rows": 1152,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "06_ThucDon_GiaBan_2026.xlsx",
+   "status": "digitized",
+   "data_rows": 26,
+   "empty_sheets": [],
+   "tables": [
+    {
+     "table_name": "raw_0007_thucdon_giaban",
+     "sheet": "ThucDon_GiaBan",
+     "range": "A1:F27",
+     "entity": "product",
+     "data_rows": 26,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+   "status": "digitized",
+   "data_rows": 140,
+   "empty_sheets": [],
+   "tables": [
+    {
+     "table_name": "raw_0008_quangcao_facebook",
+     "sheet": "QuangCao_Facebook",
+     "range": "A1:G117",
+     "entity": "custom",
+     "data_rows": 116,
+     "issues": []
+    },
+    {
+     "table_name": "raw_0009_khuyenmai_app",
+     "sheet": "KhuyenMai_App",
+     "range": "A1:E6",
+     "entity": "marketing_spend",
+     "data_rows": 5,
+     "issues": []
+    },
+    {
+     "table_name": "raw_0010_chikhac",
+     "sheet": "ChiKhac",
+     "range": "A1:D8",
+     "entity": "marketing_spend",
+     "data_rows": 7,
+     "issues": []
+    },
+    {
+     "table_name": "raw_0011_ngansach_mkt_2026",
+     "sheet": "NganSach_MKT_2026",
+     "range": "A1:E7",
+     "entity": "budget_plan",
+     "data_rows": 6,
+     "issues": []
+    },
+    {
+     "table_name": "raw_0012_tet_bannhap_v1",
+     "sheet": "Tet_BanNhap_v1",
+     "range": "A1:D7",
+     "entity": "budget_plan",
+     "data_rows": 6,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "08_ChiTieu_DoanhThu_Va_ChiNhanh_2026.xlsx",
+   "status": "digitized",
+   "data_rows": 7,
+   "empty_sheets": [],
+   "tables": [
+    {
+     "table_name": "raw_0013_chitieu_doanhthu_2026",
+     "sheet": "ChiTieu_DoanhThu_2026",
+     "range": "A3:G8",
+     "entity": "kpi_target",
+     "data_rows": 5,
+     "issues": []
+    },
+    {
+     "table_name": "raw_0014_chinhanh",
+     "sheet": "ChiNhanh",
+     "range": "A1:E3",
+     "entity": "store_outlet",
+     "data_rows": 2,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "09_DanhGia_GoogleMaps_App_2026.csv",
+   "status": "digitized",
+   "data_rows": 402,
+   "empty_sheets": [],
+   "tables": [
+    {
+     "table_name": "raw_0015_sheet_09_danhgia_googlem",
+     "sheet": "09_DanhGia_GoogleMaps_App_2026",
+     "range": "A1:G403",
+     "entity": "custom",
+     "data_rows": 402,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "10_ChamCong_T11_2026.xlsx",
+   "status": "digitized",
+   "data_rows": 28,
+   "empty_sheets": [],
+   "tables": [
+    {
+     "table_name": "raw_0016_chamcong_t11",
+     "sheet": "ChamCong_T11",
+     "range": "A3:G31",
+     "entity": "custom",
+     "data_rows": 28,
+     "issues": []
+    }
+   ]
+  },
+  {
+   "filename": "11_POS_CauGiay_T6-T11_2026 (ban sao).xlsx",
+   "status": "duplicate",
+   "error": "Trùng mã băm SHA-256 với 01_POS_CauGiay_T6-T11_2026.xlsx — không nạp lại để tránh tính doanh thu hai lần"
+  }
+ ],
+ "catalog": {
+  "files": 10,
+  "data_rows": 62959,
+  "canonical_tables": [
+   {
+    "table": "sales_line",
+    "description": "Từng dòng bán hàng / đơn hàng (doanh thu thực tế)",
+    "rows": 61204,
+    "source_tables": 5
+   },
+   {
+    "table": "product",
+    "description": "Danh mục sản phẩm / tồn kho",
+    "rows": 26,
+    "source_tables": 1
+   },
+   {
+    "table": "customer",
+    "description": "Danh sách khách hàng",
+    "rows": 1152,
+    "source_tables": 1
+   },
+   {
+    "table": "budget_plan",
+    "description": "Kế hoạch / ngân sách (marketing, chi phí) theo hạng mục",
+    "rows": 12,
+    "source_tables": 2
+   },
+   {
+    "table": "marketing_spend",
+    "description": "Chi phí quảng cáo / marketing thực tế theo kênh",
+    "rows": 12,
+    "source_tables": 2
+   },
+   {
+    "table": "store_outlet",
+    "description": "Điểm bán / hệ thống phân phối",
+    "rows": 2,
+    "source_tables": 1
+   }
+  ],
+  "org_profile_rows": 0,
+  "raw_tables": [
+   {
+    "table": "raw_0001_chitiet_hoadon",
+    "file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+    "sheet": "ChiTiet_HoaDon",
+    "range": "A4:K12184",
+    "entity": "sales_line",
+    "rows": 12180,
+    "columns": [
+     "Ngày",
+     "Giờ",
+     "Số HĐ",
+     "Mã món",
+     "Tên món",
+     "Nhóm thực đơn",
+     "SL",
+     "Đơn giá",
+     "Thành tiền",
+     "Kênh bán",
+     "Cơ sở"
+    ]
+   },
+   {
+    "table": "raw_0002_sobanhang",
+    "file": "02_POS_HaDong_T6-T11_2026.xlsx",
+    "sheet": "SoBanHang",
+    "range": "A3:I7214",
+    "entity": "sales_line",
+    "rows": 7205,
+    "columns": [
+     "Ngày bán",
+     "Mã đơn",
+     "Mặt hàng",
+     "Nhóm",
+     "Số lượng",
+     "Giá",
+     "Doanh thu",
+     "Kênh",
+     "Chi nhánh"
+    ]
+   },
+   {
+    "table": "raw_0003_sheet_03_grabfood_doisoa",
+    "file": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+    "sheet": "03_GrabFood_DoiSoat_T6-T11_2026",
+    "range": "A1:J21465",
+    "entity": "sales_line",
+    "rows": 21464,
+    "columns": [
+     "﻿Order Date",
+     "Order ID",
+     "Store Name",
+     "Channel",
+     "Item Name",
+     "Qty",
+     "Gross Sales",
+     "Merchant Discount",
+     "Commission",
+     "Net Payout"
+    ]
+   },
+   {
+    "table": "raw_0004_donhoantat",
+    "file": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+    "sheet": "DonHoanTat",
+    "range": "A3:J12507",
+    "entity": "sales_line",
+    "rows": 12504,
+    "columns": [
+     "Ngày đặt",
+     "Mã đơn",
+     "Chi nhánh",
+     "Tên món",
+     "SL",
+     "Tổng tiền món",
+     "Khuyến mãi quán chịu",
+     "Phí dịch vụ",
+     "Tiền về ví",
+     "Kênh"
+    ]
+   },
+   {
+    "table": "raw_0005_donzalo_dienthoai_2026",
+    "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+    "sheet": "DonZalo_DienThoai_2026",
+    "range": "A1:J7852",
+    "entity": "sales_line",
+    "rows": 7851,
+    "columns": [
+     "Ngày",
+     "Giờ giao",
+     "Tên khách",
+     "SĐT",
+     "Loại đơn",
+     "Món",
+     "Số suất",
+     "Thành tiền",
+     "Nguồn đơn",
+     "Chi nhánh"
+    ]
+   },
+   {
+    "table": "raw_0006_danhba_khachquen",
+    "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+    "sheet": "DanhBa_KhachQuen",
+    "range": "A1:D1153",
+    "entity": "customer",
+    "rows": 1152,
+    "columns": [
+     "Tên khách hàng",
+     "Số điện thoại",
+     "Khu vực",
+     "Nhóm khách"
+    ]
+   },
+   {
+    "table": "raw_0007_thucdon_giaban",
+    "file": "06_ThucDon_GiaBan_2026.xlsx",
+    "sheet": "ThucDon_GiaBan",
+    "range": "A1:F27",
+    "entity": "product",
+    "rows": 26,
+    "columns": [
+     "Mã món",
+     "Tên món",
+     "Nhóm",
+     "ĐVT",
+     "Giá bán",
+     "Giá vốn ước tính"
+    ]
+   },
+   {
+    "table": "raw_0008_quangcao_facebook",
+    "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+    "sheet": "QuangCao_Facebook",
+    "range": "A1:G117",
+    "entity": "custom",
+    "rows": 116,
+    "columns": [
+     "Ngày",
+     "Tên chiến dịch",
+     "Số tiền đã chi tiêu (VND)",
+     "Lượt hiển thị",
+     "Người tiếp cận",
+     "Lượt click",
+     "Tin nhắn"
+    ]
+   },
+   {
+    "table": "raw_0009_khuyenmai_app",
+    "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+    "sheet": "KhuyenMai_App",
+    "range": "A1:E6",
+    "entity": "marketing_spend",
+    "rows": 5,
+    "columns": [
+     "Ngày",
+     "Kênh",
+     "Chiến dịch",
+     "Chi phí",
+     "Ghi chú"
+    ]
+   },
+   {
+    "table": "raw_0010_chikhac",
+    "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+    "sheet": "ChiKhac",
+    "range": "A1:D8",
+    "entity": "marketing_spend",
+    "rows": 7,
+    "columns": [
+     "Ngày",
+     "Kênh",
+     "Nội dung",
+     "Chi phí"
+    ]
+   },
+   {
+    "table": "raw_0011_ngansach_mkt_2026",
+    "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+    "sheet": "NganSach_MKT_2026",
+    "range": "A1:E7",
+    "entity": "budget_plan",
+    "rows": 6,
+    "columns": [
+     "Tháng",
+     "Hạng mục",
+     "Chi tiết",
+     "Ngân sách",
+     "Thực chi"
+    ]
+   },
+   {
+    "table": "raw_0012_tet_bannhap_v1",
+    "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+    "sheet": "Tet_BanNhap_v1",
+    "range": "A1:D7",
+    "entity": "budget_plan",
+    "rows": 6,
+    "columns": [
+     "Kỳ",
+     "Hạng mục",
+     "Ngân sách",
+     "Ghi chú"
+    ]
+   },
+   {
+    "table": "raw_0013_chitieu_doanhthu_2026",
+    "file": "08_ChiTieu_DoanhThu_Va_ChiNhanh_2026.xlsx",
+    "sheet": "ChiTieu_DoanhThu_2026",
+    "range": "A3:G8",
+    "entity": "kpi_target",
+    "rows": 5,
+    "columns": [
+     "Kênh bán",
+     "T06/2026",
+     "T07/2026",
+     "T08/2026",
+     "T09/2026",
+     "T10/2026",
+     "T11/2026"
+    ]
+   },
+   {
+    "table": "raw_0014_chinhanh",
+    "file": "08_ChiTieu_DoanhThu_Va_ChiNhanh_2026.xlsx",
+    "sheet": "ChiNhanh",
+    "range": "A1:E3",
+    "entity": "store_outlet",
+    "rows": 2,
+    "columns": [
+     "Tên cửa hàng",
+     "Loại",
+     "Khu vực",
+     "Tỉnh thành",
+     "Số điểm"
+    ]
+   },
+   {
+    "table": "raw_0015_sheet_09_danhgia_googlem",
+    "file": "09_DanhGia_GoogleMaps_App_2026.csv",
+    "sheet": "09_DanhGia_GoogleMaps_App_2026",
+    "range": "A1:G403",
+    "entity": "custom",
+    "rows": 402,
+    "columns": [
+     "﻿Ngày đánh giá",
+     "Nơi đánh giá",
+     "Quán",
+     "Giờ đặt",
+     "Sao",
+     "Khách viết",
+     "Đã phản hồi"
+    ]
+   },
+   {
+    "table": "raw_0016_chamcong_t11",
+    "file": "10_ChamCong_T11_2026.xlsx",
+    "sheet": "ChamCong_T11",
+    "range": "A3:G31",
+    "entity": "custom",
+    "rows": 28,
+    "columns": [
+     "Mã NV",
+     "Tên nhân viên",
+     "Bộ phận",
+     "Cơ sở",
+     "Công ca trưa",
+     "Công ca tối",
+     "Giờ tăng ca"
+    ]
+   }
+  ]
+ },
+ "questions": [
+  {
+   "recipe_id": "rcp_cd60a5bd2c8c",
+   "entity": "kpi_target",
+   "column_map": {
+    "Kênh bán": "channel"
+   },
+   "loaded": false,
+   "confidence": 0.6,
+   "questions": [
+    {
+     "kind": "unpivot",
+     "column": "T06/2026",
+     "period_columns": [
+      "T06/2026",
+      "T07/2026",
+      "T08/2026",
+      "T09/2026",
+      "T10/2026",
+      "T11/2026"
+     ],
+     "suggestion": "target",
+     "options": [
+      "target",
+      "actual"
+     ],
+     "option_labels": {
+      "target": "Mục tiêu",
+      "actual": "Thực tế"
+     },
+     "samples": [
+      "198000000",
+      "118000000",
+      "192000000"
+     ],
+     "question": "Bảng dạng ma trận theo kỳ (T06/2026, T07/2026, T08/2026, T09/2026 … (+2)). Mỗi ô sẽ thành một dòng (kỳ, giá trị) — giá trị là 'Mục tiêu'?"
+    }
+   ],
+   "applies_to": [
+    {
+     "table": "raw_0013_chitieu_doanhthu_2026",
+     "file": "08_ChiTieu_DoanhThu_Va_ChiNhanh_2026.xlsx",
+     "sheet": "ChiTieu_DoanhThu_2026"
+    }
+   ],
+   "unlock_rows": 30,
+   "unlock_insights": [],
+   "unlock_score": 1
+  },
+  {
+   "recipe_id": "rcp_5bf478e33fff",
+   "entity": "marketing_spend",
+   "column_map": {
+    "Ngày": "date",
+    "Tên chiến dịch": "campaign",
+    "Lượt hiển thị": "impressions",
+    "Lượt click": "clicks",
+    "Tin nhắn": "leads"
+   },
+   "loaded": false,
+   "confidence": 0.0,
+   "questions": [
+    {
+     "column": "Số tiền đã chi tiêu (VND)",
+     "suggestion": null,
+     "options": [
+      "amount",
+      "orders"
+     ],
+     "option_labels": {
+      "amount": "Chi phí (VND)",
+      "orders": "Đơn từ quảng cáo"
+     },
+     "samples": [
+      "334000",
+      "353000",
+      "368000"
+     ],
+     "question": "Cột số 'Số tiền đã chi tiêu (VND)' tương ứng với trường nào?"
+    },
+    {
+     "column": "Người tiếp cận",
+     "suggestion": null,
+     "options": [
+      "amount",
+      "orders"
+     ],
+     "option_labels": {
+      "amount": "Chi phí (VND)",
+      "orders": "Đơn từ quảng cáo"
+     },
+     "samples": [
+      "7470",
+      "8276",
+      "6393"
+     ],
+     "question": "Cột số 'Người tiếp cận' tương ứng với trường nào?"
+    }
+   ],
+   "applies_to": [
+    {
+     "table": "raw_0008_quangcao_facebook",
+     "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "sheet": "QuangCao_Facebook"
+    }
+   ],
+   "unlock_rows": 116,
+   "unlock_insights": [
+    {
+     "key": "marketing_spend_total",
+     "text": "Chi phí marketing thực tế: 79,4 triệu"
+    },
+    {
+     "key": "worst_spend_month",
+     "text": "Tháng chi quảng cáo kém hiệu quả nhất: 2026-08 — chi 25,9 triệu, doanh thu 632,1 triệu"
+    }
+   ],
+   "unlock_score": 1
+  },
+  {
+   "recipe_id": "rcp_aecc337c8017",
+   "entity": "sales_line",
+   "column_map": {
+    "Ngày": "date",
+    "Tên khách": "customer_name",
+    "SĐT": "customer_phone",
+    "Món": "product_name",
+    "Thành tiền": "revenue",
+    "Nguồn đơn": "channel",
+    "Chi nhánh": "store",
+    "Loại đơn": "category"
+   },
+   "loaded": true,
+   "confidence": 0.981,
+   "questions": [
+    {
+     "column": "Số suất",
+     "suggestion": null,
+     "options": [
+      "quantity",
+      "unit_price",
+      "discount"
+     ],
+     "option_labels": {
+      "quantity": "Số lượng",
+      "unit_price": "Đơn giá",
+      "discount": "Chiết khấu / giảm giá (VND)"
+     },
+     "samples": [
+      "1",
+      "2",
+      "3"
+     ],
+     "question": "Cột số 'Số suất' tương ứng với trường nào?"
+    }
+   ],
+   "applies_to": [
+    {
+     "table": "raw_0005_donzalo_dienthoai_2026",
+     "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "sheet": "DonZalo_DienThoai_2026"
+    }
+   ],
+   "unlock_rows": 0,
+   "unlock_insights": [],
+   "unlock_score": 0
+  },
+  {
+   "recipe_id": "rcp_ce9b37739eb1",
+   "entity": "sales_line",
+   "column_map": {
+    "Ngày đặt": "date",
+    "Mã đơn": "order_id",
+    "Chi nhánh": "store",
+    "Tên món": "product_name",
+    "SL": "quantity",
+    "Kênh": "channel",
+    "Tổng tiền món": "revenue",
+    "Khuyến mãi quán chịu": "discount"
+   },
+   "loaded": true,
+   "confidence": 0.963,
+   "questions": [
+    {
+     "column": "Phí dịch vụ",
+     "suggestion": null,
+     "options": [
+      "unit_price"
+     ],
+     "option_labels": {
+      "unit_price": "Đơn giá"
+     },
+     "samples": [
+      "12000",
+      "14000",
+      "11000"
+     ],
+     "question": "Cột số 'Phí dịch vụ' tương ứng với trường nào?"
+    },
+    {
+     "column": "Tiền về ví",
+     "suggestion": null,
+     "options": [
+      "unit_price"
+     ],
+     "option_labels": {
+      "unit_price": "Đơn giá"
+     },
+     "samples": [
+      "43000",
+      "51000",
+      "39000"
+     ],
+     "question": "Cột số 'Tiền về ví' tương ứng với trường nào?"
+    }
+   ],
+   "applies_to": [
+    {
+     "table": "raw_0004_donhoantat",
+     "file": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+     "sheet": "DonHoanTat"
+    }
+   ],
+   "unlock_rows": 0,
+   "unlock_insights": [],
+   "unlock_score": 0
+  },
+  {
+   "recipe_id": "rcp_811180703730",
+   "entity": "sales_line",
+   "column_map": {
+    "﻿Order Date": "date",
+    "Order ID": "order_id",
+    "Channel": "channel",
+    "Qty": "quantity",
+    "Store Name": "store",
+    "Item Name": "product_name",
+    "Gross Sales": "revenue",
+    "Merchant Discount": "discount"
+   },
+   "loaded": true,
+   "confidence": 0.925,
+   "questions": [
+    {
+     "column": "Commission",
+     "suggestion": null,
+     "options": [
+      "unit_price"
+     ],
+     "option_labels": {
+      "unit_price": "Đơn giá"
+     },
+     "samples": [
+      "14000",
+      "12000",
+      "16000"
+     ],
+     "question": "Cột số 'Commission' tương ứng với trường nào?"
+    },
+    {
+     "column": "Net Payout",
+     "suggestion": null,
+     "options": [
+      "unit_price"
+     ],
+     "option_labels": {
+      "unit_price": "Đơn giá"
+     },
+     "samples": [
+      "41000",
+      "49000",
+      "38000"
+     ],
+     "question": "Cột số 'Net Payout' tương ứng với trường nào?"
+    }
+   ],
+   "applies_to": [
+    {
+     "table": "raw_0003_sheet_03_grabfood_doisoa",
+     "file": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+     "sheet": "03_GrabFood_DoiSoat_T6-T11_2026"
+    }
+   ],
+   "unlock_rows": 0,
+   "unlock_insights": [],
+   "unlock_score": 0
+  }
+ ],
+ "brief": {
+  "files": 10,
+  "insights": [
+   {
+    "key": "revenue_total",
+    "text": "Tổng doanh thu 4,07 tỷ từ 2026-06-01 đến 2026-11-30 (5 bảng nguồn)"
+   },
+   {
+    "key": "top_products",
+    "text": "Top sản phẩm: Cơm gà rim gừng (492,7 triệu), Cơm thịt kho trứng (375,9 triệu), Cơm cá kho (305,9 triệu), Combo 2 người (298,1 triệu), Cơm sườn rim (270,4 triệu). 13/26 sản phẩm tạo 80% doanh thu"
+   },
+   {
+    "key": "revenue_mom",
+    "text": "Doanh thu 2026-11: 724,4 triệu (-1.1% so với 2026-10)"
+   },
+   {
+    "key": "revenue_by_channel",
+    "text": "Tỷ trọng kênh: GrabFood 31%, Tại quán 30%, ShopeeFood 18%"
+   },
+   {
+    "key": "repeat_rate",
+    "text": "Tỷ lệ khách mua lại: 63% (1.108 khách)"
+   },
+   {
+    "key": "budget_tables",
+    "text": "Ngân sách kế hoạch theo bảng: NganSach_MKT_2026 (raw_0011_ngansach_mkt_2026): 90,0 triệu / 6 hạng mục; Tet_BanNhap_v1 (raw_0012_tet_bannhap_v1): 22,0 triệu / 6 hạng mục"
+   },
+   {
+    "key": "marketing_spend_total",
+    "text": "Chi phí marketing thực tế: 41,2 triệu"
+   },
+   {
+    "key": "worst_spend_month",
+    "text": "Tháng chi quảng cáo kém hiệu quả nhất: 2026-08 — chi 15,7 triệu, doanh thu 632,1 triệu"
+   },
+   {
+    "key": "outlets",
+    "text": "Hệ thống phân phối: 2 dòng hệ thống/điểm bán, tổng 2 điểm"
+   }
+  ],
+  "readiness": {
+   "score": 95,
+   "coverage": {
+    "present": [
+     "sales_line",
+     "product",
+     "customer",
+     "marketing_spend",
+     "budget_plan"
+    ],
+    "missing": []
+   },
+   "mapped_table_ratio": 0.812,
+   "mapping_confidence": 0.94,
+   "integrity_issues": 0,
+   "pending_questions": 6,
+   "last_sales_date": "2026-11-30"
+  }
+ },
+ "previews": {
+  "sales_line": {
+   "table": "sales_line",
+   "kind": "canonical",
+   "description": "Từng dòng bán hàng / đơn hàng (doanh thu thực tế)",
+   "rows": 61204,
+   "columns": [
+    {
+     "name": "date",
+     "type": "date",
+     "description": "Ngày bán"
+    },
+    {
+     "name": "period",
+     "type": "period",
+     "description": "Kỳ (tháng/quý) nếu không có ngày"
+    },
+    {
+     "name": "order_id",
+     "type": "text",
+     "description": "Mã đơn / số hóa đơn"
+    },
+    {
+     "name": "customer_name",
+     "type": "text",
+     "description": "Tên khách hàng"
+    },
+    {
+     "name": "customer_phone",
+     "type": "text",
+     "description": "SĐT khách hàng"
+    },
+    {
+     "name": "product_name",
+     "type": "text",
+     "description": "Tên sản phẩm"
+    },
+    {
+     "name": "sku",
+     "type": "text",
+     "description": "Mã sản phẩm"
+    },
+    {
+     "name": "category",
+     "type": "text",
+     "description": "Ngành hàng / nhóm sản phẩm"
+    },
+    {
+     "name": "quantity",
+     "type": "number",
+     "description": "Số lượng"
+    },
+    {
+     "name": "unit_price",
+     "type": "number",
+     "description": "Đơn giá"
+    },
+    {
+     "name": "revenue",
+     "type": "number",
+     "description": "Doanh thu (VND)"
+    },
+    {
+     "name": "discount",
+     "type": "number",
+     "description": "Chiết khấu / giảm giá (VND)"
+    },
+    {
+     "name": "channel",
+     "type": "text",
+     "description": "Kênh bán"
+    },
+    {
+     "name": "store",
+     "type": "text",
+     "description": "Cửa hàng / chi nhánh / điểm bán"
+    },
+    {
+     "name": "region",
+     "type": "text",
+     "description": "Khu vực / tỉnh"
+    },
+    {
+     "name": "salesperson",
+     "type": "text",
+     "description": "Nhân viên bán"
+    },
+    {
+     "name": "_source_table",
+     "type": "text",
+     "description": "Bảng raw nguồn (lineage)"
+    },
+    {
+     "name": "_source_row",
+     "type": "number",
+     "description": "Số dòng Excel nguồn"
+    },
+    {
+     "name": "_file",
+     "type": "text",
+     "description": "Tên file nguồn"
+    },
+    {
+     "name": "_source_column",
+     "type": "text",
+     "description": "Header cột Excel nguồn của giá trị (bảng ma trận theo kỳ đã unpivot)"
+    }
+   ],
+   "sample": [
+    {
+     "date": "2026-06-01",
+     "period": null,
+     "order_id": "CG260601-0001",
+     "customer_name": null,
+     "customer_phone": null,
+     "product_name": "Suất nhẹ gạo lứt ức gà",
+     "sku": null,
+     "category": "Cơm lành mạnh",
+     "quantity": 1.0,
+     "unit_price": 65000.0,
+     "revenue": 65000.0,
+     "discount": null,
+     "channel": "Tại quán",
+     "store": "Bếp Nhà Mộc Cầu Giấy",
+     "region": null,
+     "salesperson": null,
+     "_source_table": "raw_0001_chitiet_hoadon",
+     "_source_row": 5,
+     "_file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "date": "2026-06-01",
+     "period": null,
+     "order_id": "CG260601-0002",
+     "customer_name": null,
+     "customer_phone": null,
+     "product_name": "Cơm gà rim gừng",
+     "sku": null,
+     "category": "Cơm văn phòng",
+     "quantity": 1.0,
+     "unit_price": 55000.0,
+     "revenue": 55000.0,
+     "discount": null,
+     "channel": "Tại quán",
+     "store": "Bếp Nhà Mộc Cầu Giấy",
+     "region": null,
+     "salesperson": null,
+     "_source_table": "raw_0001_chitiet_hoadon",
+     "_source_row": 6,
+     "_file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "date": "2026-06-01",
+     "period": null,
+     "order_id": "CG260601-0003",
+     "customer_name": null,
+     "customer_phone": null,
+     "product_name": "Cơm gà rim gừng",
+     "sku": null,
+     "category": "Cơm văn phòng",
+     "quantity": 1.0,
+     "unit_price": 55000.0,
+     "revenue": 55000.0,
+     "discount": null,
+     "channel": "Tại quán",
+     "store": "Bếp Nhà Mộc Cầu Giấy",
+     "region": null,
+     "salesperson": null,
+     "_source_table": "raw_0001_chitiet_hoadon",
+     "_source_row": 7,
+     "_file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "date": "2026-06-01",
+     "period": null,
+     "order_id": "CG260601-0004",
+     "customer_name": null,
+     "customer_phone": null,
+     "product_name": "Cơm thịt kho trứng",
+     "sku": null,
+     "category": "Cơm văn phòng",
+     "quantity": 1.0,
+     "unit_price": 50000.0,
+     "revenue": 50000.0,
+     "discount": null,
+     "channel": "Tại quán",
+     "store": "Bếp Nhà Mộc Cầu Giấy",
+     "region": null,
+     "salesperson": null,
+     "_source_table": "raw_0001_chitiet_hoadon",
+     "_source_row": 8,
+     "_file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "date": "2026-06-01",
+     "period": null,
+     "order_id": "CG260601-0005",
+     "customer_name": null,
+     "customer_phone": null,
+     "product_name": "Cơm sườn rim",
+     "sku": null,
+     "category": "Cơm văn phòng",
+     "quantity": 1.0,
+     "unit_price": 60000.0,
+     "revenue": 60000.0,
+     "discount": null,
+     "channel": "Tại quán",
+     "store": "Bếp Nhà Mộc Cầu Giấy",
+     "region": null,
+     "salesperson": null,
+     "_source_table": "raw_0001_chitiet_hoadon",
+     "_source_row": 9,
+     "_file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "_source_column": null
+    }
+   ]
+  },
+  "product": {
+   "table": "product",
+   "kind": "canonical",
+   "description": "Danh mục sản phẩm / tồn kho",
+   "rows": 26,
+   "columns": [
+    {
+     "name": "sku",
+     "type": "text",
+     "description": "Mã sản phẩm"
+    },
+    {
+     "name": "product_name",
+     "type": "text",
+     "description": "Tên sản phẩm"
+    },
+    {
+     "name": "category",
+     "type": "text",
+     "description": "Nhóm sản phẩm"
+    },
+    {
+     "name": "unit",
+     "type": "text",
+     "description": "Đơn vị tính"
+    },
+    {
+     "name": "unit_price",
+     "type": "number",
+     "description": "Giá bán"
+    },
+    {
+     "name": "unit_cost",
+     "type": "number",
+     "description": "Giá vốn"
+    },
+    {
+     "name": "stock_qty",
+     "type": "number",
+     "description": "Tồn kho"
+    },
+    {
+     "name": "_source_table",
+     "type": "text",
+     "description": "Bảng raw nguồn (lineage)"
+    },
+    {
+     "name": "_source_row",
+     "type": "number",
+     "description": "Số dòng Excel nguồn"
+    },
+    {
+     "name": "_file",
+     "type": "text",
+     "description": "Tên file nguồn"
+    },
+    {
+     "name": "_source_column",
+     "type": "text",
+     "description": "Header cột Excel nguồn của giá trị (bảng ma trận theo kỳ đã unpivot)"
+    }
+   ],
+   "sample": [
+    {
+     "sku": null,
+     "product_name": "Cơm gà rim gừng",
+     "category": "Cơm văn phòng",
+     "unit": "Suất",
+     "unit_price": 55000.0,
+     "unit_cost": 21000.0,
+     "stock_qty": null,
+     "_source_table": "raw_0007_thucdon_giaban",
+     "_source_row": 2,
+     "_file": "06_ThucDon_GiaBan_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "sku": null,
+     "product_name": "Cơm thịt kho trứng",
+     "category": "Cơm văn phòng",
+     "unit": "Suất",
+     "unit_price": 50000.0,
+     "unit_cost": 18500.0,
+     "stock_qty": null,
+     "_source_table": "raw_0007_thucdon_giaban",
+     "_source_row": 3,
+     "_file": "06_ThucDon_GiaBan_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "sku": null,
+     "product_name": "Cơm cá kho",
+     "category": "Cơm văn phòng",
+     "unit": "Suất",
+     "unit_price": 55000.0,
+     "unit_cost": 21500.0,
+     "stock_qty": null,
+     "_source_table": "raw_0007_thucdon_giaban",
+     "_source_row": 4,
+     "_file": "06_ThucDon_GiaBan_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "sku": null,
+     "product_name": "Cơm bò xào cần tỏi",
+     "category": "Cơm văn phòng",
+     "unit": "Suất",
+     "unit_price": 65000.0,
+     "unit_cost": 27000.0,
+     "stock_qty": null,
+     "_source_table": "raw_0007_thucdon_giaban",
+     "_source_row": 5,
+     "_file": "06_ThucDon_GiaBan_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "sku": null,
+     "product_name": "Cơm sườn rim",
+     "category": "Cơm văn phòng",
+     "unit": "Suất",
+     "unit_price": 60000.0,
+     "unit_cost": 23500.0,
+     "stock_qty": null,
+     "_source_table": "raw_0007_thucdon_giaban",
+     "_source_row": 6,
+     "_file": "06_ThucDon_GiaBan_2026.xlsx",
+     "_source_column": null
+    }
+   ]
+  },
+  "customer": {
+   "table": "customer",
+   "kind": "canonical",
+   "description": "Danh sách khách hàng",
+   "rows": 1152,
+   "columns": [
+    {
+     "name": "customer_name",
+     "type": "text",
+     "description": "Tên khách hàng"
+    },
+    {
+     "name": "phone",
+     "type": "text",
+     "description": "Số điện thoại"
+    },
+    {
+     "name": "email",
+     "type": "text",
+     "description": "Email"
+    },
+    {
+     "name": "province",
+     "type": "text",
+     "description": "Tỉnh / thành"
+    },
+    {
+     "name": "segment",
+     "type": "text",
+     "description": "Phân khúc / hạng"
+    },
+    {
+     "name": "gender",
+     "type": "text",
+     "description": "Giới tính"
+    },
+    {
+     "name": "total_spent",
+     "type": "number",
+     "description": "Tổng chi tiêu"
+    },
+    {
+     "name": "first_purchase_date",
+     "type": "date",
+     "description": "Ngày mua đầu"
+    },
+    {
+     "name": "_source_table",
+     "type": "text",
+     "description": "Bảng raw nguồn (lineage)"
+    },
+    {
+     "name": "_source_row",
+     "type": "number",
+     "description": "Số dòng Excel nguồn"
+    },
+    {
+     "name": "_file",
+     "type": "text",
+     "description": "Tên file nguồn"
+    },
+    {
+     "name": "_source_column",
+     "type": "text",
+     "description": "Header cột Excel nguồn của giá trị (bảng ma trận theo kỳ đã unpivot)"
+    }
+   ],
+   "sample": [
+    {
+     "customer_name": "Phạm Hải Dũng",
+     "phone": "0974781139",
+     "email": null,
+     "province": null,
+     "segment": "Gia đình",
+     "gender": null,
+     "total_spent": null,
+     "first_purchase_date": null,
+     "_source_table": "raw_0006_danhba_khachquen",
+     "_source_row": 2,
+     "_file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "customer_name": "Bùi Đức Thảo",
+     "phone": "0937925325",
+     "email": null,
+     "province": null,
+     "segment": "Gia đình",
+     "gender": null,
+     "total_spent": null,
+     "first_purchase_date": null,
+     "_source_table": "raw_0006_danhba_khachquen",
+     "_source_row": 3,
+     "_file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "customer_name": "Trần Hải Hà",
+     "phone": "0976911234",
+     "email": null,
+     "province": null,
+     "segment": "Gia đình",
+     "gender": null,
+     "total_spent": null,
+     "first_purchase_date": null,
+     "_source_table": "raw_0006_danhba_khachquen",
+     "_source_row": 4,
+     "_file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "customer_name": "Phạm Thanh Long",
+     "phone": "0921490041",
+     "email": null,
+     "province": null,
+     "segment": "Gia đình",
+     "gender": null,
+     "total_spent": null,
+     "first_purchase_date": null,
+     "_source_table": "raw_0006_danhba_khachquen",
+     "_source_row": 5,
+     "_file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "customer_name": "Lê Ngọc Nam",
+     "phone": "0901535458",
+     "email": null,
+     "province": null,
+     "segment": "Gia đình",
+     "gender": null,
+     "total_spent": null,
+     "first_purchase_date": null,
+     "_source_table": "raw_0006_danhba_khachquen",
+     "_source_row": 6,
+     "_file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "_source_column": null
+    }
+   ]
+  },
+  "budget_plan": {
+   "table": "budget_plan",
+   "kind": "canonical",
+   "description": "Kế hoạch / ngân sách (marketing, chi phí) theo hạng mục",
+   "rows": 12,
+   "columns": [
+    {
+     "name": "period",
+     "type": "period",
+     "description": "Kỳ kế hoạch"
+    },
+    {
+     "name": "category",
+     "type": "text",
+     "description": "Ngành / hạng mục lớn"
+    },
+    {
+     "name": "line_item",
+     "type": "text",
+     "description": "Chi tiết hạng mục"
+    },
+    {
+     "name": "target_revenue",
+     "type": "number",
+     "description": "Doanh thu mục tiêu"
+    },
+    {
+     "name": "planned_revenue",
+     "type": "number",
+     "description": "Doanh thu kế hoạch / ước tính"
+    },
+    {
+     "name": "budget_ratio",
+     "type": "number",
+     "description": "Tỷ lệ ngân sách / doanh thu (0–1)"
+    },
+    {
+     "name": "planned_amount",
+     "type": "number",
+     "description": "Ngân sách kế hoạch (VND)"
+    },
+    {
+     "name": "actual_amount",
+     "type": "number",
+     "description": "Chi thực tế (VND)"
+    },
+    {
+     "name": "fixed_cost",
+     "type": "number",
+     "description": "Định phí"
+    },
+    {
+     "name": "variable_cost",
+     "type": "number",
+     "description": "Biến phí"
+    },
+    {
+     "name": "note",
+     "type": "text",
+     "description": "Ghi chú"
+    },
+    {
+     "name": "_source_table",
+     "type": "text",
+     "description": "Bảng raw nguồn (lineage)"
+    },
+    {
+     "name": "_source_row",
+     "type": "number",
+     "description": "Số dòng Excel nguồn"
+    },
+    {
+     "name": "_file",
+     "type": "text",
+     "description": "Tên file nguồn"
+    },
+    {
+     "name": "_source_column",
+     "type": "text",
+     "description": "Header cột Excel nguồn của giá trị (bảng ma trận theo kỳ đã unpivot)"
+    }
+   ],
+   "sample": [
+    {
+     "period": "2026-06",
+     "category": "Marketing",
+     "line_item": "Facebook Ads + giảm giá app + ấn phẩm",
+     "target_revenue": null,
+     "planned_revenue": null,
+     "budget_ratio": null,
+     "planned_amount": 15000000.0,
+     "actual_amount": 7249000.0,
+     "fixed_cost": null,
+     "variable_cost": null,
+     "note": null,
+     "_source_table": "raw_0011_ngansach_mkt_2026",
+     "_source_row": 2,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "period": "2026-07",
+     "category": "Marketing",
+     "line_item": "Facebook Ads + giảm giá app + ấn phẩm",
+     "target_revenue": null,
+     "planned_revenue": null,
+     "budget_ratio": null,
+     "planned_amount": 15000000.0,
+     "actual_amount": 22818000.0,
+     "fixed_cost": null,
+     "variable_cost": null,
+     "note": null,
+     "_source_table": "raw_0011_ngansach_mkt_2026",
+     "_source_row": 3,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "period": "2026-08",
+     "category": "Marketing",
+     "line_item": "Facebook Ads + giảm giá app + ấn phẩm",
+     "target_revenue": null,
+     "planned_revenue": null,
+     "budget_ratio": null,
+     "planned_amount": 15000000.0,
+     "actual_amount": 25912000.0,
+     "fixed_cost": null,
+     "variable_cost": null,
+     "note": null,
+     "_source_table": "raw_0011_ngansach_mkt_2026",
+     "_source_row": 4,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "period": "2026-09",
+     "category": "Marketing",
+     "line_item": "Facebook Ads + giảm giá app + ấn phẩm",
+     "target_revenue": null,
+     "planned_revenue": null,
+     "budget_ratio": null,
+     "planned_amount": 15000000.0,
+     "actual_amount": 5244000.0,
+     "fixed_cost": null,
+     "variable_cost": null,
+     "note": null,
+     "_source_table": "raw_0011_ngansach_mkt_2026",
+     "_source_row": 5,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "period": "2026-10",
+     "category": "Marketing",
+     "line_item": "Facebook Ads + giảm giá app + ấn phẩm",
+     "target_revenue": null,
+     "planned_revenue": null,
+     "budget_ratio": null,
+     "planned_amount": 15000000.0,
+     "actual_amount": 4904000.0,
+     "fixed_cost": null,
+     "variable_cost": null,
+     "note": null,
+     "_source_table": "raw_0011_ngansach_mkt_2026",
+     "_source_row": 6,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    }
+   ]
+  },
+  "marketing_spend": {
+   "table": "marketing_spend",
+   "kind": "canonical",
+   "description": "Chi phí quảng cáo / marketing thực tế theo kênh",
+   "rows": 12,
+   "columns": [
+    {
+     "name": "date",
+     "type": "date",
+     "description": "Ngày"
+    },
+    {
+     "name": "period",
+     "type": "period",
+     "description": "Kỳ"
+    },
+    {
+     "name": "channel",
+     "type": "text",
+     "description": "Kênh"
+    },
+    {
+     "name": "campaign",
+     "type": "text",
+     "description": "Chiến dịch"
+    },
+    {
+     "name": "amount",
+     "type": "number",
+     "description": "Chi phí (VND)"
+    },
+    {
+     "name": "impressions",
+     "type": "number",
+     "description": "Lượt hiển thị"
+    },
+    {
+     "name": "clicks",
+     "type": "number",
+     "description": "Lượt click"
+    },
+    {
+     "name": "leads",
+     "type": "number",
+     "description": "Lead / data"
+    },
+    {
+     "name": "orders",
+     "type": "number",
+     "description": "Đơn từ quảng cáo"
+    },
+    {
+     "name": "note",
+     "type": "text",
+     "description": "Ghi chú"
+    },
+    {
+     "name": "_source_table",
+     "type": "text",
+     "description": "Bảng raw nguồn (lineage)"
+    },
+    {
+     "name": "_source_row",
+     "type": "number",
+     "description": "Số dòng Excel nguồn"
+    },
+    {
+     "name": "_file",
+     "type": "text",
+     "description": "Tên file nguồn"
+    },
+    {
+     "name": "_source_column",
+     "type": "text",
+     "description": "Header cột Excel nguồn của giá trị (bảng ma trận theo kỳ đã unpivot)"
+    }
+   ],
+   "sample": [
+    {
+     "date": "2026-07-06",
+     "period": null,
+     "channel": "GrabFood",
+     "campaign": "Giảm 15% món trưa (06/07–12/07)",
+     "amount": 8115000.0,
+     "impressions": null,
+     "clicks": null,
+     "leads": null,
+     "orders": null,
+     "note": "Quán tự trợ giá trên app",
+     "_source_table": "raw_0009_khuyenmai_app",
+     "_source_row": 2,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "date": "2026-07-20",
+     "period": null,
+     "channel": "ShopeeFood",
+     "campaign": "Giảm 15% món trưa (20/07–26/07)",
+     "amount": 4781000.0,
+     "impressions": null,
+     "clicks": null,
+     "leads": null,
+     "orders": null,
+     "note": "Quán tự trợ giá trên app",
+     "_source_table": "raw_0009_khuyenmai_app",
+     "_source_row": 3,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "date": "2026-08-10",
+     "period": null,
+     "channel": "GrabFood",
+     "campaign": "Giảm 15% món trưa (10/08–16/08)",
+     "amount": 8143000.0,
+     "impressions": null,
+     "clicks": null,
+     "leads": null,
+     "orders": null,
+     "note": "Quán tự trợ giá trên app",
+     "_source_table": "raw_0009_khuyenmai_app",
+     "_source_row": 4,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "date": "2026-08-17",
+     "period": null,
+     "channel": "ShopeeFood",
+     "campaign": "Giảm 20% món trưa (17/08–23/08)",
+     "amount": 6424000.0,
+     "impressions": null,
+     "clicks": null,
+     "leads": null,
+     "orders": null,
+     "note": "Quán tự trợ giá trên app",
+     "_source_table": "raw_0009_khuyenmai_app",
+     "_source_row": 5,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "date": "2026-11-02",
+     "period": null,
+     "channel": "GrabFood",
+     "campaign": "Giảm 10% món trưa (02/11–08/11)",
+     "amount": 6402000.0,
+     "impressions": null,
+     "clicks": null,
+     "leads": null,
+     "orders": null,
+     "note": "Quán tự trợ giá trên app",
+     "_source_table": "raw_0009_khuyenmai_app",
+     "_source_row": 6,
+     "_file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "_source_column": null
+    }
+   ]
+  },
+  "store_outlet": {
+   "table": "store_outlet",
+   "kind": "canonical",
+   "description": "Điểm bán / hệ thống phân phối",
+   "rows": 2,
+   "columns": [
+    {
+     "name": "store_name",
+     "type": "text",
+     "description": "Tên điểm bán / hệ thống"
+    },
+    {
+     "name": "store_type",
+     "type": "text",
+     "description": "Loại điểm bán (GT/MT...)"
+    },
+    {
+     "name": "region",
+     "type": "text",
+     "description": "Khu vực"
+    },
+    {
+     "name": "province",
+     "type": "text",
+     "description": "Tỉnh / thành"
+    },
+    {
+     "name": "outlet_count",
+     "type": "number",
+     "description": "Số lượng điểm bán"
+    },
+    {
+     "name": "_source_table",
+     "type": "text",
+     "description": "Bảng raw nguồn (lineage)"
+    },
+    {
+     "name": "_source_row",
+     "type": "number",
+     "description": "Số dòng Excel nguồn"
+    },
+    {
+     "name": "_file",
+     "type": "text",
+     "description": "Tên file nguồn"
+    },
+    {
+     "name": "_source_column",
+     "type": "text",
+     "description": "Header cột Excel nguồn của giá trị (bảng ma trận theo kỳ đã unpivot)"
+    }
+   ],
+   "sample": [
+    {
+     "store_name": "Bếp Nhà Mộc Cầu Giấy",
+     "store_type": "Chi nhánh chính · ăn tại quán + giao",
+     "region": "Cầu Giấy",
+     "province": "Hà Nội",
+     "outlet_count": 1.0,
+     "_source_table": "raw_0014_chinhanh",
+     "_source_row": 2,
+     "_file": "08_ChiTieu_DoanhThu_Va_ChiNhanh_2026.xlsx",
+     "_source_column": null
+    },
+    {
+     "store_name": "Bếp Nhà Mộc Hà Đông",
+     "store_type": "Chi nhánh phụ · ăn tại quán + giao",
+     "region": "Hà Đông",
+     "province": "Hà Nội",
+     "outlet_count": 1.0,
+     "_source_table": "raw_0014_chinhanh",
+     "_source_row": 3,
+     "_file": "08_ChiTieu_DoanhThu_Va_ChiNhanh_2026.xlsx",
+     "_source_column": null
+    }
+   ]
+  },
+  "raw_0001_chitiet_hoadon": {
+   "table": "raw_0001_chitiet_hoadon",
+   "kind": "raw",
+   "file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+   "sheet": "ChiTiet_HoaDon",
+   "range": "A4:K12184",
+   "entity": "sales_line",
+   "rows": 12180,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay",
+     "original": "Ngày",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "gio",
+     "original": "Giờ",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "so_hd",
+     "original": "Số HĐ",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ma_mon",
+     "original": "Mã món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ten_mon",
+     "original": "Tên món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "nhom_thuc_don",
+     "original": "Nhóm thực đơn",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "sl",
+     "original": "SL",
+     "type": "number",
+     "unit": "count"
+    },
+    {
+     "name": "don_gia",
+     "original": "Đơn giá",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "thanh_tien",
+     "original": "Thành tiền",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "kenh_ban",
+     "original": "Kênh bán",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "co_so",
+     "original": "Cơ sở",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio": "10:52",
+     "so_hd": "CG260601-0001",
+     "ma_mon": "CLM01",
+     "ten_mon": "Suất nhẹ gạo lứt ức gà",
+     "nhom_thuc_don": "Cơm lành mạnh",
+     "sl": 1.0,
+     "don_gia": 65000.0,
+     "thanh_tien": 65000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio": "12:09",
+     "so_hd": "CG260601-0002",
+     "ma_mon": "CVP01",
+     "ten_mon": "Cơm gà rim gừng",
+     "nhom_thuc_don": "Cơm văn phòng",
+     "sl": 1.0,
+     "don_gia": 55000.0,
+     "thanh_tien": 55000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    },
+    {
+     "_row": 7,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio": "11:23",
+     "so_hd": "CG260601-0003",
+     "ma_mon": "CVP01",
+     "ten_mon": "Cơm gà rim gừng",
+     "nhom_thuc_don": "Cơm văn phòng",
+     "sl": 1.0,
+     "don_gia": 55000.0,
+     "thanh_tien": 55000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    },
+    {
+     "_row": 8,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio": "11:41",
+     "so_hd": "CG260601-0004",
+     "ma_mon": "CVP02",
+     "ten_mon": "Cơm thịt kho trứng",
+     "nhom_thuc_don": "Cơm văn phòng",
+     "sl": 1.0,
+     "don_gia": 50000.0,
+     "thanh_tien": 50000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    },
+    {
+     "_row": 9,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio": "12:12",
+     "so_hd": "CG260601-0005",
+     "ma_mon": "CVP05",
+     "ten_mon": "Cơm sườn rim",
+     "nhom_thuc_don": "Cơm văn phòng",
+     "sl": 1.0,
+     "don_gia": 60000.0,
+     "thanh_tien": 60000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    }
+   ]
+  },
+  "raw_0002_sobanhang": {
+   "table": "raw_0002_sobanhang",
+   "kind": "raw",
+   "file": "02_POS_HaDong_T6-T11_2026.xlsx",
+   "sheet": "SoBanHang",
+   "range": "A3:I7214",
+   "entity": "sales_line",
+   "rows": 7211,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay_ban",
+     "original": "Ngày bán",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "ma_don",
+     "original": "Mã đơn",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "mat_hang",
+     "original": "Mặt hàng",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "nhom",
+     "original": "Nhóm",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "so_luong",
+     "original": "Số lượng",
+     "type": "number",
+     "unit": "count"
+    },
+    {
+     "name": "gia",
+     "original": "Giá",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "doanh_thu",
+     "original": "Doanh thu",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "kenh",
+     "original": "Kênh",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "chi_nhanh",
+     "original": "Chi nhánh",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ngay_ban": "2026-06-01",
+     "ma_don": "HD260601-0043",
+     "mat_hang": "Suất nhẹ gạo lứt ức gà",
+     "nhom": "Cơm lành mạnh",
+     "so_luong": 1.0,
+     "gia": 65000.0,
+     "doanh_thu": 65000.0,
+     "kenh": "Tại quán",
+     "chi_nhanh": "Hà Đông"
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay_ban": "2026-06-01",
+     "ma_don": "HD260601-0044",
+     "mat_hang": "Cơm gà rim gừng",
+     "nhom": "Cơm văn phòng",
+     "so_luong": 1.0,
+     "gia": 55000.0,
+     "doanh_thu": 55000.0,
+     "kenh": "Tại quán",
+     "chi_nhanh": "Hà Đông"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay_ban": "2026-06-01",
+     "ma_don": "HD260601-0045",
+     "mat_hang": "Cơm sườn rim",
+     "nhom": "Cơm văn phòng",
+     "so_luong": 1.0,
+     "gia": 60000.0,
+     "doanh_thu": 60000.0,
+     "kenh": "Tại quán",
+     "chi_nhanh": "Hà Đông"
+    },
+    {
+     "_row": 7,
+     "_kind": "data",
+     "ngay_ban": "2026-06-01",
+     "ma_don": "HD260601-0046",
+     "mat_hang": "Cơm cá kho",
+     "nhom": "Cơm văn phòng",
+     "so_luong": 1.0,
+     "gia": 55000.0,
+     "doanh_thu": 55000.0,
+     "kenh": "Tại quán",
+     "chi_nhanh": "Hà Đông"
+    },
+    {
+     "_row": 8,
+     "_kind": "data",
+     "ngay_ban": "2026-06-01",
+     "ma_don": "HD260601-0046",
+     "mat_hang": "Trà tắc",
+     "nhom": "Đồ uống",
+     "so_luong": 1.0,
+     "gia": 20000.0,
+     "doanh_thu": 20000.0,
+     "kenh": "Tại quán",
+     "chi_nhanh": "Hà Đông"
+    }
+   ]
+  },
+  "raw_0003_sheet_03_grabfood_doisoa": {
+   "table": "raw_0003_sheet_03_grabfood_doisoa",
+   "kind": "raw",
+   "file": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+   "sheet": "03_GrabFood_DoiSoat_T6-T11_2026",
+   "range": "A1:J21465",
+   "entity": "sales_line",
+   "rows": 21464,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "order_date",
+     "original": "﻿Order Date",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "order_id",
+     "original": "Order ID",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "store_name",
+     "original": "Store Name",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "channel",
+     "original": "Channel",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "item_name",
+     "original": "Item Name",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "qty",
+     "original": "Qty",
+     "type": "number",
+     "unit": "count"
+    },
+    {
+     "name": "gross_sales",
+     "original": "Gross Sales",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "merchant_discount",
+     "original": "Merchant Discount",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "commission",
+     "original": "Commission",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "net_payout",
+     "original": "Net Payout",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "order_date": "2026-06-01",
+     "order_id": "GF-26060111131",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Combo 2 người",
+     "qty": 1.0,
+     "gross_sales": 180000.0,
+     "merchant_discount": 0.0,
+     "commission": 45000.0,
+     "net_payout": 135000.0
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "order_date": "2026-06-01",
+     "order_id": "GF-26060167280",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Cơm thịt kho trứng",
+     "qty": 1.0,
+     "gross_sales": 50000.0,
+     "merchant_discount": 0.0,
+     "commission": 12000.0,
+     "net_payout": 38000.0
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "order_date": "2026-06-01",
+     "order_id": "GF-26060188685",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Cơm thịt kho trứng",
+     "qty": 1.0,
+     "gross_sales": 50000.0,
+     "merchant_discount": 0.0,
+     "commission": 12000.0,
+     "net_payout": 38000.0
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "order_date": "2026-06-01",
+     "order_id": "GF-26060188685",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Nước sấu",
+     "qty": 1.0,
+     "gross_sales": 25000.0,
+     "merchant_discount": 0.0,
+     "commission": 6000.0,
+     "net_payout": 19000.0
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "order_date": "2026-06-01",
+     "order_id": "GF-26060183513",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Cơm gà rim gừng",
+     "qty": 1.0,
+     "gross_sales": 55000.0,
+     "merchant_discount": 0.0,
+     "commission": 14000.0,
+     "net_payout": 41000.0
+    }
+   ]
+  },
+  "raw_0004_donhoantat": {
+   "table": "raw_0004_donhoantat",
+   "kind": "raw",
+   "file": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+   "sheet": "DonHoanTat",
+   "range": "A3:J12507",
+   "entity": "sales_line",
+   "rows": 12504,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay_dat",
+     "original": "Ngày đặt",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "ma_don",
+     "original": "Mã đơn",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "chi_nhanh",
+     "original": "Chi nhánh",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ten_mon",
+     "original": "Tên món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "sl",
+     "original": "SL",
+     "type": "number",
+     "unit": "count"
+    },
+    {
+     "name": "tong_tien_mon",
+     "original": "Tổng tiền món",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "khuyen_mai_quan_chiu",
+     "original": "Khuyến mãi quán chịu",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "phi_dich_vu",
+     "original": "Phí dịch vụ",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "tien_ve_vi",
+     "original": "Tiền về ví",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "kenh",
+     "original": "Kênh",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ngay_dat": "2026-06-01",
+     "ma_don": "SPF-26060150847",
+     "chi_nhanh": "Cầu Giấy",
+     "ten_mon": "Cơm thịt kho trứng",
+     "sl": 1.0,
+     "tong_tien_mon": 50000.0,
+     "khuyen_mai_quan_chiu": 0.0,
+     "phi_dich_vu": 11000.0,
+     "tien_ve_vi": 39000.0,
+     "kenh": "ShopeeFood"
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay_dat": "2026-06-01",
+     "ma_don": "SPF-26060184505",
+     "chi_nhanh": "Cầu Giấy",
+     "ten_mon": "Cơm thịt kho trứng",
+     "sl": 1.0,
+     "tong_tien_mon": 50000.0,
+     "khuyen_mai_quan_chiu": 0.0,
+     "phi_dich_vu": 11000.0,
+     "tien_ve_vi": 39000.0,
+     "kenh": "ShopeeFood"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay_dat": "2026-06-01",
+     "ma_don": "SPF-26060130162",
+     "chi_nhanh": "Cầu Giấy",
+     "ten_mon": "Cơm bò xào cần tỏi",
+     "sl": 1.0,
+     "tong_tien_mon": 65000.0,
+     "khuyen_mai_quan_chiu": 0.0,
+     "phi_dich_vu": 14000.0,
+     "tien_ve_vi": 51000.0,
+     "kenh": "ShopeeFood"
+    },
+    {
+     "_row": 7,
+     "_kind": "data",
+     "ngay_dat": "2026-06-01",
+     "ma_don": "SPF-26060141610",
+     "chi_nhanh": "Cầu Giấy",
+     "ten_mon": "Bún riêu",
+     "sl": 1.0,
+     "tong_tien_mon": 55000.0,
+     "khuyen_mai_quan_chiu": 0.0,
+     "phi_dich_vu": 12000.0,
+     "tien_ve_vi": 43000.0,
+     "kenh": "ShopeeFood"
+    },
+    {
+     "_row": 8,
+     "_kind": "data",
+     "ngay_dat": "2026-06-01",
+     "ma_don": "SPF-26060141610",
+     "chi_nhanh": "Cầu Giấy",
+     "ten_mon": "Trà tắc",
+     "sl": 1.0,
+     "tong_tien_mon": 20000.0,
+     "khuyen_mai_quan_chiu": 0.0,
+     "phi_dich_vu": 4000.0,
+     "tien_ve_vi": 16000.0,
+     "kenh": "ShopeeFood"
+    }
+   ]
+  },
+  "raw_0005_donzalo_dienthoai_2026": {
+   "table": "raw_0005_donzalo_dienthoai_2026",
+   "kind": "raw",
+   "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+   "sheet": "DonZalo_DienThoai_2026",
+   "range": "A1:J7852",
+   "entity": "sales_line",
+   "rows": 7851,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay",
+     "original": "Ngày",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "gio_giao",
+     "original": "Giờ giao",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ten_khach",
+     "original": "Tên khách",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "sdt",
+     "original": "SĐT",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "loai_don",
+     "original": "Loại đơn",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "mon",
+     "original": "Món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "so_suat",
+     "original": "Số suất",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "thanh_tien",
+     "original": "Thành tiền",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "nguon_don",
+     "original": "Nguồn đơn",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "chi_nhanh",
+     "original": "Chi nhánh",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio_giao": "20:01",
+     "ten_khach": "Phạm Hải Dũng",
+     "sdt": "0974.781.139",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Combo 2 người",
+     "so_suat": 1.0,
+     "thanh_tien": 180000.0,
+     "nguon_don": "Điện thoại",
+     "chi_nhanh": "Cầu Giấy"
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio_giao": "20:01",
+     "ten_khach": "Phạm Hải Dũng",
+     "sdt": "0974.781.139",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Đậu phụ sốt cà (đĩa)",
+     "so_suat": 1.0,
+     "thanh_tien": 70000.0,
+     "nguon_don": "Điện thoại",
+     "chi_nhanh": "Cầu Giấy"
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio_giao": "18:15",
+     "ten_khach": "Bùi Đức Thảo",
+     "sdt": "0937925325",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Combo 2 người",
+     "so_suat": 1.0,
+     "thanh_tien": 180000.0,
+     "nguon_don": "Zalo",
+     "chi_nhanh": "Cầu Giấy"
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio_giao": "19:05",
+     "ten_khach": "Phạm Hải Dũng",
+     "sdt": "0974781139",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Cá kho (niêu)",
+     "so_suat": 1.0,
+     "thanh_tien": 120000.0,
+     "nguon_don": "Zalo",
+     "chi_nhanh": "Cầu Giấy"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay": "2026-06-01",
+     "gio_giao": "19:05",
+     "ten_khach": "Phạm Hải Dũng",
+     "sdt": "0974781139",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Canh cua rau rút",
+     "so_suat": 1.0,
+     "thanh_tien": 65000.0,
+     "nguon_don": "Zalo",
+     "chi_nhanh": "Cầu Giấy"
+    }
+   ]
+  },
+  "raw_0006_danhba_khachquen": {
+   "table": "raw_0006_danhba_khachquen",
+   "kind": "raw",
+   "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+   "sheet": "DanhBa_KhachQuen",
+   "range": "A1:D1153",
+   "entity": "customer",
+   "rows": 1152,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ten_khach_hang",
+     "original": "Tên khách hàng",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "so_dien_thoai",
+     "original": "Số điện thoại",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "khu_vuc",
+     "original": "Khu vực",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "nhom_khach",
+     "original": "Nhóm khách",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ten_khach_hang": "Phạm Hải Dũng",
+     "so_dien_thoai": "0974781139",
+     "khu_vuc": "Cầu Giấy",
+     "nhom_khach": "Gia đình"
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ten_khach_hang": "Bùi Đức Thảo",
+     "so_dien_thoai": "0937925325",
+     "khu_vuc": "Cầu Giấy",
+     "nhom_khach": "Gia đình"
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ten_khach_hang": "Trần Hải Hà",
+     "so_dien_thoai": "0976911234",
+     "khu_vuc": "Cầu Giấy",
+     "nhom_khach": "Gia đình"
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ten_khach_hang": "Phạm Thanh Long",
+     "so_dien_thoai": "0921490041",
+     "khu_vuc": "Cầu Giấy",
+     "nhom_khach": "Gia đình"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ten_khach_hang": "Lê Ngọc Nam",
+     "so_dien_thoai": "0901535458",
+     "khu_vuc": "Cầu Giấy",
+     "nhom_khach": "Gia đình"
+    }
+   ]
+  },
+  "raw_0007_thucdon_giaban": {
+   "table": "raw_0007_thucdon_giaban",
+   "kind": "raw",
+   "file": "06_ThucDon_GiaBan_2026.xlsx",
+   "sheet": "ThucDon_GiaBan",
+   "range": "A1:F27",
+   "entity": "product",
+   "rows": 26,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ma_mon",
+     "original": "Mã món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ten_mon",
+     "original": "Tên món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "nhom",
+     "original": "Nhóm",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "dvt",
+     "original": "ĐVT",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "gia_ban",
+     "original": "Giá bán",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "gia_von_uoc_tinh",
+     "original": "Giá vốn ước tính",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ma_mon": "CVP01",
+     "ten_mon": "Cơm gà rim gừng",
+     "nhom": "Cơm văn phòng",
+     "dvt": "Suất",
+     "gia_ban": 55000.0,
+     "gia_von_uoc_tinh": 21000.0
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ma_mon": "CVP02",
+     "ten_mon": "Cơm thịt kho trứng",
+     "nhom": "Cơm văn phòng",
+     "dvt": "Suất",
+     "gia_ban": 50000.0,
+     "gia_von_uoc_tinh": 18500.0
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ma_mon": "CVP03",
+     "ten_mon": "Cơm cá kho",
+     "nhom": "Cơm văn phòng",
+     "dvt": "Suất",
+     "gia_ban": 55000.0,
+     "gia_von_uoc_tinh": 21500.0
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ma_mon": "CVP04",
+     "ten_mon": "Cơm bò xào cần tỏi",
+     "nhom": "Cơm văn phòng",
+     "dvt": "Suất",
+     "gia_ban": 65000.0,
+     "gia_von_uoc_tinh": 27000.0
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ma_mon": "CVP05",
+     "ten_mon": "Cơm sườn rim",
+     "nhom": "Cơm văn phòng",
+     "dvt": "Suất",
+     "gia_ban": 60000.0,
+     "gia_von_uoc_tinh": 23500.0
+    }
+   ]
+  },
+  "raw_0008_quangcao_facebook": {
+   "table": "raw_0008_quangcao_facebook",
+   "kind": "raw",
+   "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+   "sheet": "QuangCao_Facebook",
+   "range": "A1:G117",
+   "entity": "custom",
+   "rows": 116,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay",
+     "original": "Ngày",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "ten_chien_dich",
+     "original": "Tên chiến dịch",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "so_tien_da_chi_tieu_vnd",
+     "original": "Số tiền đã chi tiêu (VND)",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "luot_hien_thi",
+     "original": "Lượt hiển thị",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "nguoi_tiep_can",
+     "original": "Người tiếp cận",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "luot_click",
+     "original": "Lượt click",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "tin_nhan",
+     "original": "Tin nhắn",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ngay": "2026-06-10",
+     "ten_chien_dich": "Com trua van phong Cau Giay",
+     "so_tien_da_chi_tieu_vnd": 319000.0,
+     "luot_hien_thi": 11630.0,
+     "nguoi_tiep_can": 8276.0,
+     "luot_click": 65.0,
+     "tin_nhan": 7.0
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ngay": "2026-06-11",
+     "ten_chien_dich": "Com trua van phong Cau Giay",
+     "so_tien_da_chi_tieu_vnd": 350000.0,
+     "luot_hien_thi": 9758.0,
+     "nguoi_tiep_can": 6393.0,
+     "luot_click": 73.0,
+     "tin_nhan": 7.0
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ngay": "2026-06-12",
+     "ten_chien_dich": "Com trua van phong Cau Giay",
+     "so_tien_da_chi_tieu_vnd": 334000.0,
+     "luot_hien_thi": 12990.0,
+     "nguoi_tiep_can": 8422.0,
+     "luot_click": 73.0,
+     "tin_nhan": 8.0
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay": "2026-06-13",
+     "ten_chien_dich": "Com trua van phong Cau Giay",
+     "so_tien_da_chi_tieu_vnd": 353000.0,
+     "luot_hien_thi": 12924.0,
+     "nguoi_tiep_can": 8442.0,
+     "luot_click": 60.0,
+     "tin_nhan": 6.0
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay": "2026-06-14",
+     "ten_chien_dich": "Com trua van phong Cau Giay",
+     "so_tien_da_chi_tieu_vnd": 325000.0,
+     "luot_hien_thi": 11690.0,
+     "nguoi_tiep_can": 6931.0,
+     "luot_click": 62.0,
+     "tin_nhan": 4.0
+    }
+   ]
+  },
+  "raw_0009_khuyenmai_app": {
+   "table": "raw_0009_khuyenmai_app",
+   "kind": "raw",
+   "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+   "sheet": "KhuyenMai_App",
+   "range": "A1:E6",
+   "entity": "marketing_spend",
+   "rows": 5,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay",
+     "original": "Ngày",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "kenh",
+     "original": "Kênh",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "chien_dich",
+     "original": "Chiến dịch",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "chi_phi",
+     "original": "Chi phí",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "ghi_chu",
+     "original": "Ghi chú",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ngay": "2026-07-06",
+     "kenh": "GrabFood",
+     "chien_dich": "Giảm 15% món trưa (06/07–12/07)",
+     "chi_phi": 8115000.0,
+     "ghi_chu": "Quán tự trợ giá trên app"
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ngay": "2026-07-20",
+     "kenh": "ShopeeFood",
+     "chien_dich": "Giảm 15% món trưa (20/07–26/07)",
+     "chi_phi": 4781000.0,
+     "ghi_chu": "Quán tự trợ giá trên app"
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ngay": "2026-08-10",
+     "kenh": "GrabFood",
+     "chien_dich": "Giảm 15% món trưa (10/08–16/08)",
+     "chi_phi": 8143000.0,
+     "ghi_chu": "Quán tự trợ giá trên app"
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay": "2026-08-17",
+     "kenh": "ShopeeFood",
+     "chien_dich": "Giảm 20% món trưa (17/08–23/08)",
+     "chi_phi": 6424000.0,
+     "ghi_chu": "Quán tự trợ giá trên app"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay": "2026-11-02",
+     "kenh": "GrabFood",
+     "chien_dich": "Giảm 10% món trưa (02/11–08/11)",
+     "chi_phi": 6402000.0,
+     "ghi_chu": "Quán tự trợ giá trên app"
+    }
+   ]
+  },
+  "raw_0010_chikhac": {
+   "table": "raw_0010_chikhac",
+   "kind": "raw",
+   "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+   "sheet": "ChiKhac",
+   "range": "A1:D8",
+   "entity": "marketing_spend",
+   "rows": 7,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay",
+     "original": "Ngày",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "kenh",
+     "original": "Kênh",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "noi_dung",
+     "original": "Nội dung",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "chi_phi",
+     "original": "Chi phí",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ngay": "2026-06-05",
+     "kenh": "Ấn phẩm / nội dung",
+     "noi_dung": "Canva Pro (năm)",
+     "chi_phi": 1490000.0
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ngay": "2026-06-20",
+     "kenh": "Ấn phẩm / nội dung",
+     "noi_dung": "In tờ rơi 2.000 tờ - phát quanh văn phòng Cầu Giấy",
+     "chi_phi": 1200000.0
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ngay": "2026-07-10",
+     "kenh": "Ấn phẩm / nội dung",
+     "noi_dung": "In menu bàn Hà Đông",
+     "chi_phi": 650000.0
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay": "2026-08-02",
+     "kenh": "Ấn phẩm / nội dung",
+     "noi_dung": "Tặng trà đá kèm suất trưa (tuần lễ)",
+     "chi_phi": 1100000.0
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay": "2026-09-09",
+     "kenh": "Ấn phẩm / nội dung",
+     "noi_dung": "Chụp ảnh món bằng điện thoại - đèn LED + nền gỗ",
+     "chi_phi": 850000.0
+    }
+   ]
+  },
+  "raw_0011_ngansach_mkt_2026": {
+   "table": "raw_0011_ngansach_mkt_2026",
+   "kind": "raw",
+   "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+   "sheet": "NganSach_MKT_2026",
+   "range": "A1:E7",
+   "entity": "budget_plan",
+   "rows": 6,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "thang",
+     "original": "Tháng",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "hang_muc",
+     "original": "Hạng mục",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "chi_tiet",
+     "original": "Chi tiết",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ngan_sach",
+     "original": "Ngân sách",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "thuc_chi",
+     "original": "Thực chi",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "thang": "2026-06-01",
+     "hang_muc": "Marketing",
+     "chi_tiet": "Facebook Ads + giảm giá app + ấn phẩm",
+     "ngan_sach": 15000000.0,
+     "thuc_chi": 7249000.0
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "thang": "2026-07-01",
+     "hang_muc": "Marketing",
+     "chi_tiet": "Facebook Ads + giảm giá app + ấn phẩm",
+     "ngan_sach": 15000000.0,
+     "thuc_chi": 22818000.0
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "thang": "2026-08-01",
+     "hang_muc": "Marketing",
+     "chi_tiet": "Facebook Ads + giảm giá app + ấn phẩm",
+     "ngan_sach": 15000000.0,
+     "thuc_chi": 25912000.0
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "thang": "2026-09-01",
+     "hang_muc": "Marketing",
+     "chi_tiet": "Facebook Ads + giảm giá app + ấn phẩm",
+     "ngan_sach": 15000000.0,
+     "thuc_chi": 5244000.0
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "thang": "2026-10-01",
+     "hang_muc": "Marketing",
+     "chi_tiet": "Facebook Ads + giảm giá app + ấn phẩm",
+     "ngan_sach": 15000000.0,
+     "thuc_chi": 4904000.0
+    }
+   ]
+  },
+  "raw_0012_tet_bannhap_v1": {
+   "table": "raw_0012_tet_bannhap_v1",
+   "kind": "raw",
+   "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+   "sheet": "Tet_BanNhap_v1",
+   "range": "A1:D7",
+   "entity": "budget_plan",
+   "rows": 6,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ky",
+     "original": "Kỳ",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "hang_muc",
+     "original": "Hạng mục",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ngan_sach",
+     "original": "Ngân sách",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "ghi_chu",
+     "original": "Ghi chú",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ky": "25/11–18/01",
+     "hang_muc": "Facebook Ads (gia đình + nhóm văn phòng)",
+     "ngan_sach": 8000000.0,
+     "ghi_chu": "Bản nháp, chủ chưa duyệt"
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ky": "25/11–18/01",
+     "hang_muc": "Zalo broadcast danh sách có sẵn",
+     "ngan_sach": 0.0,
+     "ghi_chu": "Bản nháp, chủ chưa duyệt"
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ky": "25/11–18/01",
+     "hang_muc": "Chụp ảnh combo gia đình (1 buổi)",
+     "ngan_sach": 2500000.0,
+     "ghi_chu": "Bản nháp, chủ chưa duyệt"
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ky": "25/11–18/01",
+     "hang_muc": "Tăng hiển thị trên app (2 tuần đầu)",
+     "ngan_sach": 5500000.0,
+     "ghi_chu": "Bản nháp, chủ chưa duyệt"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ky": "25/11–18/01",
+     "hang_muc": "Túi, nhãn dán đơn gia đình",
+     "ngan_sach": 2500000.0,
+     "ghi_chu": "Bản nháp, chủ chưa duyệt"
+    }
+   ]
+  },
+  "raw_0013_chitieu_doanhthu_2026": {
+   "table": "raw_0013_chitieu_doanhthu_2026",
+   "kind": "raw",
+   "file": "08_ChiTieu_DoanhThu_Va_ChiNhanh_2026.xlsx",
+   "sheet": "ChiTieu_DoanhThu_2026",
+   "range": "A3:G8",
+   "entity": "kpi_target",
+   "rows": 5,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "kenh_ban",
+     "original": "Kênh bán",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "t06_2026",
+     "original": "T06/2026",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "t07_2026",
+     "original": "T07/2026",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "t08_2026",
+     "original": "T08/2026",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "t09_2026",
+     "original": "T09/2026",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "t10_2026",
+     "original": "T10/2026",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "t11_2026",
+     "original": "T11/2026",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 4,
+     "_kind": "data",
+     "kenh_ban": "GrabFood",
+     "t06_2026": 198000000.0,
+     "t07_2026": 192000000.0,
+     "t08_2026": 195000000.0,
+     "t09_2026": 210000000.0,
+     "t10_2026": 216000000.0,
+     "t11_2026": 219000000.0
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "kenh_ban": "ShopeeFood",
+     "t06_2026": 118000000.0,
+     "t07_2026": 115000000.0,
+     "t08_2026": 117000000.0,
+     "t09_2026": 126000000.0,
+     "t10_2026": 129000000.0,
+     "t11_2026": 131000000.0
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "kenh_ban": "Tại quán",
+     "t06_2026": 204000000.0,
+     "t07_2026": 198000000.0,
+     "t08_2026": 201000000.0,
+     "t09_2026": 217000000.0,
+     "t10_2026": 223000000.0,
+     "t11_2026": 226000000.0
+    },
+    {
+     "_row": 7,
+     "_kind": "data",
+     "kenh_ban": "Zalo / điện thoại",
+     "t06_2026": 85000000.0,
+     "t07_2026": 83000000.0,
+     "t08_2026": 84000000.0,
+     "t09_2026": 91000000.0,
+     "t10_2026": 93000000.0,
+     "t11_2026": 94000000.0
+    },
+    {
+     "_row": 8,
+     "_kind": "data",
+     "kenh_ban": "Đơn nhóm văn phòng",
+     "t06_2026": 52000000.0,
+     "t07_2026": 51000000.0,
+     "t08_2026": 52000000.0,
+     "t09_2026": 56000000.0,
+     "t10_2026": 57000000.0,
+     "t11_2026": 58000000.0
+    }
+   ]
+  },
+  "raw_0014_chinhanh": {
+   "table": "raw_0014_chinhanh",
+   "kind": "raw",
+   "file": "08_ChiTieu_DoanhThu_Va_ChiNhanh_2026.xlsx",
+   "sheet": "ChiNhanh",
+   "range": "A1:E3",
+   "entity": "store_outlet",
+   "rows": 2,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ten_cua_hang",
+     "original": "Tên cửa hàng",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "loai",
+     "original": "Loại",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "khu_vuc",
+     "original": "Khu vực",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "tinh_thanh",
+     "original": "Tỉnh thành",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "so_diem",
+     "original": "Số điểm",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ten_cua_hang": "Bếp Nhà Mộc Cầu Giấy",
+     "loai": "Chi nhánh chính · ăn tại quán + giao",
+     "khu_vuc": "Cầu Giấy",
+     "tinh_thanh": "Hà Nội",
+     "so_diem": 1.0
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ten_cua_hang": "Bếp Nhà Mộc Hà Đông",
+     "loai": "Chi nhánh phụ · ăn tại quán + giao",
+     "khu_vuc": "Hà Đông",
+     "tinh_thanh": "Hà Nội",
+     "so_diem": 1.0
+    }
+   ]
+  },
+  "raw_0015_sheet_09_danhgia_googlem": {
+   "table": "raw_0015_sheet_09_danhgia_googlem",
+   "kind": "raw",
+   "file": "09_DanhGia_GoogleMaps_App_2026.csv",
+   "sheet": "09_DanhGia_GoogleMaps_App_2026",
+   "range": "A1:G403",
+   "entity": "custom",
+   "rows": 402,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay_danh_gia",
+     "original": "﻿Ngày đánh giá",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "noi_danh_gia",
+     "original": "Nơi đánh giá",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "quan",
+     "original": "Quán",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "gio_dat",
+     "original": "Giờ đặt",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "sao",
+     "original": "Sao",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "khach_viet",
+     "original": "Khách viết",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "da_phan_hoi",
+     "original": "Đã phản hồi",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ngay_danh_gia": "2026-06-01",
+     "noi_danh_gia": "Google Maps",
+     "quan": "Cầu Giấy",
+     "gio_dat": null,
+     "sao": 4.0,
+     "khach_viet": "Nhân viên nhắn Zalo nhanh",
+     "da_phan_hoi": null
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ngay_danh_gia": "2026-06-01",
+     "noi_danh_gia": "Google Maps",
+     "quan": "Hà Đông",
+     "gio_dat": null,
+     "sao": 5.0,
+     "khach_viet": "Gà rim vừa miệng, không mặn",
+     "da_phan_hoi": null
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ngay_danh_gia": "2026-06-03",
+     "noi_danh_gia": "Google Maps",
+     "quan": "Cầu Giấy",
+     "gio_dat": null,
+     "sao": 5.0,
+     "khach_viet": "Phần ăn vừa đủ no",
+     "da_phan_hoi": null
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay_danh_gia": "2026-06-03",
+     "noi_danh_gia": "Google Maps",
+     "quan": "Cầu Giấy",
+     "gio_dat": null,
+     "sao": 5.0,
+     "khach_viet": "Nhân viên nhắn Zalo nhanh",
+     "da_phan_hoi": null
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay_danh_gia": "2026-06-04",
+     "noi_danh_gia": "GrabFood",
+     "quan": "Cầu Giấy",
+     "gio_dat": "13:04",
+     "sao": 4.0,
+     "khach_viet": "Đóng gói cẩn thận",
+     "da_phan_hoi": null
+    }
+   ]
+  },
+  "raw_0016_chamcong_t11": {
+   "table": "raw_0016_chamcong_t11",
+   "kind": "raw",
+   "file": "10_ChamCong_T11_2026.xlsx",
+   "sheet": "ChamCong_T11",
+   "range": "A3:G31",
+   "entity": "custom",
+   "rows": 28,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ma_nv",
+     "original": "Mã NV",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ten_nhan_vien",
+     "original": "Tên nhân viên",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "bo_phan",
+     "original": "Bộ phận",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "co_so",
+     "original": "Cơ sở",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "cong_ca_trua",
+     "original": "Công ca trưa",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "cong_ca_toi",
+     "original": "Công ca tối",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "gio_tang_ca",
+     "original": "Giờ tăng ca",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ma_nv": "NV01",
+     "ten_nhan_vien": "Ngô Thu Hương",
+     "bo_phan": "Chủ / quản lý vận hành",
+     "co_so": "Cầu Giấy",
+     "cong_ca_trua": 26.0,
+     "cong_ca_toi": 14.0,
+     "gio_tang_ca": 9.0
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ma_nv": "NV02",
+     "ten_nhan_vien": "Lê Thanh Hương",
+     "bo_phan": "Bếp trưởng",
+     "co_so": "Cầu Giấy",
+     "cong_ca_trua": 23.0,
+     "cong_ca_toi": 3.0,
+     "gio_tang_ca": 4.0
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ma_nv": "NV03",
+     "ten_nhan_vien": "Vũ Quang Long",
+     "bo_phan": "Bếp trưởng",
+     "co_so": "Hà Đông",
+     "cong_ca_trua": 26.0,
+     "cong_ca_toi": 9.0,
+     "gio_tang_ca": 3.0
+    },
+    {
+     "_row": 7,
+     "_kind": "data",
+     "ma_nv": "NV04",
+     "ten_nhan_vien": "Bùi Quang Trang",
+     "bo_phan": "Phụ bếp",
+     "co_so": "Cầu Giấy",
+     "cong_ca_trua": 25.0,
+     "cong_ca_toi": 14.0,
+     "gio_tang_ca": 9.0
+    },
+    {
+     "_row": 8,
+     "_kind": "data",
+     "ma_nv": "NV05",
+     "ten_nhan_vien": "Vũ Quang Hoa",
+     "bo_phan": "Phụ bếp",
+     "co_so": "Cầu Giấy",
+     "cong_ca_trua": 26.0,
+     "cong_ca_toi": 8.0,
+     "gio_tang_ca": 14.0
+    }
+   ]
+  },
+  "raw_0017_chitiet_hoadon": {
+   "table": "raw_0017_chitiet_hoadon",
+   "kind": "raw",
+   "file": "POS_CauGiay_01-06_12_2026.xlsx",
+   "sheet": "ChiTiet_HoaDon",
+   "range": "A4:K376",
+   "entity": "sales_line",
+   "rows": 372,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay",
+     "original": "Ngày",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "gio",
+     "original": "Giờ",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "so_hd",
+     "original": "Số HĐ",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ma_mon",
+     "original": "Mã món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ten_mon",
+     "original": "Tên món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "nhom_thuc_don",
+     "original": "Nhóm thực đơn",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "sl",
+     "original": "SL",
+     "type": "number",
+     "unit": "count"
+    },
+    {
+     "name": "don_gia",
+     "original": "Đơn giá",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "thanh_tien",
+     "original": "Thành tiền",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "kenh_ban",
+     "original": "Kênh bán",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "co_so",
+     "original": "Cơ sở",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio": "12:44",
+     "so_hd": "CG261201-0770",
+     "ma_mon": "CVP01",
+     "ten_mon": "Cơm gà rim gừng",
+     "nhom_thuc_don": "Cơm văn phòng",
+     "sl": 1.0,
+     "don_gia": 55000.0,
+     "thanh_tien": 55000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio": "10:48",
+     "so_hd": "CG261201-0771",
+     "ma_mon": "MT02",
+     "ten_mon": "Bún riêu",
+     "nhom_thuc_don": "Món theo mùa",
+     "sl": 1.0,
+     "don_gia": 55000.0,
+     "thanh_tien": 55000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    },
+    {
+     "_row": 7,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio": "12:32",
+     "so_hd": "CG261201-0772",
+     "ma_mon": "CVP02",
+     "ten_mon": "Cơm thịt kho trứng",
+     "nhom_thuc_don": "Cơm văn phòng",
+     "sl": 1.0,
+     "don_gia": 50000.0,
+     "thanh_tien": 50000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    },
+    {
+     "_row": 8,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio": "12:32",
+     "so_hd": "CG261201-0772",
+     "ma_mon": "CVP03",
+     "ten_mon": "Cơm cá kho",
+     "nhom_thuc_don": "Cơm văn phòng",
+     "sl": 1.0,
+     "don_gia": 55000.0,
+     "thanh_tien": 55000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    },
+    {
+     "_row": 9,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio": "12:32",
+     "so_hd": "CG261201-0773",
+     "ma_mon": "CVP04",
+     "ten_mon": "Cơm bò xào cần tỏi",
+     "nhom_thuc_don": "Cơm văn phòng",
+     "sl": 1.0,
+     "don_gia": 65000.0,
+     "thanh_tien": 65000.0,
+     "kenh_ban": "Tại quán",
+     "co_so": "Bếp Nhà Mộc Cầu Giấy"
+    }
+   ]
+  },
+  "raw_0018_grabfood_doisoat_01_06_1": {
+   "table": "raw_0018_grabfood_doisoat_01_06_1",
+   "kind": "raw",
+   "file": "GrabFood_DoiSoat_01-06_12_2026.csv",
+   "sheet": "GrabFood_DoiSoat_01-06_12_2026",
+   "range": "A1:J700",
+   "entity": "sales_line",
+   "rows": 699,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "order_date",
+     "original": "﻿Order Date",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "order_id",
+     "original": "Order ID",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "store_name",
+     "original": "Store Name",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "channel",
+     "original": "Channel",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "item_name",
+     "original": "Item Name",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "qty",
+     "original": "Qty",
+     "type": "number",
+     "unit": "count"
+    },
+    {
+     "name": "gross_sales",
+     "original": "Gross Sales",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "merchant_discount",
+     "original": "Merchant Discount",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "commission",
+     "original": "Commission",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "net_payout",
+     "original": "Net Payout",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "order_date": "2026-12-01",
+     "order_id": "GF-26120195301",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Bún riêu",
+     "qty": 1.0,
+     "gross_sales": 55000.0,
+     "merchant_discount": 0.0,
+     "commission": 14000.0,
+     "net_payout": 41000.0
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "order_date": "2026-12-01",
+     "order_id": "GF-26120141363",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Cơm gà rim gừng",
+     "qty": 1.0,
+     "gross_sales": 55000.0,
+     "merchant_discount": 0.0,
+     "commission": 14000.0,
+     "net_payout": 41000.0
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "order_date": "2026-12-01",
+     "order_id": "GF-26120141363",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Trà tắc",
+     "qty": 1.0,
+     "gross_sales": 20000.0,
+     "merchant_discount": 0.0,
+     "commission": 5000.0,
+     "net_payout": 15000.0
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "order_date": "2026-12-01",
+     "order_id": "GF-26120195092",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Bún riêu",
+     "qty": 1.0,
+     "gross_sales": 55000.0,
+     "merchant_discount": 0.0,
+     "commission": 14000.0,
+     "net_payout": 41000.0
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "order_date": "2026-12-01",
+     "order_id": "GF-26120197602",
+     "store_name": "Bếp Nhà Mộc - Cầu Giấy",
+     "channel": "GrabFood",
+     "item_name": "Cơm gà rim gừng",
+     "qty": 1.0,
+     "gross_sales": 55000.0,
+     "merchant_discount": 0.0,
+     "commission": 14000.0,
+     "net_payout": 41000.0
+    }
+   ]
+  },
+  "raw_0019_donzalo_dienthoai_2026": {
+   "table": "raw_0019_donzalo_dienthoai_2026",
+   "kind": "raw",
+   "file": "Zalo_DonHang_01-06_12_2026.xlsx",
+   "sheet": "DonZalo_DienThoai_2026",
+   "range": "A1:J246",
+   "entity": "sales_line",
+   "rows": 245,
+   "formulas": {},
+   "issues": [],
+   "columns": [
+    {
+     "name": "ngay",
+     "original": "Ngày",
+     "type": "date",
+     "unit": null
+    },
+    {
+     "name": "gio_giao",
+     "original": "Giờ giao",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "ten_khach",
+     "original": "Tên khách",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "sdt",
+     "original": "SĐT",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "loai_don",
+     "original": "Loại đơn",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "mon",
+     "original": "Món",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "so_suat",
+     "original": "Số suất",
+     "type": "number",
+     "unit": null
+    },
+    {
+     "name": "thanh_tien",
+     "original": "Thành tiền",
+     "type": "number",
+     "unit": "VND"
+    },
+    {
+     "name": "nguon_don",
+     "original": "Nguồn đơn",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "chi_nhanh",
+     "original": "Chi nhánh",
+     "type": "text",
+     "unit": null
+    },
+    {
+     "name": "_row",
+     "original": "(số dòng Excel)"
+    },
+    {
+     "name": "_kind",
+     "original": "(data | subtotal | group | footer)"
+    }
+   ],
+   "sample": [
+    {
+     "_row": 2,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio_giao": "19:30",
+     "ten_khach": "Ngô Đức Hoa",
+     "sdt": "0975.808.824",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Combo 2 người",
+     "so_suat": 1.0,
+     "thanh_tien": 180000.0,
+     "nguon_don": "Zalo",
+     "chi_nhanh": "Cầu Giấy"
+    },
+    {
+     "_row": 3,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio_giao": "18:30",
+     "ten_khach": "Phạm Quang Thảo",
+     "sdt": "0945531508",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Combo 2 người có canh cua",
+     "so_suat": 1.0,
+     "thanh_tien": 220000.0,
+     "nguon_don": "Zalo",
+     "chi_nhanh": "Cầu Giấy"
+    },
+    {
+     "_row": 4,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio_giao": "18:43",
+     "ten_khach": "Phạm Ngọc Sơn",
+     "sdt": "0936258888",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Combo 2 người có canh cua",
+     "so_suat": 1.0,
+     "thanh_tien": 220000.0,
+     "nguon_don": "Zalo",
+     "chi_nhanh": "Cầu Giấy"
+    },
+    {
+     "_row": 5,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio_giao": "18:43",
+     "ten_khach": "Phạm Ngọc Sơn",
+     "sdt": "0936258888",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Rau luộc kho quẹt",
+     "so_suat": 1.0,
+     "thanh_tien": 65000.0,
+     "nguon_don": "Zalo",
+     "chi_nhanh": "Cầu Giấy"
+    },
+    {
+     "_row": 6,
+     "_kind": "data",
+     "ngay": "2026-12-01",
+     "gio_giao": "18:03",
+     "ten_khach": "Vũ Phương Thảo",
+     "sdt": "0916800397",
+     "loai_don": "Cơm tối gia đình",
+     "mon": "Canh cua rau rút",
+     "so_suat": 1.0,
+     "thanh_tien": 65000.0,
+     "nguon_don": "Zalo",
+     "chi_nhanh": "Cầu Giấy"
+    }
+   ]
+  }
+ },
+ "answers": {
+  "products": {
+   "answer": "Món theo doanh thu T6–T11/2026 (gộp POS 2 chi nhánh, GrabFood, ShopeeFood và sổ Zalo):\n1. Cơm gà rim gừng: 492,7 triệu (7.681 phần), lãi gộp ước tính 331,4 triệu\n2. Cơm thịt kho trứng: 375,9 triệu (6.493 phần), lãi gộp ước tính 255,8 triệu\n3. Cơm cá kho: 305,9 triệu (4.806 phần), lãi gộp ước tính 202,5 triệu\n4. Combo 2 người: 298,1 triệu (860 phần), lãi gộp ước tính 239,6 triệu\n5. Cơm sườn rim: 270,4 triệu (3.866 phần), lãi gộp ước tính 179,6 triệu\n\nBa món cơm văn phòng đầu bảng chiếm 29% doanh thu — ứng viên tự nhiên cho 3 món chủ lực mà hồ sơ đặt mục tiêu. Lãi gộp tính theo giá vốn ước tính trong file thực đơn, chưa trừ hoa hồng app.",
+   "sql": "SELECT s.product_name AS mon, SUM(s.quantity) AS so_phan, SUM(s.revenue) AS doanh_thu, SUM(s.revenue) - SUM(s.quantity * p.unit_cost) AS lai_gop_uoc_tinh FROM sales_line s LEFT JOIN product p ON p.product_name = s.product_name GROUP BY 1 ORDER BY doanh_thu DESC LIMIT 8",
+   "data": [
+    {
+     "mon": "Cơm gà rim gừng",
+     "so_phan": 7681.0,
+     "doanh_thu": 492745000.0,
+     "lai_gop_uoc_tinh": 331444000.0
+    },
+    {
+     "mon": "Cơm thịt kho trứng",
+     "so_phan": 6493.0,
+     "doanh_thu": 375900000.0,
+     "lai_gop_uoc_tinh": 255779500.0
+    },
+    {
+     "mon": "Cơm cá kho",
+     "so_phan": 4806.0,
+     "doanh_thu": 305855000.0,
+     "lai_gop_uoc_tinh": 202526000.0
+    },
+    {
+     "mon": "Combo 2 người",
+     "so_phan": 860.0,
+     "doanh_thu": 298080000.0,
+     "lai_gop_uoc_tinh": 239600000.0
+    },
+    {
+     "mon": "Cơm sườn rim",
+     "so_phan": 3866.0,
+     "doanh_thu": 270420000.0,
+     "lai_gop_uoc_tinh": 179569000.0
+    },
+    {
+     "mon": "Combo 2 người có canh cua",
+     "so_phan": 795.0,
+     "doanh_thu": 263780000.0,
+     "lai_gop_uoc_tinh": 197000000.0
+    },
+    {
+     "mon": "Cơm bò xào cần tỏi",
+     "so_phan": 3486.0,
+     "doanh_thu": 261365000.0,
+     "lai_gop_uoc_tinh": 167243000.0
+    },
+    {
+     "mon": "Sườn rim (đĩa)",
+     "so_phan": 1430.0,
+     "doanh_thu": 216810000.0,
+     "lai_gop_uoc_tinh": 153890000.0
+    }
+   ],
+   "lineage": [
+    {
+     "file": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+     "sheet": "03_GrabFood_DoiSoat_T6-T11_2026",
+     "rows": 21464
+    },
+    {
+     "file": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+     "sheet": "DonHoanTat",
+     "rows": 12504
+    },
+    {
+     "file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "sheet": "ChiTiet_HoaDon",
+     "rows": 12180
+    },
+    {
+     "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "sheet": "DonZalo_DienThoai_2026",
+     "rows": 7851
+    },
+    {
+     "file": "02_POS_HaDong_T6-T11_2026.xlsx",
+     "sheet": "SoBanHang",
+     "rows": 7205
+    },
+    {
+     "file": "06_ThucDon_GiaBan_2026.xlsx",
+     "sheet": "ThucDon_GiaBan",
+     "rows": 26
+    }
+   ]
+  },
+  "monthly": {
+   "answer": "Doanh thu theo tháng:\n• 2026-06: 647,7 triệu (5.517 đơn)\n• 2026-07: 628,1 triệu (5.471 đơn)\n• 2026-08: 632,1 triệu (5.467 đơn)\n• 2026-09: 700,2 triệu (5.817 đơn)\n• 2026-10: 732,5 triệu (6.239 đơn)\n• 2026-11: 724,4 triệu (6.148 đơn)\n\nThấp nhất 2026-07 (628,1 triệu), cao nhất 2026-10 (732,5 triệu): mùa hè chậm, vào mùa mưa đơn cơm tối gia đình và canh nóng tăng. Cả 6 tháng nằm trong khung 600–770 triệu của hồ sơ.",
+   "sql": "SELECT strftime(date, '%Y-%m') AS thang, SUM(revenue) AS doanh_thu, COUNT(DISTINCT order_id) AS so_don FROM sales_line GROUP BY 1 ORDER BY 1",
+   "data": [
+    {
+     "thang": "2026-06",
+     "doanh_thu": 647705000.0,
+     "so_don": 5517
+    },
+    {
+     "thang": "2026-07",
+     "doanh_thu": 628130000.0,
+     "so_don": 5471
+    },
+    {
+     "thang": "2026-08",
+     "doanh_thu": 632058000.0,
+     "so_don": 5467
+    },
+    {
+     "thang": "2026-09",
+     "doanh_thu": 700247000.0,
+     "so_don": 5817
+    },
+    {
+     "thang": "2026-10",
+     "doanh_thu": 732520000.0,
+     "so_don": 6239
+    },
+    {
+     "thang": "2026-11",
+     "doanh_thu": 724390000.0,
+     "so_don": 6148
+    }
+   ],
+   "lineage": [
+    {
+     "file": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+     "sheet": "03_GrabFood_DoiSoat_T6-T11_2026",
+     "rows": 21464
+    },
+    {
+     "file": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+     "sheet": "DonHoanTat",
+     "rows": 12504
+    },
+    {
+     "file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "sheet": "ChiTiet_HoaDon",
+     "rows": 12180
+    },
+    {
+     "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "sheet": "DonZalo_DienThoai_2026",
+     "rows": 7851
+    },
+    {
+     "file": "02_POS_HaDong_T6-T11_2026.xlsx",
+     "sheet": "SoBanHang",
+     "rows": 7205
+    }
+   ]
+  },
+  "channels": {
+   "answer": "Tỷ trọng doanh thu theo kênh:\n• GrabFood: 1,27 tỷ (31%)\n• Tại quán: 1,24 tỷ (30%)\n• ShopeeFood: 738,9 triệu (18%)\n• Zalo / điện thoại / inbox: 501,5 triệu (12%)\n• Đơn nhóm văn phòng (Zalo): 316,9 triệu (8%)\n\nHoa hồng app đã trả 6 tháng: 470,0 triệu (GrabFood 311,1 triệu, ShopeeFood 158,9 triệu), bằng 23% doanh thu qua app. Nếu 10% doanh thu (~67,8 triệu/tháng) chuyển sang đặt trực tiếp qua Zalo, quán bớt khoảng 13,6 triệu–16,9 triệu hoa hồng mỗi tháng.",
+   "sql": "SELECT CASE WHEN channel IN ('GrabFood', 'ShopeeFood') THEN channel WHEN channel = 'Tại quán' THEN 'Tại quán' WHEN category = 'Đơn nhóm văn phòng' THEN 'Đơn nhóm văn phòng (Zalo)' ELSE 'Zalo / điện thoại / inbox' END AS kenh, SUM(revenue) AS doanh_thu, ROUND(SUM(revenue) / (SELECT SUM(revenue) FROM sales_line), 3) AS ty_trong FROM sales_line GROUP BY 1 ORDER BY doanh_thu DESC;\n-- hoa hồng: cột 'commission' của raw_0003_sheet_03_grabfood_doisoa và 'phi_dich_vu' của raw_0004_donhoantat",
+   "data": [
+    {
+     "kenh": "GrabFood",
+     "doanh_thu": 1269381000.0,
+     "ty_trong": 0.312
+    },
+    {
+     "kenh": "Tại quán",
+     "doanh_thu": 1238361000.0,
+     "ty_trong": 0.305
+    },
+    {
+     "kenh": "ShopeeFood",
+     "doanh_thu": 738890000.0,
+     "ty_trong": 0.182
+    },
+    {
+     "kenh": "Zalo / điện thoại / inbox",
+     "doanh_thu": 501470000.0,
+     "ty_trong": 0.123
+    },
+    {
+     "kenh": "Đơn nhóm văn phòng (Zalo)",
+     "doanh_thu": 316948000.0,
+     "ty_trong": 0.078
+    }
+   ],
+   "lineage": [
+    {
+     "file": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+     "sheet": "03_GrabFood_DoiSoat_T6-T11_2026",
+     "rows": 21464
+    },
+    {
+     "file": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+     "sheet": "DonHoanTat",
+     "rows": 12504
+    },
+    {
+     "file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "sheet": "ChiTiet_HoaDon",
+     "rows": 12180
+    },
+    {
+     "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "sheet": "DonZalo_DienThoai_2026",
+     "rows": 7851
+    },
+    {
+     "file": "02_POS_HaDong_T6-T11_2026.xlsx",
+     "sheet": "SoBanHang",
+     "rows": 7205
+    }
+   ]
+  },
+  "promos": {
+   "answer": "5 tuần giảm giá 10–20% trên app (T7, T8, T11) tốn 33,9 triệu tiền quán tự trợ giá. Trong T7–T8, số đơn/ngày tuần giảm giá cao hơn tuần thường: GrabFood +28%, ShopeeFood +30%.\n\nĐơn tăng ngắn hạn nhưng quán vừa trợ giá vừa trả hoa hồng trên phần còn lại, và dữ liệu không cho biết khách mới hay khách quen (app không trả SĐT). Hồ sơ khuyến nghị giảm giá app tối đa 2 lần/tháng và kết thúc mỗi đợt bằng lời mời đặt lại qua Zalo.",
+   "sql": "SELECT channel AS kenh, CASE WHEN (channel = 'GrabFood' AND date BETWEEN DATE '2026-07-06' AND DATE '2026-07-12') OR (channel = 'ShopeeFood' AND date BETWEEN DATE '2026-07-20' AND DATE '2026-07-26') OR (channel = 'GrabFood' AND date BETWEEN DATE '2026-08-10' AND DATE '2026-08-16') OR (channel = 'ShopeeFood' AND date BETWEEN DATE '2026-08-17' AND DATE '2026-08-23') OR (channel = 'GrabFood' AND date BETWEEN DATE '2026-11-02' AND DATE '2026-11-08') THEN 'Tuần giảm giá' ELSE 'Tuần thường' END AS loai_tuan, ROUND(COUNT(DISTINCT order_id) / COUNT(DISTINCT date), 1) AS don_moi_ngay, ROUND(SUM(revenue) / COUNT(DISTINCT date)) AS doanh_thu_moi_ngay FROM sales_line WHERE channel IN ('GrabFood', 'ShopeeFood') AND date BETWEEN DATE '2026-07-01' AND DATE '2026-08-31' GROUP BY 1, 2 ORDER BY 1, 2",
+   "data": [
+    {
+     "kenh": "GrabFood",
+     "loai_tuan": "Tuần giảm giá",
+     "don_moi_ngay": 93.1,
+     "doanh_thu_moi_ngay": 7729929.0
+    },
+    {
+     "kenh": "GrabFood",
+     "loai_tuan": "Tuần thường",
+     "don_moi_ngay": 72.6,
+     "doanh_thu_moi_ngay": 6109563.0
+    },
+    {
+     "kenh": "ShopeeFood",
+     "loai_tuan": "Tuần giảm giá",
+     "don_moi_ngay": 55.6,
+     "doanh_thu_moi_ngay": 4565571.0
+    },
+    {
+     "kenh": "ShopeeFood",
+     "loai_tuan": "Tuần thường",
+     "don_moi_ngay": 42.7,
+     "doanh_thu_moi_ngay": 3603458.0
+    }
+   ],
+   "lineage": [
+    {
+     "file": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+     "sheet": "03_GrabFood_DoiSoat_T6-T11_2026",
+     "rows": 21464
+    },
+    {
+     "file": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+     "sheet": "DonHoanTat",
+     "rows": 12504
+    },
+    {
+     "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "sheet": "KhuyenMai_App",
+     "rows": 5
+    }
+   ]
+  },
+  "marketing": {
+   "answer": "Chi marketing T6–T11: 79,4 triệu, trung bình 13,2 triệu/tháng (hồ sơ ghi ~15 triệu). Tháng chi nhiều nhất là 2026-08 (25,9 triệu) và 2026-07 (22,8 triệu) — đúng lúc doanh thu chậm, quán bật Facebook Ads và giảm giá app.\n\nKhông tính được CAC hay số đơn do quảng cáo: file Facebook Ads chỉ có hiển thị, click, tin nhắn — không có cột đơn, và đơn trên POS/app không ghi nguồn quảng cáo. Muốn đo, mỗi chiến dịch cần mã QR hoặc đường dẫn Zalo riêng.",
+   "sql": "SELECT strftime(date, '%Y-%m') AS thang, SUM(amount) AS khuyen_mai_va_an_pham FROM marketing_spend GROUP BY 1 ORDER BY 1;\nSELECT strftime(ngay, '%Y-%m') AS thang, SUM(TRY_CAST(so_tien_da_chi_tieu_vnd AS DOUBLE)) AS facebook_ads, SUM(TRY_CAST(tin_nhan AS DOUBLE)) AS tin_nhan FROM raw_0008_quangcao_facebook GROUP BY 1 ORDER BY 1",
+   "data": [
+    {
+     "thang": "2026-06",
+     "khuyen_mai_va_an_pham": 2690000.0,
+     "facebook_ads": 4559000.0,
+     "tin_nhan": 85.0,
+     "tong": 7249000.0
+    },
+    {
+     "thang": "2026-07",
+     "khuyen_mai_va_an_pham": 13546000.0,
+     "facebook_ads": 9272000.0,
+     "tin_nhan": 171.0,
+     "tong": 22818000.0
+    },
+    {
+     "thang": "2026-08",
+     "khuyen_mai_va_an_pham": 15667000.0,
+     "facebook_ads": 10245000.0,
+     "tin_nhan": 199.0,
+     "tong": 25912000.0
+    },
+    {
+     "thang": "2026-09",
+     "khuyen_mai_va_an_pham": 850000.0,
+     "facebook_ads": 4394000.0,
+     "tin_nhan": 77.0,
+     "tong": 5244000.0
+    },
+    {
+     "thang": "2026-10",
+     "khuyen_mai_va_an_pham": 700000.0,
+     "facebook_ads": 4204000.0,
+     "tin_nhan": 83.0,
+     "tong": 4904000.0
+    },
+    {
+     "thang": "2026-11",
+     "khuyen_mai_va_an_pham": 7752000.0,
+     "facebook_ads": 5523000.0,
+     "tin_nhan": 97.0,
+     "tong": 13275000.0
+    }
+   ],
+   "lineage": [
+    {
+     "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "sheet": "QuangCao_Facebook",
+     "rows": 116
+    },
+    {
+     "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "sheet": "ChiKhac",
+     "rows": 7
+    },
+    {
+     "file": "07_ChiPhi_Marketing_Va_NganSach_2026.xlsx",
+     "sheet": "KhuyenMai_App",
+     "rows": 5
+    }
+   ]
+  },
+  "customers": {
+   "answer": "Chỉ 20% doanh thu có SĐT khách — toàn bộ từ sổ đơn Zalo / điện thoại / inbox. Khách app (50% doanh thu) và khách ăn tại quán không để lại thông tin, đúng như hồ sơ: chưa có CRM.\n\nTrong 1.108 khách có SĐT, 702 người (63%) đã đặt từ 2 lần trở lên. Đầu mối đơn nhóm văn phòng (persona Lan) chi tiêu trung bình cao nhất — nhóm nên chăm sóc qua Zalo trước tiên.",
+   "sql": "WITH k AS (SELECT customer_phone, COUNT(DISTINCT date) AS so_lan, SUM(revenue) AS chi_tieu,   BOOL_OR(category = 'Đơn nhóm văn phòng') AS nhom FROM sales_line WHERE customer_phone IS NOT NULL GROUP BY 1) SELECT CASE WHEN nhom THEN 'Đầu mối đơn nhóm văn phòng' ELSE 'Khách cơm tối gia đình' END AS nhom_khach, COUNT(*) AS so_khach, COUNT(*) FILTER (WHERE so_lan > 1) AS dat_lai, ROUND(AVG(chi_tieu)) AS chi_tieu_tb FROM k GROUP BY 1 ORDER BY 1",
+   "data": [
+    {
+     "nhom_khach": "Khách cơm tối gia đình",
+     "so_khach": 941,
+     "dat_lai": 573,
+     "chi_tieu_tb": 526870.0
+    },
+    {
+     "nhom_khach": "Đầu mối đơn nhóm văn phòng",
+     "so_khach": 167,
+     "dat_lai": 129,
+     "chi_tieu_tb": 1931934.0
+    }
+   ],
+   "lineage": [
+    {
+     "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "sheet": "DonZalo_DienThoai_2026",
+     "rows": 7851
+    },
+    {
+     "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "sheet": "DanhBa_KhachQuen",
+     "rows": 1152
+    }
+   ]
+  },
+  "branches": {
+   "answer": "Doanh thu 6 tháng theo chi nhánh: Cầu Giấy 2,53 tỷ (62%), Hà Đông 1,53 tỷ (38%).\n\nTên chi nhánh mỗi nguồn ghi một kiểu ('Bếp Nhà Mộc Cầu Giấy', 'Bếp Nhà Mộc - Cầu Giấy', 'Cầu Giấy'…) — truy vấn đã gom về 2 chi nhánh trước khi cộng.",
+   "sql": "SELECT CASE WHEN store ILIKE '%Hà Đông%' THEN 'Hà Đông' ELSE 'Cầu Giấy' END AS chi_nhanh, CASE WHEN channel IN ('GrabFood', 'ShopeeFood') THEN channel WHEN channel = 'Tại quán' THEN 'Tại quán' WHEN category = 'Đơn nhóm văn phòng' THEN 'Đơn nhóm văn phòng (Zalo)' ELSE 'Zalo / điện thoại / inbox' END AS kenh, SUM(revenue) AS doanh_thu FROM sales_line GROUP BY 1, 2 ORDER BY 1, 3 DESC",
+   "data": [
+    {
+     "chi_nhanh": "Cầu Giấy",
+     "kenh": "GrabFood",
+     "doanh_thu": 782820000.0
+    },
+    {
+     "chi_nhanh": "Cầu Giấy",
+     "kenh": "Tại quán",
+     "doanh_thu": 777423000.0
+    },
+    {
+     "chi_nhanh": "Cầu Giấy",
+     "kenh": "ShopeeFood",
+     "doanh_thu": 459518000.0
+    },
+    {
+     "chi_nhanh": "Cầu Giấy",
+     "kenh": "Zalo / điện thoại / inbox",
+     "doanh_thu": 315355000.0
+    },
+    {
+     "chi_nhanh": "Cầu Giấy",
+     "kenh": "Đơn nhóm văn phòng (Zalo)",
+     "doanh_thu": 196216000.0
+    },
+    {
+     "chi_nhanh": "Hà Đông",
+     "kenh": "GrabFood",
+     "doanh_thu": 486561000.0
+    },
+    {
+     "chi_nhanh": "Hà Đông",
+     "kenh": "Tại quán",
+     "doanh_thu": 460938000.0
+    },
+    {
+     "chi_nhanh": "Hà Đông",
+     "kenh": "ShopeeFood",
+     "doanh_thu": 279372000.0
+    },
+    {
+     "chi_nhanh": "Hà Đông",
+     "kenh": "Zalo / điện thoại / inbox",
+     "doanh_thu": 186115000.0
+    },
+    {
+     "chi_nhanh": "Hà Đông",
+     "kenh": "Đơn nhóm văn phòng (Zalo)",
+     "doanh_thu": 120732000.0
+    }
+   ],
+   "lineage": [
+    {
+     "file": "03_GrabFood_DoiSoat_T6-T11_2026.csv",
+     "sheet": "03_GrabFood_DoiSoat_T6-T11_2026",
+     "rows": 21464
+    },
+    {
+     "file": "04_ShopeeFood_DonHang_T6-T11_2026.xlsx",
+     "sheet": "DonHoanTat",
+     "rows": 12504
+    },
+    {
+     "file": "01_POS_CauGiay_T6-T11_2026.xlsx",
+     "sheet": "ChiTiet_HoaDon",
+     "rows": 12180
+    },
+    {
+     "file": "05_Zalo_DienThoai_DonHang_2026.xlsx",
+     "sheet": "DonZalo_DienThoai_2026",
+     "rows": 7851
+    },
+    {
+     "file": "02_POS_HaDong_T6-T11_2026.xlsx",
+     "sheet": "SoBanHang",
+     "rows": 7205
+    }
+   ]
+  },
+  "reviews": {
+   "answer": "402 đánh giá (Google Maps, GrabFood, ShopeeFood), trung bình 4,20 sao — dưới mốc 4,3 hồ sơ đặt ra.\n\n36 đánh giá 1–2 sao: 16 là giao trễ / thiếu suất, và 16 đơn đặt trong khung 11h15–12h45 — đúng giờ bếp quá tải theo hồ sơ.\n\nMới phản hồi 47/402 đánh giá (12%); quy chuẩn là phản hồi mọi review trong 48 giờ.",
+   "sql": "SELECT CASE WHEN TRY_CAST(sao AS INT) <= 2 THEN '1–2 sao' WHEN TRY_CAST(sao AS INT) = 3 THEN '3 sao' ELSE '4–5 sao' END AS muc, COUNT(*) AS so_danh_gia, COUNT(*) FILTER (WHERE gio_dat BETWEEN '11:15' AND '12:45') AS don_gio_cao_diem, COUNT(*) FILTER (WHERE khach_viet ILIKE '%trễ%' OR khach_viet ILIKE '%tới%' OR khach_viet ILIKE '%thiếu%') AS giao_tre_thieu, COUNT(*) FILTER (WHERE da_phan_hoi = 'Có') AS da_phan_hoi FROM raw_0015_sheet_09_danhgia_googlem GROUP BY 1 ORDER BY 1",
+   "data": [
+    {
+     "muc": "1–2 sao",
+     "so_danh_gia": 36,
+     "don_gio_cao_diem": 16,
+     "giao_tre_thieu": 16,
+     "da_phan_hoi": 1
+    },
+    {
+     "muc": "3 sao",
+     "so_danh_gia": 60,
+     "don_gio_cao_diem": 28,
+     "giao_tre_thieu": 6,
+     "da_phan_hoi": 9
+    },
+    {
+     "muc": "4–5 sao",
+     "so_danh_gia": 306,
+     "don_gio_cao_diem": 137,
+     "giao_tre_thieu": 0,
+     "da_phan_hoi": 37
+    }
+   ],
+   "lineage": [
+    {
+     "file": "09_DanhGia_GoogleMaps_App_2026.csv",
+     "sheet": "09_DanhGia_GoogleMaps_App_2026",
+     "rows": 402
+    }
+   ]
+  }
+ },
+ "week_batch": {
+  "reports": [
+   {
+    "filename": "POS_CauGiay_01-06_12_2026.xlsx",
+    "status": "digitized",
+    "data_rows": 372,
+    "empty_sheets": [
+     "Sheet2"
+    ],
+    "tables": [
+     {
+      "table_name": "raw_0017_chitiet_hoadon",
+      "sheet": "ChiTiet_HoaDon",
+      "range": "A4:K376",
+      "entity": "sales_line",
+      "data_rows": 372,
+      "issues": []
+     }
+    ]
+   },
+   {
+    "filename": "GrabFood_DoiSoat_01-06_12_2026.csv",
+    "status": "digitized",
+    "data_rows": 699,
+    "empty_sheets": [],
+    "tables": [
+     {
+      "table_name": "raw_0018_grabfood_doisoat_01_06_1",
+      "sheet": "GrabFood_DoiSoat_01-06_12_2026",
+      "range": "A1:J700",
+      "entity": "sales_line",
+      "data_rows": 699,
+      "issues": []
+     }
+    ]
+   },
+   {
+    "filename": "Zalo_DonHang_01-06_12_2026.xlsx",
+    "status": "digitized",
+    "data_rows": 245,
+    "empty_sheets": [],
+    "tables": [
+     {
+      "table_name": "raw_0019_donzalo_dienthoai_2026",
+      "sheet": "DonZalo_DienThoai_2026",
+      "range": "A1:J246",
+      "entity": "sales_line",
+      "data_rows": 245,
+      "issues": []
+     }
+    ]
+   },
+   {
+    "filename": "POS_CauGiay_01-06_12_2026 (ban sao).xlsx",
+    "status": "duplicate",
+    "error": "Trùng mã băm SHA-256 với POS_CauGiay_01-06_12_2026.xlsx — không nạp lại để tránh tính doanh thu hai lần"
+   }
+  ],
+  "canonical_tables": [
+   {
+    "table": "sales_line",
+    "description": "Từng dòng bán hàng / đơn hàng (doanh thu thực tế)",
+    "rows": 62520,
+    "source_tables": 8
+   },
+   {
+    "table": "product",
+    "description": "Danh mục sản phẩm / tồn kho",
+    "rows": 26,
+    "source_tables": 1
+   },
+   {
+    "table": "customer",
+    "description": "Danh sách khách hàng",
+    "rows": 1152,
+    "source_tables": 1
+   },
+   {
+    "table": "budget_plan",
+    "description": "Kế hoạch / ngân sách (marketing, chi phí) theo hạng mục",
+    "rows": 12,
+    "source_tables": 2
+   },
+   {
+    "table": "marketing_spend",
+    "description": "Chi phí quảng cáo / marketing thực tế theo kênh",
+    "rows": 12,
+    "source_tables": 2
+   },
+   {
+    "table": "store_outlet",
+    "description": "Điểm bán / hệ thống phân phối",
+    "rows": 2,
+    "source_tables": 1
+   }
+  ],
+  "raw_tables": [
+   {
+    "table": "raw_0017_chitiet_hoadon",
+    "file": "POS_CauGiay_01-06_12_2026.xlsx",
+    "sheet": "ChiTiet_HoaDon",
+    "range": "A4:K376",
+    "entity": "sales_line",
+    "rows": 372,
+    "columns": [
+     "Ngày",
+     "Giờ",
+     "Số HĐ",
+     "Mã món",
+     "Tên món",
+     "Nhóm thực đơn",
+     "SL",
+     "Đơn giá",
+     "Thành tiền",
+     "Kênh bán",
+     "Cơ sở"
+    ]
+   },
+   {
+    "table": "raw_0018_grabfood_doisoat_01_06_1",
+    "file": "GrabFood_DoiSoat_01-06_12_2026.csv",
+    "sheet": "GrabFood_DoiSoat_01-06_12_2026",
+    "range": "A1:J700",
+    "entity": "sales_line",
+    "rows": 699,
+    "columns": [
+     "﻿Order Date",
+     "Order ID",
+     "Store Name",
+     "Channel",
+     "Item Name",
+     "Qty",
+     "Gross Sales",
+     "Merchant Discount",
+     "Commission",
+     "Net Payout"
+    ]
+   },
+   {
+    "table": "raw_0019_donzalo_dienthoai_2026",
+    "file": "Zalo_DonHang_01-06_12_2026.xlsx",
+    "sheet": "DonZalo_DienThoai_2026",
+    "range": "A1:J246",
+    "entity": "sales_line",
+    "rows": 245,
+    "columns": [
+     "Ngày",
+     "Giờ giao",
+     "Tên khách",
+     "SĐT",
+     "Loại đơn",
+     "Món",
+     "Số suất",
+     "Thành tiền",
+     "Nguồn đơn",
+     "Chi nhánh"
+    ]
+   }
+  ],
+  "files": 13,
+  "data_rows": 64275,
+  "last_sales_date": "2026-12-06",
+  "insight": {
+   "key": "week1_dec",
+   "text": "Tuần 01–06/12/2026 (Cầu Giấy tại quán, GrabFood, sổ Zalo): 92,4 triệu từ 720 đơn. Bản sao file POS gửi lại đã bị chặn trùng."
+  }
+ }
+}

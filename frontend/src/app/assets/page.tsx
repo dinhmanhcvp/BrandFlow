@@ -8,7 +8,7 @@ import SampleBadge from '@/components/shared/SampleBadge';
 
 const MOCK_FILES = [
  { id: 1, name: "BepNhaMoc_BrandFlow.docx", size: "62 KB", type: "pdf", date: "Hồ sơ doanh nghiệp", href: "/docs/BepNhaMoc_BrandFlow.docx" },
- { id: 2, name: "BepNhaMoc_DataHub_Demo.zip", size: "11 file Excel/CSV", type: "excel", date: "Dữ liệu bán hàng", href: "/demo-data/BepNhaMoc_DataHub_Demo.zip" },
+ { id: 2, name: "BepNhaMoc_DataHub_Demo.zip", size: "10 file Excel/CSV + 1 bản sao", type: "excel", date: "Dữ liệu bán hàng", href: "/demo-data/BepNhaMoc_DataHub_Demo.zip" },
  { id: 3, name: "logo.jpg", size: "685 KB", type: "image", date: "Logo", href: "/assets/bep-nha-moc/logo.jpg" },
  { id: 4, name: "banner.jpg", size: "957 KB", type: "image", date: "Ảnh món thật", href: "/assets/bep-nha-moc/banner.jpg" },
  { id: 5, name: "avatar.jpg", size: "900 KB", type: "image", date: "Ảnh đại diện", href: "/assets/bep-nha-moc/avatar.jpg" }

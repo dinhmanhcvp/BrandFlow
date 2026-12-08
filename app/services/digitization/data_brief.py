@@ -17,15 +17,18 @@ from app.services.digitization.canonical import ENTITIES
 KEY_ENTITIES = ("sales_line", "product", "customer", "marketing_spend", "budget_plan")
 
 
+_VI_DIGITS = str.maketrans(",.", ".,")  # 1,234.5 → 1.234,5
+
+
 def _fmt_vnd(value: Any) -> str:
   if value is None:
     return "—"
   v = float(value)
   if abs(v) >= 1e9:
-    return f"{v / 1e9:,.2f} tỷ"
+    return f"{v / 1e9:,.2f} tỷ".translate(_VI_DIGITS)
   if abs(v) >= 1e6:
-    return f"{v / 1e6:,.1f} triệu"
-  return f"{v:,.0f}"
+    return f"{v / 1e6:,.1f} triệu".translate(_VI_DIGITS)
+  return f"{v:,.0f}".translate(_VI_DIGITS)
 
 
 def _count(con, table: str) -> int:
@@ -81,7 +84,7 @@ def compute_insights(con) -> List[Dict[str, Any]]:
       "  FROM sales_line WHERE COALESCE(customer_phone, customer_name) IS NOT NULL GROUP BY 1)").fetchone()
     if repeat[1]:
       insights.append({"key": "repeat_rate", "value": repeat[0] / repeat[1], "unit": "ratio",
-                       "text": f"Tỷ lệ khách mua lại: {repeat[0] / repeat[1]:.0%} ({repeat[1]:,} khách)",
+                       "text": f"Tỷ lệ khách mua lại: {repeat[0] / repeat[1]:.0%} ({repeat[1]:,} khách)".translate(_VI_DIGITS),
                        "lineage": "sales_line"})
 
   if _count(con, "budget_plan"):
