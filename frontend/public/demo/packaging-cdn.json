@@ -1,0 +1,152 @@
+{
+ "concepts": [
+  {
+   "id": "A",
+   "name": "Sơn mài đêm Tân Cương",
+   "idea": "Xanh rêu sơn mài và ép kim: chè đặc biệt của hộ sao tay, đủ sang để làm quà mà vẫn nói rõ đồi nào, ai sao.",
+   "grade_name": "Nõn Tôm",
+   "tier": "Đặc biệt",
+   "weight": "100g",
+   "header": "CHÈ SAO TAY  ·  TÂN CƯƠNG  ·  THÁI NGUYÊN",
+   "brand": "Chè Đồi Nắng",
+   "seal": [
+    "Đồi",
+    "Nắng"
+   ],
+   "batch": "",
+   "side": [
+    "Đệ",
+    "nhất",
+    "danh",
+    "trà"
+   ],
+   "rows": [
+    [
+     "Vùng",
+     "Tân Cương · Thái Nguyên"
+    ],
+    [
+     "Đồi",
+     "Xóm Nam Đồng · 2,4 ha"
+    ],
+    [
+     "Cách làm",
+     "Sao tay chảo gang"
+    ],
+    [
+     "Ngày sao",
+     "chờ bổ sung"
+    ]
+   ],
+   "back": "HỘ CHÈ ĐỒI NẮNG  ·  XÓM NAM ĐỒNG, TÂN CƯƠNG  ·  THÁI NGUYÊN",
+   "care": "Bảo quản nơi khô, tránh nắng  ·  Đậy kín sau khi dùng",
+   "ring": "CHÈ ĐỒI NẮNG  ·  SAO TAY CHẢO GANG  ·  TÂN CƯƠNG  ·  THÁI NGUYÊN  ·  ",
+   "colors": {
+    "lacquer": "#0B2316",
+    "lacquer2": "#1C3A26",
+    "paper": "#F0E8D2",
+    "ink": "#14261A",
+    "seal": "#B0281C"
+   }
+  },
+  {
+   "id": "B",
+   "name": "Quà Tết son đỏ",
+   "idea": "Đỏ son và vàng cho mùa quà Tết doanh nghiệp: hộp đặt cạnh hộp quà khác vẫn nổi, tem lý lịch giúp người nhận biết chè từ đâu.",
+   "grade_name": "Móc Câu",
+   "tier": "Quà Tết",
+   "weight": "200g",
+   "header": "QUÀ TẾT  ·  CHÈ TÂN CƯƠNG SAO TAY",
+   "brand": "Chè Đồi Nắng",
+   "seal": [
+    "Đồi",
+    "Nắng"
+   ],
+   "batch": "",
+   "side": [
+    "An",
+    "khang",
+    "thịnh",
+    "vượng"
+   ],
+   "rows": [
+    [
+     "Vùng",
+     "Tân Cương · Thái Nguyên"
+    ],
+    [
+     "Đồi",
+     "Xóm Nam Đồng · 2,4 ha"
+    ],
+    [
+     "Cách làm",
+     "Sao tay chảo gang"
+    ],
+    [
+     "Giá",
+     "320k/hộp"
+    ]
+   ],
+   "back": "HỘ CHÈ ĐỒI NẮNG  ·  XÓM NAM ĐỒNG, TÂN CƯƠNG  ·  THÁI NGUYÊN",
+   "care": "Bảo quản nơi khô, tránh nắng  ·  Đậy kín sau khi dùng",
+   "ring": "QUÀ TẾT  ·  CHÈ ĐỒI NẮNG  ·  SAO TAY  ·  TÂN CƯƠNG  ·  ",
+   "colors": {
+    "lacquer": "#4A110B",
+    "lacquer2": "#7A2416",
+    "paper": "#F3E7C9",
+    "ink": "#2A1610",
+    "seal": "#1E4D2B"
+   }
+  },
+  {
+   "id": "C",
+   "name": "Chén chè mỗi sáng",
+   "idea": "Nâu gỗ mộc mạc cho chè búp uống hằng ngày: giá dễ chịu, nhãn nói thẳng vùng chè và cách làm, khách quen mua lại không cần nghĩ.",
+   "grade_name": "Chè Búp",
+   "tier": "Hằng ngày",
+   "weight": "500g",
+   "header": "CHÈ BÚP  ·  TÂN CƯƠNG  ·  THÁI NGUYÊN",
+   "brand": "Chè Đồi Nắng",
+   "seal": [
+    "Đồi",
+    "Nắng"
+   ],
+   "batch": "",
+   "side": [
+    "Chén",
+    "chè",
+    "mỗi",
+    "sáng"
+   ],
+   "rows": [
+    [
+     "Vùng",
+     "Tân Cương · Thái Nguyên"
+    ],
+    [
+     "Đồi",
+     "Xóm Nam Đồng · 2,4 ha"
+    ],
+    [
+     "Cách làm",
+     "Sao tay chảo gang"
+    ],
+    [
+     "Giá",
+     "350k/kg"
+    ]
+   ],
+   "back": "HỘ CHÈ ĐỒI NẮNG  ·  XÓM NAM ĐỒNG, TÂN CƯƠNG  ·  THÁI NGUYÊN",
+   "care": "Bảo quản nơi khô, tránh nắng  ·  Đậy kín sau khi dùng",
+   "ring": "CHÈ ĐỒI NẮNG  ·  CHÉN CHÈ MỖI SÁNG  ·  TÂN CƯƠNG  ·  ",
+   "colors": {
+    "lacquer": "#2E1E10",
+    "lacquer2": "#4E3520",
+    "paper": "#EDE3C8",
+    "ink": "#241A10",
+    "seal": "#A82418"
+   }
+  }
+ ],
+ "warnings": []
+}

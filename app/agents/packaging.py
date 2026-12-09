@@ -1,0 +1,82 @@
+"""Bao bì Studio: trợ lý đọc Brand DNA (DnaBrief của Landing Studio) và đề xuất ba phương án nhãn cho hộp thiếc tròn.
+Mỗi phương án là chữ trên nhãn + năm màu; frontend vẽ nhãn lên hộp 3D (tin.js), xuất file in và ảnh mockup."""
+import json
+import re
+
+from pydantic import BaseModel, Field
+
+from app.agents.landing.gates import contrast_ratio
+from app.agents.landing.schemas import DnaBrief
+
+HEX = re.compile(r"#[0-9A-Fa-f]{6}")
+# độ dài tối đa theo chỗ trên nhãn 4096×720 (đo bằng chữ Noto Serif); quá thì tràn khung ép kim
+LIMITS = {"grade_name": 12, "header": 44, "brand": 22, "batch": 18, "tier": 14, "weight": 8, "back": 64, "care": 64, "ring": 70, "idea": 160, "name": 32}
+
+
+class PackColors(BaseModel):
+  lacquer: str = Field(description="màu thân hộp, tối")
+  lacquer2: str = Field(description="màu loang trên thân, gần màu thân")
+  paper: str = Field(description="màu giấy nhãn, sáng")
+  ink: str = Field(description="màu mực in chữ, tối, đọc rõ trên màu giấy")
+  seal: str = Field(description="màu triện")
+
+
+class PackConcept(BaseModel):
+  id: str
+  name: str = Field(description="tên phương án")
+  idea: str = Field(description="một câu: vì sao phương án này hợp thương hiệu, dẫn từ DNA")
+  grade_name: str = Field(description="tên sản phẩm in to giữa nhãn")
+  tier: str
+  weight: str
+  header: str = Field(description="dòng nhỏ trên cùng, các ý cách nhau bằng ' · '")
+  brand: str
+  seal: list[str] = Field(description="đúng 2 chữ ngắn trên triện")
+  batch: str = Field(description="lứa / mẻ / năm; không biết thì để trống")
+  side: list[str] = Field(description="4 chữ dọc hai bên nhãn")
+  rows: list[list[str]] = Field(description="4 cặp [nhãn, giá trị] cho ô lý lịch sản phẩm")
+  back: str
+  care: str
+  ring: str = Field(description="dòng chữ chạy vòng quanh nắp, kết thúc bằng ' · '")
+  colors: PackColors
+
+
+class PackConcepts(BaseModel):
+  concepts: list[PackConcept]
+
+
+SYSTEM = """Bạn là giám đốc thiết kế bao bì cho doanh nghiệp nhỏ Việt Nam. Từ Brand DNA, đề xuất đúng 3 phương án nhãn cho hộp thiếc tròn
+(thân sơn, nhãn giấy quấn quanh, nắp có vòng chữ và triện). Ba phương án phải khác nhau rõ về cảm giác và bảng màu, cùng bám DNA.
+Luật: chỉ dùng sự thật có trong DNA (tên, vùng, quy trình, sản phẩm). Không bịa ngày, số liệu, chứng nhận, giải thưởng, tên người.
+Ô lý lịch không có dữ liệu thì ghi giá trị "chờ bổ sung". Màu là mã hex 6 chữ số; mực phải đọc rõ trên giấy (tương phản từ 7:1)."""
+
+
+def check(c: PackConcepts) -> list[str]:
+  errs = [] if len(c.concepts) == 3 else [f"cần đúng 3 phương án, đang có {len(c.concepts)}"]
+  for p in c.concepts:
+    for k, mx in LIMITS.items():
+      if len(getattr(p, k)) > mx:
+        errs.append(f"{p.id}: {k} dài {len(getattr(p, k))} ký tự, tối đa {mx}")
+    if len(p.seal) != 2 or any(len(w) > 5 for w in p.seal):
+      errs.append(f"{p.id}: triện cần đúng 2 chữ, mỗi chữ tối đa 5 ký tự")
+    if len(p.side) != 4 or any(len(w) > 6 for w in p.side):
+      errs.append(f"{p.id}: chữ dọc cần đúng 4 từ, mỗi từ tối đa 6 ký tự")
+    if len(p.rows) != 4 or any(len(r) != 2 or len(r[0]) > 12 or len(r[1]) > 24 for r in p.rows):
+      errs.append(f"{p.id}: ô lý lịch cần 4 cặp [nhãn ≤12, giá trị ≤24]")
+    cols = p.colors.model_dump()
+    bad = [k for k, v in cols.items() if not HEX.fullmatch(v)]
+    if bad:
+      errs.append(f"{p.id}: màu không phải hex 6 chữ số: {', '.join(bad)}")
+    elif contrast_ratio(cols["ink"], cols["paper"]) < 7:
+      errs.append(f"{p.id}: mực {cols['ink']} trên giấy {cols['paper']} tương phản {contrast_ratio(cols['ink'], cols['paper']):.1f}:1, cần từ 7:1")
+  return errs
+
+
+def concepts(llm, brief: DnaBrief) -> tuple[PackConcepts, list[str]]:
+  """Gọi một lần; chưa qua cổng thì gọi lại một lần kèm lỗi (cùng cách Landing Studio). Trả (kết quả, lỗi còn lại)."""
+  user = f"Brand DNA:\n{json.dumps(brief.model_dump(), ensure_ascii=False, indent=1)}\n\nViết tiếng Việt có dấu, theo giọng: {brief.tone or 'gần gũi, rõ ràng'}."
+  out = llm.call(SYSTEM, user, PackConcepts)
+  errs = check(out)
+  if errs:
+    out = llm.call(SYSTEM, user + "\n\nLần trước chưa đạt cổng kiểm tra. Sửa đúng các lỗi sau:\n- " + "\n- ".join(errs), PackConcepts)
+    errs = check(out)
+  return out, errs

@@ -124,3 +124,15 @@ def chapter(body: ChapterIn, user_id: str = Depends(landing_user), pipe: Landing
 def assemble_page(body: AssembleIn, user_id: str = Depends(landing_user)):
   return {"html": assemble(body.brief, body.system, body.chapters, load_library())}
 
+
+
+class PackagingIn(BaseModel):
+  brief: DnaBrief
+
+
+@router.post("/packaging")
+def packaging(body: PackagingIn, user_id: str = Depends(landing_user), pipe: LandingPipeline = Depends(get_pipeline)):
+  """Bao bì Studio: ba phương án nhãn hộp thiếc từ Brand DNA (dùng chung trợ lý và cách xác thực của Landing Studio)."""
+  from app.agents.packaging import concepts
+  out, errs = _llm(concepts, pipe.llm, body.brief)
+  return {"concepts": out.concepts, "warnings": errs}

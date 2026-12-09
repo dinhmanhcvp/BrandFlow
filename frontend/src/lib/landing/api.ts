@@ -79,3 +79,18 @@ export async function* streamBuild(body: { brief: DnaBrief; decisions: DecisionM
   }
   if (carry.trim()) yield* parseSse('\n\n', carry).events;
 }
+
+// Bao bì Studio: ba phương án nhãn hộp thiếc tròn từ Brand DNA (app/agents/packaging.py)
+export type PackColors = { lacquer: string; lacquer2: string; paper: string; ink: string; seal: string };
+export type PackConcept = {
+  id: string; name: string; idea: string; grade_name: string; tier: string; weight: string; header: string; brand: string;
+  seal: string[]; batch: string; side: string[]; rows: string[][]; back: string; care: string; ring: string; colors: PackColors;
+};
+export const postPackaging = async (brief: DnaBrief): Promise<{ concepts: PackConcept[]; warnings: string[] }> => {
+  // hộ chè mẫu: phát lại phương án đã ghi, như Landing Studio
+  if (isAdminDemo() && brief.brand_name.includes('Chè Đồi Nắng')) {
+    await pause(1800);
+    const r = await fetch('/demo/packaging-cdn.json'); if (!r.ok) throw new Error(`Lỗi ${r.status}`); return r.json();
+  }
+  return post('packaging', { brief });
+};

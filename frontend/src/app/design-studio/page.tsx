@@ -9,7 +9,7 @@ import {
  LineChart, PenTool, Send, MousePointer2, CheckCircle2, FileText,
  Sparkles, Loader2, ChevronRight, Lightbulb, BarChart3, Clock,
  Quote, Layers, TrendingUp, ArrowRight, Info, Eye,
- PlusSquare, MessageCircle, Globe
+ PlusSquare, MessageCircle, Globe, Package
 } from 'lucide-react';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -17,6 +17,7 @@ import dynamic from 'next/dynamic';
 import { useFormStore } from '@/store/useFormStore';
 import DNAContextBanner from '@/components/shared/DNAContextBanner';
 import LandingStudio from '@/components/landing-studio/LandingStudio';
+import PackagingStudio from '@/components/packaging/PackagingStudio';
 import AgentDesk from '@/components/agents/AgentDesk';
 
 const SlideEditor = dynamic(() => import('@/components/deck-builder/SlideEditor'), { ssr: false });
@@ -85,9 +86,9 @@ export default function DesignStudioPage() {
  const [activeAgent, setActiveAgent] = useState<string | null>(null);
  const logsEndRef = useRef<HTMLDivElement>(null);
 
- const [activeTab, setActiveTab] = useState<'visuals' | 'case-study' | 'deck-builder' | 'landing'>('visuals');
+ const [activeTab, setActiveTab] = useState<'visuals' | 'case-study' | 'deck-builder' | 'landing' | 'packaging'>('visuals');
  // ?tab=landing mở thẳng tab Landing page (đọc một lần, không cần bọc Suspense như useSearchParams)
- useEffect(() => { if (new URLSearchParams(window.location.search).get('tab') === 'landing') setActiveTab('landing'); }, []);
+ useEffect(() => { const q = new URLSearchParams(window.location.search).get('tab'); if (q === 'landing' || q === 'packaging') setActiveTab(q); }, []);
 
  // Deck Builder State
  const [deckSlides, setDeckSlides] = useState<any[]>([]);
@@ -732,14 +733,17 @@ export default function DesignStudioPage() {
       <button onClick={() => setActiveTab('landing')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeTab === 'landing' ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-cyan-500/20' : 'text-linear-text-muted hover:text-foreground hover:bg-white/5'}`}>
        <Layers className="w-3.5 h-3.5" /> {t('landing_studio.tab')}
       </button>
+      <button onClick={() => setActiveTab('packaging')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeTab === 'packaging' ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-cyan-500/20' : 'text-linear-text-muted hover:text-foreground hover:bg-white/5'}`}>
+       <Package className="w-3.5 h-3.5" /> Bao bì
+      </button>
     </div>
    </div>
 
    {/* tab Landing có màn riêng khi chưa có DNA: không lặp cảnh báo, nhường chỗ cho trang đang dựng */}
    {activeTab !== 'landing' && <DNAContextBanner />}
 
-   <AgentDesk agent="designer" state={loading ? 'thinking' : 'idle'} say={activeTab === 'landing' ? 'Mình dựng landing page từ Brand DNA của bạn: mỗi thương hiệu một bộ gen thị giác riêng.' : 'Mình lo nhận diện và ấn phẩm: logo, bảng màu, case study và slide thương hiệu.'} />
-   {activeTab === 'landing' ? <LandingStudio dna={{ brandDNA, intakeAnalysis, wizardAnswers, extractedAnswers }} /> : (
+   <AgentDesk agent="designer" state={loading ? 'thinking' : 'idle'} say={activeTab === 'packaging' ? 'Mình thiết kế nhãn hộp thiếc từ Brand DNA: ba phương án, bạn sửa chữ và màu, rồi tải file in và ảnh mockup.' : activeTab === 'landing' ? 'Mình dựng landing page từ Brand DNA của bạn: mỗi thương hiệu một bộ gen thị giác riêng.' : 'Mình lo nhận diện và ấn phẩm: logo, bảng màu, case study và slide thương hiệu.'} />
+   {activeTab === 'landing' ? <LandingStudio dna={{ brandDNA, intakeAnalysis, wizardAnswers, extractedAnswers }} /> : activeTab === 'packaging' ? <PackagingStudio dna={{ brandDNA, intakeAnalysis, wizardAnswers, extractedAnswers }} /> : (
    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 pb-2">
     
     {/* ═══════════ COLUMN 1: INPUT PANEL ═══════════ */}
