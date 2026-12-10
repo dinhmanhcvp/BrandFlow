@@ -48,7 +48,7 @@ const EBOOKS = [
   category: 'Implementation Guide',
   readTime: '20 phút',
   level: 'All Levels → Expert',
-  color: '#EC4899',
+  color: IS_TEA ? '#9A6F22' : '#EC4899',
   chapters: [
    { title: 'Brand vs Product', desc: 'Phân tích vì sao Highlands Coffee bán cà phê 55k nhưng Starbucks bán 95k — và khách hàng vẫn vui vẻ trả. Framework Brand Price Premium' },
    { title: 'Brand DNA Canvas', desc: 'Công cụ 1 trang: Mission + Vision + Values + Personality + Voice — cách điền không bị sáo rỗng, với 3 ví dụ thực tế từ startup VN' },
@@ -75,7 +75,7 @@ const EBOOKS = [
   category: 'Strategic Framework',
   readTime: '22 phút',
   level: 'Intermediate → Advanced',
-  color: '#10B981',
+  color: IS_TEA ? '#3E6A33' : '#10B981',
   chapters: [
    { title: 'Marketing Audit', desc: 'Phương pháp "Internal + External Audit" chuẩn quốc tế: PESTEL, Porter\'s 5 Forces, Value Chain — template form đã tối giản cho SME tự điền trong 2 giờ' },
    { title: 'Segmentation-for-Profit', desc: 'Đừng segment theo tuổi/giới tính. Phương pháp Needs-based Segmentation — tìm "micro-segments" nơi bạn có thể thắng tuyệt đối. Ví dụ thị trường F&B VN' },
@@ -310,14 +310,14 @@ export default function ResourcesPage() {
        title: 'Số liệu > Câu chung chung',
        bad: 'Ebook thường: "AI giúp tăng hiệu quả marketing"',
        good: 'BrandFlow: "ROI trung bình khi dùng AI content: 2.3x. Cách tính: AIME Score = (Output Quality × Speed) / Cost"',
-       color: '#EC4899'
+       color: IS_TEA ? '#9A6F22' : '#EC4899'
       },
       {
        icon: Briefcase,
        title: 'Case VN > Case Harvard',
        bad: 'Ebook thường: "Nike đã xây dựng brand bằng storytelling..."',
        good: 'BrandFlow: "Highlands Coffee thắng Starbucks tại VN bằng chiến lược gì? Phân tích 5 yếu tố và budget thực tế"',
-       color: '#10B981'
+       color: IS_TEA ? '#3E6A33' : '#10B981'
       },
      ].map((item, i) => (
       <div key={i} className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">

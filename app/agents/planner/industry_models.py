@@ -26,6 +26,33 @@ SIZE_THRESHOLDS = {
 # =============================================================================
 INDUSTRY_MODEL_MATRIX: Dict[str, Dict] = {
 
+  # ─────────────────────────── NÔNG SẢN ───────────────────────────
+  # Chỉ khai báo "small": get_recommended_models lùi về "small" cho quy mô khác.
+  "Agri": {
+    "display_name": "Nông sản & Đặc sản vùng",
+    "icon": "🍃",
+    "sizes": {
+      "small": {
+        "use": [
+          {"id": "swot_lite", "name": "SWOT Lite (Focused)", "reason": "Đủ để thấy vị thế giữa hàng chợ không tên và hàng hộp thương hiệu lớn."},
+          {"id": "traceability", "name": "Truy xuất nguồn gốc (QR theo lứa)", "reason": "Khách sợ hàng tẩm màu, trộn lẫn: nguồn gốc rõ là lý do để trả giá cao hơn."},
+          {"id": "channel_shift", "name": "Dịch chuyển kênh (thương lái → bán trực tiếp)", "reason": "Bán qua thương lái thấp hơn giá lẻ 20–30%, mỗi phần trăm chuyển kênh là biên lãi giữ lại."},
+          {"id": "loyalty_program", "name": "Nhắc mua lại theo mùa vụ (Zalo)", "reason": "Khách uống hằng ngày hết hàng theo chu kỳ, nhắc đúng lúc rẻ hơn tìm khách mới."},
+          {"id": "seasonal_calendar", "name": "Lịch nội dung theo mùa vụ", "reason": "Mỗi lứa hái là một câu chuyện có thật để đăng, không cần bịa khuyến mãi."},
+          {"id": "b2b_gifting", "name": "Quà tặng doanh nghiệp (mùa Tết)", "reason": "Đơn quà Tết lớn và đặt sớm, bù cho mùa bán chậm."},
+        ],
+        "skip": [
+          {"id": "pestle_full", "name": "PESTLE Macro Analysis", "reason": "Quá rộng cho một hộ sản xuất, không ra việc làm được ngay."},
+          {"id": "bcg_matrix", "name": "BCG Matrix", "reason": "Chỉ vài dòng sản phẩm, chưa cần ma trận danh mục."},
+          {"id": "tvc_ooh", "name": "TVC / OOH Ads", "reason": "Ngân sách 6–10 triệu/tháng không đủ cho quảng cáo đại chúng."},
+          {"id": "enterprise_crm", "name": "Enterprise CRM", "reason": "Một danh sách khách trên Zalo OA là đủ."},
+        ],
+        "focus_kpis": ["direct_sales_share", "repeat_rate_60d", "gift_orders", "price_per_kg"],
+        "benchmark": {},
+      },
+    },
+  },
+
   # ─────────────────────────── F&B ───────────────────────────
   "F&B": {
     "display_name": "Ẩm thực & Đồ uống (F&B)",
@@ -398,6 +425,10 @@ def normalize_industry(raw_industry: str) -> str:
   beauty_keywords = ["beauty", "cosmetic", "mỹ phẩm", "làm đẹp", "spa", "salon", "skincare",
             "thẩm mỹ", "nail", "hair", "makeup", "dược mỹ phẩm"]
   
+  agri_keywords = ["nông sản", "nông nghiệp", "agri", "đặc sản", "hợp tác xã", "htx", "nông trại"]
+  for kw in agri_keywords:
+    if kw in low:
+      return "Agri"
   for kw in fb_keywords:
     if kw in low:
       return "F&B"

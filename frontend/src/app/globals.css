@@ -557,7 +557,7 @@ body.preview-mode .print-hide * {
    Nội dung giữ nguyên; đổi bảng màu Tailwind ở cấp biến nên mọi trang đổi theo.
    Ngoài @layer để thắng biến theme mặc định. */
 html[data-site="tea"] {
-  --color-slate-50: #FAF7EF; --color-slate-100: #F3EDDF; --color-slate-200: #E4DCC8; --color-slate-300: #CFC4AA; --color-slate-400: #A39C84; --color-slate-500: #6E6D57; --color-slate-600: #5A5E4A; --color-slate-700: #434A3A; --color-slate-800: #2B3528; --color-slate-900: #1B261D; --color-slate-950: #111A13;
+  --color-slate-50: #FAF7EF; --color-slate-100: #F3EDDF; --color-slate-200: #E4DCC8; --color-slate-300: #CFC4AA; --color-slate-400: #8A846C; --color-slate-500: #6E6D57; --color-slate-600: #5A5E4A; --color-slate-700: #434A3A; --color-slate-800: #2B3528; --color-slate-900: #1B261D; --color-slate-950: #111A13;
   --color-cyan-50: #F1F6E6; --color-cyan-100: #E2ECCB; --color-cyan-200: #C8DA9F; --color-cyan-300: #A9C472; --color-cyan-400: #8DAE52; --color-cyan-500: #6E8B3D; --color-cyan-600: #577030; --color-cyan-700: #445827; --color-cyan-800: #364621; --color-cyan-900: #2C391D; --color-cyan-950: #161F0D;
   --color-blue-50: #EEF5EF; --color-blue-100: #D6E8DA; --color-blue-200: #AFD1B6; --color-blue-300: #80B38B; --color-blue-400: #4F8F5E; --color-blue-500: #2F6E3F; --color-blue-600: #1E5A30; --color-blue-700: #1E4D2B; --color-blue-800: #1A3F24; --color-blue-900: #16331F; --color-blue-950: #0B1D11;
   --color-purple-50: #FBF1EC; --color-purple-100: #F5DFD3; --color-purple-200: #EBBEA7; --color-purple-300: #DD9877; --color-purple-400: #CC7550; --color-purple-500: #B45A35; --color-purple-600: #9A4A2A; --color-purple-700: #7D3B22; --color-purple-800: #63301D; --color-purple-900: #4F2819; --color-purple-950: #2B130A;
@@ -567,6 +567,7 @@ html[data-site="tea"] {
   --color-violet-50: #FBF1EC; --color-violet-100: #F5DFD3; --color-violet-200: #EBBEA7; --color-violet-300: #DD9877; --color-violet-400: #CC7550; --color-violet-500: #B45A35; --color-violet-600: #9A4A2A; --color-violet-700: #7D3B22; --color-violet-800: #63301D; --color-violet-900: #4F2819; --color-violet-950: #2B130A;
   --color-fuchsia-50: #FBF1EC; --color-fuchsia-100: #F5DFD3; --color-fuchsia-200: #EBBEA7; --color-fuchsia-300: #DD9877; --color-fuchsia-400: #CC7550; --color-fuchsia-500: #B45A35; --color-fuchsia-600: #9A4A2A; --color-fuchsia-700: #7D3B22; --color-fuchsia-800: #63301D; --color-fuchsia-900: #4F2819; --color-fuchsia-950: #2B130A;
   --color-pink-50: #FBF1EC; --color-pink-100: #F5DFD3; --color-pink-200: #EBBEA7; --color-pink-300: #DD9877; --color-pink-400: #CC7550; --color-pink-500: #B45A35; --color-pink-600: #9A4A2A; --color-pink-700: #7D3B22; --color-pink-800: #63301D; --color-pink-900: #4F2819; --color-pink-950: #2B130A;
+  --color-emerald-50: #EEF5E9; --color-emerald-100: #D9E9CF; --color-emerald-200: #B6D3A3; --color-emerald-300: #8EB876; --color-emerald-400: #6C9C54; --color-emerald-500: #4F8240; --color-emerald-600: #3E6A33; --color-emerald-700: #32562B; --color-emerald-800: #294624; --color-emerald-900: #22391F; --color-emerald-950: #111F0F;
   --font-sans: var(--font-tea-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-tea-serif), Georgia, serif;
   --font-mono: var(--font-tea-sans), ui-sans-serif, system-ui, sans-serif; /* bỏ chữ terminal */
@@ -636,3 +637,78 @@ html[data-site="tea"] body {
 
 /* hạt nhiễu như giấy ảnh, phủ lên nền tối của sân khấu chè */
 .tea-grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Khu Lập kế hoạch (B2BPageTemplate + menu con) vốn là "đảo tối" cố định; bản chè đổi sang giấy sáng. */
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) { background-color: rgba(250, 246, 236, 0.92); color: #1B261D; }
+html[data-site="tea"]:not(.dark) .plan-nav { background-color: rgba(243, 236, 219, 0.75); }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) :is(.text-white, .text-slate-100, .text-slate-200, .text-slate-300) { color: #1B261D; }
+/* nút nền đặc vẫn giữ chữ trắng */
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) :is([class*="bg-"][class*="-500 "], [class*="bg-"][class*="-600"], [class*="bg-"][class*="-700"], .btn-primary, .gradient-ai-bg, [class*="bg-gradient-to"], .bg-slate-800, .bg-slate-900).text-white { color: #fff; }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .bg-\[\#0A0F1C\]) .bg-clip-text.from-white { background-image: linear-gradient(90deg, #1E4D2B, #6E8B3D); }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .bg-\[\#0A0F1C\]) :is(.bg-white\/5, .bg-white\/10, .bg-white\/\[0\.03\], .bg-white\/\[0\.02\], .bg-white\/\[0\.05\]) { background-color: rgba(255, 253, 247, 0.8); }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) :is(.text-slate-400, .text-slate-500) { color: #5E6B5F; }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) .text-slate-600 { color: #7C877D; }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) :is(.bg-slate-800\/80, .bg-slate-900\/60, .bg-slate-900\/40, .bg-slate-900\/50, .bg-black\/20, .bg-black\/40) { background-color: rgba(233, 223, 196, 0.55); }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) :is(.border-slate-700, .border-slate-800, .border-white\/5, .border-white\/10, .border-white\/\[0\.08\], .border-white\/\[0\.06\]) { border-color: rgba(30, 77, 43, 0.14); }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) :is(.hover\:bg-white\/5:hover) { background-color: rgba(30, 77, 43, 0.06); }
+html[data-site="tea"]:not(.dark) :is(.b2b-shell, .plan-nav, .bg-\[\#0A0F1C\]) .group:hover :is(.group-hover\:text-slate-200, .group-hover\:text-white) { color: #1E4D2B; }
+
+/* Nền giấy sáng: chữ màu -300/-400 (vốn để đặt trên nền tối) quá nhạt, đổi sang sắc -700 cùng họ. */
+html[data-site="tea"]:not(.dark) :is(.text-cyan-300, .text-cyan-400) { color: var(--color-cyan-700); }
+html[data-site="tea"]:not(.dark) :is(.text-sky-300, .text-sky-400) { color: var(--color-sky-700); }
+html[data-site="tea"]:not(.dark) :is(.text-amber-300, .text-amber-400) { color: var(--color-amber-700); }
+html[data-site="tea"]:not(.dark) :is(.text-emerald-300, .text-emerald-400) { color: var(--color-emerald-700); }
+html[data-site="tea"]:not(.dark) :is(.text-green-300, .text-green-400) { color: var(--color-green-700); }
+html[data-site="tea"]:not(.dark) :is(.text-teal-300, .text-teal-400) { color: var(--color-teal-700); }
+html[data-site="tea"]:not(.dark) :is(.text-lime-300, .text-lime-400) { color: var(--color-lime-700); }
+html[data-site="tea"]:not(.dark) :is(.text-yellow-300, .text-yellow-400) { color: var(--color-yellow-700); }
+html[data-site="tea"]:not(.dark) :is(.text-blue-300, .text-blue-400) { color: var(--color-blue-700); }
+html[data-site="tea"]:not(.dark) :is(.text-indigo-300, .text-indigo-400) { color: var(--color-indigo-700); }
+html[data-site="tea"]:not(.dark) :is(.text-purple-300, .text-purple-400) { color: var(--color-purple-700); }
+html[data-site="tea"]:not(.dark) :is(.text-violet-300, .text-violet-400) { color: var(--color-violet-700); }
+html[data-site="tea"]:not(.dark) :is(.text-pink-300, .text-pink-400) { color: var(--color-pink-700); }
+html[data-site="tea"]:not(.dark) :is(.text-rose-300, .text-rose-400) { color: var(--color-rose-700); }
+html[data-site="tea"]:not(.dark) :is(.text-orange-300, .text-orange-400) { color: var(--color-orange-700); }
+html[data-site="tea"]:not(.dark) :is(.text-red-300, .text-red-400) { color: var(--color-red-700); }
+html[data-site="tea"]:not(.dark) :is(.text-fuchsia-300, .text-fuchsia-400) { color: var(--color-fuchsia-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-cyan-300/"], [class*="text-cyan-400/"]) { color: var(--color-cyan-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-sky-300/"], [class*="text-sky-400/"]) { color: var(--color-sky-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-amber-300/"], [class*="text-amber-400/"]) { color: var(--color-amber-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-emerald-300/"], [class*="text-emerald-400/"]) { color: var(--color-emerald-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-green-300/"], [class*="text-green-400/"]) { color: var(--color-green-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-teal-300/"], [class*="text-teal-400/"]) { color: var(--color-teal-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-lime-300/"], [class*="text-lime-400/"]) { color: var(--color-lime-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-yellow-300/"], [class*="text-yellow-400/"]) { color: var(--color-yellow-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-blue-300/"], [class*="text-blue-400/"]) { color: var(--color-blue-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-indigo-300/"], [class*="text-indigo-400/"]) { color: var(--color-indigo-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-purple-300/"], [class*="text-purple-400/"]) { color: var(--color-purple-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-violet-300/"], [class*="text-violet-400/"]) { color: var(--color-violet-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-pink-300/"], [class*="text-pink-400/"]) { color: var(--color-pink-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-rose-300/"], [class*="text-rose-400/"]) { color: var(--color-rose-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-orange-300/"], [class*="text-orange-400/"]) { color: var(--color-orange-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-red-300/"], [class*="text-red-400/"]) { color: var(--color-red-700); }
+html[data-site="tea"]:not(.dark) :is([class*="text-fuchsia-300/"], [class*="text-fuchsia-400/"]) { color: var(--color-fuchsia-700); }
+html[data-site="tea"]:not(.dark) .glassbox-card :is(.text-slate-100, .text-slate-200):not([class*="bg-"]) { color: #1B261D; }
+/* khối nền đặc tối vẫn giữ chữ sáng */
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-white, .text-slate-100, .text-slate-200, .text-slate-300) { color: #EFE8D6; }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-cyan-300, .text-cyan-400) { color: var(--color-cyan-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-sky-300, .text-sky-400) { color: var(--color-sky-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-amber-300, .text-amber-400) { color: var(--color-amber-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-emerald-300, .text-emerald-400) { color: var(--color-emerald-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-green-300, .text-green-400) { color: var(--color-green-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-teal-300, .text-teal-400) { color: var(--color-teal-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-lime-300, .text-lime-400) { color: var(--color-lime-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-yellow-300, .text-yellow-400) { color: var(--color-yellow-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-blue-300, .text-blue-400) { color: var(--color-blue-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-indigo-300, .text-indigo-400) { color: var(--color-indigo-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-purple-300, .text-purple-400) { color: var(--color-purple-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-violet-300, .text-violet-400) { color: var(--color-violet-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-pink-300, .text-pink-400) { color: var(--color-pink-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-rose-300, .text-rose-400) { color: var(--color-rose-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-orange-300, .text-orange-400) { color: var(--color-orange-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-red-300, .text-red-400) { color: var(--color-red-300); }
+html[data-site="tea"]:not(.dark) :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-black) :is(.text-fuchsia-300, .text-fuchsia-400) { color: var(--color-fuchsia-300); }
+html[data-site="tea"]:not(.dark) .moscow-must { color: #9A3B22; }
+html[data-site="tea"]:not(.dark) .moscow-should { color: #7B571E; }
+html[data-site="tea"]:not(.dark) .moscow-could { color: #5A5E4A; }
+html[data-site="tea"]:not(.dark) .bg-\[\#0A0F1C\] [style*="background"].text-white { color: #fff; }

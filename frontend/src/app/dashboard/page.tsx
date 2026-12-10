@@ -126,31 +126,31 @@ export default function DashboardPage() {
         <div className="space-y-6">
          <div>
           <div className="flex justify-between text-sm mb-2">
-           <span className="font-bold text-slate-800 dark:text-slate-200">Thẻ QR “Đặt lại qua Zalo”</span>
-           <span className="text-cyan-400 font-mono">Đã chi 7,2 / 12 triệu</span>
+           <span className="font-bold text-slate-800 dark:text-slate-200">{IS_TEA ? "Tem QR & thẻ nhắc chè qua Zalo" : "Thẻ QR “Đặt lại qua Zalo”"}</span>
+           <span className="text-cyan-400 font-mono">{IS_TEA ? "Đã chi 2,6 / 5 triệu" : "Đã chi 7,2 / 12 triệu"}</span>
           </div>
           <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
-           <div className="h-full bg-cyan-500 w-[60%]" />
+           <div className={`h-full bg-cyan-500 ${IS_TEA ? "w-[52%]" : "w-[60%]"}`} />
           </div>
          </div>
          
          <div>
           <div className="flex justify-between text-sm mb-2">
-           <span className="font-bold text-slate-800 dark:text-slate-200">Thực đơn ngày & 3 món chủ lực</span>
-           <span className="text-emerald-400 font-mono">Đã chi 3,4 / 7 triệu</span>
+           <span className="font-bold text-slate-800 dark:text-slate-200">{IS_TEA ? "Nhật ký “Một mẻ chè” & 3 dòng chủ lực" : "Thực đơn ngày & 3 món chủ lực"}</span>
+           <span className="text-emerald-400 font-mono">{IS_TEA ? "Đã chi 1,2 / 3 triệu" : "Đã chi 3,4 / 7 triệu"}</span>
           </div>
           <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-           <div className="h-full bg-emerald-500 w-[49%]" />
+           <div className={`h-full bg-emerald-500 ${IS_TEA ? "w-[40%]" : "w-[49%]"}`} />
           </div>
          </div>
          
          <div>
           <div className="flex justify-between text-sm mb-2">
-           <span className="font-bold text-slate-800 dark:text-slate-200">Facebook Ads văn phòng 2km</span>
-           <span className="text-pink-400 font-mono">Đã chi 4 / 11 triệu</span>
+           <span className="font-bold text-slate-800 dark:text-slate-200">{IS_TEA ? "FB/Zalo Ads Hà Nội – Hải Phòng – Bắc Ninh" : "Facebook Ads văn phòng 2km"}</span>
+           <span className="text-pink-400 font-mono">{IS_TEA ? "Đã chi 2 / 6 triệu" : "Đã chi 4 / 11 triệu"}</span>
           </div>
           <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-           <div className="h-full bg-pink-500 w-[36%]" />
+           <div className={`h-full bg-pink-500 ${IS_TEA ? "w-[33%]" : "w-[36%]"}`} />
           </div>
          </div>
         </div>
@@ -158,8 +158,8 @@ export default function DashboardPage() {
 
        <div className="w-full md:w-64 border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8 flex flex-col justify-center">
          <div className="text-center mb-6">
-          <div className="text-4xl font-black text-slate-900 dark:text-white mb-2">~5 triệu</div>
-          <div className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">Hoa hồng app bớt mỗi tháng (ước tính)</div>
+          <div className="text-4xl font-black text-slate-900 dark:text-white mb-2">{IS_TEA ? "52%" : "~5 triệu"}</div>
+          <div className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">{IS_TEA ? "Sản lượng còn bán qua thương lái (giá thấp hơn 20–30%)" : "Hoa hồng app bớt mỗi tháng (ước tính)"}</div>
          </div>
          <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
           <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Liên hệ Zalo mới</span>

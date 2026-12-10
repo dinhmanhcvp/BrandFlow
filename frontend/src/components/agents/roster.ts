@@ -1,5 +1,7 @@
 /* Danh sách trợ lý của BrandFlow: một chỗ cho tên, nhiệm vụ, hình học và màu (theo debate/DESIGN.md).
    Danh xưng tiếng Việt, không dùng CMO/CFO/CEO; mỗi trợ lý một ký hiệu hình học, không avatar người hay robot. */
+import { IS_TEA } from '@/lib/siteVariant';
+
 export type AgentShape = 'diamond' | 'hexagon' | 'octagon' | 'semicircle' | 'star' | 'triangle' | 'pentagon' | 'square' | 'circle';
 
 export interface AgentProfile {
@@ -17,7 +19,7 @@ export interface AgentProfile {
 export const BOARD: AgentProfile[] = [
   { key: 'strategy', title: 'Trợ lý chiến lược', subtitle: 'Thị trường & Kênh', shape: 'diamond', colorToken: '#2563EB', textColor: 'text-blue-700 dark:text-blue-400', bgColor: 'bg-blue-50 dark:bg-blue-950/40', borderColor: 'border-blue-400 dark:border-blue-500' },
   { key: 'finance', title: 'Trợ lý tài chính', subtitle: 'Dòng tiền & Lợi nhuận', shape: 'hexagon', colorToken: '#D97706', textColor: 'text-amber-800 dark:text-amber-400', bgColor: 'bg-amber-50 dark:bg-amber-950/40', borderColor: 'border-amber-400 dark:border-amber-500' },
-  { key: 'operations', title: 'Trợ lý vận hành', subtitle: 'Công suất & Năng lực bếp', shape: 'octagon', colorToken: '#7C3AED', textColor: 'text-purple-800 dark:text-purple-400', bgColor: 'bg-purple-50 dark:bg-purple-950/40', borderColor: 'border-purple-400 dark:border-purple-500' },
+  { key: 'operations', title: 'Trợ lý vận hành', subtitle: IS_TEA ? 'Công suất lò sao & Mùa vụ' : 'Công suất & Năng lực bếp', shape: 'octagon', colorToken: '#7C3AED', textColor: 'text-purple-800 dark:text-purple-400', bgColor: 'bg-purple-50 dark:bg-purple-950/40', borderColor: 'border-purple-400 dark:border-purple-500' },
   { key: 'customer', title: 'Trợ lý khách hàng', subtitle: 'Trải nghiệm & Hành vi', shape: 'semicircle', colorToken: '#0D9488', textColor: 'text-teal-800 dark:text-teal-400', bgColor: 'bg-teal-50 dark:bg-teal-950/40', borderColor: 'border-teal-400 dark:border-teal-500' },
   { key: 'decider', title: 'Người quyết định', subtitle: 'Hội đồng quản trị', shape: 'star', colorToken: '#E11D48', textColor: 'text-rose-800 dark:text-rose-400', bgColor: 'bg-rose-50 dark:bg-rose-950/40', borderColor: 'border-rose-400 dark:border-rose-500' },
 ];

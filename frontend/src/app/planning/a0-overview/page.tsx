@@ -7,6 +7,7 @@ import WizardNavigation from '@/components/b2b/WizardNavigation';
 import { Target, TrendingUp, ShieldAlert, Dna, CheckCircle2, XCircle, BarChart3, Sparkles, Loader2 } from 'lucide-react';
 import { useFormStore } from '@/store/useFormStore';
 import { apiBase } from '@/lib/landing/api';
+import { IS_TEA } from '@/lib/siteVariant';
 
 export default function PageA0Overview() {
  const { localData, saveStatus } = useAutoSaveForm('a0-overview', { });
@@ -25,7 +26,7 @@ export default function PageA0Overview() {
     const res = await fetch(`${API}/api/v1/industry-advisor`, {
      method: "POST",
      headers: { "Content-Type": "application/json" },
-     body: JSON.stringify({ industry, brand_dna: brandDNA, wizard_answers: {} }),
+     body: JSON.stringify({ industry, brand_dna: brandDNA, wizard_answers: IS_TEA ? { doanh_thu: '2,5 tỷ/năm' } : {} }),
     });
     if (res.ok) {
      const data = await res.json();

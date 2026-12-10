@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, Target, Activity, FileText, CheckCircle2, ChevronRight, Users, Shield, PieChart, Brain, Rocket, DollarSign, Wallet, AlertTriangle, TrendingUp, Calendar, Compass, History, AlertCircle, Download, Presentation, BarChart3 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { IS_TEA } from '@/lib/siteVariant';
 
 const PLAN_GROUPS = [
  {
@@ -55,7 +56,7 @@ export default function PlanningLayout({ children }: { children: React.ReactNode
  return (
   <div className="flex w-full h-full">
    {/* ── Sub Navigation Sidebar ── */}
-   <div className="w-72 shrink-0 border-r border-linear-border/50 bg-slate-900/40 hidden lg:flex flex-col relative z-20">
+   <div className="plan-nav w-72 shrink-0 border-r border-linear-border/50 bg-slate-900/40 hidden lg:flex flex-col relative z-20">
     <div className="p-6 border-b border-linear-border/50">
      <h2 className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 font-heading tracking-tight mb-2">
       Lập Kế hoạch Chiến lược
@@ -116,11 +117,11 @@ export default function PlanningLayout({ children }: { children: React.ReactNode
         <div className="grid grid-cols-2 gap-2">
          <div className="bg-slate-800/80 rounded px-2 py-1.5">
           <div className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Budget</div>
-          <div className="text-xs font-bold text-slate-200">35M · 6 tuần</div>
+          <div className="text-xs font-bold text-slate-200">{IS_TEA ? "14M · 6 tuần" : "35M · 6 tuần"}</div>
          </div>
          <div className="bg-slate-800/80 rounded px-2 py-1.5">
           <div className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Hoàn vốn</div>
-          <div className="text-xs font-bold text-emerald-400">2–3 tháng</div>
+          <div className="text-xs font-bold text-emerald-400">{IS_TEA ? "Trước Tết" : "2–3 tháng"}</div>
          </div>
         </div>
        </div>

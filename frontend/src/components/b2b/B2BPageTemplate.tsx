@@ -56,7 +56,7 @@ export default function B2BPageTemplate({ title, description, children, saveStat
  }, [previewMode]);
 
  return (
-  <div className={previewMode === 'section' ? "fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm flex p-4 lg:p-8 print:p-0 print:bg-transparent print:backdrop-blur-none print:block" : "flex flex-col h-full w-full bg-[#0B1120] relative text-slate-200"}>
+  <div className={previewMode === 'section' ? "fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm flex p-4 lg:p-8 print:p-0 print:bg-transparent print:backdrop-blur-none print:block" : "b2b-shell flex flex-col h-full w-full bg-[#0B1120] relative text-slate-200"}>
    
    {/* ── Background Ambient Glows ── */}
    {previewMode !== 'section' && (
