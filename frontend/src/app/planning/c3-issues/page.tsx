@@ -2,16 +2,21 @@
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
 import PastelTable from '@/components/b2b/PastelTable';
 import WizardNavigation from '@/components/b2b/WizardNavigation';
 import { RationaleTooltip } from '@/components/ui/RationaleTooltip';
 
-const ISSUES_DATA = [
+const ISSUES_DATA_BEP = [
  { sbu: 'Thịt kho niêu', market: 'Tăng trưởng nhanh (30%)', comp: 'Ít đối thủ làm chuẩn vị', issue: 'Scale-up quy mô sản xuất bị giới hạn do quy trình thủ công.' },
  { sbu: 'Cơm văn phòng (App)', market: 'Bão hòa, phí sàn cao', comp: 'Khốc liệt về giá', issue: 'Chuyển đổi khách hàng từ App sang Zalo OA để giữ biên lợi nhuận.' },
 ];
+const ISSUES_DATA = IS_TEA ? [
+ { sbu: 'Hộp quà Tết doanh nghiệp', market: 'Tăng nhanh cuối năm', comp: 'Nhiều hộp quà na ná nhau', issue: 'Công suất 2 lò sao tay (~6 kg/ngày) giới hạn số đơn nhận được.' },
+ { sbu: 'Chè bán qua thương lái', market: 'Bị ép giá vụ hè', comp: 'Cạnh tranh bằng giá với chè trôi nổi', issue: 'Chuyển khách sang mua thẳng qua Zalo để giữ phần chênh 20–30%.' },
+] : ISSUES_DATA_BEP;
 
 export default function PageC3Issues() {
  const { localData, saveStatus } = useAutoSaveForm('c3-issues', { items: [] });

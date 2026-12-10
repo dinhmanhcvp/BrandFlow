@@ -1,0 +1,7 @@
+/* chất liệu tea-hills: đồi chè khắc gỗ, luống chè chấm theo đường đồng mức, sương sớm trôi, mặt trời lên */
+.m-tea-hills{overflow:hidden}
+.m-tea-hills svg{position:absolute;left:0;bottom:0;width:100%;height:58%}
+.m-tea-hills .sun{position:absolute;right:14%;top:12%;width:22vmin;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c-accent) 55%,transparent) 0 32%,color-mix(in srgb,var(--c-accent) 14%,transparent) 50%,transparent 70%)}
+.m-tea-hills .mist{position:absolute;left:-40%;width:180%;height:14%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--c-bg) 92%,transparent),transparent 68%);filter:blur(12px);animation:m-mist var(--t,40s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes m-mist{to{transform:translateX(16%)}}
+@media (prefers-reduced-motion:reduce){.m-tea-hills .mist{animation:none}}

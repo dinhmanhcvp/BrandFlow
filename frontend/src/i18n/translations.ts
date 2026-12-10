@@ -1,3 +1,4 @@
+import { IS_TEA } from '@/lib/siteVariant';
 export const translations = {
  // === COMMON ===
  common: {
@@ -574,7 +575,7 @@ export const translations = {
   onboarding_admin: {
     badge_showcase: { en: "TV Showcase Demo · Admin", vi: "TV Showcase Demo · Admin" },
     sample_doc: { en: "Pre-loaded Sample Document", vi: "Tài liệu mẫu có sẵn" },
-    sample_doc_desc: { en: "Brand Profile & F&B Strategic Report for Bếp Nhà Mộc.", vi: "Hồ sơ thương hiệu & Báo cáo chiến lược F&B Bếp Nhà Mộc." },
+    sample_doc_desc: IS_TEA ? { en: "Household profile & strategy report for Chè Đồi Nắng (Tân Cương tea).", vi: "Hồ sơ hộ & Báo cáo chiến lược hộ chè Chè Đồi Nắng (Tân Cương)." } : { en: "Brand Profile & F&B Strategic Report for Bếp Nhà Mộc.", vi: "Hồ sơ thương hiệu & Báo cáo chiến lược F&B Bếp Nhà Mộc." },
     preview: { en: "Preview", vi: "Xem trước" },
     select_doc: { en: "Select this document", vi: "Chọn tài liệu này" },
     selected_doc: { en: "Document selected", vi: "Đã chọn tài liệu" },

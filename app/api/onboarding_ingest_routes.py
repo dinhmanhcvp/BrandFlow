@@ -24,6 +24,7 @@ from app.services.file_utils import compute_file_hash, normalize_filename
 from app.services.digitization.pipeline import digitize_file, summarize_report
 from app.services.digitization.data_brief import build_data_brief
 from app.agents.intake.bnm_profile import bnm_intake
+from app.agents.intake.cdn_profile import cdn_intake, is_cdn
 from app.agents.intake.upload_analyzer import UploadAnalyzer
 
 router = APIRouter(tags=["Onboarding"])
@@ -270,17 +271,23 @@ async def onboarding_upload(
             # Gộp text của các file thành công (kho dữ liệu nội bộ đi trước: số liệu đã kiểm chứng)
             all_text = f"--- KHO DỮ LIỆU NỘI BỘ ---\n{data_brief['text']}\n" if data_brief else ""
             has_bep_nha_moc = False
+            has_che_doi_nang = False
             for res in results:
                 fname = res["filename"]
                 # chỉ tài khoản demo nhận phân tích soạn sẵn theo tên file
                 if is_demo_user(user_id) and ("bepnhamoc" in fname.lower() or "bếp nhà mộc" in fname.lower()):
                     has_bep_nha_moc = True
+                if is_demo_user(user_id) and is_cdn(fname):
+                    has_che_doi_nang = True
 
                 if res["status"] == "success" and "raw_text_for_ai" in res:
                     all_text += f"\n--- TÀI LIỆU: {fname} ---\n" + res.get("raw_text_for_ai", "")
             
             if all_text:
-                if has_bep_nha_moc:
+                if has_che_doi_nang:
+                    # hồ sơ hộ chè mẫu docs/CheDoiNang_BrandFlow.docx (bản Thái Nguyên)
+                    extracted_answers = cdn_intake()
+                elif has_bep_nha_moc:
                     # số liệu theo hồ sơ mẫu docs/BepNhaMoc_BrandFlow.docx (cùng nội dung với frontend/src/mocks/bepNhaMocProfile.ts)
                     extracted_answers = bnm_intake()
                     print(f"✅ Bếp Nhà Mộc Mock Data Injected.")

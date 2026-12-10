@@ -92,8 +92,8 @@ def test_cta_footer_marks_missing_contact_as_pending():
   assert html.count("chờ bổ sung") >= 3
 
 
-def test_twelve_sections_in_library():
-  assert len(LIB.sections) == 12
+def test_thirteen_sections_in_library():
+  assert len(LIB.sections) == 13
 
 
 # ── vật thể đặc trưng theo gen object ──
@@ -141,7 +141,7 @@ def test_hero_js_has_a_builder_for_every_webgl_kind():
 
 # ── bố cục theo gen grid và khung theo gen shape ──
 GRID_SECTIONS_1 = ["hero-object", "timeline-stages", "split-stats", "manifesto", "space-gallery"]
-GRID_SECTIONS = GRID_SECTIONS_1 + ["offer-list", "interactive-picker", "testimonials", "cta-footer", "product-showcase", "feature-grid", "editorial-collection"]
+GRID_SECTIONS = GRID_SECTIONS_1 + ["offer-list", "interactive-picker", "testimonials", "cta-footer", "product-showcase", "feature-grid", "editorial-collection", "heritage-journey"]
 
 
 @pytest.mark.parametrize("stype", GRID_SECTIONS)

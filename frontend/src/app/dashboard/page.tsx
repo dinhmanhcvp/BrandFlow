@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React from 'react';
 import { useMounted } from '@/hooks/useMounted';
 import { motion } from 'framer-motion';
@@ -14,14 +15,24 @@ export default function DashboardPage() {
  const { t, language } = useLanguage();
  const mounted = useMounted();
 
- const stats = [
+ const stats = IS_TEA ? [
+  { label: "Ngân sách Còn lại", value: "8,200,000đ", trend: "Đã chi 5,8 / 14 triệu · tuần 3/6", icon: DollarSign, color: "text-emerald-400" },
+  { label: "Doanh thu Tháng", value: "232 triệu", trend: "Trong khoảng 180–260 triệu của hồ sơ", icon: TrendingUp, color: "text-blue-400" },
+  { label: "Chiến dịch Đang chạy", value: "3", trend: "Tem QR · Một mẻ chè · Ads HN–HP–BN", icon: Target, color: "text-purple-400" },
+  { label: "Khách mua lại 60 ngày", value: "23%", trend: "Từ 18%, mục tiêu 30% sau 6 tuần", icon: Bot, color: "text-cyan-400" },
+ ] : [
   { label: "Ngân sách Còn lại", value: "20,400,000đ", trend: "Đã chi 14,6 / 35 triệu · tuần 3/6", icon: DollarSign, color: "text-emerald-400" },
   { label: "Doanh thu Tháng", value: "685 triệu", trend: "Trong khoảng 600–770 triệu của hồ sơ", icon: TrendingUp, color: "text-blue-400" },
   { label: "Chiến dịch Đang chạy", value: "3", trend: "Thẻ QR Zalo · Thực đơn ngày · Ads văn phòng", icon: Target, color: "text-purple-400" },
   { label: "Khách app đặt lại qua Zalo", value: "18%", trend: "Mục tiêu 30% sau 6 tuần", icon: Bot, color: "text-cyan-400" },
  ];
 
- const agentLogs = [
+ const agentLogs = IS_TEA ? [
+  { agent: "CFO", action: "Giữ FB/Zalo Ads ở 3 triệu: chưa đủ 2 tuần số liệu chi phí/đơn để tăng ngân sách", time: "10 phút trước", color: "text-orange-400" },
+  { agent: "CMO", action: "Duyệt bài “Một mẻ chè” lứa thu, hẹn đăng 19h trên Facebook và Zalo OA", time: "45 phút trước", color: "text-blue-400" },
+  { agent: "Content", action: "Soạn 14 tin nhắc chè cho khách mua 40–50 ngày trước, mỗi tin một CTA", time: "2 giờ trước", color: "text-pink-400" },
+  { agent: "Sales", action: "3 công ty ở Cầu Giấy đã nhận hộp mẫu, đề xuất gọi lại kèm báo giá 30/100 hộp", time: "3 giờ trước", color: "text-emerald-400" },
+ ] : [
   { agent: "CFO", action: "Giữ Facebook Ads ở mức 9 triệu: chưa đủ 2 tuần số liệu chi phí/đơn để tăng ngân sách", time: "10 phút trước", color: "text-orange-400" },
   { agent: "CMO", action: "Duyệt thực đơn ngày Thứ 5, hẹn đăng 9h30 trên Facebook và Zalo OA", time: "45 phút trước", color: "text-blue-400" },
   { agent: "Content", action: "Viết xong 5 bài thực đơn tuần theo quy chuẩn: một CTA, không từ phóng đại", time: "2 giờ trước", color: "text-pink-400" },
@@ -45,7 +56,7 @@ export default function DashboardPage() {
        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
        <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">All Systems Nominal</span>
       </div>
-      <div className="mb-3"><SampleBadge>Số liệu mẫu theo kế hoạch Bếp Nhà Mộc · chưa nối dữ liệu bán hàng và quảng cáo thật</SampleBadge></div>
+      <div className="mb-3"><SampleBadge>{IS_TEA ? "Số liệu mẫu theo kế hoạch Chè Đồi Nắng · chưa nối dữ liệu bán hàng và quảng cáo thật" : "Số liệu mẫu theo kế hoạch Bếp Nhà Mộc · chưa nối dữ liệu bán hàng và quảng cáo thật"}</SampleBadge></div>
       <h1 className="text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-950 via-slate-800 to-slate-700 dark:from-white dark:to-slate-400 font-heading tracking-tight mb-2">
        Command Center
       </h1>
@@ -207,13 +218,13 @@ export default function DashboardPage() {
        <div className="flex flex-col gap-4">
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-black/60 transition-colors">
          <div className="flex justify-between items-start mb-2">
-          <p className="text-sm font-bold text-slate-900 dark:text-white">Gói cơm văn phòng theo tháng</p>
+          <p className="text-sm font-bold text-slate-900 dark:text-white">{IS_TEA ? "Hộp quà Tết in logo · đợt 2" : "Gói cơm văn phòng theo tháng"}</p>
           <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400">High Priority</span>
          </div>
-         <p className="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Trợ lý bán hàng đề xuất mở gói cơm tháng cho 3 văn phòng ở Hà Đông đã đặt nhóm từ 3 lần, dùng 5 triệu còn lại của đợt 1 (trong trần 35 triệu).</p>
+         <p className="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">{IS_TEA ? "Trợ lý bán hàng đề xuất gửi thêm 15 hộp mẫu cho công ty ở Thanh Xuân, dùng 2,5 triệu còn lại của gói 1 (trong trần 14 triệu)." : "Trợ lý bán hàng đề xuất mở gói cơm tháng cho 3 văn phòng ở Hà Đông đã đặt nhóm từ 3 lần, dùng 5 triệu còn lại của đợt 1 (trong trần 35 triệu)."}</p>
          <div className="flex justify-between items-center text-xs">
            <span className="text-slate-600 dark:text-slate-500">Ngân sách mới:</span>
-           <span className="font-bold text-blue-400">5,000,000đ</span>
+           <span className="font-bold text-blue-400">{IS_TEA ? '2,500,000đ' : '5,000,000đ'}</span>
          </div>
         </div>
 

@@ -1,3 +1,4 @@
+from pathlib import Path
 """Test khung trang, thư viện và assembler của Landing Studio."""
 from app.agents.landing.assembler import assemble, render_shell
 from app.agents.landing.gates import check_chapters
@@ -111,3 +112,34 @@ def test_runtime_js_exposes_genome_and_motion_to_sections():
   js = (LIB_ROOT / "runtime" / "runtime.js").read_text("utf-8")
   import re
   assert re.search(r"const ctx = \{[^\n]*genome: cfg\.genome[^\n]*\bease\b[^\n]*\bdur\b", js) and "seed = cfg.seed" in js
+
+
+def test_tin_copy_in_sync():
+  # hộp chè 3D dùng chung cho trang chủ bản chè và Landing Studio: hai bản phải giống hệt
+  from pathlib import Path
+  root = Path(__file__).resolve().parents[1]
+  a = root / "frontend/src/components/landing/tea/three/tin.js"
+  b = root / "app/agents/landing/library/sections/hero-object/tin.js"
+  assert a.read_text(encoding="utf-8") == b.read_text(encoding="utf-8")
+
+
+def test_cdn_demo_copy_passes_gates():
+  # bản nháp trượt cổng thì trợ lý giả lấy bản nháp chương sau, cả dãy chương lệch theo
+  from app.agents.landing import fixtures_cdn as F
+  from app.agents.landing.gates import check_chapters
+  from app.agents.landing.library import load_library
+  from app.agents.landing.llm import FakeLLM
+  from app.agents.landing.pipeline import KV, ChapterDraft, LandingPipeline
+  lib = load_library(); pipe = LandingPipeline(FakeLLM({}), lib)
+  for d in F.CDN_DIRECTIONS:
+    system = F.system_for(d)
+    for plan, c in zip(d.chapters, F.chapters_for(d, system)):
+      draft = ChapterDraft(variant=c.variant, texts=[KV(key=k, value=v) for k, v in c.copy.items()])
+      assert check_chapters([pipe._to_spec(draft, plan, system, [])], lib) == [], (d.id, plan.section)
+
+
+def test_journey_props_copy_in_sync():
+  # props.js của landing là bản của trang chủ bỏ dòng import (tin.js đã được ghép đầu module qua js_from)
+  root = Path(__file__).resolve().parents[1]
+  home = [l for l in (root / "frontend/src/components/landing/tea/three/props.js").read_text("utf-8").splitlines() if not l.startswith("import ")]
+  assert home == (root / "app/agents/landing/library/sections/heritage-journey/props.js").read_text("utf-8").splitlines()

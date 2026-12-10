@@ -1,6 +1,8 @@
 import React from 'react';
 import { useFormStore } from '@/store/useFormStore';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { IS_TEA } from '@/lib/siteVariant';
+import { TEA_EXPERT_DATA } from '@/mocks/teaExecutiveReport';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend } from 'recharts';
 import { Target, Briefcase, Zap, TrendingUp, ShieldAlert, BarChart3, Layers, MessageSquare, AlertTriangle, CheckCircle2, Globe, Crosshair, ArrowUpRight, Flame, Cpu, Compass } from 'lucide-react';
 
@@ -8,7 +10,7 @@ const COLORS = ['#0f766e', '#0369a1', '#b45309', '#4338ca', '#be185d', '#0f172a'
 
 // Bản kế hoạch mẫu cho Bếp Nhà Mộc: mọi số liệu đối chiếu được với hồ sơ docs/BepNhaMoc_BrandFlow.docx
 // (Hà Nội, 2 chi nhánh, 28 nhân sự, doanh thu 600–770 triệu/tháng, marketing 15–25 triệu/tháng).
-const DEMO_EXPERT_DATA = {
+const DEMO_EXPERT_DATA_BEP = {
  "goal_setting": {
   "mission_statement": "Đưa Bếp Nhà Mộc từ \"quán cơm sạch ở Cầu Giấy\" thành thương hiệu cơm nhà được gọi đúng tên ở Cầu Giấy và Hà Đông: bữa cơm sạch, tiện, đáng tin mà dân văn phòng và gia đình đặt thẳng với bếp, không cần chờ mã giảm giá trên app.",
   "core_competencies": [
@@ -109,6 +111,8 @@ const DEMO_EXPERT_DATA = {
   ]
  }
 };
+
+const DEMO_EXPERT_DATA = IS_TEA ? TEA_EXPERT_DATA : DEMO_EXPERT_DATA_BEP;
 
 type MarketSignal = { kind: string; title: string; source: string; url?: string; date?: string; is_new?: boolean };
 

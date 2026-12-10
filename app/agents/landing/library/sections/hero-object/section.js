@@ -38,7 +38,7 @@ LS.register('hero-object', (el, ctx) => {
     return;
   }
 
-  const root = getComputedStyle(document.documentElement), cv = n => root.getPropertyValue(n).trim();
+  const root = getComputedStyle(document.documentElement), cv = n => root.getPropertyValue(n).trim(), data0 = $('.h-data', el).dataset;
   const data = $('.h-data', el).dataset, rnd = ctx.seededRandom(4242);
   const canvas = document.createElement('canvas'), fog = document.createElement('div');
   canvas.className = 'ls-gl deco'; canvas.setAttribute('aria-hidden', 'true'); fog.className = 'ls-fog deco';
@@ -48,7 +48,7 @@ LS.register('hero-object', (el, ctx) => {
   const MOB = W0() < 820; renderer.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.5 : 2)); renderer.setSize(W0(), H0(), false);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environment = data0.profile === 'tin' ? studioEnvironment(THREE, renderer) : pm.fromScene(new RoomEnvironment(), .04).texture; // sơn mài cần vệt đèn studio, phòng đều làm nó trông như nhựa
   const camera = new THREE.PerspectiveCamera(30, W0() / H0(), .04, 100); camera.position.set(0, 0, 8);
   const baseCam = camera.clone(); baseCam.updateMatrixWorld(true);
   scene.add(new THREE.HemisphereLight(0xfff0dc, 0x6a4024, .75));
@@ -61,6 +61,7 @@ LS.register('hero-object', (el, ctx) => {
   Promise.race([document.fonts.load(`800 70px ${fonts.text}`, data.seal || 'Ô'), new Promise(r => setTimeout(r, 1500))]).catch(() => {}).then(() => {
     const v = kind === 'primitive' ? createPrimitive({ shape: data.shape, color: cv('--c-accent'), color2: cv('--c-secondary'), rnd })
       : kind === 'extrude' ? createExtrude({ shape: data.shape, color: cv('--c-accent') })
+      : data.profile === 'tin' ? (t => ({ ...t, top: 1.5, height: t.height, ember: null }))(createTin(THREE, { grade: data.grade || 'non-tom', fonts: { serif: cv('--f-display') || fonts.text, sans: fonts.text } }))
       : createVessel({ profile: data.profile, glaze: { body: cv('--c-secondary') }, seal: { main: data.seal, top: data.sealTop, color: cv('--c-accent') }, fonts, rnd });
     scene.remove(V.group); Object.assign(V, v); scene.add(V.group);
   });
@@ -137,6 +138,7 @@ LS.register('hero-object', (el, ctx) => {
     else g.rotation.y += dt * (C.spin + Math.min(Math.abs(vel) * .02, 2));
     g.rotation.z = C.rz + mouse.x * -.12; g.rotation.x = mouse.y * .12;
     const l = C.lid - .12; V.lid.position.set(l * 1.45, V.top + l * .92, 0); V.lid.rotation.z = -l * .55;
+    if (V.leaves) V.leaves(clamp((C.lid - .12) * 1.15), t); // hộp chè: mở nắp thì cánh chè bung ra
     if (V.ember) { V.ember.material.opacity = clamp(C.ember) * (.82 + Math.sin(t * 13) * .07 + Math.sin(t * 7.3) * .06); V.shadow.material.opacity = C.shadow; }
     g.updateMatrixWorld(); tmp.set(0, -.2, .5); g.localToWorld(tmp); emberLight.position.copy(tmp); emberLight.intensity = C.ember * 3.2 * g.scale.x;
     camera.position.set(0, C.cy, C.cz); camera.lookAt(0, C.ly, 0);

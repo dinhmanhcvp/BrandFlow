@@ -9,6 +9,8 @@ import AmbientParticles from "./AmbientParticles";
 import NodeNetworkCanvas from "./landing/NodeNetworkCanvas";
 import SystemIntro from "./landing/SystemIntro";
 import { useFormStore } from "@/store/useFormStore";
+import { IS_TEA } from "@/lib/siteVariant";
+import { TeaHills } from "@/components/brand/TeaHills";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
  const pathname = usePathname();
@@ -18,7 +20,14 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
  const isOnePager = pathname === "/onepager";
  const isPublicRoute = isLandingPage || isLoginPage || isOnePager;
 
- const CommonBackground = (
+ const CommonBackground = IS_TEA ? (
+  // Bản Thái Nguyên: luống chè theo đường đồng mức thay mạng lưới node + đốm glow
+  <div className="print-hide fixed inset-x-0 bottom-0 h-[38vh] z-0 pointer-events-none opacity-60 dark:opacity-30">
+   <TeaHills className="w-full h-full" />
+   <div className="tea-mist absolute left-[-30%] top-[18%] w-[160%] h-24" style={{ background: "radial-gradient(ellipse at center, rgba(255,253,247,0.9) 0%, rgba(255,253,247,0.4) 40%, transparent 70%)", filter: "blur(12px)" }} />
+  </div>
+ ) : (
+
   <div className="print-hide">
    <div className="fixed top-[-10%] left-[-10%] w-[800px] h-[800px] bg-cyan-400/20 dark:bg-cyan-500/15 rounded-full blur-[150px] transition-colors duration-500 pointer-events-none z-0" />
    <div className="fixed bottom-[-10%] right-[-10%] w-[800px] h-[800px] bg-blue-400/20 dark:bg-blue-600/15 rounded-full blur-[150px] transition-colors duration-500 pointer-events-none z-0" />
@@ -105,7 +114,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
  // Landing page → full width, không Sidebar
  if (isLandingPage) {
   return (
-   <div className="relative min-h-screen w-full overflow-x-hidden text-foreground bg-slate-50 dark:bg-[#0B1120]">
+   <div className="relative min-h-screen w-full overflow-x-clip text-foreground bg-slate-50 dark:bg-[#0B1120]">
     <SystemIntro />
     {CommonBackground}
     <main className="relative z-10 w-full h-full">{children}</main>

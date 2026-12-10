@@ -1,6 +1,8 @@
 import { IndustryScenario } from './debateTypes';
+import { IS_TEA } from '@/lib/siteVariant';
+import { TEA_SCENARIO } from './teaScenario';
 
-export const SHOWCASE_SCENARIOS: Record<string, IndustryScenario> = {
+const ALL_SCENARIOS: Record<string, IndustryScenario> = {
   bep_nha_moc: {
     id: 'bep_nha_moc',
     name: 'Ẩm thực & Nhà hàng',
@@ -632,3 +634,8 @@ export const SHOWCASE_SCENARIOS: Record<string, IndustryScenario> = {
     ]
   }
 };
+
+// Bản Thái Nguyên: kịch bản hộ chè thế chỗ Bếp Nhà Mộc nhưng giữ khoá 'bep_nha_moc' để mọi mặc định cũ vẫn trỏ đúng
+export const SHOWCASE_SCENARIOS: Record<string, IndustryScenario> = IS_TEA
+  ? { ...ALL_SCENARIOS, bep_nha_moc: { ...TEA_SCENARIO, id: 'bep_nha_moc' } }
+  : ALL_SCENARIOS;

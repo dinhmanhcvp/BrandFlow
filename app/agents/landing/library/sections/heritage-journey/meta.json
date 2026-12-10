@@ -1,0 +1,210 @@
+{
+  "type": "heritage-journey",
+  "label": "Hành trình di sản (ảnh + 3D ghim cuộn)",
+  "variants": [
+    "scroll"
+  ],
+  "fields": {
+    "label": {
+      "max_chars": 34
+    },
+    "label_right": {
+      "max_chars": 30,
+      "required": false
+    },
+    "ring": {
+      "max_chars": 72
+    },
+    "act_1_time": {
+      "max_chars": 26
+    },
+    "act_1_title": {
+      "max_chars": 40
+    },
+    "act_1_caption": {
+      "max_chars": 110
+    },
+    "act_1_word": {
+      "max_chars": 6
+    },
+    "act_1_fig": {
+      "max_chars": 40,
+      "required": false
+    },
+    "act_2_time": {
+      "max_chars": 26
+    },
+    "act_2_title": {
+      "max_chars": 40
+    },
+    "act_2_caption": {
+      "max_chars": 110
+    },
+    "act_2_word": {
+      "max_chars": 6
+    },
+    "act_2_fig": {
+      "max_chars": 40,
+      "required": false
+    },
+    "act_3_time": {
+      "max_chars": 26
+    },
+    "act_3_title": {
+      "max_chars": 40
+    },
+    "act_3_caption": {
+      "max_chars": 110
+    },
+    "act_3_word": {
+      "max_chars": 6
+    },
+    "act_3_fig": {
+      "max_chars": 40,
+      "required": false
+    },
+    "act_4_time": {
+      "max_chars": 26
+    },
+    "act_4_title": {
+      "max_chars": 40
+    },
+    "act_4_caption": {
+      "max_chars": 110
+    },
+    "act_4_word": {
+      "max_chars": 6
+    },
+    "act_4_fig": {
+      "max_chars": 40,
+      "required": false
+    },
+    "act_5_time": {
+      "max_chars": 26
+    },
+    "act_5_title": {
+      "max_chars": 40
+    },
+    "act_5_caption": {
+      "max_chars": 110
+    },
+    "act_5_word": {
+      "max_chars": 6
+    },
+    "act_5_fig": {
+      "max_chars": 40,
+      "required": false
+    },
+    "act_6_time": {
+      "max_chars": 26
+    },
+    "act_6_title": {
+      "max_chars": 40
+    },
+    "act_6_caption": {
+      "max_chars": 110
+    },
+    "act_6_word": {
+      "max_chars": 6
+    },
+    "act_6_fig": {
+      "max_chars": 40,
+      "required": false
+    },
+    "act_7_time": {
+      "max_chars": 26
+    },
+    "act_7_title": {
+      "max_chars": 40
+    },
+    "act_7_caption": {
+      "max_chars": 110
+    },
+    "act_7_word": {
+      "max_chars": 6
+    },
+    "act_7_fig": {
+      "max_chars": 40,
+      "required": false
+    },
+    "photo_note": {
+      "max_chars": 60,
+      "required": false,
+      "sample_label": true
+    }
+  },
+  "slots": {
+    "journey-1": "16:9",
+    "journey-2": "16:9",
+    "journey-3": "16:9",
+    "journey-4": "16:9",
+    "journey-5": "16:9",
+    "journey-6": "16:9",
+    "journey-7": "16:9"
+  },
+  "js_from": [
+    "hero-object/tin.js"
+  ],
+  "layers": [
+    "layout",
+    "material",
+    "type",
+    "media",
+    "motion"
+  ],
+  "industries": [
+    "thủ công",
+    "gia truyền",
+    "nông sản",
+    "sản xuất"
+  ],
+  "archetypes": [
+    "Caregiver",
+    "Sage",
+    "Everyman"
+  ],
+  "perf_cost": "high",
+  "example": {
+    "copy": {
+      "label": "Nº 02 — Hành trình một búp chè",
+      "label_right": "Bảy công đoạn · một ngày",
+      "ring": "CHÈ ĐỒI NẮNG  ·  SAO TAY CHẢO GANG  ·  TÂN CƯƠNG  ·  THÁI NGUYÊN  ·  ",
+      "act_1_time": "5:30 · Xóm Nam Đồng",
+      "act_1_title": "Mỗi chén chè bắt đầu từ một ngọn đồi.",
+      "act_1_caption": "Đồi nhà 2,4 ha ở Tân Cương. Búp hái lúc sương còn đọng, về tới lò ngay trong buổi sáng.",
+      "act_1_word": "ĐỒI",
+      "act_1_fig": "Hình 01 · Đồi chè lúc sáng sớm",
+      "act_2_time": "6:00 · Hái búp",
+      "act_2_title": "Một tôm, hai lá.",
+      "act_2_caption": "Ngắt bằng hai đầu ngón tay, không tuốt, không dùng máy. Hái theo luống, đủ giỏ thì về lò.",
+      "act_2_word": "HÁI",
+      "act_2_fig": "Hình 02 · Hái chè theo luống",
+      "act_3_time": "8:00 · Héo trên nong",
+      "act_3_title": "Để lá thở.",
+      "act_3_caption": "Búp rải mỏng trên nong tre cho héo đều, lá mềm lại trước khi vò.",
+      "act_3_word": "HÉO",
+      "act_3_fig": "Hình 03 · Búp chè non",
+      "act_4_time": "9:00 · Vò chè",
+      "act_4_title": "Vò cho cánh xoăn.",
+      "act_4_caption": "Vò tay cho cánh chè xoăn lại như lưỡi câu, nên mới gọi là chè móc câu.",
+      "act_4_word": "VÒ",
+      "act_4_fig": "Hình 04 · Luống chè giữa buổi",
+      "act_5_time": "10:00 · Sao chảo gang",
+      "act_5_title": "Lửa đều tay.",
+      "act_5_caption": "Sao tay trong chảo gang, mẻ 2–3 kg, đảo liên tục cho chè khô đều mà không cháy cánh.",
+      "act_5_word": "SAO",
+      "act_5_fig": "Hình 05 · Bàn tay và chảo sao",
+      "act_6_time": "Chiều · Lên hương",
+      "act_6_title": "Dậy hương cốm.",
+      "act_6_caption": "Sao lửa nhỏ lần cuối cho dậy hương cốm, sàng bỏ vụn, nghỉ chè rồi ghi ngày sao.",
+      "act_6_word": "HƯƠNG",
+      "act_6_fig": "Hình 06 · Đồi chè lúc chiều",
+      "act_7_time": "Tới chén · Nước vàng xanh",
+      "act_7_title": "Rồi mới tới chén.",
+      "act_7_caption": "Nước vàng xanh, hậu ngọt. Mẻ chè vào hộp có tem ghi lứa hái, ngày sao và người sao.",
+      "act_7_word": "CHÉN",
+      "act_7_fig": "Hình 07 · Chén chè nước vàng xanh",
+      "photo_note": "Ảnh minh hoạ · chờ bổ sung ảnh thật của nhà"
+    }
+  }
+}

@@ -123,7 +123,7 @@ def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str],
     d = LIB_ROOT / "sections" / s
     css.append(_read(d / "section.css"))
     # file .js phụ (vd. vessel.js) đứng trước section.js trong cùng một script
-    js_files = sorted(p for p in d.glob("*.js") if p.name != "section.js") + [d / "section.js"]
+    js_files = [LIB_ROOT / "sections" / f for f in lib.sections[s].js_from] + sorted(p for p in d.glob("*.js") if p.name != "section.js") + [d / "section.js"]
     if (code := "\n".join(x for x in map(_read, js_files) if x)):
       scripts.append({"code": Markup(code), "module": "import " in code})
   for m in sorted(used_materials):
@@ -145,7 +145,7 @@ def render_shell(brief: DnaBrief, system: DesignSystem, used_sections: set[str],
   return _env.get_template("page.html.j2").render(
     title=f"{brand} — {tagline}" if tagline else brand, description=desc, brand=brand, jsonld=_jsonld(brief),
     fonts_href=fonts_href, font_vars=font_vars, colors=_colors(system), css=Markup("\n".join(x for x in css if x)),
-    cta=DEFAULT_CTA | system.cta, times=TIMES, needs_three="hero-object" in used_sections,
+    cta=DEFAULT_CTA | system.cta, times=TIMES, needs_three=any("from 'three'" in x["code"] for x in scripts),
     config=Markup(json.dumps({"build": build_mode, "motion": system.motion, "genome": genome.model_dump(exclude={"basis"}), "seed": seed, "texture_alpha": texture_alpha(genome.texture.contrast)}, ensure_ascii=False).replace("</", "<\\/")),
     genome_vars=genome_css_vars(genome), genome_classes=genome_classes(genome), seed=seed,
     runtime_js=Markup(_read(rt / "runtime.js")), scripts=scripts,

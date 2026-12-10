@@ -1,3 +1,4 @@
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertCircle, ArrowRight, BarChart3, Clock, PlayCircle, ShieldAlert, Sparkles, TrendingDown, Target, CheckCircle2, ChevronRight, Activity, Zap } from 'lucide-react';
@@ -15,9 +16,9 @@ interface PivotResponse {
 }
 
 export default function AgileOptimizer() {
- const [campaignName, setCampaignName] = useState('Chiến dịch Cuộc thi HUST Startup');
+ const [campaignName, setCampaignName] = useState(IS_TEA ? 'Chè Đồi Nắng · Quà Tết doanh nghiệp' : 'Chiến dịch Cuộc thi HUST Startup');
  const [remainingDays, setRemainingDays] = useState(5);
- const [currentKpis, setCurrentKpis] = useState('{"nguon_don": 20, "muc_tieu": 100, "ti_le_chuyen_doi": "2%"}');
+ const [currentKpis, setCurrentKpis] = useState(IS_TEA ? '{"hop_mau_da_gui": 30, "cong_ty_dat": 3, "muc_tieu": 8, "kg_da_chot": 41, "cong_suat_lo_kg_ngay": 6}' : '{"nguon_don": 20, "muc_tieu": 100, "ti_le_chuyen_doi": "2%"}');
  
  const [isAnalyzing, setIsAnalyzing] = useState(false);
  const [result, setResult] = useState<PivotResponse | null>(null);
@@ -37,6 +38,22 @@ export default function AgileOptimizer() {
 
    // DEMO MOCK: Bếp Nhà Mộc
    const isBepNhaMoc = campaignName.toLowerCase().includes('bếp nhà mộc') || campaignName.toLowerCase().includes('bep nha moc');
+   if (IS_TEA && /chè đồi nắng|che doi nang/i.test(campaignName)) {
+    await new Promise(r => setTimeout(r, 2000));
+    setResult({
+     status_analysis: 'Đã gửi 30 hộp mẫu nhưng mới 3 công ty đặt (mục tiêu 8), còn 5 ngày tới hạn chốt 15/12. Đơn đã chốt 41 kg, lò làm được khoảng 6 kg/ngày nên vẫn còn chỗ.',
+     root_cause_hypothesis: 'Hộp mẫu gửi đi nhưng chưa có cuộc gọi lại; người phụ trách quà Tết cần báo giá theo số lượng và lịch giao cụ thể để trình sếp duyệt.',
+     pivot_strategy: 'Chuyển từ chờ khách tự liên hệ sang gọi lại có kịch bản, kèm báo giá theo số lượng và lịch giao chắc chắn trước Tết.',
+     actionable_tactics: [
+      { name: 'Gọi lại 27 công ty chưa trả lời', description: 'Hà gọi theo kịch bản 2 phút, hỏi đã nhận hộp mẫu chưa, gửi báo giá 30/100/300 hộp qua Zalo ngay sau cuộc gọi.', expected_impact: 'Thêm 3–5 công ty đặt' },
+      { name: 'Chốt lịch giao theo công suất lò', description: 'Mỗi đơn mới được gắn ngày sao và ngày giao cụ thể; khi lò kín lịch thì báo khách ngay, không hứa suông.', expected_impact: 'Không trễ đơn nào trước Tết' },
+      { name: 'Ưu đãi đặt sớm không giảm giá', description: 'Đơn chốt trước 12/12 được in thêm lời chúc riêng trên thẻ kể chuyện, thay vì giảm giá.', expected_impact: 'Giữ giá 320k/hộp' }
+     ],
+     message_angle_shift: 'Chuyển từ "hộp chè đẹp" sang "quà Tết có tên người làm chè, giao đúng hẹn, có hoá đơn".'
+    });
+    setIsAnalyzing(false);
+    return;
+   }
    if (isBepNhaMoc) {
     await new Promise(r => setTimeout(r, 2000)); // Simulate AI reasoning
     const bepNhaMocMock: PivotResponse = {

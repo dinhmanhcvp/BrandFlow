@@ -2,29 +2,45 @@
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
 import PastelTable from '@/components/b2b/PastelTable';
 import WizardNavigation from '@/components/b2b/WizardNavigation';
 import { RationaleTooltip } from '@/components/ui/RationaleTooltip';
 
-const MATRIX_DATA = [
+const MATRIX_DATA_BEP = [
  { target: 'SMEs (Catering)', s1: 'Bán chéo (Cross-sell) combo nước ép', s2: 'Phát triển Gói Cơm VIP', s3: 'Mở cơ sở gần tòa nhà VP mới', s4: 'Đầu tư dây chuyền đóng gói công nghiệp' },
  { target: 'Dân văn phòng (Zalo)', s1: 'Khuyến mãi tích điểm Loyalty', s2: 'Thực đơn Low-carb mới', s3: 'Mở rộng bán kính giao 5km', s4: 'Hợp tác nhượng quyền Food-court' },
 ];
+const MATRIX_DATA = IS_TEA ? [
+ { target: 'Doanh nghiệp (quà Tết)', s1: 'Bán thêm túi chè lẻ cho nhân viên', s2: 'Hộp quà in logo công ty', s3: 'Mở rộng sang Bắc Ninh, Hải Phòng', s4: 'Liên kết thêm hộ chè làm hộp quà' },
+ { target: 'Khách quen (Zalo)', s1: 'Nhắc chè sau ~45 ngày', s2: 'Dòng nõn tôm lứa xuân', s3: 'Gian hàng Shopee có ảnh thật', s4: 'Tour hái – sao – thử chè cuối tuần' },
+] : MATRIX_DATA_BEP;
 
-const FOUR_P_DATA = [
+const FOUR_P_DATA_BEP = [
  { p: 'Sản phẩm (Product)', content: 'Phát triển gói Business Lunch hộp bã mía thân thiện môi trường; Tặng kèm thẻ chánh niệm.', cost: '30 triệu VNĐ (R&D)' },
  { p: 'Giá (Price)', content: 'Premium Pricing (250k-400k/người); Không giảm giá sâu, áp dụng Scarcity Marketing.', cost: 'N/A' },
  { p: 'Phân phối (Place)', content: 'Booking qua Zalo Mini App; Phân phối trực tiếp tại cửa hàng.', cost: '20 triệu VNĐ' },
  { p: 'Xúc tiến (Promo)', content: 'Brand Film Cinematic "Về Nhà Ăn Cơm"; Tương tác Influencer đa kênh TikTok/Facebook.', cost: '90 triệu VNĐ' },
 ];
+const FOUR_P_DATA = IS_TEA ? [
+ { p: 'Sản phẩm (Product)', content: 'Hộp quà Tết 320k in logo công ty; thẻ kể chuyện ba đời sao tay; túi 100g/200g có tem QR theo mẻ.', cost: '3 triệu VNĐ (hộp mẫu)' },
+ { p: 'Giá (Price)', content: 'Giữ giá móc câu 600k/kg; không giảm quá 15%, tặng thêm túi nhỏ hoặc miễn ship.', cost: 'N/A' },
+ { p: 'Phân phối (Place)', content: 'Bán thẳng qua Zalo OA và gian hàng Shopee; tem QR truy xuất trên mọi túi.', cost: '3,5 triệu VNĐ' },
+ { p: 'Xúc tiến (Promo)', content: 'Video thật ở đồi và lò sao; FB/Zalo Ads Hà Nội – Hải Phòng – Bắc Ninh, mỗi quảng cáo một mã đo.', cost: '7,5 triệu VNĐ' },
+] : FOUR_P_DATA_BEP;
 
-const MOCK_PHASING = [
+const MOCK_PHASING_BEP = [
  { phase: 'Giai đoạn 1: Teasing (Tạo sóng)', description: 'Tạo sự tò mò trong cộng đồng B2B/BĐS, seeding trên các diễn đàn chuyên ngành và tổ chức các sự kiện kín (Private Event) cho giới thượng lưu/đối tác chiến lược.', time: 'Tháng 1 - Tháng 2' },
  { phase: 'Giai đoạn 2: Launching (Dậy sóng)', description: 'Bùng nổ truyền thông PR, ra mắt chính thức với Mega Event, phủ sóng Omnichannel và chốt sales với các chính sách chiết khấu khủng.', time: 'Tháng 3' },
  { phase: 'Giai đoạn 3: Sustaining (Giữ sóng)', description: 'Duy trì nhiệt bằng các chiến dịch CRM, chương trình thẻ thành viên VIP, và Content Marketing dài hạn để giữ chân khách hàng (Retention).', time: 'Tháng 4 - Tháng 12' },
 ];
+const MOCK_PHASING = IS_TEA ? [
+ { phase: 'Giai đoạn 1: Gắn tên', description: 'In tem QR theo mẻ, thẻ nhắc chè, mở Zalo OA; quay ảnh và video thật ở đồi, lò sao.', time: 'Tuần 1 – 2' },
+ { phase: 'Giai đoạn 2: Gọi khách', description: 'Chạy quảng cáo nhắm người uống chè 35–60 tuổi; gửi 30 hộp quà mẫu cho công ty ở Cầu Giấy, Thanh Xuân.', time: 'Tuần 3 – 4' },
+ { phase: 'Giai đoạn 3: Chốt Tết', description: 'Chốt đơn quà Tết trước 15/12 theo công suất 2 lò; Zalo nhắc chè cho khách quen, mời đặt chè xuân.', time: 'Tuần 5 – 6' },
+] : MOCK_PHASING_BEP;
 
 export default function PageA8Strategies() {
  const { localData, saveStatus } = useAutoSaveForm<any>('a8-strategies', { items: [] });

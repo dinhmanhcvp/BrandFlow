@@ -8,8 +8,9 @@
   <p class="t-status" data-empty="{{ c.status_empty }}" data-more="{{ c.status_more }}" data-full="{{ c.status_full }}">{{ c.status_empty }}</p>
   <a class="btn t-btn" href="#book" data-book data-cur="{{ c.cta | lower }}"><span>{{ c.cta }}</span> <i>→</i></a>
 </div>
-<div class="t-stage" data-layer="layout" data-box="Mâm · lựa chọn xếp vòng quanh">
-  <div class="mam"></div><span class="chop" aria-hidden="true"></span><span class="chop b" aria-hidden="true"></span>
+{% if variant == 'giftbox' %}<div class="t-stage" data-layer="layout" data-box="Hộp quà · lựa chọn xếp vòng quanh">
+  <div class="mam hop"><i class="ribbon" aria-hidden="true"></i><i class="ribbon v" aria-hidden="true"></i><b class="seal" aria-hidden="true">Quà</b></div>{% else %}<div class="t-stage" data-layer="layout" data-box="Mâm · lựa chọn xếp vòng quanh">
+  <div class="mam"></div><span class="chop" aria-hidden="true"></span><span class="chop b" aria-hidden="true"></span>{% endif %}
   <div class="ring" data-layer="media">
     {% for i in opts %}{% set a = -1.5708 + loop.index0 * 6.28318 / (opts|length) %}<button class="dish" type="button" data-cur="chọn" aria-label="Chọn {{ c["option_%d_name" % i] }}" data-name="{{ c["option_%d_name" % i] }}" style="left:{{ '%.2f' % (50 + 44 * cos(a)) }}%;top:{{ '%.2f' % (50 + 44 * sin(a)) }}%"><span class="in">{{ slot("pick-%d" % i, "1:1", "") }}<em>{{ c["option_%d_name" % i] }}</em></span></button>{% endfor %}
   </div>

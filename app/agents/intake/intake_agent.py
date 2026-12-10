@@ -205,6 +205,10 @@ def extract_document_summary(raw_text: str) -> dict:
   # Mock data chỉ kích hoạt khi upload chính xác file Bếp Nhà Mộc (demo mode)
   _text_lower = raw_text.lower()
   _is_bep_nha_moc = ("bepnhamoc" in _text_lower or "bếp nhà mộc" in _text_lower) and len(raw_text) > 100
+  from app.agents.intake.cdn_profile import is_cdn, cdn_intake
+  if is_cdn(_text_lower) and len(raw_text) > 100:
+    print("[MOCK MODE] extract_document_summary intercepted for Che Doi Nang")
+    return cdn_intake()
   if _is_bep_nha_moc:
     print("🕵️‍♂️ [MOCK MODE] extract_document_summary intercepted for Bếp Nhà Mộc")
     from app.agents.intake.bnm_profile import bnm_intake

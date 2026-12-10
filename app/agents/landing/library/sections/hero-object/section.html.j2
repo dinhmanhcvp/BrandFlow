@@ -15,5 +15,5 @@
   {% if c.greeting %}<div class="h-greet hand" data-layer="type">{{ c.greeting }}</div>{% endif %}
   {% if c.say %}<div class="h-say" data-layer="type">{{ c.say }}</div>{% endif %}
   <div class="h-foot" data-layer="motion"><span class="h-cue mono"><i></i>{{ c.cue }}</span><p>{{ c.lede }}</p></div>
-  <div class="h-data" hidden data-object="{{ obj_kind }}" data-shape="{{ obj_shape }}" data-profile="{{ obj_shape if obj_kind == 'vessel' else 'pot' }}" data-seal="{{ c.seal }}" data-seal-top="{{ c.seal_top }}"></div>
+  <div class="h-data" hidden data-object="{{ obj_kind }}" data-shape="{{ obj_shape }}" data-profile="{{ obj_shape if obj_kind == 'vessel' else 'pot' }}" data-seal="{{ c.seal }}" data-seal-top="{{ c.seal_top }}" data-grade="{{ c.grade }}"></div>
 </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
+import { seedSamples } from '@/lib/landing/images';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
 import type { Layer, QaIssue } from '@/lib/landing/types';
@@ -42,6 +43,9 @@ export default function BuildScreen() {
   // vào màn thì dựng, rời màn thì huỷ luồng (StrictMode gỡ-gắn lại cũng đi đúng đường này)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { run.start(); return run.cancel; }, []);
+  // ảnh mẫu của bản demo: điền xong sau khi khung xem trước đã sẵn sàng thì đẩy thẳng vào khung
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (imagePlan) seedSamples(imagePlan.slots).then(m => frame.current?.setSlots(m)).catch(() => {}); }, []);
 
   // dựng xong và đã hiện hết lớp thì sang màn Xem trước
   useEffect(() => {

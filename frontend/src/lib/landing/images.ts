@@ -56,3 +56,16 @@ export async function getImageUrl(slot: string): Promise<string | null> {
   const b = await getImageBlob(slot);
   return b ? URL.createObjectURL(b) : null;
 }
+
+/** Bản demo: ô nào còn trống mà có ảnh mẫu thì tải về, cắt đúng tỉ lệ rồi lưu như ảnh người dùng. Trả về các ô vừa điền. */
+export async function seedSamples(slots: ImageSlot[]): Promise<Record<string, string>> {
+  const out: Record<string, string> = {}, have = new Set(await listSlots().catch(() => [] as string[]));
+  await Promise.all(slots.filter(s => s.sample && !have.has(s.slot)).map(async s => {
+    const r = await fetch(s.sample!).then(x => (x.ok ? x.blob() : null)).catch(() => null);
+    if (!r) return;
+    const { blob } = await cropForSlot(r, s);
+    await putImage(s.slot, blob);
+    out[s.slot] = URL.createObjectURL(blob);
+  }));
+  return out;
+}

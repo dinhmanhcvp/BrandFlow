@@ -2,18 +2,25 @@
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
 import PastelTable from '@/components/b2b/PastelTable';
 import WizardNavigation from '@/components/b2b/WizardNavigation';
 import { RationaleTooltip } from '@/components/ui/RationaleTooltip';
 
-const GANTT_DATA = [
+const GANTT_DATA_BEP = [
  { name: 'Ra mắt Cơm Trưa Chữa Lành', t8: true, t9: true, t10: false, t11: false, t12: false },
  { name: 'Phủ sóng KOC Review TikTok', t8: false, t9: true, t10: true, t11: false, t12: false },
  { name: 'Push Sale Khách B2B', t8: false, t9: false, t10: true, t11: true, t12: false },
  { name: 'Tri ân khách quen Zalo Cuối năm', t8: false, t9: false, t10: false, t11: false, t12: true },
 ];
+const GANTT_DATA = IS_TEA ? [
+ { name: 'In tem QR & thẻ nhắc chè', t8: true, t9: true, t10: false, t11: false, t12: false },
+ { name: 'Quay video đồi & lò sao', t8: false, t9: true, t10: true, t11: false, t12: false },
+ { name: 'Gửi hộp quà mẫu cho doanh nghiệp', t8: false, t9: false, t10: true, t11: true, t12: false },
+ { name: 'Chốt đơn Tết & nhắc khách quen', t8: false, t9: false, t10: false, t11: false, t12: true },
+] : GANTT_DATA_BEP;
 
 export default function PageB6Gantt() {
  const { localData, saveStatus } = useAutoSaveForm('b6-gantt', { items: [] });

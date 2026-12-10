@@ -8,6 +8,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
 import AgentDesk from '@/components/agents/AgentDesk';
 import { apiBase, authHeaders } from '@/lib/landing/api';
+import { IS_TEA } from '@/lib/siteVariant';
+import { TEA_TRENDS } from '@/mocks/teaScreens';
+import { DEMO_ASSETS } from '@/mocks/bepNhaMocProfile';
 
 export default function DailyContentPage() {
  const { t } = useLanguage();
@@ -25,11 +28,11 @@ export default function DailyContentPage() {
  const brandName = brandDNA?.brand_name || wizardAnswers?.company_name || extractedAnswers?.company_name || "Thương hiệu";
  const coreUsps = brandDNA?.core_usps || wizardAnswers?.core_usps || extractedAnswers?.core_usps || ["Sản phẩm chất lượng"];
 
- const isBepNhaMoc = brandName.toLowerCase().includes('mộc');
+ const isBepNhaMoc = brandName.toLowerCase().includes('mộc') || (IS_TEA && /chè đồi nắng/i.test(brandName));
  // States for Google Trends
  const [trends, setTrends] = useState<string[]>(
   isBepNhaMoc 
-   ? ["Thực đơn hôm nay", "Cơm văn phòng Cầu Giấy", "Đặt cơm nhóm qua Zalo", "Combo Tết gia đình"]
+   ? (IS_TEA ? TEA_TRENDS : ["Thực đơn hôm nay", "Cơm văn phòng Cầu Giấy", "Đặt cơm nhóm qua Zalo", "Combo Tết gia đình"])
    : ["Tối ưu dòng tiền", "Phát triển đội ngũ"]
  );
 
@@ -82,7 +85,7 @@ export default function DailyContentPage() {
 
   const ProfilePic = ({ size = 10 }: { size?: number }) => (
    <div className={`w-${size} h-${size} rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center shrink-0 border border-slate-300 dark:border-slate-600 overflow-hidden`}>
-    {isBepNhaMoc ? <img src="/assets/bep-nha-moc/avatar.jpg" className="w-full h-full object-cover" alt="Avatar" /> : <span className="font-bold text-slate-500 dark:text-slate-400 text-[10px]">{brandName.substring(0,2)}</span>}
+    {isBepNhaMoc ? <img src={DEMO_ASSETS.avatar} className="w-full h-full object-cover" alt="Avatar" /> : <span className="font-bold text-slate-500 dark:text-slate-400 text-[10px]">{brandName.substring(0,2)}</span>}
    </div>
   );
 
@@ -120,7 +123,7 @@ export default function DailyContentPage() {
          {generatedContent}
         </div>
         <div className="w-full aspect-video bg-slate-100 dark:bg-[#18191A] flex items-center justify-center mt-2 border-y border-slate-200 dark:border-slate-800 overflow-hidden relative">
-         {isBepNhaMoc ? <img src="/assets/bep-nha-moc/banner.jpg" className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-8 h-8 text-slate-300 dark:text-slate-700" />}
+         {isBepNhaMoc ? <img src={DEMO_ASSETS.banner} className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-8 h-8 text-slate-300 dark:text-slate-700" />}
         </div>
         <div className="px-4 py-2">
          <div className="flex justify-between items-center text-[13px] text-[#65676B] dark:text-[#B0B3B8] border-b border-slate-200 dark:border-slate-700 pb-2">
@@ -158,7 +161,7 @@ export default function DailyContentPage() {
        <MoreHorizontal className="w-5 h-5 text-black dark:text-white" />
       </div>
       <div className="w-full aspect-square bg-slate-100 dark:bg-slate-900 flex items-center justify-center shrink-0 overflow-hidden relative">
-       {isBepNhaMoc ? <img src="/assets/bep-nha-moc/banner.jpg" className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-10 h-10 text-slate-300 dark:text-slate-700" />}
+       {isBepNhaMoc ? <img src={DEMO_ASSETS.banner} className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-10 h-10 text-slate-300 dark:text-slate-700" />}
       </div>
       <div className="flex-1 flex flex-col pt-2 bg-white dark:bg-black">
        <div className="px-3 py-1 flex justify-between items-center text-black dark:text-white shrink-0">
@@ -193,7 +196,7 @@ export default function DailyContentPage() {
       
       {/* Full Screen Video area */}
       <div className="absolute inset-0 bg-[#121212] flex items-center justify-center overflow-hidden">
-       {isBepNhaMoc && <img src="/assets/bep-nha-moc/banner.jpg" className="absolute inset-0 w-full h-full object-cover opacity-60" alt="Video background" />}
+       {isBepNhaMoc && <img src={DEMO_ASSETS.banner} className="absolute inset-0 w-full h-full object-cover opacity-60" alt="Video background" />}
        <Play className="w-16 h-16 text-white/20 fill-white/20 relative z-10" />
       </div>
 
@@ -262,7 +265,7 @@ export default function DailyContentPage() {
         {generatedContent}
        </div>
        <div className="w-full aspect-video bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden relative shrink-0">
-        {isBepNhaMoc ? <img src="/assets/bep-nha-moc/banner.jpg" className="w-full h-full object-cover" alt="Post content" /> : <div className="w-full h-full flex items-center justify-center"><ImageIcon className="w-8 h-8 text-slate-300" /></div>}
+        {isBepNhaMoc ? <img src={DEMO_ASSETS.banner} className="w-full h-full object-cover" alt="Post content" /> : <div className="w-full h-full flex items-center justify-center"><ImageIcon className="w-8 h-8 text-slate-300" /></div>}
        </div>
        <div className="px-4 py-2 shrink-0">
         <div className="flex justify-between items-center text-[12px] text-[#666666] dark:text-[#E9E5DF] border-b border-slate-200 dark:border-slate-800 pb-2">

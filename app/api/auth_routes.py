@@ -59,7 +59,7 @@ def get_current_user(token: str = Depends(oauth2_scheme)) -> str:
         detail="Invalid guest token format",
       )
     return token
-  # Tài khoản demo (admin, Bếp Nhà Mộc) dùng token cố định: cho qua như một tenant riêng để demo chạy
+  # Tài khoản demo (admin, Bếp Nhà Mộc, Chè Đồi Nắng) dùng token cố định: cho qua như một tenant riêng để demo chạy
   # được Content Lab, Thiết kế, Số hoá, Trợ lý…; get_admin_user vẫn chặn vì không có User nào mang id này.
   if token in DEMO_TOKENS:
     return token

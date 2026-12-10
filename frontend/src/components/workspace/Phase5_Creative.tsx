@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -9,6 +10,7 @@ import {
   Download, Eye, ThumbsUp, ShieldCheck, Box, Sliders, Layers
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { TEA_P5_PALETTE, TEA_P5_CONTENT, TEA_P5_PACKAGING, TEA_P5_SHOT_BRIEF } from '@/mocks/teaScreens';
 
 export default function Phase5_Creative({ onNext, onBack }: { onNext: () => void, onBack?: () => void }) {
   const { language } = useLanguage();
@@ -16,7 +18,7 @@ export default function Phase5_Creative({ onNext, onBack }: { onNext: () => void
   const [copiedColor, setCopiedColor] = useState<string | null>(null);
   const [copiedText, setCopiedText] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const [specimenText, setSpecimenText] = useState('Bếp Nhà Mộc · Cơm nhà sạch, tiện, đáng tin');
+  const [specimenText, setSpecimenText] = useState(IS_TEA ? 'Chè Đồi Nắng · Mỗi mẻ chè một câu chuyện' : 'Bếp Nhà Mộc · Cơm nhà sạch, tiện, đáng tin');
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export default function Phase5_Creative({ onNext, onBack }: { onNext: () => void
   };
 
   // ── 1. Heritage Color System ──
-  const COLOR_PALETTE = [
+  const COLOR_PALETTE = IS_TEA ? TEA_P5_PALETTE : [
     { name: 'Đất nâu ấm', enName: 'Warm Earth Brown', hex: '#4A3728', role: 'Màu chính (Primary)', usage: 'Text chính, viền, yếu tố logo', rgb: 'RGB(74, 55, 40)', bgClass: 'bg-[#4A3728]' },
     { name: 'Kho nâu đỏ', enName: 'Braise Red-Brown', hex: '#C4622D', role: 'Màu nhấn (Accent)', usage: 'CTA, nhãn giá, tiêu đề nổi bật — thay cho đỏ thuần', rgb: 'RGB(196, 98, 45)', bgClass: 'bg-[#C4622D]' },
     { name: 'Rau xanh', enName: 'Vegetable Green', hex: '#6B8F5E', role: 'Màu hỗ trợ (Support)', usage: 'Ký hiệu suất lành mạnh, nhãn theo mùa', rgb: 'RGB(107, 143, 94)', bgClass: 'bg-[#6B8F5E]' },
@@ -51,7 +53,7 @@ export default function Phase5_Creative({ onNext, onBack }: { onNext: () => void
   ];
 
   // ── 2. Content Templates by Platform ──
-  const PLATFORM_CONTENT = {
+  const PLATFORM_CONTENT = IS_TEA ? TEA_P5_CONTENT : {
     zalo: {
       platformName: 'Zalo OA Broadcast',
       audience: 'Khách quen đã lưu số bếp · gửi trước 10h00 ngày thường',
@@ -128,7 +130,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
   };
 
   // ── 3. Packaging Specs Data ──
-  const PACKAGING_SPECS = [
+  const PACKAGING_SPECS = IS_TEA ? TEA_P5_PACKAGING : [
     {
       title: 'Thẻ QR "Đặt lại qua Zalo"',
       subtitle: 'Bỏ vào mọi túi đơn GrabFood / ShopeeFood',
@@ -168,7 +170,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
             Creative & Content Studio
           </h1>
           <p className="text-slate-600 dark:text-slate-400 mt-1.5 text-xs md:text-sm font-medium max-w-3xl leading-relaxed">
-            Hệ thống nhận diện theo quy chuẩn trong hồ sơ Bếp Nhà Mộc, kết hợp mô phỏng nội dung truyền thông đa kênh theo thời gian thực. Đảm bảo mọi điểm chạm từ bài đăng Zalo đến túi đơn đều cùng giọng, cùng màu với Brand DNA.
+            {IS_TEA ? "Hệ thống nhận diện theo quy chuẩn trong hồ sơ Chè Đồi Nắng, kết hợp mô phỏng nội dung đa kênh. Mọi điểm chạm từ tin nhắn Zalo, tem QR đến hộp quà Tết đều cùng giọng, cùng màu với Brand DNA." : "Hệ thống nhận diện theo quy chuẩn trong hồ sơ Bếp Nhà Mộc, kết hợp mô phỏng nội dung truyền thông đa kênh theo thời gian thực. Đảm bảo mọi điểm chạm từ bài đăng Zalo đến túi đơn đều cùng giọng, cùng màu với Brand DNA."}
           </p>
         </div>
 
@@ -247,12 +249,12 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
               <div className="flex items-center justify-between mb-3.5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4A2E18] to-[#C2410C] flex items-center justify-center text-white font-black text-sm shadow-md ring-2 ring-white dark:ring-slate-700">
-                    MỘC
+                    {IS_TEA ? 'CHÈ' : 'MỘC'}
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-black text-xs md:text-sm text-slate-900 dark:text-white">
-                        Bếp Nhà Mộc · Cơm nhà sạch, tiện, đáng tin
+                        {IS_TEA ? 'Chè Đồi Nắng · Tân Cương' : 'Bếp Nhà Mộc · Cơm nhà sạch, tiện, đáng tin'}
                       </span>
                       <span className="w-3.5 h-3.5 rounded-full bg-blue-500 text-white flex items-center justify-center text-[9px] font-black">
                         ✓
@@ -298,19 +300,19 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
                 
                 <div className="max-w-md">
                   <span className="text-[11px] uppercase tracking-widest text-amber-400 font-mono font-bold block mb-1">
-                    Cơm gà rim gừng · Thịt kho trứng · Canh cua rau rút
+                    {IS_TEA ? "Móc câu lứa 3 · Hái 12/9 · Sao tay 3 lượt" : "Cơm gà rim gừng · Thịt kho trứng · Canh cua rau rút"}
                   </span>
                   <h4 className="text-lg md:text-xl font-serif font-black tracking-tight leading-tight">
-                    Suất cơm nhà đủ món
+                    {IS_TEA ? "Một mẻ chè, một ngày" : "Suất cơm nhà đủ món"}
                   </h4>
                   <p className="text-xs text-slate-300 mt-1 line-clamp-2">
-                    Nấu thủ công từng niêu gang, thơm giòn lớp cháy đáy nồi, đượm vị mộc mạc của gian bếp xưa.
+                    {IS_TEA ? "Hái từ 5h30, sao tay trên chảo gang lửa củi. Nước xanh, hương cốm, hậu ngọt." : "Nấu thủ công từng niêu gang, thơm giòn lớp cháy đáy nồi, đượm vị mộc mạc của gian bếp xưa."}
                   </p>
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-amber-300">
-                    Giá dùng thử: 49.000đ <span className="line-through text-slate-400 text-[10px]">65.000đ</span>
+                    {IS_TEA ? <>Túi 200g: 120.000đ</> : <>Giá dùng thử: 49.000đ <span className="line-through text-slate-400 text-[10px]">65.000đ</span></>}
                   </span>
                   <span className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-xs shadow-md">
                     {currentPlatformData.cta} ➔
@@ -370,7 +372,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
                   Bảng Màu Di Sản (Brand Color Tokens)
                 </span>
                 <h3 className="text-base font-black text-slate-900 dark:text-white mt-0.5">
-                  Nguyên Bản Bếp Nhà Mộc
+                  {IS_TEA ? "Nguyên Bản Chè Đồi Nắng" : "Nguyên Bản Bếp Nhà Mộc"}
                 </h3>
               </div>
               <span className="text-[10px] font-mono text-slate-400">5 Mã Màu Chuẩn</span>
@@ -460,7 +462,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
                   <span>UI & Body Text</span>
                 </div>
                 <p className="text-xs text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
-                  Hôm nay có cơm gà rim gừng — gà ta, nước kho đậm vừa, ăn với dưa cải. 55k ship về văn phòng.
+                  {IS_TEA ? "Mẻ móc câu lứa 3 ra lò lúc 10h — nước xanh, hương cốm. Túi 200g, nhắn Zalo nhà để đặt." : "Hôm nay có cơm gà rim gừng — gà ta, nước kho đậm vừa, ăn với dưa cải. 55k ship về văn phòng."}
                 </p>
                 <span className="text-[10px] text-slate-400 mt-1 block">
                   Tối ưu đọc rõ ràng trên Zalo và điện thoại.
@@ -525,7 +527,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-[11px] font-mono text-slate-500">
-                ✓ Đã khớp với công suất bếp trung tâm
+                {IS_TEA ? "✓ Đã khớp với công suất lò (6 kg/ngày)" : "✓ Đã khớp với công suất bếp trung tâm"}
               </div>
             </div>
           ))}
@@ -541,17 +543,17 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
             </div>
             <div>
               <h3 className="text-base font-black text-white">
-                Prompt Kỹ Thuật Sinh Ảnh Món Ăn (AI Food Photography Prompt)
+                {IS_TEA ? "Kịch Bản Chụp Ảnh Thật Ở Đồi & Lò Sao" : "Prompt Kỹ Thuật Sinh Ảnh Món Ăn (AI Food Photography Prompt)"}
               </h3>
               <p className="text-xs text-slate-400">
-                Tối ưu cho Midjourney v6 & Flux Pro để tạo ảnh thực đơn chuẩn ánh sáng mộc mạc không bị giả.
+                {IS_TEA ? "Luật thương hiệu cấm ảnh AI của chè: BrandFlow soạn shot list để nhà tự chụp bằng điện thoại." : "Tối ưu cho Midjourney v6 & Flux Pro để tạo ảnh thực đơn chuẩn ánh sáng mộc mạc không bị giả."}
               </p>
             </div>
           </div>
 
           <button
             onClick={() => {
-              const promptText = `/imagine prompt: authentic Vietnamese traditional claypot rice with braised goby fish, steaming hot, sliced red chili and fresh green onions, warm golden hour ambient lighting, rustic wooden table surface, handmade ceramic bowl, hyper-realistic food photography, commercial culinary shot, 8k resolution, depth of field --ar 16:9 --style raw --v 6.0`;
+              const promptText = IS_TEA ? TEA_P5_SHOT_BRIEF : `/imagine prompt: authentic Vietnamese traditional claypot rice with braised goby fish, steaming hot, sliced red chili and fresh green onions, warm golden hour ambient lighting, rustic wooden table surface, handmade ceramic bowl, hyper-realistic food photography, commercial culinary shot, 8k resolution, depth of field --ar 16:9 --style raw --v 6.0`;
               navigator.clipboard.writeText(promptText);
               setCopiedPrompt(true);
               setTimeout(() => setCopiedPrompt(false), 2000);
@@ -564,7 +566,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 font-mono text-xs text-purple-300 leading-relaxed select-all">
-          /imagine prompt: authentic Vietnamese traditional claypot rice with braised goby fish, steaming hot, sliced red chili and fresh green onions, warm golden hour ambient lighting, rustic wooden table surface, handmade ceramic bowl, hyper-realistic food photography, commercial culinary shot, 8k resolution, depth of field --ar 16:9 --style raw --v 6.0
+          {IS_TEA ? TEA_P5_SHOT_BRIEF : null}{!IS_TEA && <>/imagine prompt: authentic Vietnamese traditional claypot rice with braised goby fish, steaming hot, sliced red chili and fresh green onions, warm golden hour ambient lighting, rustic wooden table surface, handmade ceramic bowl, hyper-realistic food photography, commercial culinary shot, 8k resolution, depth of field --ar 16:9 --style raw --v 6.0</>}
         </div>
       </div>
 

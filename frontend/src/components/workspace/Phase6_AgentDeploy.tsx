@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -8,6 +9,7 @@ import {
   Layers, RefreshCw, Layout, Send, Sparkles, CheckCircle2, 
   AlertTriangle, Copy, Check, Globe, Smartphone, QrCode, Sliders
 } from 'lucide-react';
+import { TEA_P6_GREETING, TEA_P6_QUESTIONS, TEA_P6_FALLBACK, TEA_P6_KNOWLEDGE, TEA_P6_GUARDRAILS } from '@/mocks/teaScreens';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
 
@@ -26,9 +28,9 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
     {
       id: 'init-1',
       sender: 'agent',
-      text: 'Dạ bếp chào anh/chị ạ. Em là trợ lý Zalo của Bếp Nhà Mộc, trả lời theo đúng hồ sơ bếp: thực đơn, bảng giá, đặt cơm nhóm văn phòng và quy tắc khuyến mãi. Anh/chị thử một câu hỏi bên dưới nhé.',
+      text: (IS_TEA ? TEA_P6_GREETING : 'Dạ bếp chào anh/chị ạ. Em là trợ lý Zalo của Bếp Nhà Mộc, trả lời theo đúng hồ sơ bếp: thực đơn, bảng giá, đặt cơm nhóm văn phòng và quy tắc khuyến mãi. Anh/chị thử một câu hỏi bên dưới nhé.'),
       timestamp: '11:00',
-      sourceDoc: 'brand_dna_bep_nha_moc.json',
+      sourceDoc: (IS_TEA ? "brand_dna_che_doi_nang.json" : 'brand_dna_bep_nha_moc.json'),
       confidence: 100
     }
   ]);
@@ -44,7 +46,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
   }, [messages, isTyping]);
 
   // Pre-configured questions
-  const SAMPLE_QUESTIONS = [
+  const SAMPLE_QUESTIONS = IS_TEA ? TEA_P6_QUESTIONS : [
     {
       q: 'Công ty mình 12 người ở Hà Đông, đặt cơm trưa nay được không?',
       ans: 'Dạ được ạ. Đơn nhóm 12 phần bếp nhận nếu chị nhắn trước 10h — bếp xác nhận trong 15 phút và giao lúc 11h–11h45, mỗi suất ghi tên người nhận.\n\nHôm nay có cơm gà rim gừng 55k, thịt kho trứng 50k, suất nhẹ gạo lứt – ức gà 65k. Nhóm từ 5 người bếp tặng trà tắc cho cả nhóm.\n\nChị nhắn số phần từng món để bếp chuẩn bị sẵn nhé.',
@@ -87,7 +89,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
       const agentMsg: ChatMessage = {
         id: `agt-${Date.now()}`,
         sender: 'agent',
-        text: matched ? matched.ans : `Dạ bếp đã ghi nhận câu hỏi của anh/chị về "${text}".\n\nCâu này chưa có trong hồ sơ bếp, nên em chuyển cho chủ quán trả lời trực tiếp qua Zalo trong 15 phút (8h–13h, 17h–20h) để không trả lời sai ạ.`,
+        text: matched ? matched.ans : IS_TEA ? TEA_P6_FALLBACK(text) : `Dạ bếp đã ghi nhận câu hỏi của anh/chị về "${text}".\n\nCâu này chưa có trong hồ sơ bếp, nên em chuyển cho chủ quán trả lời trực tiếp qua Zalo trong 15 phút (8h–13h, 17h–20h) để không trả lời sai ạ.`,
         timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
         sourceDoc: matched ? matched.source : 'knowledge_base_rag_master.json',
         confidence: matched ? matched.conf : 97.2
@@ -99,7 +101,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
   };
 
   // ── Vector Knowledge Base ──
-  const VECTOR_KNOWLEDGE = [
+  const VECTOR_KNOWLEDGE = IS_TEA ? TEA_P6_KNOWLEDGE : [
     { name: 'BepNhaMoc_BrandFlow.docx', vectors: '36 bảng · 9 chương', accuracy: 'Nguồn gốc', status: 'Indexed & Ready', desc: 'Hồ sơ doanh nghiệp, thực đơn & bảng giá, 3 persona, lịch sử chiến dịch' },
     { name: 'quy_chuan_thuong_hieu (Mục 4)', vectors: '10 quy tắc', accuracy: 'Bắt buộc', status: 'Indexed & Ready', desc: 'Từ bị cấm, quy tắc CTA, khuyến mãi, xử lý phàn nàn 3 bước' },
     { name: 'thoi_gian_phan_hoi_kenh.csv', vectors: '4 kênh', accuracy: 'Bắt buộc', status: 'Indexed & Ready', desc: 'Zalo 15 phút, Facebook 2 giờ, Google Maps 48 giờ, GrabFood 24 giờ' },
@@ -107,7 +109,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
   ];
 
   // ── Operational Guardrails ──
-  const GUARDRAILS = [
+  const GUARDRAILS = IS_TEA ? TEA_P6_GUARDRAILS : [
     {
       title: 'Tối đa 4 đơn nhóm lớn mỗi ngày',
       status: 'Enforced',
@@ -139,7 +141,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
             Đóng Gói & Triển Khai Trợ Lý AI Doanh Nghiệp (Mộc Assistant)
           </h1>
           <p className="text-slate-600 dark:text-slate-400 mt-1.5 text-xs md:text-sm font-medium max-w-3xl leading-relaxed">
-            Trợ lý chăm sóc khách qua Zalo trả lời bằng chính hồ sơ Bếp Nhà Mộc vừa tải lên: thực đơn, bảng giá, quy tắc khuyến mãi và xử lý phàn nàn, kèm khoá nghiệp vụ chống quá tải bếp.
+            {IS_TEA ? "Trợ lý chăm sóc khách qua Zalo trả lời bằng chính hồ sơ Chè Đồi Nắng vừa tải lên: các loại chè, bảng giá, lứa hái, quà Tết doanh nghiệp, kèm khoá nghiệp vụ không nhận quá công suất lò." : "Trợ lý chăm sóc khách qua Zalo trả lời bằng chính hồ sơ Bếp Nhà Mộc vừa tải lên: thực đơn, bảng giá, quy tắc khuyến mãi và xử lý phàn nàn, kèm khoá nghiệp vụ chống quá tải bếp."}
           </p>
         </div>
 
@@ -181,13 +183,13 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider block mb-1">Cửa Sổ Ngữ Cảnh</span>
           <span className="text-xl font-black text-purple-600 dark:text-purple-400 font-mono">32K Tokens</span>
-          <span className="text-[10px] text-slate-500 mt-1">Chứa toàn bộ Menu & CRM</span>
+          <span className="text-[10px] text-slate-500 mt-1">{IS_TEA ? "Chứa bảng giá, lứa hái & sổ khách" : "Chứa toàn bộ Menu & CRM"}</span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider block mb-1">Độ Chuẩn Guardrails</span>
           <span className="text-xl font-black text-emerald-600 dark:text-emerald-400 font-mono">99.8%</span>
-          <span className="text-[10px] text-emerald-600 font-bold mt-1">✓ Khóa trần 120 suất/h</span>
+          <span className="text-[10px] text-emerald-600 font-bold mt-1">{IS_TEA ? "✓ Khóa trần 6 kg chè/ngày" : "✓ Khóa trần 120 suất/h"}</span>
         </div>
 
         <div className="col-span-2 md:col-span-1 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
@@ -250,7 +252,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
                   Khóa An Toàn Nghiệp Vụ (Guardrails)
                 </span>
                 <h3 className="text-base font-black text-slate-900 dark:text-white mt-0.5">
-                  Quy Tắc Vận Hành Bếp Bắt Buộc
+                  {IS_TEA ? "Quy Tắc Vận Hành Lò Sao Bắt Buộc" : "Quy Tắc Vận Hành Bếp Bắt Buộc"}
                 </h3>
               </div>
               <Shield className="w-5 h-5 text-purple-600" />
@@ -481,9 +483,9 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
                   Đã đồng bộ API
                 </span>
               </div>
-              <h3 className="text-sm font-black text-slate-900 dark:text-white">POS KiotViet / Ocha</h3>
+              <h3 className="text-sm font-black text-slate-900 dark:text-white">{IS_TEA ? "Sổ đơn KiotViet / Google Sheet" : "POS KiotViet / Ocha"}</h3>
               <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                Tự động đẩy đơn hàng thành công về máy in hóa đơn bếp trung tâm và trừ kho nguyên liệu.
+                {IS_TEA ? "Tự động ghi đơn chốt qua Zalo vào sổ đơn, trừ tồn kho theo từng mẻ chè và báo lịch sao." : "Tự động đẩy đơn hàng thành công về máy in hóa đơn bếp trung tâm và trừ kho nguyên liệu."}
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[10px] font-mono text-emerald-600 font-bold">

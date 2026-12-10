@@ -19,6 +19,8 @@ import DNAContextBanner from '@/components/shared/DNAContextBanner';
 import LandingStudio from '@/components/landing-studio/LandingStudio';
 import PackagingStudio from '@/components/packaging/PackagingStudio';
 import AgentDesk from '@/components/agents/AgentDesk';
+import { IS_TEA } from '@/lib/siteVariant';
+import { TEA_DS_ASSETS, TEA_DS_BLOCKS, teaDeck } from '@/mocks/teaScreens';
 
 const SlideEditor = dynamic(() => import('@/components/deck-builder/SlideEditor'), { ssr: false });
 
@@ -145,10 +147,10 @@ export default function DesignStudioPage() {
    addLog("Trợ lý AI Sáng tạo", "Đang xử lý song song DALL-E Visuals & Behance Layout...", "info");
 
    // DEMO MOCK: Bếp Nhà Mộc
-   const isBepNhaMoc = masterDNA.brand_name?.toLowerCase().includes('bếp nhà mộc') || masterDNA.brand_name?.toLowerCase().includes('bep nha moc');
+   const isBepNhaMoc = masterDNA.brand_name?.toLowerCase().includes('bếp nhà mộc') || masterDNA.brand_name?.toLowerCase().includes('bep nha moc') || (IS_TEA && /chè đồi nắng|che doi nang/i.test(masterDNA.brand_name || ''));
    if (isBepNhaMoc) {
     await new Promise(r => setTimeout(r, 2500));
-    const bnmAssets = {
+    const bnmAssets = IS_TEA ? TEA_DS_ASSETS : {
      logo_url: "/assets/bep-nha-moc/logo.jpg",
      banner_url: "/assets/bep-nha-moc/banner.jpg",
      avatar_url: "/assets/bep-nha-moc/avatar.jpg",
@@ -161,7 +163,7 @@ export default function DesignStudioPage() {
      typography: { heading: "Playfair Display, serif", body: "Be Vietnam Pro, sans-serif" }
     };
     // nội dung lấy từ hồ sơ docs/BepNhaMoc_BrandFlow.docx: không số liệu hay lời khen tự nghĩ ra
-    const bnmBlocks = [
+    const bnmBlocks = IS_TEA ? TEA_DS_BLOCKS : [
      { type: 'HeroBlock', title: 'Bếp Nhà Mộc', subtitle: 'Cơm nhà sạch, tiện, đáng tin — Cầu Giấy & Hà Đông', image_url: bnmAssets.banner_url, primary_color: '#4A3728' },
      { type: 'MissionBlock', headline: 'Từ "quán cơm sạch ở Cầu Giấy" đến một cái tên được nhớ', body_text: 'Khách khen bếp sạch và đúng vị cơm nhà, nhưng chỉ nhớ "quán cơm sạch ở Cầu Giấy". Bộ nhận diện này giúp khách gọi đúng tên Bếp Nhà Mộc: cùng một giọng, một bảng màu, một cách chụp món trên mọi bài đăng và túi đơn.', accent_color: '#4A3728', features: [
        { title: 'Đúng chất cơm nhà', desc: 'Ít dầu mỡ, không quá mặn, ăn được nhiều ngày trong tuần mà không ngán.' },
@@ -181,7 +183,7 @@ export default function DesignStudioPage() {
     ];
     
     setActiveAgent('System');
-    addLog("System", "Render thành công 2 luồng (Mock Chuyên sâu Bếp Nhà Mộc).", "success");
+    addLog("System", `Render thành công 2 luồng (Mock Chuyên sâu ${IS_TEA ? "Chè Đồi Nắng" : "Bếp Nhà Mộc"}).`, "success");
     setActiveAgent('Done');
     
     setResult(bnmAssets);
@@ -304,11 +306,11 @@ export default function DesignStudioPage() {
   addLog("System", `Đang sinh ${deckTemplate === 'brand_guideline' ? 'Brand Guideline' : deckTemplate === 'pitch_deck' ? 'Pitch Deck' : 'Marketing Proposal'}...`, "info");
   try {
    // DEMO MOCK: Bếp Nhà Mộc
-   const isBepNhaMoc = masterDNA.brand_name?.toLowerCase().includes('bếp nhà mộc') || masterDNA.brand_name?.toLowerCase().includes('bep nha moc');
+   const isBepNhaMoc = masterDNA.brand_name?.toLowerCase().includes('bếp nhà mộc') || masterDNA.brand_name?.toLowerCase().includes('bep nha moc') || (IS_TEA && /chè đồi nắng|che doi nang/i.test(masterDNA.brand_name || ''));
    if (isBepNhaMoc) {
     await new Promise(r => setTimeout(r, 2000));
     // số liệu theo hồ sơ docs/BepNhaMoc_BrandFlow.docx
-    const bnmSlides = [
+    const bnmSlides = IS_TEA ? teaDeck(deckTemplate) : [
      {
       id: "slide_1",
       type: "title",
@@ -362,7 +364,7 @@ export default function DesignStudioPage() {
      }
     ];
     setDeckSlides(bnmSlides.map((slide, i) => generateSlideElements(slide, i)));
-    addLog("System", `[Demo] Đã sinh 5 slide Bếp Nhà Mộc theo hồ sơ doanh nghiệp.`, "success");
+    addLog("System", `[Demo] Đã sinh 5 slide ${IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'} theo hồ sơ doanh nghiệp.`, "success");
     setDeckLoading(false);
     return;
    }
@@ -924,15 +926,15 @@ export default function DesignStudioPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
                <h3 className="text-cyan-400 font-bold mb-2 flex items-center gap-2"><Type className="w-4 h-4" /> Naming & Tone</h3>
-               <p className="text-sm text-slate-300 leading-relaxed">Tên Fanpage chính thức: <strong className="text-white">Bếp Nhà Mộc - Tiệc doanh nghiệp</strong>. Giọng điệu (Giọng điệu): Điềm tĩnh, thấu cảm, chuyên nghiệp.</p>
+               <p className="text-sm text-slate-300 leading-relaxed">{IS_TEA ? <>Tên Fanpage chính thức: <strong className="text-white">Chè Đồi Nắng · Tân Cương</strong>. Giọng điệu: mộc, thật, ân cần như người làm chè kể chuyện.</> : <>Tên Fanpage chính thức: <strong className="text-white">Bếp Nhà Mộc - Tiệc doanh nghiệp</strong>. Giọng điệu (Giọng điệu): Điềm tĩnh, thấu cảm, chuyên nghiệp.</>}</p>
               </div>
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
                <h3 className="text-emerald-400 font-bold mb-2 flex items-center gap-2"><ImageIcon className="w-4 h-4" /> Cover Art Concept</h3>
-               <p className="text-sm text-slate-300 leading-relaxed">Hình ảnh mâm cơm gia đình với ánh sáng hoàng hôn ấm áp. Tạo cảm giác &quot;Về Nhà&quot; ngay tại bàn làm việc văn phòng.</p>
+               <p className="text-sm text-slate-300 leading-relaxed">{IS_TEA ? <>Đồi chè Tân Cương lúc sương sớm, nắng vàng nước chè chiếu nghiêng. Gợi cảm giác &quot;về đồi&quot; ngay trong chén chè ở thành phố.</> : <>Hình ảnh mâm cơm gia đình với ánh sáng hoàng hôn ấm áp. Tạo cảm giác &quot;Về Nhà&quot; ngay tại bàn làm việc văn phòng.</>}</p>
               </div>
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
                <h3 className="text-amber-400 font-bold mb-2 flex items-center gap-2"><Briefcase className="w-4 h-4" /> Visual Anchor</h3>
-               <p className="text-sm text-slate-300 leading-relaxed">Logo sử dụng nét chữ thư pháp hiện đại (Modern Calligraphy) kết hợp với icon Lá mầm xanh biểu thị sự sống và tái tạo năng lượng.</p>
+               <p className="text-sm text-slate-300 leading-relaxed">{IS_TEA ? <>Logo là búp chè &quot;một tôm&quot; trên vầng đồi, kèm mặt trời vàng nước chè; chữ serif Noto Serif.</> : <>Logo sử dụng nét chữ thư pháp hiện đại (Modern Calligraphy) kết hợp với icon Lá mầm xanh biểu thị sự sống và tái tạo năng lượng.</>}</p>
               </div>
             </div>
            </div>

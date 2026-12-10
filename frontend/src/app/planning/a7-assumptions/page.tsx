@@ -2,16 +2,21 @@
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
 import PastelTable from '@/components/b2b/PastelTable';
 import WizardNavigation from '@/components/b2b/WizardNavigation';
 import { RationaleTooltip } from '@/components/ui/RationaleTooltip';
 
-const ASSUMP_DATA = [
+const ASSUMP_DATA_BEP = [
  { core: 'Xu hướng "Cơm văn phòng healthy" tăng', logic: 'Thị hiếu người dùng ưu tiên sức khỏe', action: 'Tăng cường PR lợi ích dinh dưỡng' },
  { core: 'Giá nguyên liệu gạo & thịt heo ổn định', logic: 'Dự báo lạm phát < 4%', action: 'Chốt hợp đồng nguyên liệu dài hạn 6 tháng' },
 ];
+const ASSUMP_DATA = IS_TEA ? [
+ { core: 'Khách thành phố sẵn lòng trả thêm cho chè rõ nguồn', logic: 'Lo ngại chè pha màu, chè gắn mác vùng', action: 'Tem QR ghi lứa hái, ngày sao trên mọi túi' },
+ { core: 'Lứa đông đủ búp cho đơn quà Tết', logic: 'Đồi có tưới phun, 11 hộ liên kết bổ sung búp', action: 'Chốt đơn doanh nghiệp trước 15/12 theo công suất lò' },
+] : ASSUMP_DATA_BEP;
 
 export default function PageA7Assumptions() {
  const { localData, saveStatus } = useAutoSaveForm('a7-assumptions', { items: [] });

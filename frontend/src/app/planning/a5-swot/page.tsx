@@ -2,6 +2,7 @@
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
 import PastelTable from '@/components/b2b/PastelTable';
@@ -11,7 +12,7 @@ import { TranslationKey } from '@/i18n/translations';
 import { RationaleTooltip } from '@/components/ui/RationaleTooltip';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from 'recharts';
 
-const RADAR_DATA = [
+const RADAR_DATA_BEP = [
  { ksf: 'Chất lượng lõi', our_score: 8, comp_score: 5 },
  { ksf: 'Định vị Thương hiệu', our_score: 4, comp_score: 8 },
  { ksf: 'Vận hành Delivery', our_score: 6, comp_score: 9 },
@@ -19,12 +20,27 @@ const RADAR_DATA = [
  { ksf: 'CSKH (CRM)', our_score: 5, comp_score: 4 },
 ];
 
-const KSF_DATA = [
+const KSF_DATA_BEP = [
  { ksf: 'Không gian tĩnh lặng & Concept', weight: '35%', our_score: 9, comp_score: 6, issue: 'Điểm khác biệt cốt lõi (VRIO) cần duy trì' },
  { ksf: 'Chất lượng nguyên liệu (Organic)', weight: '25%', our_score: 8, comp_score: 7, issue: 'Truyền thông mạnh về Farm-to-Table' },
  { ksf: 'Hương vị món ăn truyền thống', weight: '25%', our_score: 8, comp_score: 8, issue: 'Giữ vững chuẩn vị cơm nhà' },
  { ksf: 'Chi phí tiếp cận (Pricing)', weight: '15%', our_score: 6, comp_score: 8, issue: 'Cần ra mắt gói Combo Trưa (Business Lunch)' },
 ];
+
+const RADAR_DATA = IS_TEA ? [
+ { ksf: 'Chất lượng chè sao tay', our_score: 9, comp_score: 6 },
+ { ksf: 'Nhận diện thương hiệu', our_score: 3, comp_score: 8 },
+ { ksf: 'Kênh bán trực tiếp', our_score: 4, comp_score: 8 },
+ { ksf: 'Truy xuất nguồn gốc', our_score: 5, comp_score: 6 },
+ { ksf: 'Chăm sóc khách quen', our_score: 6, comp_score: 4 },
+] : RADAR_DATA_BEP;
+
+const KSF_DATA = IS_TEA ? [
+ { ksf: 'Vùng nguyên liệu Tân Cương & sao tay 3 đời', weight: '35%', our_score: 9, comp_score: 6, issue: 'Điểm khác biệt cốt lõi (VRIO) — kể bằng ảnh thật đồi và lò' },
+ { ksf: 'Niềm tin: chè không pha màu, rõ nguồn', weight: '25%', our_score: 7, comp_score: 5, issue: 'Tem QR mỗi mẻ ghi lứa hái, ngày sao' },
+ { ksf: 'Hộp quà Tết có bản sắc', weight: '25%', our_score: 5, comp_score: 8, issue: 'Ra mắt hộp 320k in logo công ty, 30 hộp mẫu' },
+ { ksf: 'Giá bán lẻ ổn định', weight: '15%', our_score: 7, comp_score: 6, issue: 'Giữ giá, tặng thêm thay vì giảm quá 15%' },
+] : KSF_DATA_BEP;
 
 export default function PageA5Swot() {
  const { localData, saveStatus } = useAutoSaveForm('a5-swot', { items: [] });
@@ -79,7 +95,7 @@ export default function PageA5Swot() {
           <PolarRadiusAxis angle={30} domain={[0, 10]} tick={{ fill: '#94A3B8', fontSize: 10 }} />
           <RechartsTooltip contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '12px' }} />
           <Legend wrapperStyle={{ paddingTop: '20px' }} />
-          <Radar name="Bếp Nhà Mộc" dataKey="our_score" stroke="#A855F7" fill="#A855F7" fillOpacity={0.4} />
+          <Radar name={IS_TEA ? "Chè Đồi Nắng" : "Bếp Nhà Mộc"} dataKey="our_score" stroke="#A855F7" fill="#A855F7" fillOpacity={0.4} />
           <Radar name="Đối thủ mạnh nhất" dataKey="comp_score" stroke="#F97316" fill="#F97316" fillOpacity={0.4} />
          </RadarChart>
         </ResponsiveContainer>

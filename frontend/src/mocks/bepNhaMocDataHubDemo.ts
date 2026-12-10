@@ -7,6 +7,9 @@
  * lên bằng tài khoản thật sẽ ra cùng báo cáo, cùng câu hỏi ánh xạ và cùng câu trả lời.
  */
 import data from './bepNhaMocDataHub.json';
+import { IS_TEA } from '@/lib/siteVariant';
+// bản Thái Nguyên: hộ Chè Đồi Nắng thay Bếp Nhà Mộc trong cùng các hàm demo
+import { CDN_ASK_SUGGESTIONS, CDN_INITIAL_UPLOAD_REPORTS, CDN_LIVE_INSIGHT, CDN_SAMPLE_UPLOAD_REPORTS, cdnAnswer, cdnInitialState, cdnTablePreviews } from './cheDoiNangDataHubDemo';
 
 export interface DemoTableReport {
   table_name: string;
@@ -148,7 +151,7 @@ const DATA = data as unknown as {
 
 const ENTITY_DESCRIPTION: Record<string, string> = { kpi_target: 'Chỉ tiêu / mục tiêu theo kỳ' };
 
-export const DEMO_ASK_SUGGESTIONS: { en: string; vi: string; key: AnswerKey }[] = [
+const DEMO_ASK_SUGGESTIONS_BEP: { en: string; vi: string; key: AnswerKey }[] = [
   { key: 'products', vi: 'Món nào mang lại doanh thu và lãi gộp cao nhất?', en: 'Which dishes bring the most revenue and gross profit?' },
   { key: 'monthly', vi: 'Doanh thu từng tháng T6–T11 thay đổi thế nào?', en: 'How did revenue move month by month, Jun–Nov?' },
   { key: 'channels', vi: 'Tỷ trọng kênh bán và hoa hồng app đã trả', en: 'Channel mix and delivery-app commission paid' },
@@ -159,8 +162,9 @@ export const DEMO_ASK_SUGGESTIONS: { en: string; vi: string; key: AnswerKey }[] 
   { key: 'reviews', vi: 'Đánh giá 1–2 sao đến từ đâu?', en: 'Where do the 1–2 star reviews come from?' },
 ];
 
-export const DEMO_INITIAL_UPLOAD_REPORTS: DemoFileReport[] = DATA.reports;
-export const DEMO_SAMPLE_UPLOAD_REPORTS: DemoFileReport[] = DATA.week_batch.reports;
+export const DEMO_ASK_SUGGESTIONS: { en: string; vi: string; key?: AnswerKey }[] = IS_TEA ? CDN_ASK_SUGGESTIONS : DEMO_ASK_SUGGESTIONS_BEP;
+export const DEMO_INITIAL_UPLOAD_REPORTS: DemoFileReport[] = IS_TEA ? CDN_INITIAL_UPLOAD_REPORTS : DATA.reports;
+export const DEMO_SAMPLE_UPLOAD_REPORTS: DemoFileReport[] = IS_TEA ? CDN_SAMPLE_UPLOAD_REPORTS : DATA.week_batch.reports;
 
 function briefText(files: number, rows: number): string {
   return `KHO DỮ LIỆU NỘI BỘ BẾP NHÀ MỘC: ${files} file, ${rows.toLocaleString('vi-VN')} dòng dữ liệu đã số hóa.`;
@@ -176,6 +180,7 @@ export function createEmptyDemoState(): DemoDataHubState {
 }
 
 export function createInitialDemoState(): DemoDataHubState {
+  if (IS_TEA) return cdnInitialState();
   const c = structuredClone(DATA.catalog);
   const questions = structuredClone(DATA.questions);
   return {
@@ -286,6 +291,11 @@ export function applyDemoBatchUpload(
   prev: DemoDataHubState,
   customFiles?: File[],
 ): { nextState: DemoDataHubState; reports: DemoFileReport[] } {
+  if (IS_TEA) { // hộ chè: lần đầu mở cả kho mẫu, lần sau là lô tuần 1/12, nạp lại thì báo trùng
+    if (prev.brief.files === 0) return { reports: CDN_INITIAL_UPLOAD_REPORTS, nextState: cdnInitialState() };
+    if (prev.batchLoaded) return { reports: CDN_SAMPLE_UPLOAD_REPORTS.map(asDuplicate), nextState: prev };
+    return { reports: CDN_SAMPLE_UPLOAD_REPORTS, nextState: { ...prev, batchLoaded: true, brief: { ...prev.brief, insights: [CDN_LIVE_INSIGHT, ...prev.brief.insights] } } };
+  }
   const custom = customFiles && customFiles.length > 0 ? customFiles.map(matchPresetReport) : null;
   const weekNames = new Set(DATA.week_batch.reports.map(r => r.filename));
 
@@ -307,6 +317,8 @@ const ENTITY_TITLE: Record<string, string> = {
 };
 
 export function getDemoTablePreview(tableName: string, state: DemoDataHubState): DemoTablePreview {
+  const tea = IS_TEA ? cdnTablePreviews(state)[tableName] : undefined;
+  if (tea) return tea;
   const p = DATA.previews[tableName];
   const rows = state.catalog.canonical_tables.find(t => t.table === tableName)?.rows
     ?? state.catalog.raw_tables.find(t => t.table === tableName)?.rows ?? p?.rows ?? 0;
@@ -351,6 +363,7 @@ const ROUTES: [AnswerKey, RegExp][] = [
 
 export function answerDemoQuestion(rawQuestion: string): DemoAskResult {
   const q = norm(rawQuestion);
+  if (IS_TEA) return cdnAnswer(q);
   const key = ROUTES.find(([, re]) => re.test(q))?.[0];
   if (key) return { status: 'ok', ...DATA.answers[key] };
   return {

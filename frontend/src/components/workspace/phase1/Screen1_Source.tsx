@@ -1,6 +1,38 @@
 "use client";
 
 import { BNM_EXTRACTED_ANSWERS, BNM_INTAKE_ANALYSIS } from '@/mocks/bepNhaMocProfile';
+import { IS_TEA } from '@/lib/siteVariant';
+
+// Tài liệu mẫu của bản demo: bản Thái Nguyên dùng hồ sơ hộ chè
+const DEMO_DOC = IS_TEA
+ ? { name: 'CheDoiNang_BrandFlow.docx', url: '/docs/CheDoiNang_BrandFlow.docx', size: '48 KB', meta: '9 chương · 40 bảng', brand: 'Chè Đồi Nắng', descVi: 'Hồ sơ hộ kinh doanh chè & quy chuẩn thương hiệu Chè Đồi Nắng (Tân Cương).', descEn: 'Business profile & brand guidelines of Chè Đồi Nắng tea household.' }
+ : { name: 'BepNhaMoc_BrandFlow.docx', url: '/docs/BepNhaMoc_BrandFlow.docx', size: '62 KB', meta: '9 chương · 36 bảng', brand: 'Bếp Nhà Mộc', descVi: 'Hồ sơ thương hiệu & Báo cáo chiến lược F&B Bếp Nhà Mộc.', descEn: 'Brand Identity & Strategic F&B Report for Bếp Nhà Mộc.' };
+
+const TEA_PREVIEW = `HỒ SƠ MÔ PHỎNG HỘ KINH DOANH CHÈ
+dành cho kiểm thử hệ thống BrandFlow
+Thương hiệu mô phỏng: Chè Đồi Nắng
+Hộ sản xuất chè · xóm Nam Đồng, xã Tân Cương, Thái Nguyên · 3 thế hệ · 2,4 ha + 11 hộ liên kết
+
+Mục Lục Nội Dung
+1. Tổng quan hộ kinh doanh
+2. Bối cảnh thị trường và cạnh tranh
+3. Chân dung hộ kinh doanh
+4. Brand Guidelines / Quy chuẩn thương hiệu
+5. Customer Personas / Chân dung khách hàng mục tiêu
+6. Lịch sử chiến dịch
+7. Kịch bản Tết "Quà Tết có tên người làm chè"
+8. Bộ dữ liệu đầu vào khuyến nghị cho BrandFlow
+9. Tóm tắt cuối cùng
+
+1.5 Mục tiêu kinh doanh
+- Giảm bán qua thương lái từ 52% xuống 40% sản lượng
+- Khách mua lại trong 60 ngày: 18% → 30%
+- Mùa Tết: 8 công ty đặt hộp quà in logo
+
+3. Chân Dung Hộ Kinh Doanh
+Nhà ông Nguyễn Văn Thành làm chè ba đời ở Tân Cương. Mỗi sáng hái từ 5h30, sao tay trên chảo gang lửa củi. Chè ngon, khách quen khen, nhưng hơn nửa sản lượng vẫn bán qua thương lái dưới tên chung "chè Thái"...
+
+*...[Hết phần xem trước]...*`;
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UploadCloud, Link as LinkIcon, FileText, CheckCircle2, Globe, Share2, Plus, X, ShieldCheck, Lock, Server, Loader2, AlertCircle, ChevronDown, ChevronUp, MessageSquarePlus, CheckCircle, XCircle, HelpCircle, Eye, FileDigit, Sparkles, PieChart, BrainCircuit } from 'lucide-react';
@@ -257,19 +289,19 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
   try {
    let docxFile: File;
    try {
-    const res = await fetch('/docs/BepNhaMoc_BrandFlow.docx');
+    const res = await fetch(DEMO_DOC.url);
     if (res.ok) {
      const blob = await res.blob();
-     docxFile = new File([blob], 'BepNhaMoc_BrandFlow.docx', {
+     docxFile = new File([blob], DEMO_DOC.name, {
       type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
      });
     } else {
-     docxFile = new File(['Hồ sơ nhận diện thương hiệu Bếp Nhà Mộc'], 'BepNhaMoc_BrandFlow.docx', {
+     docxFile = new File([`Hồ sơ nhận diện thương hiệu ${DEMO_DOC.brand}`], DEMO_DOC.name, {
       type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
      });
     }
    } catch {
-    docxFile = new File(['Hồ sơ nhận diện thương hiệu Bếp Nhà Mộc'], 'BepNhaMoc_BrandFlow.docx', {
+    docxFile = new File([`Hồ sơ nhận diện thương hiệu ${DEMO_DOC.brand}`], DEMO_DOC.name, {
      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     });
    }
@@ -286,8 +318,8 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
     setUploadMessage(
      <div className="flex flex-col gap-2.5 mt-1 w-full">
       <div className="flex items-center gap-2 text-slate-900 dark:text-foreground font-semibold bg-white dark:bg-linear-surface border border-slate-200 dark:border-linear-border rounded-lg px-3 py-2 w-full shadow-sm">
-       <span className="truncate font-bold">BepNhaMoc_BrandFlow.docx</span>
-       <span className="text-xs text-slate-600 dark:text-linear-text-muted font-normal bg-slate-100 dark:bg-background px-2 py-0.5 rounded-full border border-slate-200 dark:border-linear-border shrink-0 ml-2">62 KB · 9 chương · 36 bảng</span>
+       <span className="truncate font-bold">{DEMO_DOC.name}</span>
+       <span className="text-xs text-slate-600 dark:text-linear-text-muted font-normal bg-slate-100 dark:bg-background px-2 py-0.5 rounded-full border border-slate-200 dark:border-linear-border shrink-0 ml-2">{DEMO_DOC.size} · {DEMO_DOC.meta}</span>
        <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-400/10 border border-emerald-300 dark:border-emerald-400/20 px-2 py-0.5 rounded shrink-0 ml-auto">
         AI Extracted
        </span>
@@ -316,7 +348,7 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
      }
     });
 
-    appendRawIngestedContent(`\n--- TÀI LIỆU UPLOAD: BepNhaMoc_BrandFlow.docx ---\n${Object.entries(BNM_EXTRACTED_ANSWERS).map(([k, v]) => `${k}: ${v}`).join("\n")}`);
+    appendRawIngestedContent(`\n--- TÀI LIỆU UPLOAD: ${DEMO_DOC.name} ---\n${Object.entries(BNM_EXTRACTED_ANSWERS).map(([k, v]) => `${k}: ${v}`).join("\n")}`);
    }
   } catch (err) {
    console.error('Error selecting Bep Nha Moc file:', err);
@@ -329,7 +361,7 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
   setUploadMessage('');
   try {
    // MAGIC BYPASS: BEP NHA MOC DEMO
-   const isBepNhaMoc = selectedFiles.some(f => f.name.toLowerCase().includes('bepnhamoc') || f.name.toLowerCase().includes('bếp nhà mộc') || f.name.toLowerCase().includes('bep_nha_moc'));
+   const isBepNhaMoc = selectedFiles.some(f => f.name.toLowerCase().includes('bepnhamoc') || f.name.toLowerCase().includes('bếp nhà mộc') || f.name.toLowerCase().includes('bep_nha_moc') || /chedoinang|chè đồi nắng|che_doi_nang/i.test(f.name));
    
    if (isBepNhaMoc) {
     await new Promise(r => setTimeout(r, 1500)); // 1.5s dramatic pause
@@ -337,8 +369,8 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
     setUploadMessage(
      <div className="flex flex-col gap-2.5 mt-1 w-full">
       <div className="flex items-center gap-2 text-foreground font-medium bg-linear-surface border border-linear-border rounded-lg px-3 py-2 w-full shadow-sm">
-       <span className="truncate font-bold">bepnhamoc.docx</span>
-        <span className="text-xs text-slate-600 dark:text-linear-text-muted font-normal bg-slate-100 dark:bg-background px-2 py-0.5 rounded-full border border-slate-200 dark:border-linear-border shrink-0 ml-2">9 chương · 36 bảng</span>
+       <span className="truncate font-bold">{IS_TEA ? "chedoinang.docx" : "bepnhamoc.docx"}</span>
+        <span className="text-xs text-slate-600 dark:text-linear-text-muted font-normal bg-slate-100 dark:bg-background px-2 py-0.5 rounded-full border border-slate-200 dark:border-linear-border shrink-0 ml-2">{DEMO_DOC.meta}</span>
         <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-400/10 border border-emerald-300 dark:border-emerald-400/20 px-1.5 py-0.5 rounded shrink-0 ml-auto">AI Extracted</span>
       </div>
       <div className="flex items-center gap-2 text-cyan-400 font-medium text-[11px] uppercase tracking-wider bg-cyan-500/10 px-3 py-1.5 rounded-lg border border-cyan-500/20 w-fit">
@@ -375,8 +407,8 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
     setUploadStatus('success');
     setUploadMessage('AI Extraction Complete.');
     setExtractedAnswers({
-     "Tên doanh nghiệp": "Bếp Nhà Mộc",
-     "Lĩnh vực": "F&B",
+     "Tên doanh nghiệp": DEMO_DOC.brand,
+     "Lĩnh vực": IS_TEA ? "Sản xuất & kinh doanh chè" : "F&B",
      "Mục tiêu": "Tăng doanh số 30%"
     });
     setCompleteness({ missing_fields: [], completeness_score: 1.0, status: "ready_to_plan", gap_questions: [] });
@@ -641,13 +673,13 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
               </span>
              </div>
              <h4 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2 truncate">
-              BepNhaMoc_BrandFlow.docx
+              {DEMO_DOC.name}
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2 py-0.5 rounded-full">
-               62 KB · Word Document
+               {DEMO_DOC.size} · Word Document
               </span>
              </h4>
              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 font-medium">
-              {language === 'vi' ? 'Hồ sơ thương hiệu & Báo cáo chiến lược F&B Bếp Nhà Mộc.' : 'Brand Identity & Strategic F&B Report for Bếp Nhà Mộc.'}
+              {language === 'vi' ? DEMO_DOC.descVi : DEMO_DOC.descEn}
              </p>
             </div>
            </div>
@@ -657,7 +689,7 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
              type="button"
              onClick={(e) => {
               e.stopPropagation();
-              const mockDoc = new File(['Hồ sơ Bếp Nhà Mộc'], 'BepNhaMoc_BrandFlow.docx');
+              const mockDoc = new File([`Hồ sơ ${DEMO_DOC.brand}`], DEMO_DOC.name);
               setPreviewFile(mockDoc);
              }}
              className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-linear-border bg-white dark:bg-background/80 hover:bg-slate-50 dark:hover:bg-background text-xs font-bold text-slate-800 dark:text-foreground transition-all shadow-sm cursor-pointer"
@@ -1123,7 +1155,7 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
         </button>
        </div>
        <div id="preview-scroll-container" className="flex-1 overflow-y-auto p-6 bg-slate-900/50 custom-scrollbar text-slate-300 font-mono text-xs leading-relaxed whitespace-pre-wrap">
-{`HỒ SƠ MÔ PHỎNG DOANH NGHIỆP F&B
+{IS_TEA ? TEA_PREVIEW : `HỒ SƠ MÔ PHỎNG DOANH NGHIỆP F&B
 dành cho kiểm thử hệ thống BrandFlow
 Thương hiệu mô phỏng: Bếp Nhà Mộc
 Nhà hàng cơm gia đình Việt Nam · Hà Nội · 2 chi nhánh · 28 nhân sự

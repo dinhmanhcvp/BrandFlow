@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Target, Zap, Shield, ChevronRight, Activity, ArrowUpRight, Check, AlertTriangle, AlertCircle, EyeOff, Lightbulb, CheckCircle2 } from 'lucide-react';
@@ -115,11 +116,11 @@ export default function Screen3_Dashboard({ onGoToHub, onGoToNext }: { onGoToHub
  // Mock Radar Data cho Bếp Nhà Mộc (Current vs Benchmark)
  const radarData = [
   { subject: language === 'vi' ? 'Chất lượng Lõi' : 'Core Product', current: 95, benchmark: 80, fullMark: 100 },
-  { subject: language === 'vi' ? 'Trải nghiệm O2O' : 'O2O Experience', current: 30, benchmark: 85, fullMark: 100 },
+  { subject: language === 'vi' ? (IS_TEA ? 'Bán lẻ trực tiếp' : 'Trải nghiệm O2O') : (IS_TEA ? 'Direct Retail' : 'O2O Experience'), current: 30, benchmark: 85, fullMark: 100 },
   { subject: language === 'vi' ? 'Chiến lược Giá' : 'Pricing Strategy', current: 45, benchmark: 80, fullMark: 100 },
   { subject: language === 'vi' ? 'Mức độ Phủ sóng' : 'Channel Reach', current: 40, benchmark: 75, fullMark: 100 },
-  { subject: language === 'vi' ? 'Công suất Bàn' : 'Asset Utilization', current: 55, benchmark: 90, fullMark: 100 },
-  { subject: language === 'vi' ? 'Khách Văn phòng' : 'Corporate Base', current: 35, benchmark: 80, fullMark: 100 },
+  { subject: language === 'vi' ? (IS_TEA ? 'Truy xuất nguồn gốc' : 'Công suất Bàn') : (IS_TEA ? 'Traceability' : 'Asset Utilization'), current: 55, benchmark: 90, fullMark: 100 },
+  { subject: language === 'vi' ? (IS_TEA ? 'Khách doanh nghiệp' : 'Khách Văn phòng') : 'Corporate Base', current: 35, benchmark: 80, fullMark: 100 },
  ];
 
  return (
@@ -192,7 +193,7 @@ export default function Screen3_Dashboard({ onGoToHub, onGoToNext }: { onGoToHub
  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4 gap-3">
  <div>
  <h3 className="text-[11px] font-bold text-cyan-400 uppercase tracking-widest mb-1">{language === 'vi' ? 'Thực trạng Doanh thu & Cạnh tranh' : 'Revenue & Market Reality'}</h3>
- <h4 className="text-2xl md:text-3xl font-black text-white tracking-tight">Bếp Nhà Mộc <span className="text-slate-500 font-normal">| Corporate F&B</span></h4>
+ <h4 className="text-2xl md:text-3xl font-black text-white tracking-tight">{IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'} <span className="text-slate-500 font-normal">| {IS_TEA ? 'Hộ chè Tân Cương' : 'Corporate F&B'}</span></h4>
  </div>
  <div className="px-4 py-1.5 bg-red-500/10 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-wider rounded-full flex items-center gap-2 shrink-0">
  <Activity className="w-3.5 h-3.5" /> High Risk

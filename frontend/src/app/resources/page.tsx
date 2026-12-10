@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import { BookOpen, Download, ArrowRight, Sparkles, FileText, CheckCircle2, GraduationCap, Target, Brain, TrendingUp, BarChart3, Lightbulb, Star, ChevronDown, ChevronUp, Award, Briefcase, Users } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -20,7 +21,7 @@ const EBOOKS = [
   category: 'Strategic Playbook',
   readTime: '25 phút',
   level: 'Intermediate → Advanced',
-  color: '#6366F1',
+  color: IS_TEA ? '#9A4A2A' : '#6366F1',
   chapters: [
    { title: 'AI Paradox', desc: 'Tại sao 73% doanh nghiệp đầu tư AI nhưng ROI < 0? Bài học từ Unilever, L\'Oréal và case VN (Vinamilk, FPT)' },
    { title: 'AI Stack cho SME', desc: 'Framework 4 tầng: Data Layer → Model Layer → Application Layer → Measurement Layer. Cách chọn tool phù hợp ngân sách < 50 triệu/tháng' },
@@ -302,7 +303,7 @@ export default function ResourcesPage() {
        title: 'Framework > Lý thuyết',
        bad: 'Ebook thường: "Branding là rất quan trọng..."',
        good: 'BrandFlow: "Đây là Brand DNA Canvas. Điền 6 ô này. Ví dụ: The Coffee House điền như thế này..."',
-       color: '#6366F1'
+       color: IS_TEA ? '#9A4A2A' : '#6366F1'
       },
       {
        icon: BarChart3,

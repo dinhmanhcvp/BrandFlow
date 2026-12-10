@@ -1,0 +1,11 @@
+{
+  "name": "tea-hills",
+  "label": "đồi chè mộc bản",
+  "industries": [
+    "trà",
+    "nông sản",
+    "văn hoá"
+  ],
+  "perf_cost": "low",
+  "example_colors": {}
+}

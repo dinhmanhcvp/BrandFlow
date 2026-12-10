@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { RefreshCw } from 'lucide-react';
@@ -33,13 +34,13 @@ export const DebateSpeechCard = React.memo(function DebateSpeechCard({
   const getAgentThinkingMessage = (speaker?: string) => {
     switch (speaker) {
       case 'strategy':
-        return 'Trợ lý chiến lược đang phân tích dung lượng thị trường F&B & đối thủ Cloud Kitchen...';
+        return (IS_TEA ? "Trợ lý chiến lược đang phân tích thị trường chè quà biếu & các hộ chè cùng vùng..." : 'Trợ lý chiến lược đang phân tích dung lượng thị trường F&B & đối thủ Cloud Kitchen...');
       case 'finance':
-        return 'Trợ lý tài chính đang rà soát điểm hòa vốn, biên lợi nhuận ròng 8.4% & chiết khấu App 25%...';
+        return (IS_TEA ? "Trợ lý tài chính đang rà soát biên lợi nhuận ròng 11% & chênh giá thương lái 20–30%..." : 'Trợ lý tài chính đang rà soát điểm hòa vốn, biên lợi nhuận ròng 8.4% & chiết khấu App 25%...');
       case 'customer':
-        return 'Trợ lý góc nhìn khách hàng đang bóc tách hành vi đặt cơm trưa văn phòng & khảo sát thực tế...';
+        return (IS_TEA ? "Trợ lý góc nhìn khách hàng đang bóc tách hành vi mua lại của khách quen & người mua quà Tết..." : 'Trợ lý góc nhìn khách hàng đang bóc tách hành vi đặt cơm trưa văn phòng & khảo sát thực tế...');
       case 'operations':
-        return 'Trợ lý vận hành đang đối chiếu công suất bếp 120 suất/giờ & năng lực giao hàng 2 chi nhánh...';
+        return (IS_TEA ? "Trợ lý vận hành đang đối chiếu công suất 2 lò sao tay (~6 kg/ngày) & lịch hái lứa đông..." : 'Trợ lý vận hành đang đối chiếu công suất bếp 120 suất/giờ & năng lực giao hàng 2 chi nhánh...');
       case 'decider':
         return 'Người quyết định đang tổng hợp ý kiến Hội đồng và phê duyệt nghị quyết cuối cùng...';
       default:

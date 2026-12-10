@@ -1,6 +1,11 @@
 import { create } from 'zustand';
-import { BEP_NHA_MOC_FORMS_MOCK } from './bep_nha_moc_forms_mock';
-import { BNM_BRAND_DNA, BNM_EXTRACTED_ANSWERS, BNM_INTAKE_ANALYSIS, isDemoSession } from '@/mocks/bepNhaMocProfile';
+import { BEP_NHA_MOC_FORMS_MOCK as BEP_FORMS } from './bep_nha_moc_forms_mock';
+import { CHE_DOI_NANG_FORMS_MOCK } from './che_doi_nang_forms_mock';
+import { IS_TEA } from '@/lib/siteVariant';
+import { TEA_MARKET_RESEARCH } from '@/mocks/teaScreens';
+const BEP_NHA_MOC_FORMS_MOCK = IS_TEA ? CHE_DOI_NANG_FORMS_MOCK : BEP_FORMS;
+import { BNM_BRAND_DNA, BNM_EXTRACTED_ANSWERS, BNM_INTAKE_ANALYSIS, DEMO_BRAND_NAME, isDemoSession } from '@/mocks/bepNhaMocProfile';
+import { CDN_DEBATE_FALLBACK } from '@/mocks/cheDoiNangProfile';
 import { apiBase } from '@/lib/landing/api';
 
 const PROJECT_NAME = "BrandFlow Strategy Plan";
@@ -66,7 +71,7 @@ interface FormStore {
  rawIngestedContent: string;
  appendRawIngestedContent: (text: string) => void;
  generateAndSaveDNA: (documentContent?: string) => Promise<void>;
- /** Tài khoản demo: nạp sẵn Brand DNA Bếp Nhà Mộc để mọi màn dùng chung một trí nhớ thương hiệu. */
+ /** Tài khoản demo: nạp sẵn Brand DNA của doanh nghiệp demo (Bếp Nhà Mộc, hay Chè Đồi Nắng ở bản Thái Nguyên) để mọi màn dùng chung một trí nhớ thương hiệu. */
  seedDemoBrand: () => void;
 
  // Vietnam Market — Business Intent
@@ -110,7 +115,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
    brandDNA: BNM_BRAND_DNA,
    intakeAnalysis: state.intakeAnalysis || BNM_INTAKE_ANALYSIS,
    extractedAnswers: { ...BNM_EXTRACTED_ANSWERS, ...state.extractedAnswers },
-   wizardAnswers: { company_name: 'Bếp Nhà Mộc', 'Tên doanh nghiệp': 'Bếp Nhà Mộc', ...state.wizardAnswers },
+   wizardAnswers: { company_name: DEMO_BRAND_NAME, 'Tên doanh nghiệp': DEMO_BRAND_NAME, ...state.wizardAnswers },
   }));
  },
 
@@ -183,7 +188,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
    } else {
     console.warn("⚠️ Không thể kết nối Backend FastAPI.");
     const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
-    const isNhaMoc = !comp || comp.includes("Nhà Mộc") || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
+    const isNhaMoc = !comp || comp.includes(DEMO_BRAND_NAME) || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
     if (isNhaMoc && typeof window !== 'undefined') localStorage.setItem('isNhaMoc_Mock', 'true');
     set({ 
      projectId: 'demo-mock-project-id', 
@@ -195,7 +200,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
   } catch (e) {
    console.warn("⚠️ Lỗi khởi tạo DB (Backend có thể chưa chạy).", e);
    const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
-   const isNhaMoc = !comp || comp.includes("Nhà Mộc") || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
+   const isNhaMoc = !comp || comp.includes(DEMO_BRAND_NAME) || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
    if (isNhaMoc && typeof window !== 'undefined') localStorage.setItem('isNhaMoc_Mock', 'true');
    set({ 
     projectId: 'demo-mock-project-id', 
@@ -230,7 +235,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
      mappedForms[key] = (value as any).data;
     }
     const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
-    const isNhaMoc = comp?.includes("Nhà Mộc") || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
+    const isNhaMoc = comp?.includes(DEMO_BRAND_NAME) || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
     if (isNhaMoc) {
      if (typeof window !== 'undefined') localStorage.setItem('isNhaMoc_Mock', 'true');
      set({ forms: { ...mappedForms, ...BEP_NHA_MOC_FORMS_MOCK } });
@@ -242,13 +247,13 @@ export const useFormStore = create<FormStore>((set, get) => ({
     return;
    } else {
     const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
-    const isNhaMoc = !comp || comp.includes("Nhà Mộc") || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
+    const isNhaMoc = !comp || comp.includes(DEMO_BRAND_NAME) || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
     set({ forms: isNhaMoc ? BEP_NHA_MOC_FORMS_MOCK : {} });
    }
   } catch (e) {
    console.error("Failed to load forms:", e);
    const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
-   const isNhaMoc = !comp || comp.includes("Nhà Mộc") || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
+   const isNhaMoc = !comp || comp.includes(DEMO_BRAND_NAME) || (typeof window !== 'undefined' && localStorage.getItem('isNhaMoc_Mock') === 'true');
    set({ forms: isNhaMoc ? BEP_NHA_MOC_FORMS_MOCK : {} });
   } finally {
    set({ isLoading: false });
@@ -316,7 +321,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
     throw new Error("Force Demo Mode Fallback");
    }
    const { extractedAnswers } = get();
-   if (extractedAnswers?.["Tên doanh nghiệp"]?.includes("Nhà Mộc")) {
+   if (extractedAnswers?.["Tên doanh nghiệp"]?.match(/Nhà Mộc|Chè Đồi Nắng/)) {
     throw new Error("Force Bep Nha Moc Bypass");
    }
    const apiCall = fetch(`${API_URL}/api/v1/research/market`, {
@@ -338,14 +343,14 @@ export const useFormStore = create<FormStore>((set, get) => ({
   } catch (e) {
    console.warn("Market research fell back to sample data.", e);
    const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
-   const isNhaMoc = !comp || comp.includes("Nhà Mộc");
+   const isNhaMoc = !comp || comp.includes(DEMO_BRAND_NAME);
    
    if (isNhaMoc) {
     // Giả lập thời gian suy nghĩ của AI để tạo cảm giác chân thực
     await new Promise(resolve => setTimeout(resolve, 3500));
     
     // Fallback an toàn nếu backend chưa chạy hoặc lỗi
-    const mockData = {
+    const mockData = IS_TEA ? TEA_MARKET_RESEARCH : {
      tam_sam_som: {
       TAM: "30.000 Tỷ VNĐ", SAM: "5.000 Tỷ VNĐ", SOM: "10 Tỷ VNĐ", CAGR: "25%"
      },
@@ -383,7 +388,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
    if (typeof window !== 'undefined' && (window as any).__DEMO_MODE__) {
     throw new Error("Force Demo Mode Fallback");
    }
-   if (extractedAnswers?.["Tên doanh nghiệp"]?.includes("Nhà Mộc")) {
+   if (extractedAnswers?.["Tên doanh nghiệp"]?.match(/Nhà Mộc|Chè Đồi Nắng/)) {
     throw new Error("Force Bep Nha Moc Bypass");
    }
    const res = await fetch(`${API_URL}/api/v1/planning/intake`, {
@@ -404,7 +409,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
   } catch (error) {
    console.warn("Debate API fell back to sample plan:", error);
    const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
-   const isNhaMoc = !comp || comp.includes("Nhà Mộc");
+   const isNhaMoc = !comp || comp.includes(DEMO_BRAND_NAME);
    
    if (isNhaMoc) {
     // Giả lập thời gian AI Agents tranh luận
@@ -430,7 +435,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
      ]
     };
 
-    set({ debateLogs: fallbackLogs, tacticsPlan: fallbackPlan });
+    set(IS_TEA ? { debateLogs: CDN_DEBATE_FALLBACK.logs, tacticsPlan: CDN_DEBATE_FALLBACK.plan } : { debateLogs: fallbackLogs, tacticsPlan: fallbackPlan });
    } else {
     set({ debateLogs: [], tacticsPlan: null });
    }
@@ -455,7 +460,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
    if (typeof window !== 'undefined' && (window as any).__DEMO_MODE__) {
     throw new Error("Force Demo Mode Fallback");
    }
-   if (extractedAnswers?.["Tên doanh nghiệp"]?.includes("Nhà Mộc")) {
+   if (extractedAnswers?.["Tên doanh nghiệp"]?.match(/Nhà Mộc|Chè Đồi Nắng/)) {
     throw new Error("Force Bep Nha Moc Bypass");
    }
    const res = await fetch(`${API_URL}/api/v1/research/extract-dna`, {
@@ -479,7 +484,7 @@ export const useFormStore = create<FormStore>((set, get) => ({
   } catch (e) {
    console.error("Error calling extract-dna API.", e);
    const comp = get().extractedAnswers?.["Tên doanh nghiệp"];
-   const isNhaMoc = !comp || comp.includes("Nhà Mộc");
+   const isNhaMoc = !comp || comp.includes(DEMO_BRAND_NAME);
    
    if (isNhaMoc) {
     // Giả lập thời gian phân tích tài liệu

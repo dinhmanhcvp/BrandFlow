@@ -3,10 +3,13 @@
 // màn nào cũng kể cùng một câu chuyện với tài liệu gốc.
 
 /** Phiên demo = tài khoản admin hoặc tài khoản Bếp Nhà Mộc ở trang đăng nhập (token mock_*). */
+import { IS_TEA } from '@/lib/siteVariant';
+import { CDN_BRAND_DNA, CDN_EXTRACTED_ANSWERS, CDN_INTAKE_ANALYSIS, CDN_SAMPLE_POSTS } from './cheDoiNangProfile';
+
 export const isDemoSession = (): boolean =>
   typeof window !== 'undefined' && (localStorage.getItem('brandflow_token') || '').startsWith('mock_');
 
-export const BNM_BRAND_DNA = {
+const BNM_BRAND_DNA_BEP = {
   brand_name: 'Bếp Nhà Mộc',
   industry: 'F&B — Nhà hàng cơm gia đình Việt',
   core_value: 'Cơm nhà sạch — Tiện — Đáng tin',
@@ -35,7 +38,7 @@ export const BNM_BRAND_DNA = {
   ],
 };
 
-export const BNM_EXTRACTED_ANSWERS = {
+const BNM_EXTRACTED_ANSWERS_BEP = {
   'Tên doanh nghiệp': 'Bếp Nhà Mộc',
   company_name: 'Bếp Nhà Mộc',
   'Mô hình kinh doanh': 'Nhà hàng cơm gia đình Việt, Hà Nội, 2 chi nhánh (Cầu Giấy, Hà Đông), 28 nhân sự, hoạt động từ 2019. Bán suất trưa văn phòng 45–65k, món gia đình buổi tối, combo 2 người 150–220k.',
@@ -45,7 +48,7 @@ export const BNM_EXTRACTED_ANSWERS = {
   'Ngân sách (OPEX)': '15–25 triệu VND/tháng cho marketing (chủ duyệt mọi khoản). Không có designer, không có người làm content chuyên trách.',
 };
 
-export const BNM_INTAKE_ANALYSIS = {
+const BNM_INTAKE_ANALYSIS_BEP = {
   company_name: 'Bếp Nhà Mộc',
   expert_business_analysis: {
     financial_health: 'Doanh thu ổn định 600–770 triệu/tháng nhưng biên lợi nhuận ròng chỉ 8–12%. Khoảng 50% doanh thu đi qua GrabFood/ShopeeFood: mỗi đơn mất 20–25% hoa hồng và mỗi đợt giảm giá trên app lại "dạy" khách chờ khuyến mãi.',
@@ -81,7 +84,7 @@ export const BNM_INTAKE_ANALYSIS = {
 };
 
 /** Bài mẫu theo đúng quy chuẩn hồ sơ (một CTA, không giảm sâu, không từ phóng đại). Chỉ dùng khi trợ lý thật không trả lời. */
-export const BNM_SAMPLE_POSTS: Record<string, string> = {
+const BNM_SAMPLE_POSTS_BEP: Record<string, string> = {
   Facebook: `Trưa nay ăn gì ở Cầu Giấy?
 
 Cơm gà rim gừng — gà ta, nước kho đậm vừa, ăn với dưa cải và canh rau ngót. 55k, ship tận văn phòng.
@@ -129,3 +132,17 @@ Chụp lúc 10h sáng bên cửa sổ bếp Cầu Giấy — món thật, không
 
 #BepNhaMoc #ComLanhManh #HaNoiAnTrua`,
 };
+
+// Bản Thái Nguyên (NEXT_PUBLIC_SITE_VARIANT=thai-nguyen): mọi màn demo kể chuyện hộ Chè Đồi Nắng.
+// Giữ tên BNM_* để các màn đang import không phải đổi.
+export const BNM_BRAND_DNA = IS_TEA ? CDN_BRAND_DNA : BNM_BRAND_DNA_BEP;
+export const BNM_EXTRACTED_ANSWERS = IS_TEA ? CDN_EXTRACTED_ANSWERS : BNM_EXTRACTED_ANSWERS_BEP;
+export const BNM_INTAKE_ANALYSIS = IS_TEA ? CDN_INTAKE_ANALYSIS : BNM_INTAKE_ANALYSIS_BEP;
+export const BNM_SAMPLE_POSTS = IS_TEA ? CDN_SAMPLE_POSTS : BNM_SAMPLE_POSTS_BEP;
+/** Tên doanh nghiệp demo đang dùng — cho các câu chữ cần nhắc tên. */
+export const DEMO_BRAND_NAME = BNM_BRAND_DNA.brand_name;
+
+// Ảnh thương hiệu dùng trong demo: tea dùng minh hoạ SVG (luật thương hiệu: không ảnh stock/AI)
+export const DEMO_ASSETS = IS_TEA
+  ? { logo: '/assets/che-doi-nang/logo.svg', banner: '/assets/che-doi-nang/banner.svg', avatar: '/assets/che-doi-nang/avatar.svg' }
+  : { logo: '/assets/bep-nha-moc/logo.jpg', banner: '/assets/bep-nha-moc/banner.jpg', avatar: '/assets/bep-nha-moc/avatar.jpg' };

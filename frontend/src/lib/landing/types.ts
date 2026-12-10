@@ -1,6 +1,6 @@
 // Trùng tên trường với schema Pydantic ở app/agents/landing/schemas.py
 
-export type SectionType = 'hero-object' | 'timeline-stages' | 'split-stats' | 'manifesto' | 'space-gallery' | 'offer-list' | 'interactive-picker' | 'testimonials' | 'cta-footer' | 'product-showcase' | 'feature-grid' | 'editorial-collection';
+export type SectionType = 'hero-object' | 'timeline-stages' | 'split-stats' | 'manifesto' | 'space-gallery' | 'offer-list' | 'interactive-picker' | 'testimonials' | 'cta-footer' | 'product-showcase' | 'feature-grid' | 'editorial-collection' | 'heritage-journey';
 export type Layer = 'layout' | 'material' | 'type' | 'media' | 'motion';
 export type Missing = 'logo' | 'real_photos' | 'products_prices' | 'address' | 'hours' | 'phone' | 'reviews';
 
@@ -38,7 +38,7 @@ export interface DesignSystem {
   cta: Record<string, string>; materials: Record<string, string>; genome?: VisualGenome | null;
 }
 
-export interface ImageSlot { slot: string; ratio: '4:5' | '16:9' | '1:1' | '1200x630'; min_edge: number; description: string; prompt: string }
+export interface ImageSlot { slot: string; ratio: '4:5' | '16:9' | '1:1' | '1200x630'; min_edge: number; description: string; prompt: string; sample?: string }
 export interface ImagePlan { style_block: string; guide: string; slots: ImageSlot[] }
 
 export interface ChapterSpec {

@@ -27,7 +27,8 @@
             "cta-footer",
             "product-showcase",
             "feature-grid",
-            "editorial-collection"
+            "editorial-collection",
+            "heritage-journey"
           ],
           "title": "Section",
           "type": "string"

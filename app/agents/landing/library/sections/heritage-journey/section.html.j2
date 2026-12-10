@@ -1,0 +1,37 @@
+{% set N = 7 %}<div class="pin" data-layer="layout" data-box="Sân khấu ghim · bảy công đoạn từ đồi tới chén">
+  <div class="hj-photos" data-layer="media" data-box="Ảnh 16:9 toàn màn · đổi theo công đoạn">
+    {% for i in range(1, N + 1) %}<figure class="hj-ph{% if i == 1 %} on{% endif %}">{{ slot("journey-%d" % i, "16:9", c["act_%d_fig" % i] or c["act_%d_title" % i], sizes="100vw") }}</figure>{% endfor %}
+  </div>
+  <div class="hj-grade deco"></div>
+  <div class="hj-rays deco"></div>
+  <div class="hj-mist deco"><i></i><i></i><i></i></div>
+  <div class="hj-motes deco">{% for k in range(14) %}<i style="--x:{{ (k * 37) % 100 }}%;--d:{{ 9 + (k * 7) % 11 }}s;--l:-{{ (k * 5) % 13 }}s;--s:{{ 2 + k % 3 }}px"></i>{% endfor %}</div>
+  <div class="ls-mat" data-layer="material"></div>
+
+  <div class="hj-words deco" aria-hidden="true">{% for i in range(1, N + 1) %}<b class="{% if i == 1 %}on{% endif %}">{{ c["act_%d_word" % i] }}</b>{% endfor %}</div>
+
+  <div class="hj-disc" data-layer="media" data-box="Đĩa sơn mài · đạo cụ 3D đổi theo công đoạn">
+    <svg class="hj-ring deco" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="hj-rp-{{ id }}" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+      <circle cx="100" cy="100" r="97" /><circle cx="100" cy="100" r="80" />
+      <text><textPath href="#hj-rp-{{ id }}">{{ c.ring }}{{ c.ring }}</textPath></text></svg>
+    <div class="hj-plate"><canvas class="hj-gl" aria-hidden="true"></canvas></div>
+  </div>
+
+  <div class="hj-top" data-layer="type"><span class="mono">{{ c.label }}</span>{% if c.label_right %}<span class="mono">{{ c.label_right }}</span>{% endif %}</div>
+  <div class="hj-count mono deco"><b>01</b><span>/ 0{{ N }}</span></div>
+
+  <div class="hj-acts" data-layer="type" data-box="Giờ · tiêu đề H2 · chú thích theo công đoạn">
+    {% for i in range(1, N + 1) %}<article class="hj-act{% if i == 1 %} on{% endif %}">
+      <p class="hj-time mono"><i></i>{{ c["act_%d_time" % i] }}</p>
+      {% if i == 1 %}<h2 class="hj-title"><span data-split>{{ c["act_%d_title" % i] }}</span></h2>{% else %}<h3 class="hj-title"><span data-split>{{ c["act_%d_title" % i] }}</span></h3>{% endif %}
+      <p class="hj-cap">{{ c["act_%d_caption" % i] }}</p>
+      {% if c["act_%d_fig" % i] %}<p class="hj-fig mono">{{ c["act_%d_fig" % i] }}</p>{% endif %}
+    </article>{% endfor %}
+  </div>
+
+  <div class="hj-rail" data-layer="motion" data-box="Thanh tiến trình · triện từng công đoạn">
+    <span class="hj-line"><span class="f"></span></span>
+    <ol>{% for i in range(1, N + 1) %}<li class="{% if i == 1 %}on{% endif %}"><b>{{ c["act_%d_word" % i] }}</b></li>{% endfor %}</ol>
+  </div>
+  {% if c.photo_note %}<p class="hj-note need">{{ c.photo_note }}</p>{% endif %}
+</div>

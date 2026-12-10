@@ -1,8 +1,9 @@
 {
   "type": "interactive-picker",
-  "label": "Chọn món tương tác",
+  "label": "Chọn món / chọn quà tương tác",
   "variants": [
-    "tray"
+    "tray",
+    "giftbox"
   ],
   "fields": {
     "label": {

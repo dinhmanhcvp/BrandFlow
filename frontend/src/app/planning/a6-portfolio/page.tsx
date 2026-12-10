@@ -2,6 +2,7 @@
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
 import PastelTable from '@/components/b2b/PastelTable';
@@ -11,12 +12,18 @@ import { TranslationKey } from '@/i18n/translations';
 import { RationaleTooltip } from '@/components/ui/RationaleTooltip';
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, ReferenceLine, Cell } from 'recharts';
 
-const BCG_DATA = [
+const BCG_DATA_BEP = [
  { name: 'Cơm Văn Phòng (App)', share: 80, growth: 15, fill: '#3B82F6', z: 300, quadrant: 'Bò Sữa (Cash Cow)' }, 
  { name: 'Thịt kho niêu (Signature)', share: 75, growth: 85, fill: '#10B981', z: 200, quadrant: 'Ngôi Sao (Star)' }, 
  { name: 'Gói Cơm B2B (Công ty)', share: 20, growth: 90, fill: '#F59E0B', z: 150, quadrant: 'Dấu Hỏi (Question Mark)' }, 
  { name: 'Nước ép đóng chai', share: 15, growth: 10, fill: '#EF4444', z: 100, quadrant: 'Chó Mực (Dog)' }, 
 ];
+const BCG_DATA = IS_TEA ? [
+ { name: 'Chè móc câu (bán lẻ)', share: 70, growth: 20, fill: '#3B82F6', z: 300, quadrant: 'Bò Sữa (Cash Cow)' },
+ { name: 'Hộp quà Tết doanh nghiệp', share: 35, growth: 85, fill: '#10B981', z: 200, quadrant: 'Ngôi Sao (Star)' },
+ { name: 'Tour "một sáng làm chè"', share: 10, growth: 70, fill: '#F59E0B', z: 120, quadrant: 'Dấu Hỏi (Question Mark)' },
+ { name: 'Chè búp bán thương lái', share: 60, growth: 5, fill: '#EF4444', z: 160, quadrant: 'Chó Mực (Dog)' },
+] : BCG_DATA_BEP;
 
 const CustomTooltip = ({ active, payload }: any) => {
  if (active && payload && payload.length) {
@@ -33,11 +40,16 @@ const CustomTooltip = ({ active, payload }: any) => {
  return null;
 };
 
-const DPM_DATA = [
+const DPM_DATA_BEP = [
  { segment: 'Dân văn phòng (Gen Z, Y)', attr: 'Cao', pos: 'Mạnh', decision: 'Bảo vệ thị phần & Chăm sóc qua Zalo' },
  { segment: 'Doanh nghiệp SMEs (B2B)', attr: 'Rất Cao', pos: 'Yếu', decision: 'Đầu tư mạnh để chiếm lĩnh' },
  { segment: 'Sinh viên', attr: 'Trung bình', pos: 'Khá', decision: 'Duy trì có chọn lọc' },
 ];
+const DPM_DATA = IS_TEA ? [
+ { segment: 'Người uống chè lâu năm (HN, HP, BN)', attr: 'Cao', pos: 'Mạnh', decision: 'Giữ khách quen bằng Zalo nhắc chè & tem QR' },
+ { segment: 'Doanh nghiệp mua quà Tết', attr: 'Rất Cao', pos: 'Yếu', decision: 'Đầu tư: 30 hộp quà mẫu, báo giá theo số lượng' },
+ { segment: 'Khách trẻ thích trải nghiệm', attr: 'Trung bình', pos: 'Khá', decision: 'Duy trì có chọn lọc qua video đồi & lò' },
+] : DPM_DATA_BEP;
 
 export default function PageA6Portfolio() {
  const { localData, saveStatus } = useAutoSaveForm('a6-portfolio', { items: [] });

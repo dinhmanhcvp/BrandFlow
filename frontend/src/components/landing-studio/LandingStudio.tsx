@@ -50,7 +50,7 @@ export default function LandingStudio({ dna }: { dna: Record<string, unknown> })
       </div>
       {replay && (
         <p data-testid="demo-replay-note" className="-mt-1 text-[11.5px] text-linear-text-muted">
-          <span className="font-semibold text-amber-500">Phiên demo</span> · phát lại một lần dựng đã ghi cho Bếp Nhà Mộc, theo đúng các bước của trợ lý. Thương hiệu khác sẽ gọi trợ lý thật.
+          <span className="font-semibold text-amber-500">Phiên demo</span> · phát lại một lần dựng đã ghi cho {(dna.brandDNA as { brand_name?: string } | null)?.brand_name}, theo đúng các bước của trợ lý. Thương hiệu khác sẽ gọi trợ lý thật.
         </p>
       )}
       {screen === 'brief' && <BriefScreen dna={dna} />}

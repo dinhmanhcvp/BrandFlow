@@ -2,17 +2,23 @@
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
 import PastelTable from '@/components/b2b/PastelTable';
 import WizardNavigation from '@/components/b2b/WizardNavigation';
 import { RationaleTooltip } from '@/components/ui/RationaleTooltip';
 
-const PORT_DATA = [
+const PORT_DATA_BEP = [
  { bcg: 'Ngôi sao (Star)', sbu: 'Thịt kho niêu (Signature)', rev: '12 tỷ', target: '25 tỷ' },
  { bcg: 'Bò sữa (Cash Cow)', sbu: 'Cơm văn phòng (App)', rev: '18 tỷ', target: '30 tỷ' },
  { bcg: 'Dấu hỏi (Question)', sbu: 'Gói Cơm B2B (Công ty)', rev: '2 tỷ', target: '15 tỷ' },
 ];
+const PORT_DATA = IS_TEA ? [
+ { bcg: 'Ngôi sao (Star)', sbu: 'Hộp quà Tết doanh nghiệp', rev: '0,3 tỷ', target: '0,6 tỷ' },
+ { bcg: 'Bò sữa (Cash Cow)', sbu: 'Chè móc câu bán lẻ', rev: '1,1 tỷ', target: '1,5 tỷ' },
+ { bcg: 'Dấu hỏi (Question)', sbu: 'Tour trải nghiệm làm chè', rev: '0,05 tỷ', target: '0,2 tỷ' },
+] : PORT_DATA_BEP;
 
 export default function PageC2History() {
  const { localData, saveStatus } = useAutoSaveForm('c2-history', { items: [] });

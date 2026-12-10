@@ -14,8 +14,8 @@ from tests.fixtures.landing_common import DS_COOL
 LIB = load_library()
 
 
-def test_fifteen_materials():
-  assert len(LIB.materials) == 15 and "genome-texture" in LIB.materials
+def test_sixteen_materials():
+  assert len(LIB.materials) == 16 and "genome-texture" in LIB.materials
 
 
 @pytest.mark.parametrize("kind", ["fibers", "grain", "dots", "lines", "topo", "mesh", "halftone", "weave", "none"])

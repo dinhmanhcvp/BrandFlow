@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect, useRef, useMemo, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
@@ -806,7 +807,7 @@ export default function BoardroomDebate({
                   {isTransitioningNext ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin text-white" />
-                      Đang đồng bộ hồ sơ Bếp Nhà Mộc sang Kế hoạch hành động...
+                      {IS_TEA ? "Đang đồng bộ hồ sơ Chè Đồi Nắng sang Kế hoạch hành động..." : "Đang đồng bộ hồ sơ Bếp Nhà Mộc sang Kế hoạch hành động..."}
                     </>
                   ) : (
                     <>

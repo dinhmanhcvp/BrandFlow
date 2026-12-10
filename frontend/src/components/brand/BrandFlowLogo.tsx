@@ -2,11 +2,12 @@
 
 import React from 'react';
 import { motion, type Variants } from 'framer-motion';
+import { IS_TEA } from '@/lib/siteVariant';
 
 export function BrandFlowLogo({ className = "w-48 h-48" }: { className?: string }) {
  // Glow effect colors based on the theme request
- const ELECTRIC_BLUE = "#3B82F6";
- const NEON_CYAN = "#06B6D4";
+ const ELECTRIC_BLUE = IS_TEA ? "#1E4D2B" : "#3B82F6";
+ const NEON_CYAN = IS_TEA ? "#6E8B3D" : "#06B6D4";
 
  const pathVariants: Variants = {
   hidden: { pathLength: 0, opacity: 0 },

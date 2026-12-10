@@ -81,6 +81,7 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   letter-spacing: -0.02em;
 }
 
+
 @layer utilities {
   .bento-card {
     background-color: var(--color-linear-surface);
@@ -550,3 +551,88 @@ body.preview-mode .print-hide * {
     print-color-adjust: exact !important;
   }
 }
+
+/* ================= VISUAL DNA "CHÈ THÁI NGUYÊN" =================
+   Chỉ bật khi <html data-site="tea"> (NEXT_PUBLIC_SITE_VARIANT=thai-nguyen).
+   Nội dung giữ nguyên; đổi bảng màu Tailwind ở cấp biến nên mọi trang đổi theo.
+   Ngoài @layer để thắng biến theme mặc định. */
+html[data-site="tea"] {
+  --color-slate-50: #FAF7EF; --color-slate-100: #F3EDDF; --color-slate-200: #E4DCC8; --color-slate-300: #CFC4AA; --color-slate-400: #A39C84; --color-slate-500: #6E6D57; --color-slate-600: #5A5E4A; --color-slate-700: #434A3A; --color-slate-800: #2B3528; --color-slate-900: #1B261D; --color-slate-950: #111A13;
+  --color-cyan-50: #F1F6E6; --color-cyan-100: #E2ECCB; --color-cyan-200: #C8DA9F; --color-cyan-300: #A9C472; --color-cyan-400: #8DAE52; --color-cyan-500: #6E8B3D; --color-cyan-600: #577030; --color-cyan-700: #445827; --color-cyan-800: #364621; --color-cyan-900: #2C391D; --color-cyan-950: #161F0D;
+  --color-blue-50: #EEF5EF; --color-blue-100: #D6E8DA; --color-blue-200: #AFD1B6; --color-blue-300: #80B38B; --color-blue-400: #4F8F5E; --color-blue-500: #2F6E3F; --color-blue-600: #1E5A30; --color-blue-700: #1E4D2B; --color-blue-800: #1A3F24; --color-blue-900: #16331F; --color-blue-950: #0B1D11;
+  --color-purple-50: #FBF1EC; --color-purple-100: #F5DFD3; --color-purple-200: #EBBEA7; --color-purple-300: #DD9877; --color-purple-400: #CC7550; --color-purple-500: #B45A35; --color-purple-600: #9A4A2A; --color-purple-700: #7D3B22; --color-purple-800: #63301D; --color-purple-900: #4F2819; --color-purple-950: #2B130A;
+  --color-amber-50: #FBF6E6; --color-amber-100: #F5E9C2; --color-amber-200: #EBD58E; --color-amber-300: #DEBD5C; --color-amber-400: #CFA43C; --color-amber-500: #B8892B; --color-amber-600: #9A6F22; --color-amber-700: #7B571E; --color-amber-800: #63461C; --color-amber-900: #523A1A; --color-amber-950: #2F200C;
+  --color-sky-50: #F1F6E6; --color-sky-100: #E2ECCB; --color-sky-200: #C8DA9F; --color-sky-300: #A9C472; --color-sky-400: #8DAE52; --color-sky-500: #6E8B3D; --color-sky-600: #577030; --color-sky-700: #445827; --color-sky-800: #364621; --color-sky-900: #2C391D; --color-sky-950: #161F0D;
+  --color-indigo-50: #EEF5EF; --color-indigo-100: #D6E8DA; --color-indigo-200: #AFD1B6; --color-indigo-300: #80B38B; --color-indigo-400: #4F8F5E; --color-indigo-500: #2F6E3F; --color-indigo-600: #1E5A30; --color-indigo-700: #1E4D2B; --color-indigo-800: #1A3F24; --color-indigo-900: #16331F; --color-indigo-950: #0B1D11;
+  --color-violet-50: #FBF1EC; --color-violet-100: #F5DFD3; --color-violet-200: #EBBEA7; --color-violet-300: #DD9877; --color-violet-400: #CC7550; --color-violet-500: #B45A35; --color-violet-600: #9A4A2A; --color-violet-700: #7D3B22; --color-violet-800: #63301D; --color-violet-900: #4F2819; --color-violet-950: #2B130A;
+  --color-fuchsia-50: #FBF1EC; --color-fuchsia-100: #F5DFD3; --color-fuchsia-200: #EBBEA7; --color-fuchsia-300: #DD9877; --color-fuchsia-400: #CC7550; --color-fuchsia-500: #B45A35; --color-fuchsia-600: #9A4A2A; --color-fuchsia-700: #7D3B22; --color-fuchsia-800: #63301D; --color-fuchsia-900: #4F2819; --color-fuchsia-950: #2B130A;
+  --color-pink-50: #FBF1EC; --color-pink-100: #F5DFD3; --color-pink-200: #EBBEA7; --color-pink-300: #DD9877; --color-pink-400: #CC7550; --color-pink-500: #B45A35; --color-pink-600: #9A4A2A; --color-pink-700: #7D3B22; --color-pink-800: #63301D; --color-pink-900: #4F2819; --color-pink-950: #2B130A;
+  --font-sans: var(--font-tea-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-tea-serif), Georgia, serif;
+  --font-mono: var(--font-tea-sans), ui-sans-serif, system-ui, sans-serif; /* bỏ chữ terminal */
+  --background: #F6F1E4;
+  --foreground: #1B261D;
+  --surface: #FFFDF7;
+  --border: #E2D9C3;
+  --text-muted: #5F6B5E;
+}
+html[data-site="tea"].dark {
+  --background: #121C15;
+  --foreground: #F3EDDF;
+  --surface: #18271D;
+  --border: #2B3A2E;
+  --text-muted: #B4B39C;
+}
+html[data-site="tea"] body { font-family: var(--font-tea-sans), Arial, sans-serif; }
+html[data-site="tea"] :is(h1, h2, h3, h4, .font-heading) { font-family: var(--font-tea-serif), Georgia, serif; letter-spacing: -0.01em; }
+html[data-site="tea"] ::selection { background: #E2ECCB; color: #1B261D; }
+/* glow neon → bóng mềm như giấy; kính mờ nhẹ lại */
+html[data-site="tea"] :is([class*="rgba(6,182,212"], [class*="rgba(34,211,238"], [class*="rgba(59,130,246"], [class*="rgba(168,85,247"], [class*="rgba(0,240,255"]) {
+  box-shadow: 0 10px 24px -16px rgba(30, 77, 43, 0.35) !important;
+}
+html[data-site="tea"] :is([class*="backdrop-blur-xl"], [class*="backdrop-blur-2xl"]) { backdrop-filter: blur(6px); }
+html[data-site="tea"] .bg-\[\#0B1120\], html[data-site="tea"].dark .dark\:bg-\[\#0B1120\] { background-color: #14231A; }
+html[data-site="tea"] .bg-\[\#030712\], html[data-site="tea"].dark .dark\:bg-\[\#030712\] { background-color: #0F1A12; }
+html[data-site="tea"] .bg-\[\#0F172A\], html[data-site="tea"].dark .dark\:bg-\[\#0F172A\] { background-color: #18271D; }
+html[data-site="tea"] .bg-\[\#070B14\], html[data-site="tea"].dark .dark\:bg-\[\#070B14\] { background-color: #F6F1E4; }
+html[data-site="tea"] .bg-\[\#1E293B\], html[data-site="tea"].dark .dark\:bg-\[\#1E293B\] { background-color: #26362A; }
+html[data-site="tea"] .bg-\[\#020617\], html[data-site="tea"].dark .dark\:bg-\[\#020617\] { background-color: #0E170F; }
+html[data-site="tea"] .text-\[\#00F0FF\] { color: #6E8B3D; }
+html[data-site="tea"] .bg-\[\#00F0FF\] { background-color: #6E8B3D; }
+html[data-site="tea"] .border-\[\#00F0FF\] { border-color: #6E8B3D; }
+/* class tự định nghĩa ở trên có màu xanh/cyan viết cứng → tông chè */
+html[data-site="tea"] :is(.gradient-ai-text, .gradient-ai-bg, .btn-primary, .text-gradient-cyan-blue, .text-gradient-blue-purple, .pipeline-line-fill), html[data-site="tea"] .nav-link-underline::after {
+  background-image: linear-gradient(to right, #1E4D2B, #6E8B3D);
+}
+html[data-site="tea"] :is(.gradient-ai-bg:hover, .btn-primary:hover) { background-image: linear-gradient(to right, #173D22, #577030); }
+html[data-site="tea"] .text-gradient-emerald-cyan { background-image: linear-gradient(135deg, #6E8B3D, #B8892B); }
+html[data-site="tea"] .accent-line-bottom::after { background: linear-gradient(90deg, transparent, rgba(110,139,61,.5), rgba(184,137,43,.5), transparent); }
+html[data-site="tea"] :is(.glow-cyan, .glow-blue) { box-shadow: 0 10px 24px -14px rgba(30, 77, 43, 0.35); }
+html[data-site="tea"].dark .bento-card:hover, html[data-site="tea"] .glassbox-card:hover { border-color: rgba(110, 139, 61, 0.35); box-shadow: 0 10px 30px -14px rgba(30, 77, 43, 0.25); }
+html[data-site="tea"] .input-field:focus { border-color: #6E8B3D; box-shadow: 0 0 0 2px rgba(110, 139, 61, 0.3); }
+html[data-site="tea"] .focus-ring:focus-visible { outline-color: rgba(110, 139, 61, 0.7); }
+/* màu biểu đồ SVG viết cứng (recharts fill/stroke) → tông chè; CSS thắng thuộc tính trình bày */
+html[data-site="tea"] [fill="#00F0FF" i], html[data-site="tea"] [fill="#06B6D4" i], html[data-site="tea"] [fill="#22D3EE" i], html[data-site="tea"] [fill="#0EA5E9" i], html[data-site="tea"] [fill="#0891B2" i] { fill: #6E8B3D; }
+html[data-site="tea"] [stroke="#00F0FF" i], html[data-site="tea"] [stroke="#06B6D4" i], html[data-site="tea"] [stroke="#22D3EE" i], html[data-site="tea"] [stroke="#0EA5E9" i], html[data-site="tea"] [stroke="#0891B2" i] { stroke: #6E8B3D; }
+html[data-site="tea"] [stop-color="#00F0FF" i], html[data-site="tea"] [stop-color="#06B6D4" i], html[data-site="tea"] [stop-color="#22D3EE" i], html[data-site="tea"] [stop-color="#0EA5E9" i], html[data-site="tea"] [stop-color="#0891B2" i] { stop-color: #6E8B3D; }
+html[data-site="tea"] [fill="#3B82F6" i], html[data-site="tea"] [fill="#2563EB" i], html[data-site="tea"] [fill="#1D4ED8" i], html[data-site="tea"] [fill="#60A5FA" i] { fill: #1E5A30; }
+html[data-site="tea"] [stroke="#3B82F6" i], html[data-site="tea"] [stroke="#2563EB" i], html[data-site="tea"] [stroke="#1D4ED8" i], html[data-site="tea"] [stroke="#60A5FA" i] { stroke: #1E5A30; }
+html[data-site="tea"] [stop-color="#3B82F6" i], html[data-site="tea"] [stop-color="#2563EB" i], html[data-site="tea"] [stop-color="#1D4ED8" i], html[data-site="tea"] [stop-color="#60A5FA" i] { stop-color: #1E5A30; }
+html[data-site="tea"] [fill="#8B5CF6" i], html[data-site="tea"] [fill="#6366F1" i], html[data-site="tea"] [fill="#A855F7" i], html[data-site="tea"] [fill="#7C3AED" i] { fill: #9A4A2A; }
+html[data-site="tea"] [stroke="#8B5CF6" i], html[data-site="tea"] [stroke="#6366F1" i], html[data-site="tea"] [stroke="#A855F7" i], html[data-site="tea"] [stroke="#7C3AED" i] { stroke: #9A4A2A; }
+html[data-site="tea"] [stop-color="#8B5CF6" i], html[data-site="tea"] [stop-color="#6366F1" i], html[data-site="tea"] [stop-color="#A855F7" i], html[data-site="tea"] [stop-color="#7C3AED" i] { stop-color: #9A4A2A; }
+html[data-site="tea"] .bg-\[\#eecbff\] { background-color: #F5DFD3; }
+/* chữ chú thích biểu đồ: recharts ghi màu vào style inline */
+html[data-site="tea"] [style^="color: rgb(0, 240, 255)"], html[data-site="tea"] [style*="; color: rgb(0, 240, 255)"], html[data-site="tea"] [style^="color: rgb(6, 182, 212)"], html[data-site="tea"] [style*="; color: rgb(6, 182, 212)"], html[data-site="tea"] [style^="color: rgb(34, 211, 238)"], html[data-site="tea"] [style*="; color: rgb(34, 211, 238)"], html[data-site="tea"] [style^="color: rgb(14, 165, 233)"], html[data-site="tea"] [style*="; color: rgb(14, 165, 233)"] { color: #6E8B3D !important; }
+html[data-site="tea"] [style^="color: rgb(59, 130, 246)"], html[data-site="tea"] [style*="; color: rgb(59, 130, 246)"], html[data-site="tea"] [style^="color: rgb(37, 99, 235)"], html[data-site="tea"] [style*="; color: rgb(37, 99, 235)"] { color: #1E5A30 !important; }
+html[data-site="tea"] [style^="color: rgb(139, 92, 246)"], html[data-site="tea"] [style*="; color: rgb(139, 92, 246)"], html[data-site="tea"] [style^="color: rgb(99, 102, 241)"], html[data-site="tea"] [style*="; color: rgb(99, 102, 241)"], html[data-site="tea"] [style^="color: rgb(168, 85, 247)"], html[data-site="tea"] [style*="; color: rgb(168, 85, 247)"] { color: #9A4A2A !important; }
+/* chất liệu giấy dó: hạt mịn phủ toàn app (bản chè) */
+html[data-site="tea"] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes tea-mist { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12%); } }
+.tea-mist { animation: tea-mist 46s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tea-mist { animation: none; } }
+
+/* hạt nhiễu như giấy ảnh, phủ lên nền tối của sân khấu chè */
+.tea-grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }

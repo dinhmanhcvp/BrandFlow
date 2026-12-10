@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk, Be_Vietnam_Pro, Noto_Serif } from "next/font/google";
+import { IS_TEA } from "@/lib/siteVariant";
 import "./globals.css";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -15,8 +16,12 @@ const spaceGrotesk = Space_Grotesk({
  subsets: ["latin"],
 });
 
+// Font của bản "Chè Thái Nguyên": không preload, chỉ tải khi html[data-site=tea] dùng tới
+const teaSans = Be_Vietnam_Pro({ variable: "--font-tea-sans", subsets: ["vietnamese", "latin"], weight: ["400", "500", "600", "700", "800"], preload: false });
+const teaSerif = Noto_Serif({ variable: "--font-tea-serif", subsets: ["vietnamese", "latin"], weight: ["500", "600", "700"], preload: false });
+
 export const metadata: Metadata = {
- title: "BrandFlow | Multi-Trợ lý AI AI Marketing Platform",
+ title: IS_TEA ? "BrandFlow Thái Nguyên | Trợ lý marketing cho doanh nghiệp chè" : "BrandFlow | Multi-Trợ lý AI AI Marketing Platform",
  description: "An automated marketing team featuring detailed planning, brand identity creation, content generation, and financial risk warnings.",
 };
 
@@ -28,11 +33,12 @@ export default function RootLayout({
  return (
  <html
  lang="en"
- className={`${inter.variable} ${spaceGrotesk.variable}`}
+ className={`${inter.variable} ${spaceGrotesk.variable} ${teaSans.variable} ${teaSerif.variable}`}
+ data-site={IS_TEA ? "tea" : undefined}
  suppressHydrationWarning
  >
  <body className="antialiased font-sans min-h-screen overflow-x-hidden transition-colors duration-300">
- <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+ <ThemeProvider attribute="class" defaultTheme={IS_TEA ? "light" : "dark"} enableSystem={false} disableTransitionOnChange>
  <LanguageProvider>
  <LayoutWrapper>
  {children}

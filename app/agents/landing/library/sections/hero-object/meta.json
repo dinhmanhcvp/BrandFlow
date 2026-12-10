@@ -17,7 +17,8 @@
     "lede": {"max_chars": 120},
     "seal": {"max_chars": 6, "required": false},
     "seal_top": {"max_chars": 10, "required": false},
-    "profile": {"max_chars": 4, "required": false}
+    "profile": {"max_chars": 4, "required": false},
+    "grade": {"max_chars": 8, "required": false}
   },
   "slots": {"object-still": "1:1"},
   "layers": ["layout", "material", "type", "media", "motion"],

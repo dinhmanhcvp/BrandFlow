@@ -6,6 +6,15 @@ import PricingSection from '@/components/landing/PricingSection';
 import Footer from '@/components/landing/Footer';
 import EbookLeadMagnet from '@/components/landing/EbookLeadMagnet';
 import { Terminal, BrainCircuit, LineChart } from 'lucide-react';
+import TeaHero from '@/components/landing/tea/TeaHero';
+import TeaStory from '@/components/landing/tea/TeaStory';
+import TeaNumbers from '@/components/landing/tea/TeaNumbers';
+import TeaRegions from '@/components/landing/tea/TeaRegions';
+import TeaCraft from '@/components/landing/tea/TeaCraft';
+import TeaGrades from '@/components/landing/tea/TeaGrades';
+import TeaSeasons from '@/components/landing/tea/TeaSeasons';
+import TeaMaterials from '@/components/landing/tea/TeaMaterials';
+import { IS_TEA } from '@/lib/siteVariant';
 
 export default function LandingPage() {
   return (
@@ -13,7 +22,8 @@ export default function LandingPage() {
       <Navbar />
 
       <main>
-        <HeroSection />
+        {/* Bản Thái Nguyên: mở bằng câu chuyện hộ chè trước khi vào tính năng */}
+        {IS_TEA ? <><TeaHero /><TeaNumbers /><TeaRegions /><TeaCraft /><TeaGrades /><TeaMaterials /><TeaSeasons /><TeaStory /></> : <HeroSection />}
         <MetricsBanner />
 
         {/* Lead Magnet - Ebook Section */}

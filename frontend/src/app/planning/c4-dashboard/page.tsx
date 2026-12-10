@@ -1,4 +1,5 @@
 "use client";
+import { IS_TEA } from '@/lib/siteVariant';
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React, { useState, useSyncExternalStore } from 'react';
@@ -7,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
 import { AlertTriangle, TrendingDown, RefreshCw, Zap, TrendingUp, CheckCircle2, Factory } from 'lucide-react';
 
-const NORMAL_DATA = [
+const NORMAL_DATA_BEP = [
  { month: 'T1', 'Kênh Food App': 500, 'Kênh Zalo & B2B': 150, profit: 45 },
  { month: 'T2', 'Kênh Food App': 520, 'Kênh Zalo & B2B': 200, profit: 52 },
  { month: 'T3', 'Kênh Food App': 550, 'Kênh Zalo & B2B': 280, profit: 65 },
@@ -16,7 +17,7 @@ const NORMAL_DATA = [
  { month: 'T6', 'Kênh Food App': 450, 'Kênh Zalo & B2B': 580, profit: 120 },
 ];
 
-const SHOCK_DATA = [
+const SHOCK_DATA_BEP = [
  { month: 'T1', 'Kênh Food App': 500, 'Kênh Zalo & B2B': 150, profit: 45 },
  { month: 'T2', 'Kênh Food App': 520, 'Kênh Zalo & B2B': 200, profit: 52 },
  { month: 'T3', 'Kênh Food App': 550, 'Kênh Zalo & B2B': 280, profit: 65 },
@@ -25,7 +26,7 @@ const SHOCK_DATA = [
  { month: 'T6', 'Kênh Food App': 800, 'Kênh Zalo & B2B': 310, profit: -80 }, 
 ];
 
-const RECOVERY_DATA = [
+const RECOVERY_DATA_BEP = [
  { month: 'T1', 'Kênh Food App': 500, 'Kênh Zalo & B2B': 150, profit: 45 },
  { month: 'T2', 'Kênh Food App': 520, 'Kênh Zalo & B2B': 200, profit: 52 },
  { month: 'T3', 'Kênh Food App': 550, 'Kênh Zalo & B2B': 280, profit: 65 },
@@ -33,6 +34,15 @@ const RECOVERY_DATA = [
  { month: 'T5', 'Kênh Food App': 300, 'Kênh Zalo & B2B': 600, profit: 55 }, // AI Pivot Start (Tắt Ads App)
  { month: 'T6', 'Kênh Food App': 150, 'Kênh Zalo & B2B': 950, profit: 185 }, // B2B Success, High Margin
 ];
+
+
+// Bản chè: kênh 1 = bán qua thương lái, kênh 2 = bán lẻ Zalo & quà Tết doanh nghiệp (triệu đồng/tháng)
+const K1 = IS_TEA ? 'Bán qua thương lái' : 'Kênh Food App';
+const K2 = IS_TEA ? 'Bán lẻ Zalo & quà Tết' : 'Kênh Zalo & B2B';
+const tea = (rows: [string, number, number, number][]) => rows.map(([month, a, b, profit]) => ({ month, [K1]: a, [K2]: b, profit }));
+const NORMAL_DATA = IS_TEA ? tea([['T7', 130, 60, 20], ['T8', 128, 70, 22], ['T9', 120, 85, 25], ['T10', 115, 100, 29], ['T11', 108, 118, 33], ['T12', 100, 150, 41]]) : NORMAL_DATA_BEP;
+const SHOCK_DATA = IS_TEA ? tea([['T7', 130, 60, 20], ['T8', 128, 70, 22], ['T9', 120, 85, 25], ['T10', 150, 88, 9], ['T11', 175, 90, -4], ['T12', 190, 92, -12]]) : SHOCK_DATA_BEP;
+const RECOVERY_DATA = IS_TEA ? tea([['T7', 130, 60, 20], ['T8', 128, 70, 22], ['T9', 120, 85, 25], ['T10', 150, 88, 9], ['T11', 95, 140, 30], ['T12', 80, 185, 47]]) : RECOVERY_DATA_BEP;
 
 export default function PageC4Dashboard() {
  const { saveStatus } = useAutoSaveForm('c4-dashboard', { items: [] });
@@ -63,7 +73,7 @@ export default function PageC4Dashboard() {
        </div>
        <div>
         <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Demo Workspace</div>
-        <div className="text-lg font-black text-white">Bếp Nhà Mộc — Cơm gia đình · Cầu Giấy & Hà Đông</div>
+        <div className="text-lg font-black text-white">{IS_TEA ? "Chè Đồi Nắng — Hộ chè ba đời · Tân Cương, Thái Nguyên" : "Bếp Nhà Mộc — Cơm gia đình · Cầu Giấy & Hà Đông"}</div>
        </div>
       </div>
       {scenario === 'normal' && (
@@ -84,14 +94,14 @@ export default function PageC4Dashboard() {
           <TrendingDown className="w-6 h-6 text-red-500" />
          </div>
          <div className="flex-1">
-          <h3 className="text-xl font-black text-red-400 mb-2">CẢNH BÁO: Bán càng nhiều càng lỗ (Biên lợi nhuận âm)</h3>
+          <h3 className="text-xl font-black text-red-400 mb-2">{IS_TEA ? "CẢNH BÁO: Bán càng nhiều cho thương lái càng lỗ (Biên lợi nhuận âm)" : "CẢNH BÁO: Bán càng nhiều càng lỗ (Biên lợi nhuận âm)"}</h3>
           <p className="text-sm text-slate-300 mb-4 leading-relaxed">
-           <strong>Phân tích nguyên nhân (Ngoại cảnh):</strong> Nền tảng Giao thức ăn (App) vừa thay đổi thuật toán, ép buộc nhà hàng phải mua gói hiển thị &quot;Freeship Xtra Plus&quot;, đẩy tổng chi phí chiết khấu lên mức 35%. Điều này khiến Kênh App rơi vào trạng thái &quot;Bleeding&quot; (Chảy máu dòng tiền) dù doanh số tăng.
+           <strong>Phân tích nguyên nhân (Ngoại cảnh):</strong> {IS_TEA ? "Lứa thu được mùa, thương lái đồng loạt hạ giá thu mua chè búp 25% và đòi trả chậm 30 ngày. Nhà đẩy thêm hàng cho thương lái để có tiền công hái, nên sản lượng tăng mà mỗi kg lỗ công sao." : <>Nền tảng Giao thức ăn (App) vừa thay đổi thuật toán, ép buộc nhà hàng phải mua gói hiển thị &quot;Freeship Xtra Plus&quot;, đẩy tổng chi phí chiết khấu lên mức 35%. Điều này khiến Kênh App rơi vào trạng thái &quot;Bleeding&quot; (Chảy máu dòng tiền) dù doanh số tăng.</>}
           </p>
           <div className="flex gap-4">
            <div className="flex-1 bg-black/40 p-3 rounded-xl border border-red-500/20">
-            <div className="text-xs text-red-400 font-bold">Doanh số Kênh App</div>
-            <div className="text-2xl font-black text-white">📈 +30%</div>
+            <div className="text-xs text-red-400 font-bold">{IS_TEA ? "Sản lượng bán thương lái" : "Doanh số Kênh App"}</div>
+            <div className="text-2xl font-black text-white">{IS_TEA ? "📈 +45%" : "📈 +30%"}</div>
            </div>
            <div className="flex-1 bg-black/40 p-3 rounded-xl border border-red-500/20">
             <div className="text-xs text-red-400 font-bold">Biên lợi nhuận ròng</div>
@@ -106,7 +116,7 @@ export default function PageC4Dashboard() {
            <div className="text-xs font-bold text-blue-400 uppercase">AI CMO Đề Xuất Pivot</div>
           </div>
           <p className="text-[11px] text-slate-300 mb-4">
-           Kênh App hiện tại không còn khả năng sinh lời. Đề xuất: Tắt ngay lập tức 100% quảng cáo nội sàn. Dịch chuyển toàn bộ ngân sách sang <strong>Remarketing Zalo OA</strong> và phát triển <strong>Mâm Cơm Gia Đình/Cơm B2B</strong>.
+           {IS_TEA ? <>Bán thêm cho thương lái ở giá này là lỗ công sao. Đề xuất: giữ chè móc câu lứa thu lại, không xả giá. Dồn ngân sách sang <strong>Zalo nhắc khách quen</strong> và <strong>hộp quà Tết doanh nghiệp</strong> (chốt đơn trước 15/12).</> : <>Kênh App hiện tại không còn khả năng sinh lời. Đề xuất: Tắt ngay lập tức 100% quảng cáo nội sàn. Dịch chuyển toàn bộ ngân sách sang <strong>Remarketing Zalo OA</strong> và phát triển <strong>Mâm Cơm Gia Đình/Cơm B2B</strong>.</>}
           </p>
           <button onClick={triggerAIPivot} className="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg transition-colors">
            Áp dụng Chiến lược Pivoting mới
@@ -122,8 +132,8 @@ export default function PageC4Dashboard() {
        <div className="flex items-center gap-3">
         <CheckCircle2 className="w-6 h-6 text-emerald-500" />
         <div>
-         <h3 className="text-sm font-black text-emerald-400">Chiến lược Zalo Direct & B2B Pivot đã được kích hoạt thành công</h3>
-         <p className="text-xs text-emerald-500/80">Hệ thống đã tự động dừng Ads trên nền tảng trung gian, chuyển dòng tiền đầu tư sang Loyalty Program và B2B Catering.</p>
+         <h3 className="text-sm font-black text-emerald-400">{IS_TEA ? "Đã chuyển hướng: bán lẻ Zalo & quà Tết doanh nghiệp" : "Chiến lược Zalo Direct & B2B Pivot đã được kích hoạt thành công"}</h3>
+         <p className="text-xs text-emerald-500/80">{IS_TEA ? "Giảm hàng bán thương lái, giữ chè ngon cho khách quen; ngân sách chuyển sang thẻ nhắc chè, tem QR và hộp quà mẫu cho 30 công ty." : "Hệ thống đã tự động dừng Ads trên nền tảng trung gian, chuyển dòng tiền đầu tư sang Loyalty Program và B2B Catering."}</p>
         </div>
        </div>
        <button onClick={() => setScenario('normal')} className="text-xs font-bold text-emerald-500 hover:underline">
@@ -143,8 +153,8 @@ export default function PageC4Dashboard() {
         <XAxis dataKey="month" stroke="#94A3B8" fontSize={12} tickLine={false} axisLine={false} />
         <YAxis stroke="#94A3B8" fontSize={12} tickLine={false} axisLine={false} />
         <RechartsTooltip contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '12px' }} />
-        <Line type="monotone" dataKey="Kênh Food App" stroke="#F43F5E" strokeWidth={4} dot={{ r: 4, fill: '#F43F5E' }} activeDot={{ r: 6 }} />
-        <Line type="monotone" dataKey="Kênh Zalo & B2B" stroke="#EAB308" strokeWidth={4} dot={{ r: 4, fill: '#EAB308' }} />
+        <Line type="monotone" dataKey={K1} stroke="#F43F5E" strokeWidth={4} dot={{ r: 4, fill: '#F43F5E' }} activeDot={{ r: 6 }} />
+        <Line type="monotone" dataKey={K2} stroke="#EAB308" strokeWidth={4} dot={{ r: 4, fill: '#EAB308' }} />
        </LineChart>
       </ResponsiveContainer>
      </div>

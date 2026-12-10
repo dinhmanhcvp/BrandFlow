@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import AgentDesk from '@/components/agents/AgentDesk';
 import { apiBase } from '@/lib/landing/api';
+import { IS_TEA } from '@/lib/siteVariant';
 import {
  DEMO_ASK_SUGGESTIONS,
  DEMO_INITIAL_UPLOAD_REPORTS,
@@ -24,6 +25,10 @@ import {
 } from '@/mocks/bepNhaMocDataHubDemo';
 
 const API_URL = apiBase();
+// Bản Thái Nguyên dùng kho demo của hộ Chè Đồi Nắng (mocks/cheDoiNangDataHubDemo.ts)
+const DEMO_BRAND = IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc';
+const DEMO_ZIP = IS_TEA ? 'CheDoiNang_DataHub_Demo.zip' : 'BepNhaMoc_DataHub_Demo.zip';
+const DEMO_ROWS = IS_TEA ? { vi: '12.046', en: '12,046' } : { vi: '148.640+', en: '148,640+' };
 const TABULAR = /\.(xlsx|xlsm|xls|csv)$/i;
 // Mỗi request chỉ tải file lên (server trả job_id ngay), số hóa chạy nền → batch chỉ để giới hạn dung lượng request
 const BATCH_SIZE = 50;
@@ -118,6 +123,7 @@ function checkIsAdminSession(): boolean {
  if (typeof window === 'undefined') return false;
  return (
   localStorage.getItem('brandflow_token') === 'mock_admin_token' ||
+  (IS_TEA && localStorage.getItem('brandflow_token') === 'mock_chedoinang_token') ||
   localStorage.getItem('brandflow_is_admin') === 'true' ||
   localStorage.getItem('brandflow_email') === 'admin@brandflow.ai' ||
   localStorage.getItem('brandflow_user_id') === 'admin'
@@ -442,9 +448,11 @@ export default function DataHubPage() {
        : asking
        ? 'Mình đang chạy truy vấn SQL trên kho DuckDB nội bộ và kiểm tra dòng nguồn (lineage)…'
        : demoMode && demoState.brief.files > 0
-       ? `Kho dữ liệu Bếp Nhà Mộc (Cầu Giấy & Hà Đông) đã sẵn sàng: ${demoState.catalog.files} file, ${demoState.catalog.data_rows.toLocaleString('vi-VN')} dòng đã chuẩn hóa. Bạn có thể xác nhận ánh xạ cột hoặc hỏi về món, kênh bán, khách Zalo, marketing và đánh giá.`
+       ? (IS_TEA
+        ? 'Kho dữ liệu hộ Chè Đồi Nắng (lò sao, 2,4 ha đồi nhà & 11 hộ liên kết) đã sẵn sàng: 11 file nguồn, 12.046 dòng đã chuẩn hóa — sổ bán hàng, phiếu cân thương lái, sổ thu búp, đơn Zalo/Shopee, quà Tết. Bạn có thể xác nhận ánh xạ cột hoặc hỏi số liệu doanh thu, giá mỗi kg, kênh bán, công nợ quà Tết.'
+        : `Kho dữ liệu Bếp Nhà Mộc (Cầu Giấy & Hà Đông) đã sẵn sàng: ${demoState.catalog.files} file, ${demoState.catalog.data_rows.toLocaleString('vi-VN')} dòng đã chuẩn hóa. Bạn có thể xác nhận ánh xạ cột hoặc hỏi về món, kênh bán, khách Zalo, marketing và đánh giá.`)
        : demoMode
-       ? 'Kéo thả thư mục Excel/CSV của Bếp Nhà Mộc vào bên dưới (hoặc bấm "Số hóa tự động bộ mẫu" trên thanh Admin) để xem mình tự dọn bảng lộn xộn, tháo ma trận tháng, chặn file trùng và nối dữ liệu chuẩn.'
+       ? `Kéo thả thư mục Excel/CSV của ${DEMO_BRAND} vào bên dưới (hoặc bấm "Số hóa tự động bộ mẫu" trên thanh Admin) để xem mình tự dọn bảng lộn xộn, tháo ma trận tháng, chặn file trùng và nối dữ liệu chuẩn.`
        : 'Gửi mình file Excel hoặc CSV. Mình dọn dữ liệu, nối các bảng và chuẩn bị để các trợ lý khác trả lời bằng số thật của bạn.'
      }
     />
@@ -461,22 +469,22 @@ export default function DataHubPage() {
           {!demoMode
            ? (lang === 'vi' ? 'Đang dùng: Kho dữ liệu thật (Backend)' : 'Using: Live Backend Warehouse')
            : demoState.brief.files > 0
-           ? (lang === 'vi' ? `Đã số hóa: Bếp Nhà Mộc (${demoState.catalog.data_rows.toLocaleString('vi-VN')} dòng · chỉ trong phiên demo)` : `Digitized: Bếp Nhà Mộc (${demoState.catalog.data_rows.toLocaleString('en-US')} rows · demo session only)`)
-           : (lang === 'vi' ? `Sẵn sàng kéo thả Demo: Bếp Nhà Mộc (${DEMO_INITIAL_UPLOAD_REPORTS.length} file Excel/CSV mẫu)` : `Ready for Live Upload: Bếp Nhà Mộc (${DEMO_INITIAL_UPLOAD_REPORTS.length} sample Excel/CSV files)`)}
+           ? (IS_TEA ? (lang === 'vi' ? `Đã số hóa: ${DEMO_BRAND} (${DEMO_ROWS.vi} dòng · Cô lập an toàn)` : `Digitized: ${DEMO_BRAND} (${DEMO_ROWS.en} rows · Isolated)`) : (lang === 'vi' ? `Đã số hóa: Bếp Nhà Mộc (${demoState.catalog.data_rows.toLocaleString('vi-VN')} dòng · chỉ trong phiên demo)` : `Digitized: Bếp Nhà Mộc (${demoState.catalog.data_rows.toLocaleString('en-US')} rows · demo session only)`))
+           : (IS_TEA ? (lang === 'vi' ? `Sẵn sàng kéo thả Demo: ${DEMO_BRAND} (11 file Excel/CSV mẫu)` : `Ready for Live Upload: ${DEMO_BRAND} (11 sample Excel/CSV files)`) : (lang === 'vi' ? `Sẵn sàng kéo thả Demo: Bếp Nhà Mộc (${DEMO_INITIAL_UPLOAD_REPORTS.length} file Excel/CSV mẫu)` : `Ready for Live Upload: Bếp Nhà Mộc (${DEMO_INITIAL_UPLOAD_REPORTS.length} sample Excel/CSV files)`))}
          </span>
         </div>
         <p className="text-xs text-slate-700 dark:text-slate-300">
          {lang === 'vi'
-          ? 'Tải bộ file Excel/CSV lộn xộn của Bếp Nhà Mộc về máy để kéo thả trực tiếp vào ô bên dưới (hoặc bấm Số hóa 1 chạm). Toàn bộ demo nhúng riêng cho Admin, không chạm luồng lõi.'
-          : 'Download the messy Bếp Nhà Mộc Excel/CSV bundle to drag-and-drop live below (or click 1-touch digitize). Strictly isolated to Admin.'}
+          ? `Tải bộ file Excel/CSV lộn xộn của ${DEMO_BRAND} về máy để kéo thả trực tiếp vào ô bên dưới (hoặc bấm Số hóa 1 chạm). Toàn bộ demo nhúng riêng cho Admin, không chạm luồng lõi.`
+          : `Download the messy ${DEMO_BRAND} Excel/CSV bundle to drag-and-drop live below (or click 1-touch digitize). Strictly isolated to Admin.`}
         </p>
        </div>
        <div className="flex flex-wrap items-center gap-2 shrink-0">
         {demoMode && (
          <>
           <a
-           href="/demo-data/BepNhaMoc_DataHub_Demo.zip"
-           download="BepNhaMoc_DataHub_Demo.zip"
+           href={`/demo-data/${DEMO_ZIP}`}
+           download={DEMO_ZIP}
            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-cyan-300 dark:border-cyan-500/40 bg-white dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-slate-700 text-cyan-800 dark:text-cyan-200 text-xs font-bold transition-colors"
           >
            <Download className="w-3.5 h-3.5" />
@@ -541,7 +549,7 @@ export default function DataHubPage() {
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
          >
           {adminUseLiveWarehouse
-           ? (lang === 'vi' ? 'Bật Demo Bếp Nhà Mộc' : 'Switch to Bếp Nhà Mộc Demo')
+           ? (lang === 'vi' ? `Bật Demo ${DEMO_BRAND}` : `Switch to ${DEMO_BRAND} Demo`)
            : (lang === 'vi' ? 'Chuyển sang Kho thật' : 'Switch to Live Warehouse')}
          </button>
         )}

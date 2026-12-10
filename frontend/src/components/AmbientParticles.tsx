@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { IS_TEA } from '@/lib/siteVariant';
 import { useMounted } from "@/hooks/useMounted";
 import { motion } from "framer-motion";
 
@@ -22,6 +23,7 @@ export default function AmbientParticles() {
   return <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none" />;
  }
 
+ if (IS_TEA) return null; // bản chè Thái Nguyên: không hạt sáng bay kiểu high-tech
  return (
   <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
    {particles.map((p) => (

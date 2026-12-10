@@ -5,6 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, PenSquare, Palette, Share2, Calculator, CheckCircle2, Zap, ArrowRight, Activity, Smartphone, Hash, Heart, MessageCircle, RefreshCw, LayoutTemplate, Type, Box, Network, Users, Calendar, Clock, Target, AlignLeft, CheckSquare, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
+import { IS_TEA } from '@/lib/siteVariant';
+import { DEMO_ASSETS } from '@/mocks/bepNhaMocProfile';
+import { TEA_BUDGET, TEA_P3_CONTENT, TEA_P3_DESIGN, TEA_P3_AGENTS, teaP3Plan } from '@/mocks/teaScreens';
 
 export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNext: () => void, onBack: () => void, globalBudget: string }) {
  const { language } = useLanguage();
@@ -17,7 +20,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
  // Luôn sử dụng bản mock Bếp Nhà Mộc chi tiết, chuyên nghiệp theo yêu cầu người dùng
  const isBepNhaMoc = true;
 
- let totalBudget = 35000000; // Khớp với ngân sách 35 triệu chốt từ phiên tranh luận Bếp Nhà Mộc
+ let totalBudget = IS_TEA ? TEA_BUDGET : 35000000; // Khớp với ngân sách 35 triệu chốt từ phiên tranh luận Bếp Nhà Mộc
  if (businessIntent?.mode === 'budget_first' && businessIntent?.budget) {
   totalBudget = businessIntent.budget;
  } else if (businessIntent?.mode === 'idea_first') {
@@ -30,7 +33,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
   return val.toLocaleString() + 'đ';
  };
 
- const contentMock = isBepNhaMoc ? {
+ const contentMock = IS_TEA ? TEA_P3_CONTENT : isBepNhaMoc ? {
   pillars: [
    {
     title: "Thực đơn hôm nay (trước 10h00)",
@@ -71,7 +74,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
   ]
  };
 
- const designMock = isBepNhaMoc ? {
+ const designMock = IS_TEA ? TEA_P3_DESIGN : isBepNhaMoc ? {
   colors: [
    { hex: "#4A3728", name: "Đất nâu ấm", usage: "Text chính, viền, logo" },
    { hex: "#C4622D", name: "Kho nâu đỏ", usage: "CTA, nhãn giá, tiêu đề nổi bật" },
@@ -91,7 +94,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
   colors: [{ hex: "#000", name: "Black", usage: "Primary" }], typography: { heading: "Arial", body: "Arial" }, guidelines: ["Minimalism"]
  };
 
- const agentsMock = [
+ const agentsMock = IS_TEA ? TEA_P3_AGENTS : [
   {
    role: "Content Strategist Trợ lý AI",
    avatar: "bg-pink-500",
@@ -118,7 +121,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
   }
  ];
 
- const planMock = isBepNhaMoc ? [
+ const planMock = IS_TEA ? teaP3Plan(totalBudget, formatCurrency) : isBepNhaMoc ? [
   { 
    id: "TSK-01",
    name: "Thẻ QR 'Đặt lại qua Zalo' & Zalo OA", 
@@ -194,9 +197,9 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
    // có chủ đích: mở panel chưa sinh thì bắt đầu chuỗi hẹn giờ của hiệu ứng sinh nội dung
    // eslint-disable-next-line react-hooks/set-state-in-effect
    setIsGenerating(true);
-   setGeneratingStepText('1/3. Trợ lý chiến lược đang bóc tách kết luận phòng họp & ngân sách 35 triệu Bếp Nhà Mộc...');
+   setGeneratingStepText(IS_TEA ? '1/3. Trợ lý chiến lược đang bóc tách kết luận phòng họp & ngân sách 14 triệu Chè Đồi Nắng...' : '1/3. Trợ lý chiến lược đang bóc tách kết luận phòng họp & ngân sách 35 triệu Bếp Nhà Mộc...');
    const t1 = setTimeout(() => {
-    setGeneratingStepText('2/3. Trợ lý nội dung đang cấu trúc trụ cột nội dung & 3 persona Minh, Lan, Thảo...');
+    setGeneratingStepText(IS_TEA ? '2/3. Trợ lý nội dung đang cấu trúc trụ cột nội dung & 3 persona Bác Bình, Chị Hương, Mai...' : '2/3. Trợ lý nội dung đang cấu trúc trụ cột nội dung & 3 persona Minh, Lan, Thảo...');
    }, 800);
    const t2 = setTimeout(() => {
     setGeneratingStepText('3/3. Đang lập ma trận thực thi đa kênh & tối ưu cấu trúc chi phí...');
@@ -433,7 +436,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
            </h4>
            <div className="w-full aspect-video rounded-2xl overflow-hidden mb-8 relative group border border-slate-700 shadow-2xl">
             {isBepNhaMoc ? (
-             <img src="/assets/bep-nha-moc/banner.jpg" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Moodboard" />
+             <img src={DEMO_ASSETS.banner} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Moodboard" />
             ) : (
              <div className="w-full h-full bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">Waiting for generation...</div>
             )}
@@ -441,7 +444,7 @@ export default function Phase3_Tactics({ onNext, onBack, globalBudget }: { onNex
              <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
               <span className="px-2 py-1 bg-purple-500/20 text-purple-300 text-[10px] font-black uppercase tracking-widest rounded mb-3 inline-block border border-purple-500/30 backdrop-blur-md">Concept</span>
               <h5 className="text-white font-black text-xl tracking-wide">Ánh sáng cửa sổ buổi sáng</h5>
-              <p className="text-slate-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Suất cơm đủ món trên nền gỗ, ánh sáng tự nhiên, chỉ tăng nhẹ độ ấm.</p>
+              <p className="text-slate-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">{IS_TEA ? 'Đồi chè buổi sớm, sương mỏng, ánh vàng nước chè — tông ấm, không filter nặng.' : 'Suất cơm đủ món trên nền gỗ, ánh sáng tự nhiên, chỉ tăng nhẹ độ ấm.'}</p>
              </div>
             </div>
            </div>

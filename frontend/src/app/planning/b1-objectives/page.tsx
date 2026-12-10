@@ -2,16 +2,21 @@
 
 import { useAutoSaveForm } from '@/hooks/useAutoSaveForm';
 import React from 'react';
+import { IS_TEA } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
 import PastelTable from '@/components/b2b/PastelTable';
 import WizardNavigation from '@/components/b2b/WizardNavigation';
 import { RationaleTooltip } from '@/components/ui/RationaleTooltip';
 
-const OBJ_DATA = [
+const OBJ_DATA_BEP = [
  { pair: 'Thịt kho niêu / Dân văn phòng', vol: '120k phần', margin: '45%', strategy: 'Kích cầu qua Review TikTok & Reels', budget: '150 triệu' },
  { pair: 'Gói Cơm B2B / Doanh nghiệp', vol: '150 Hợp đồng', margin: '35%', strategy: 'Tiếp cận trực tiếp (Direct Sales)', budget: '50 triệu' },
 ];
+const OBJ_DATA = IS_TEA ? [
+ { pair: 'Chè móc câu / Khách quen', vol: '150 kg', margin: '30%', strategy: 'Zalo nhắc chè & tem QR truy xuất', budget: '5,5 triệu' },
+ { pair: 'Hộp quà Tết / Doanh nghiệp', vol: '8 công ty · 400 hộp', margin: '35%', strategy: 'Gửi hộp mẫu & báo giá trực tiếp', budget: '3 triệu' },
+] : OBJ_DATA_BEP;
 
 export default function PageB1Objectives() {
  const { localData, saveStatus } = useAutoSaveForm('b1-objectives', { items: [] });

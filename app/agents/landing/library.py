@@ -28,6 +28,7 @@ class SectionMeta(BaseModel):
   archetypes: list[str] = Field(default_factory=list)
   perf_cost: Literal["low", "mid", "high"] = "mid"
   object_pose: dict = Field(default_factory=dict)
+  js_from: list[str] = Field(default_factory=list)  # file .js mượn của section khác (vd. hero-object/tin.js), đứng đầu module
   example: dict = Field(default_factory=dict)
 
 

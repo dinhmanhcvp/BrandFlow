@@ -408,6 +408,15 @@ def extract_unified_dna(form_data: dict, document_content: str, tenant_id: str =
   form_str = json.dumps(form_data, ensure_ascii=False, indent=2) if form_data else "Không có dữ liệu form."
 
   try:
+    from app.agents.intake.cdn_profile import is_cdn, CDN_BRAND_DNA, cdn_intake
+    if is_cdn(safe_content) or (form_data and is_cdn(form_data)):
+      print("[MOCK MODE] extract_unified_dna intercepted for Che Doi Nang")
+      return {
+        "status": "success",
+        "message": "Phân tích Brand DNA (Mock) thành công.",
+        "data": dict(CDN_BRAND_DNA),
+        "intake_analysis": cdn_intake(),
+      }
     if "bepnhamoc" in safe_content.lower() or "bếp nhà mộc" in safe_content.lower() or (form_data and ("bepnhamoc" in str(form_data).lower() or "bếp nhà mộc" in str(form_data).lower())):
       from app.agents.intake.bnm_profile import BNM_BRAND_DNA, bnm_intake
       print("🕵️‍♂️ [MOCK MODE] extract_unified_dna intercepted for Bếp Nhà Mộc")

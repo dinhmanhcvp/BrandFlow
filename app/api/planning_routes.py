@@ -397,13 +397,15 @@ async def process_intake(request: RawInputRequest, user_id: Optional[str] = Depe
             brand_dna = {**brand_dna, "internal_data": internal_data}
 
         # --- SECRET MOCK MODE INTERCEPTOR ---
-        secret_keywords = ["hương viên trà quán", "mã demo 1", "bếp nhà mộc", "bepnhamoc"]
+        secret_keywords = ["hương viên trà quán", "mã demo 1", "bếp nhà mộc", "bepnhamoc", "chè đồi nắng", "chedoinang"]
         # chỉ tài khoản demo: khách thật có tên trùng (hay nhắc tới đối thủ) phải chạy pipeline thật
         if is_demo_user(user_id) and any(keyword in raw_text.lower() for keyword in secret_keywords):
             print("[MOCK MODE] Kich hoat du lieu gia lap...")
             await asyncio.sleep(5)  # Trễ 5s giả lập AI thinking để hiện Loading Spinner trên UI
             
-            if "bếp nhà mộc" in raw_text.lower() or "bepnhamoc" in raw_text.lower():
+            if "chè đồi nắng" in raw_text.lower() or "chedoinang" in raw_text.lower():
+                mock_file = "mock_data/che_doi_nang_strategy.md"
+            elif "bếp nhà mộc" in raw_text.lower() or "bepnhamoc" in raw_text.lower():
                 mock_file = "mock_data/bep_nha_moc_strategy.md"
             else:
                 mock_file = "mock_data/huong_vien_tra.md"
@@ -576,11 +578,12 @@ async def process_refine(request: RefineRequest, user_id: Optional[str] = Depend
         
         # --- SECRET MOCK MODE INTERCEPTOR ---
         plan_str = json.dumps(request.previous_plan, ensure_ascii=False)
-        if is_demo_user(user_id) and ("bếp nhà mộc" in plan_str.lower() or "bepnhamoc" in plan_str.lower().replace(" ", "")):
+        _is_cdn_plan = "chè đồi nắng" in plan_str.lower()
+        if is_demo_user(user_id) and (_is_cdn_plan or "bếp nhà mộc" in plan_str.lower() or "bepnhamoc" in plan_str.lower().replace(" ", "")):
             print("[MOCK MODE] Kich hoat Refine Mock cho Bep Nha Moc...")
             import asyncio
             await asyncio.sleep(4)
-            mock_file = "mock_data/bep_nha_moc_strategy.md"
+            mock_file = "mock_data/che_doi_nang_strategy.md" if _is_cdn_plan else "mock_data/bep_nha_moc_strategy.md"
             from app.workflows.engine_adapters import parse_mock_md
             mock_result = parse_mock_md(mock_file)
             plan = mock_result["final_plan"]

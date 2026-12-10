@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { cropForSlot, getImageUrl, putImage } from '@/lib/landing/images';
+import { cropForSlot, getImageUrl, putImage, seedSamples } from '@/lib/landing/images';
 import type { ImagePlan, ImageSlot } from '@/lib/landing/types';
 import { Chip, Label, Panel } from './ui';
 
@@ -12,7 +12,12 @@ function SlotCard({ slot }: { slot: ImageSlot }) {
   const [warn, setWarn] = useState<'small' | 'unsupported' | undefined>();
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => { getImageUrl(slot.slot).then(setUrl).catch(() => setUrl(null)); }, [slot.slot]);
+  useEffect(() => {
+    let dead = false;
+    // bản demo: ô trống thì điền ảnh mẫu trước rồi mới hiện
+    seedSamples([slot]).catch(() => ({})).then(() => getImageUrl(slot.slot)).then(u => { if (!dead) setUrl(u); }).catch(() => {});
+    return () => { dead = true; };
+  }, [slot]);
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
 
   const upload = async (f: File | undefined) => {

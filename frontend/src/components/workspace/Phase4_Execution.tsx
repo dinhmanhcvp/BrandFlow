@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
+import { TEA_BUDGET, TEA_P4_STREAMS, TEA_P4_LEDGER, TEA_P4_CHART } from '@/mocks/teaScreens';
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, 
   Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar
@@ -25,7 +27,7 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
   const isBepNhaMoc = true;
 
   // Ngân sách 35.000.000đ chốt từ phiên tranh luận đa tác nhân
-  const totalBudget = 35000000; 
+  const totalBudget = IS_TEA ? TEA_BUDGET : 35000000; 
 
   const formatCurrency = (val: number) => {
     return new Intl.NumberFormat('vi-VN').format(val) + 'đ';
@@ -41,8 +43,8 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
   }, []);
 
   // ── Multi-Track Gantt Streams ──
-  // Cùng kế hoạch 35 triệu / 6 tuần với báo cáo D.0 (7Ps); nguồn: docs/BepNhaMoc_BrandFlow.docx
-  const GANTT_STREAMS = [
+  // Cùng kế hoạch {IS_TEA ? "14 triệu / 6 tuần" : "35 triệu / 6 tuần"} với báo cáo D.0 (7Ps); nguồn: docs/BepNhaMoc_BrandFlow.docx
+  const GANTT_STREAMS = IS_TEA ? TEA_P4_STREAMS : [
     {
       id: 'stream-crm',
       title: 'Luồng 1: Kéo khách app về Zalo (Place + Process)',
@@ -249,7 +251,7 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
   ];
 
   // ── Financial Ledger Table Data ── (khớp 7Ps ở báo cáo D.0, tổng 35.000.000đ)
-  const BUDGET_LEDGER = [
+  const BUDGET_LEDGER = IS_TEA ? TEA_P4_LEDGER : [
     { category: 'Promotion — Facebook Ads 2km, chụp ảnh món thật, review Google Maps', allocated: 14000000, percentage: '40.0%', targetChannel: 'Facebook · Google Maps', expectedKpi: 'Có số đơn / chi phí mỗi kênh; giữ 4.3+ sao', status: 'audited' },
     { category: 'Process — Zalo OA, sổ khách hàng chung, giới hạn đơn nhóm', allocated: 7000000, percentage: '20.0%', targetChannel: 'Zalo OA', expectedKpi: 'Không lỗi đơn nhóm; 80+ liên hệ Zalo mới', status: 'audited' },
     { category: 'Place — Thẻ QR “Đặt lại qua Zalo” trong đơn app', allocated: 5000000, percentage: '14.3%', targetChannel: 'GrabFood · ShopeeFood → Zalo', expectedKpi: '30% khách app đặt lại qua Zalo', status: 'audited' },
@@ -260,7 +262,7 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
   ];
 
   // ── Growth Chart Data ── Ước tính: đơn Zalo lũy kế và doanh thu Zalo/tuần (triệu). Tuần 6 ≈ 10% doanh thu chuyển từ app.
-  const chartData = [
+  const chartData = IS_TEA ? TEA_P4_CHART : [
     { week: 'T1', orders: 60, revenue: 3 },
     { week: 'T2', orders: 150, revenue: 7 },
     { week: 'T3', orders: 270, revenue: 11 },
@@ -281,13 +283,13 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-300 dark:border-cyan-700/60 text-xs font-black uppercase tracking-widest text-cyan-800 dark:text-cyan-300 mb-2.5">
             <LayoutDashboard className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-            Bảng Điều Khiển Thực Thi Chiến Dịch · Bếp Nhà Mộc 2026
+            {IS_TEA ? "Bảng Điều Khiển Thực Thi Chiến Dịch · Chè Đồi Nắng 2026" : "Bảng Điều Khiển Thực Thi Chiến Dịch · Bếp Nhà Mộc 2026"}
           </div>
           <h1 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
             Kế Hoạch Thực Thi Tích Hợp (IMC Master Plan)
           </h1>
           <p className="text-slate-600 dark:text-slate-400 mt-1.5 text-xs md:text-sm font-medium max-w-3xl leading-relaxed">
-            Kế hoạch 6 tuần: kéo khách app sang đặt trực tiếp qua Zalo, bớt phụ thuộc hoa hồng 20–25% của app và nâng biên lợi nhuận ròng từ 8–12% lên 12–14%.
+            {IS_TEA ? "Kế hoạch 6 tuần: bớt phụ thuộc thương lái (52% sản lượng), để khách nhớ tên nhà chè qua tem QR và Zalo, nâng biên lợi nhuận ròng từ 11% lên 15%." : "Kế hoạch 6 tuần: kéo khách app sang đặt trực tiếp qua Zalo, bớt phụ thuộc hoa hồng 20–25% của app và nâng biên lợi nhuận ròng từ 8–12% lên 12–14%."}
           </p>
         </div>
 
@@ -331,28 +333,28 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
         {/* Metric 2 */}
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <span>Hoa Hồng App Bớt Được</span>
+            <span>{IS_TEA ? "Chênh Giá So Với Thương Lái" : "Hoa Hồng App Bớt Được"}</span>
             <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
-            14–17 Triệu/tháng
+            {IS_TEA ? "20–30% / kg" : "14–17 Triệu/tháng"}
           </div>
           <span className="text-[10px] text-slate-500 font-medium mt-1">
-            Khi 10% doanh thu chuyển từ app sang Zalo
+            {IS_TEA ? "Khi bán lẻ trực tiếp thay vì qua thương lái" : "Khi 10% doanh thu chuyển từ app sang Zalo"}
           </span>
         </div>
 
         {/* Metric 3 */}
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <span>Khách App → Zalo</span>
+            <span>{IS_TEA ? "Khách Mua Lại 60 Ngày" : "Khách App → Zalo"}</span>
             <Target className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-blue-600 dark:text-blue-400 font-mono">
-            30%
+            {IS_TEA ? '18% → 30%' : '30%'}
           </div>
           <span className="text-[10px] text-emerald-600 font-bold mt-1">
-            Đo bằng mã riêng trên thẻ QR
+            {IS_TEA ? "Đo bằng sổ khách Zalo & tem QR" : "Đo bằng mã riêng trên thẻ QR"}
           </span>
         </div>
 
@@ -363,24 +365,24 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
             <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-amber-600 dark:text-amber-400 font-mono">
-            2–3 Tháng
+            {IS_TEA ? "Trước Tết" : "2–3 Tháng"}
           </div>
           <span className="text-[10px] text-slate-500 font-medium mt-1">
-            Từ phần hoa hồng app bớt được
+            {IS_TEA ? "Từ đơn quà Tết doanh nghiệp" : "Từ phần hoa hồng app bớt được"}
           </span>
         </div>
 
         {/* Metric 5 */}
         <div className="col-span-2 md:col-span-1 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <span>Trần Công Suất Bếp</span>
+            <span>{IS_TEA ? "Trần Công Suất Lò" : "Trần Công Suất Bếp"}</span>
             <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           </div>
           <div className="text-xl md:text-2xl font-black text-purple-600 dark:text-purple-400 font-mono">
-            4 Đơn Nhóm/Ngày
+            {IS_TEA ? "6 Kg Chè/Ngày" : "4 Đơn Nhóm/Ngày"}
           </div>
           <span className="text-[10px] text-emerald-600 font-bold mt-1">
-            ✓ Trần đơn nhóm lớn để bếp không quá tải
+            {IS_TEA ? "✓ 2 lò sao tay, không nhận quá sức" : "✓ Trần đơn nhóm lớn để bếp không quá tải"}
           </span>
         </div>
 
@@ -653,10 +655,10 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
               <div className="flex items-center justify-between mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
                   <h3 className="text-base font-black text-slate-900 dark:text-white">
-                    Ước Tính Đơn & Doanh Thu Qua Zalo, 6 Tuần
+                    {IS_TEA ? "Ước Tính Đơn & Doanh Thu Bán Lẻ Qua Zalo, 6 Tuần" : "Ước Tính Đơn & Doanh Thu Qua Zalo, 6 Tuần"}
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Đơn Zalo lũy kế và doanh thu Zalo mỗi tuần khi khách app chuyển sang đặt trực tiếp.
+                    {IS_TEA ? "Đơn Zalo lũy kế và doanh thu Zalo mỗi tuần khi khách quen và khách mới mua thẳng từ nhà chè." : "Đơn Zalo lũy kế và doanh thu Zalo mỗi tuần khi khách app chuyển sang đặt trực tiếp."}
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-xs font-mono">
@@ -696,7 +698,7 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
             </div>
 
             <p className="text-[11px] text-slate-400 mt-4 text-center italic">
-              * Ước tính theo giả định 10% doanh thu app (≈ 68 triệu/tháng) chuyển sang Zalo sau 6 tuần; chưa phải số đo thật.
+              {IS_TEA ? "* Ước tính theo giả định doanh thu Zalo tăng từ 24% lên ~35% sau 6 tuần; số liệu hộ demo mô phỏng, chưa phải số đo thật." : "* Ước tính theo giả định 10% doanh thu app (≈ 68 triệu/tháng) chuyển sang Zalo sau 6 tuần; chưa phải số đo thật."}
             </p>
           </div>
 
@@ -707,16 +709,16 @@ export default function Phase4_Execution({ onBack, onNext }: { onBack: () => voi
               </span>
               <ul className="space-y-3 text-xs leading-relaxed">
                 <li className="flex justify-between pb-2 border-b border-emerald-200/60 dark:border-emerald-900/40">
-                  <span className="text-slate-600 dark:text-slate-400">Hoa hồng app mỗi đơn:</span>
-                  <strong className="text-rose-600 font-bold">20–25%</strong>
+                  <span className="text-slate-600 dark:text-slate-400">{IS_TEA ? "Thương lái trả thấp hơn bán lẻ:" : "Hoa hồng app mỗi đơn:"}</span>
+                  <strong className="text-rose-600 font-bold">{IS_TEA ? "20–30%" : "20–25%"}</strong>
                 </li>
                 <li className="flex justify-between pb-2 border-b border-emerald-200/60 dark:border-emerald-900/40">
                   <span className="text-slate-600 dark:text-slate-400">Ngân sách đợt 1:</span>
-                  <strong className="text-emerald-700 dark:text-emerald-300 font-black">35 triệu / 6 tuần</strong>
+                  <strong className="text-emerald-700 dark:text-emerald-300 font-black">{IS_TEA ? "14 triệu / 6 tuần" : "35 triệu / 6 tuần"}</strong>
                 </li>
                 <li className="flex justify-between pb-2 border-b border-emerald-200/60 dark:border-emerald-900/40">
-                  <span className="text-slate-600 dark:text-slate-400">Hoa hồng giữ lại:</span>
-                  <strong className="text-emerald-700 dark:text-emerald-300 font-black">≈ 14–17 triệu/tháng</strong>
+                  <span className="text-slate-600 dark:text-slate-400">{IS_TEA ? "Thêm mỗi tháng khi bán lẻ:" : "Hoa hồng giữ lại:"}</span>
+                  <strong className="text-emerald-700 dark:text-emerald-300 font-black">{IS_TEA ? "≈ 5 triệu/tháng (64 tr/năm)" : "≈ 14–17 triệu/tháng"}</strong>
                 </li>
                 <li className="flex justify-between">
                   <span className="text-slate-600 dark:text-slate-400">Tệp dữ liệu khách hàng:</span>

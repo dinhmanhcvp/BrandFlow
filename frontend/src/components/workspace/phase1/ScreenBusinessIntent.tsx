@@ -5,6 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Wallet, Lightbulb, ArrowRight, Target, Clock, ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
+import { IS_TEA } from '@/lib/siteVariant';
+import { DEMO_BRAND_NAME } from '@/mocks/bepNhaMocProfile';
+const PKG1_BUDGET = IS_TEA ? 14_000_000 : 35_000_000;
+const PKG2_BUDGET = IS_TEA ? 16_000_000 : 22_000_000;
 
 const TIMELINES = [
  { id: '3_months', label_vi: '3 tháng', label_en: '3 months' },
@@ -23,7 +27,7 @@ const BUDGET_PRESETS = [
 export default function ScreenBusinessIntent({ onNext }: { onNext: () => void }) {
  const { language } = useLanguage();
  const { businessIntent, setBusinessIntent, wizardAnswers, brandDNA } = useFormStore();
- const isBepNhaMoc = brandDNA?.brand_name?.includes('Nhà Mộc') || wizardAnswers?.company_name?.includes('Nhà Mộc');
+ const isBepNhaMoc = brandDNA?.brand_name?.includes(DEMO_BRAND_NAME) || wizardAnswers?.company_name?.includes(DEMO_BRAND_NAME);
  const [mode, setMode] = useState<'budget_first' | 'idea_first' | null>(businessIntent.mode);
  const [budget, setBudget] = useState<number>(businessIntent.budget || 0);
  const [idea, setIdea] = useState(businessIntent.idea || '');
@@ -212,56 +216,56 @@ export default function ScreenBusinessIntent({ onNext }: { onNext: () => void })
            <div className="mt-6 pt-6 border-t border-linear-border/50">
             <div className="flex items-center mb-4">
              <Lightbulb className="w-4 h-4 text-emerald-400 mr-2" />
-             <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">{language === "vi" ? "AI CMO Đề xuất riêng cho Bếp Nhà Mộc" : "AI CMO Tailored Recommendations for Bếp Nhà Mộc"}</span>
+             <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">{language === "vi" ? (IS_TEA ? "AI CMO Đề xuất riêng cho Chè Đồi Nắng" : "AI CMO Đề xuất riêng cho Bếp Nhà Mộc") : (IS_TEA ? "AI CMO Tailored Recommendations for Chè Đồi Nắng" : "AI CMO Tailored Recommendations for Bếp Nhà Mộc")}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
              {/* Package 1 */}
              <div 
               onClick={() => {
-               setBudget(35_000_000);
+               setBudget(PKG1_BUDGET);
                setCustomBudget('');
-               setGoal(language === 'vi' ? "Giảm phụ thuộc app giao đồ ăn: kéo 30% khách app sang đặt trực tiếp qua Zalo, ra gói cơm văn phòng theo tháng và 3 món chủ lực, tăng 15% đơn trưa ngày thường. Ngân sách trong trần 15–25 triệu/tháng." : "Cut delivery-app dependence: move 30% of app guests to direct Zalo orders, launch a monthly office-lunch plan and 3 signature dishes, +15% weekday lunch orders. Budget within the 15–25M/month ceiling.");
+               setGoal(language === 'vi' ? (IS_TEA ? "Bớt phụ thuộc thương lái: tem QR truy xuất trên mọi túi chè, nhắc khách quen mua lại qua Zalo, ảnh và video đồi chè – lò sao, gửi hộp quà mẫu cho 30 công ty. Mục tiêu: khách mua lại 60 ngày 18% → 30%. Ngân sách trong trần 6–10 triệu/tháng." : "Giảm phụ thuộc app giao đồ ăn: kéo 30% khách app sang đặt trực tiếp qua Zalo, ra gói cơm văn phòng theo tháng và 3 món chủ lực, tăng 15% đơn trưa ngày thường. Ngân sách trong trần 15–25 triệu/tháng.") : (IS_TEA ? "Rely less on middlemen: QR traceability tags on every tea bag, Zalo reorder reminders for regulars, real photos/videos of the hills and roasting pans, sample gift boxes for 30 companies. Target: 60-day repurchase 18% → 30%. Budget within the 6–10M/month ceiling." : "Cut delivery-app dependence: move 30% of app guests to direct Zalo orders, launch a monthly office-lunch plan and 3 signature dishes, +15% weekday lunch orders. Budget within the 15–25M/month ceiling."));
               }}
               className={`p-4 rounded-xl border cursor-pointer transition-all ${
-               budget === 35000000
+               budget === PKG1_BUDGET
                 ? 'bg-emerald-50 dark:bg-emerald-500/20 border-2 border-emerald-600 dark:border-emerald-500 shadow-md'
                 : 'bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-emerald-500/30 hover:border-emerald-400'
               }`}
              >
               <div className="flex justify-between items-start mb-2">
-               <h4 className="text-[11px] text-emerald-800 dark:text-emerald-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 1: Zalo O2O & Cơm văn phòng" : "Package 1: Zalo O2O & Office Lunch"}</h4>
-               <span className="text-[9px] bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 px-2 py-0.5 rounded font-mono font-bold">35M VNĐ / 6 tuần</span>
+               <h4 className="text-[11px] text-emerald-800 dark:text-emerald-400 font-bold uppercase tracking-wider">{language === "vi" ? (IS_TEA ? "Gói 1: Tem QR & khách quen Zalo" : "Gói 1: Zalo O2O & Cơm văn phòng") : (IS_TEA ? "Package 1: QR tags & Zalo regulars" : "Package 1: Zalo O2O & Office Lunch")}</h4>
+               <span className="text-[9px] bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 px-2 py-0.5 rounded font-mono font-bold">{IS_TEA ? "14M VNĐ / 6 tuần" : "35M VNĐ / 6 tuần"}</span>
               </div>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mb-2 font-medium">
-               {language === "vi" ? "Thẻ QR trong mọi đơn app để kéo khách về Zalo, 3 món chủ lực, gói cơm văn phòng theo tháng cho nhóm 5+ người. Mục tiêu: 30% khách app đặt lại qua Zalo, +15% đơn trưa." : "QR card in every app order to move guests to Zalo, 3 signature dishes, monthly office-lunch plan for groups of 5+. Target: 30% of app guests reorder via Zalo, +15% lunch orders."}
+               {language === "vi" ? (IS_TEA ? "Tem QR ghi lứa hái và ngày sao, thẻ nhắc chè, 12 bài \"Một mẻ chè\", FB/Zalo Ads Hà Nội – Hải Phòng – Bắc Ninh, 30 hộp quà mẫu. Mục tiêu: mua lại 60 ngày 30%, 300 khách Zalo mới." : "Thẻ QR trong mọi đơn app để kéo khách về Zalo, 3 món chủ lực, gói cơm văn phòng theo tháng cho nhóm 5+ người. Mục tiêu: 30% khách app đặt lại qua Zalo, +15% đơn trưa.") : (IS_TEA ? "QR tags with harvest and roasting dates, reorder cards, 12 \"One batch\" posts, FB/Zalo ads in Hanoi – Hai Phong – Bac Ninh, 30 sample boxes. Target: 30% 60-day repurchase, 300 new Zalo contacts." : "QR card in every app order to move guests to Zalo, 3 signature dishes, monthly office-lunch plan for groups of 5+. Target: 30% of app guests reorder via Zalo, +15% lunch orders.")}
               </p>
               <div className="text-[10px] font-bold text-emerald-500 mt-2">
-               {budget === 35000000 ? (language === 'vi' ? '✓ Đang chọn' : '✓ Selected') : (language === 'vi' ? 'Nhấn để áp dụng' : 'Click to apply')}
+               {budget === PKG1_BUDGET ? (language === 'vi' ? '✓ Đang chọn' : '✓ Selected') : (language === 'vi' ? 'Nhấn để áp dụng' : 'Click to apply')}
               </div>
              </div>
              
              {/* Package 2 */}
              <div 
               onClick={() => {
-               setBudget(22_000_000);
+               setBudget(PKG2_BUDGET);
                setCustomBudget('');
-               setGoal(language === 'vi' ? "Chiến dịch Tết 'Bữa cơm cuối năm, đừng để bếp nhà lạnh' (25/11–18/01): +20% đơn combo gia đình, 80+ liên hệ Zalo mới, gấp 3 đơn nhóm cuối năm. Tối đa 4 đơn nhóm lớn mỗi ngày, chốt đơn nhóm trước 8/1." : "Tet campaign 'Year-end meal, keep the home kitchen warm' (25/11–18/01): +20% family combos, 80+ new Zalo contacts, 3x year-end group orders. Max 4 large group orders a day, group orders confirmed before 8/1.");
+               setGoal(language === 'vi' ? (IS_TEA ? "Chiến dịch Tết 'Quà Tết có tên người làm chè' (1/11–20/1): 8 công ty đặt hộp quà in logo, +40% doanh thu hộp quà so với Tết trước. Không vượt công suất lò 6 kg/ngày, chốt đơn doanh nghiệp trước 15/12." : "Chiến dịch Tết 'Bữa cơm cuối năm, đừng để bếp nhà lạnh' (25/11–18/01): +20% đơn combo gia đình, 80+ liên hệ Zalo mới, gấp 3 đơn nhóm cuối năm. Tối đa 4 đơn nhóm lớn mỗi ngày, chốt đơn nhóm trước 8/1.") : (IS_TEA ? "Tet campaign 'A Tet gift with the tea maker's name' (1/11–20/1): 8 companies order logo gift boxes, +40% gift-box revenue vs last Tet. Never exceed 6 kg/day roasting capacity; corporate orders closed by 15/12." : "Tet campaign 'Year-end meal, keep the home kitchen warm' (25/11–18/01): +20% family combos, 80+ new Zalo contacts, 3x year-end group orders. Max 4 large group orders a day, group orders confirmed before 8/1."));
               }}
               className={`p-4 rounded-xl border cursor-pointer transition-all ${
-               budget === 22000000 
+               budget === PKG2_BUDGET 
                 ? 'bg-blue-500/20 border-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.2)]' 
                 : 'bg-slate-900/40 border-blue-500/30 hover:border-blue-500/80'
               }`}
              >
               <div className="flex justify-between items-start mb-2">
-               <h4 className="text-[11px] text-blue-400 font-bold uppercase tracking-wider">{language === "vi" ? "Gói 2: Tết — Bữa cơm cuối năm" : "Package 2: Tet — Year-end Family Meal"}</h4>
-               <span className="text-[9px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-mono">22M VNĐ / 7 tuần</span>
+               <h4 className="text-[11px] text-blue-400 font-bold uppercase tracking-wider">{language === "vi" ? (IS_TEA ? "Gói 2: Tết — Quà Tết có tên người làm chè" : "Gói 2: Tết — Bữa cơm cuối năm") : (IS_TEA ? "Package 2: Tet — Gift with the maker's name" : "Package 2: Tet — Year-end Family Meal")}</h4>
+               <span className="text-[9px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-mono">{IS_TEA ? "16M VNĐ / 7 tuần" : "22M VNĐ / 7 tuần"}</span>
               </div>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mb-2 font-medium">
-               {language === "vi" ? "Kịch bản Tết trong hồ sơ: combo gia đình, tiệc nhỏ văn phòng 8–15 người, Zalo broadcast. Mục tiêu: +20% combo gia đình, 80+ liên hệ Zalo mới, gấp 3 đơn nhóm." : "The Tet scenario from the profile: family combos, office parties for 8–15, Zalo broadcast. Target: +20% family combos, 80+ new Zalo contacts, 3x group orders."}
+               {language === "vi" ? (IS_TEA ? "Kịch bản Tết trong hồ sơ: hộp quà 320k in logo công ty, thẻ kể chuyện ba đời làm chè, Zalo broadcast khách quen. Mục tiêu: 8 công ty đặt, +40% doanh thu hộp quà." : "Kịch bản Tết trong hồ sơ: combo gia đình, tiệc nhỏ văn phòng 8–15 người, Zalo broadcast. Mục tiêu: +20% combo gia đình, 80+ liên hệ Zalo mới, gấp 3 đơn nhóm.") : (IS_TEA ? "The Tet scenario from the profile: 320k gift boxes with company logo, a story card about three generations, Zalo broadcast to regulars. Target: 8 companies, +40% gift-box revenue." : "The Tet scenario from the profile: family combos, office parties for 8–15, Zalo broadcast. Target: +20% family combos, 80+ new Zalo contacts, 3x group orders.")}
               </p>
               <div className="text-[10px] font-bold text-blue-500 mt-2">
-               {budget === 22000000 ? (language === 'vi' ? '✓ Đang chọn' : '✓ Selected') : (language === 'vi' ? 'Nhấn để áp dụng' : 'Click to apply')}
+               {budget === PKG2_BUDGET ? (language === 'vi' ? '✓ Đang chọn' : '✓ Selected') : (language === 'vi' ? 'Nhấn để áp dụng' : 'Click to apply')}
               </div>
              </div>
             </div>

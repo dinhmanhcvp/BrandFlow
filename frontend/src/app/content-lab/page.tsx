@@ -7,6 +7,8 @@ import { useFormStore } from '@/store/useFormStore';
 import { Loader2, Plus, PlaySquare, Globe, MessageSquare, PieChart, Send, Sparkles, BrainCircuit, Search, ChevronRight, Trash2, RefreshCw, MessageCircle, FileText, Share2 } from 'lucide-react';
 import DNAContextBanner from '@/components/shared/DNAContextBanner';
 import AgentDesk from '@/components/agents/AgentDesk';
+import { IS_TEA } from '@/lib/siteVariant';
+import { TEA_CL_SOURCE, TEA_CL_REPORT } from '@/mocks/teaScreens';
 
 export default function ContentLabPage() {
  const { t } = useLanguage();
@@ -29,16 +31,18 @@ export default function ContentLabPage() {
   try {
    // DEMO MOCK: Bếp Nhà Mộc
    const companyName = wizardAnswers?.["Tên doanh nghiệp"] || wizardAnswers?.company_name || "";
-   const isBepNhaMoc = companyName.toLowerCase().includes('bếp nhà mộc') || companyName.toLowerCase().includes('bep nha moc');
+   const isBepNhaMoc = companyName.toLowerCase().includes('bếp nhà mộc') || companyName.toLowerCase().includes('bep nha moc') || (IS_TEA && /chè đồi nắng|che doi nang/i.test(companyName));
    // bản mẫu chỉ dùng khi trợ lý thật lỗi trong phiên demo
    if (isBepNhaMoc && useSample) {
     await new Promise(r => setTimeout(r, 1200));
     const bnmMockSrc = {
      url: urlInput,
      platform: urlInput.includes('youtube') || urlInput.includes('youtu.be') ? 'youtube' : 'website',
+     ...(IS_TEA ? TEA_CL_SOURCE : {
      title: "Bếp Nhà Mộc - Bài Phân Tích Thực Chiến",
      description: "Phân tích chiến lược truyền thông từ đối thủ cạnh tranh trực tiếp.",
      content: "Dữ liệu được bóc tách từ chiến dịch của đối thủ. Phù hợp để làm benchmarking cho Bếp Nhà Mộc."
+     })
     };
     setSources((prev) => {
      const next = [...prev, bnmMockSrc];
@@ -96,10 +100,10 @@ export default function ContentLabPage() {
   try {
    // DEMO MOCK: Bếp Nhà Mộc
    const companyName = wizardAnswers?.["Tên doanh nghiệp"] || wizardAnswers?.company_name || "";
-   const isBepNhaMoc = companyName.toLowerCase().includes('bếp nhà mộc') || companyName.toLowerCase().includes('bep nha moc');
+   const isBepNhaMoc = companyName.toLowerCase().includes('bếp nhà mộc') || companyName.toLowerCase().includes('bep nha moc') || (IS_TEA && /chè đồi nắng|che doi nang/i.test(companyName));
    if (isBepNhaMoc && useSample) {
     await new Promise(r => setTimeout(r, 2000));
-    const bnmMockReport = {
+    const bnmMockReport = IS_TEA ? TEA_CL_REPORT : {
      vibe_summary: 'Ấm áp, thật thà & gần gũi',
      vibe_keywords: ['Cơm nhà', 'Món thật', 'Đặt nhóm văn phòng', 'Không hoa mỹ'],
      vibe_analysis: 'Nội dung sử dụng ngôn ngữ giàu cảm xúc, tập trung vào việc khơi gợi các giác quan (mùi khói bếp, vị ngọt của rau củ) để tạo cảm giác "về nhà".',

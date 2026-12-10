@@ -148,6 +148,21 @@ function LoginForm() {
    return;
   }
 
+  // HARDCODED DEMO CHECK: CHÈ ĐỒI NẮNG (hộ chè demo của bản Thái Nguyên)
+  if (normalizedEmail === 'chedoinang@brandflow.ai' && password === 'demo') {
+   localStorage.setItem('brandflow_token', 'mock_chedoinang_token');
+   localStorage.setItem('brandflow_user_id', 'chedoinang_001');
+   localStorage.setItem('brandflow_email', 'chuho@chedoinang.vn');
+   localStorage.setItem('brandflow_is_admin', 'false');
+
+   localStorage.removeItem('bf_ws_stage');
+   localStorage.removeItem('bf_phase1_screen');
+   localStorage.removeItem('bf_doc_text');
+
+   window.location.href = '/workspace';
+   return;
+  }
+
   // HARDCODED DEMO CHECK: BẾP NHÀ MỘC
   if (normalizedEmail === 'bepnhamoc@brandflow.ai' && password === 'demo') {
    localStorage.setItem('brandflow_token', 'mock_bepnhamoc_token');

@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect } from 'react';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import InstructionAlert from '@/components/b2b/InstructionAlert';
@@ -12,6 +13,18 @@ import clsx from 'clsx';
 import { useRef } from 'react';
 import { useFormStore } from '@/store/useFormStore';
 
+const A1_TEA = {
+ role: "Hộ chè ba đời ở Tân Cương, sao tay chè móc câu và nõn tôm cho người uống chè lâu năm và quà Tết doanh nghiệp.",
+ business_def: "Chè Tân Cương biết rõ người làm — mỗi túi ghi lứa hái và ngày sao.",
+ purpose: "Để người uống chè được trả tiền cho đúng chè ngon, và người làm chè được giữ phần giá trị của mình.",
+ competency: "Ba thế hệ sao tay trên chảo gang, 2,4 ha đồi nhà trong vùng chỉ dẫn địa lý, 11 hộ liên kết hái đúng chuẩn một tôm hai lá.",
+ directions: [
+  { type: 'will_do', text: 'Nhận đơn theo công suất 2 lò sao tay (khoảng 6 kg/ngày), chốt đơn quà Tết trước 15/12.' },
+  { type: 'never_do', text: 'Không mua chè ngoài về đóng túi nhà mình; không giảm giá quá 15%.' },
+  { type: 'might_do', text: 'Mở tour "một sáng làm chè" cuối tuần khi lứa xuân ổn định.' }
+ ]
+};
+
 export default function PageA1Mission() {
  const { t } = useLanguage();
  
@@ -20,7 +33,7 @@ export default function PageA1Mission() {
  const { forms, saveStatus, updateForm, initializeProject } = useFormStore();
  
  // State cục bộ (tránh lag khi gõ)
- const [localData, setLocalData] = useState<any>({
+ const [localData, setLocalData] = useState<any>(IS_TEA ? A1_TEA : {
   role: "Bếp cơm nhà cho dân văn phòng và gia đình ở Cầu Giấy, Hà Đông.",
   business_def: "Bữa cơm nhà sạch sẽ, dễ ăn, giá vừa phải — ăn được cả tuần mà không ngán.",
   purpose: "Người bạn đáng tin trong bữa cơm hàng ngày.",
