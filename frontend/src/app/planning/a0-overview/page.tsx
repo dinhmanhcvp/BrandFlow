@@ -26,7 +26,7 @@ export default function PageA0Overview() {
     const res = await fetch(`${API}/api/v1/industry-advisor`, {
      method: "POST",
      headers: { "Content-Type": "application/json" },
-     body: JSON.stringify({ industry, brand_dna: brandDNA, wizard_answers: IS_TEA ? { doanh_thu: '2,5 tỷ/năm' } : {} }),
+     body: JSON.stringify({ industry, brand_dna: brandDNA, wizard_answers: IS_TEA ? { doanh_thu: '2.5 tỷ/năm' } : {} }),
     });
     if (res.ok) {
      const data = await res.json();

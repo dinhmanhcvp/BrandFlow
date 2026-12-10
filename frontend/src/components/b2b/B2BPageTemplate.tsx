@@ -69,7 +69,7 @@ export default function B2BPageTemplate({ title, description, children, saveStat
    )}
 
    {/* ── NORMAL TOP HEADER (HUD Style) ── */}
-   <div className={`print-hide sticky top-0 z-20 glassbox-card !rounded-none !border-t-0 !border-l-0 !border-r-0 border-b-white/10 px-8 py-5 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.1)] ${previewMode === 'section' ? 'hidden' : ''}`}>
+   <div className={`b2b-head print-hide sticky top-0 z-20 glassbox-card !rounded-none !border-t-0 !border-l-0 !border-r-0 border-b-white/10 px-8 py-5 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.1)] ${previewMode === 'section' ? 'hidden' : ''}`}>
     <div className="flex items-center gap-4">
      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.15)]">
       <BrainCircuit className="w-6 h-6 text-cyan-400" />

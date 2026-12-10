@@ -712,3 +712,18 @@ html[data-site="tea"]:not(.dark) .moscow-must { color: #9A3B22; }
 html[data-site="tea"]:not(.dark) .moscow-should { color: #7B571E; }
 html[data-site="tea"]:not(.dark) .moscow-could { color: #5A5E4A; }
 html[data-site="tea"]:not(.dark) .bg-\[\#0A0F1C\] [style*="background"].text-white { color: #fff; }
+/* Mobile: đầu trang kế hoạch xếp dọc thay vì ép tiêu đề thành cột hẹp (chỉ bản chè). */
+@media (max-width: 767px) {
+  html[data-site="tea"] .b2b-head { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px; }
+  html[data-site="tea"] .b2b-head h1 { font-size: 1.25rem; line-height: 1.3; }
+  html[data-site="tea"] .b2b-head > div:last-child { flex-wrap: wrap; gap: 8px; }
+  html[data-site="tea"] .b2b-head > div:last-child > * { margin: 0; }
+}
+/* Chế độ tối bản chè: các họ xanh lam/tím đã đổi sang xanh chè đậm, sắc -500/-600 chìm vào nền tối. */
+html[data-site="tea"].dark :is(.text-blue-500, .text-blue-600) { color: var(--color-blue-300); }
+html[data-site="tea"].dark :is(.text-indigo-500, .text-indigo-600) { color: var(--color-indigo-300); }
+html[data-site="tea"].dark :is(.text-cyan-500, .text-cyan-600) { color: var(--color-cyan-300); }
+html[data-site="tea"].dark :is(.text-sky-500, .text-sky-600) { color: var(--color-sky-300); }
+html[data-site="tea"].dark :is(.text-purple-500, .text-purple-600) { color: var(--color-purple-300); }
+html[data-site="tea"].dark :is(.text-violet-500, .text-violet-600) { color: var(--color-violet-300); }
+html[data-site="tea"].dark .text-slate-500 { color: #9C9A82; }
