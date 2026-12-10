@@ -90,7 +90,7 @@ export default function DesignStudioPage() {
 
  const [activeTab, setActiveTab] = useState<'visuals' | 'case-study' | 'deck-builder' | 'landing' | 'packaging'>('visuals');
  // ?tab=landing mở thẳng tab Landing page (đọc một lần, không cần bọc Suspense như useSearchParams)
- useEffect(() => { const q = new URLSearchParams(window.location.search).get('tab'); if (q === 'landing' || q === 'packaging') setActiveTab(q); }, []);
+ useEffect(() => { const q = new URLSearchParams(window.location.search).get('tab'); if (q === 'landing' || (IS_TEA && q === 'packaging')) setActiveTab(q); }, []);
 
  // Deck Builder State
  const [deckSlides, setDeckSlides] = useState<any[]>([]);
@@ -735,9 +735,9 @@ export default function DesignStudioPage() {
       <button onClick={() => setActiveTab('landing')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeTab === 'landing' ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-cyan-500/20' : 'text-linear-text-muted hover:text-foreground hover:bg-white/5'}`}>
        <Layers className="w-3.5 h-3.5" /> {t('landing_studio.tab')}
       </button>
-      <button onClick={() => setActiveTab('packaging')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeTab === 'packaging' ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-cyan-500/20' : 'text-linear-text-muted hover:text-foreground hover:bg-white/5'}`}>
+      {IS_TEA && <button onClick={() => setActiveTab('packaging')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeTab === 'packaging' ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-cyan-500/20' : 'text-linear-text-muted hover:text-foreground hover:bg-white/5'}`}>
        <Package className="w-3.5 h-3.5" /> Bao bì
-      </button>
+      </button>}
     </div>
    </div>
 
