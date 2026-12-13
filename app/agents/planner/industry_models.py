@@ -386,7 +386,9 @@ def detect_company_size(brand_dna: dict = None, wizard_answers: dict = None) -> 
         revenue_hint = max(revenue_hint, val)
       elif val and isinstance(val, str):
         import re
-        nums = re.findall(r'[\d.]+', str(val).replace(',', ''))
+        # "2,5 tỷ" là dấu phẩy thập phân kiểu Việt; "1,000,000" là dấu ngăn hàng nghìn
+        text = re.sub(r'(\d),(\d{1,2})(?!\d)', r'\1.\2', str(val))
+        nums = re.findall(r'[\d.]+', text.replace(',', ''))
         if nums:
           num = float(nums[0])
           low_val = str(val).lower()

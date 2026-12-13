@@ -1,5 +1,7 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
+
 import React, { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -252,6 +254,25 @@ function LoginForm() {
 
     <div className="bg-white/80 dark:bg-[#111827]/80 backdrop-blur-2xl p-8 rounded-[2rem] border border-slate-200/60 dark:border-slate-800/60 shadow-[0_8px_40px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_40px_rgba(0,0,0,0.4)]">
      <div className="space-y-3 mb-8">
+      {IS_TEA && (
+       <button
+        type="button"
+        id="btn-tea-demo-login"
+        onClick={() => {
+         localStorage.setItem('brandflow_token', 'mock_chedoinang_token');
+         localStorage.setItem('brandflow_user_id', 'chedoinang_001');
+         localStorage.setItem('brandflow_email', 'chuho@chedoinang.vn');
+         localStorage.setItem('brandflow_is_admin', 'false');
+         localStorage.removeItem('bf_ws_stage');
+         localStorage.removeItem('bf_phase1_screen');
+         localStorage.removeItem('bf_doc_text');
+         window.location.href = '/workspace';
+        }}
+        className="w-full flex items-center justify-center py-3.5 px-4 bg-[#1E4D2B] hover:bg-[#173D22] text-white rounded-xl text-xs font-bold shadow-md transition-all cursor-pointer"
+       >
+        {language === 'vi' ? 'Vào demo hộ Chè Đồi Nắng (mẫu)' : 'Open the Chè Đồi Nắng demo (sample)'}
+       </button>
+      )}
       {/* 1-Click TV Showcase Admin Login */}
       <button
        type="button"
