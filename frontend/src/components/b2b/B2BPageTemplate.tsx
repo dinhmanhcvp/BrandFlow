@@ -69,26 +69,26 @@ export default function B2BPageTemplate({ title, description, children, saveStat
    )}
 
    {/* ── NORMAL TOP HEADER (HUD Style) ── */}
-   <div className={`b2b-head print-hide sticky top-0 z-20 glassbox-card !rounded-none !border-t-0 !border-l-0 !border-r-0 border-b-white/10 px-8 py-5 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.1)] ${previewMode === 'section' ? 'hidden' : ''}`}>
-    <div className="flex items-center gap-4">
-     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.15)]">
-      <BrainCircuit className="w-6 h-6 text-cyan-400" />
+   <div className={`b2b-head print-hide sticky top-0 z-20 glassbox-card !rounded-none !border-t-0 !border-l-0 !border-r-0 border-b-white/10 px-4 py-3 md:px-8 md:py-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between shadow-[0_4px_30px_rgba(0,0,0,0.1)] ${previewMode === 'section' ? 'hidden' : ''}`}>
+    <div className="flex items-center gap-3 md:gap-4 min-w-0">
+     <div className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.15)]">
+      <BrainCircuit className="w-5 h-5 md:w-6 md:h-6 text-cyan-400" />
      </div>
-     <div>
-      <h1 className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-300 font-heading tracking-tight drop-shadow-sm">{title}</h1>
+     <div className="min-w-0">
+      <h1 className="text-xl md:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-300 font-heading tracking-tight drop-shadow-sm">{title}</h1>
       <p className="text-slate-400 font-medium text-sm mt-0.5">{description}</p>
      </div>
     </div>
-    <div className="flex items-center space-x-4 print-hide">
+    <div className="flex flex-wrap items-center gap-2 md:gap-4 print-hide">
      {saveStatus && <SaveIndicator status={saveStatus} />}
-     <button className="flex items-center px-5 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-sm font-bold text-slate-200 transition-colors border border-white/5 hover:border-white/20 shadow-sm">
+     <button className="flex items-center px-3 py-2 md:px-5 md:py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-sm font-bold text-slate-200 transition-colors border border-white/5 hover:border-white/20 shadow-sm">
       <Save className="w-4 h-4 mr-2 text-slate-400" />
       {t('b2b_tools.save_draft' as any)}
      </button>
      
      <button 
       onClick={() => setPreviewMode('section')}
-      className="flex items-center px-5 py-2.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 text-sm font-bold border border-blue-500/30 transition-all hover:shadow-[0_0_15px_rgba(37,99,235,0.2)]"
+      className="flex items-center px-3 py-2 md:px-5 md:py-2.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 text-sm font-bold border border-blue-500/30 transition-all hover:shadow-[0_0_15px_rgba(37,99,235,0.2)]"
      >
       <Download className="w-4 h-4 mr-2" />
       {language === 'vi' ? 'Tải PDF' : 'Download PDF'}
@@ -97,7 +97,7 @@ export default function B2BPageTemplate({ title, description, children, saveStat
      {showFullReport && (
      <button 
       onClick={() => setPreviewMode('full')}
-      className="group relative px-6 py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white text-sm font-bold shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all overflow-hidden flex items-center"
+      className="group relative px-4 py-2 md:px-6 md:py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white text-sm font-bold shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all overflow-hidden flex items-center"
      >
       <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
       <FileText className="w-4 h-4 mr-2 relative z-10" />
@@ -111,7 +111,7 @@ export default function B2BPageTemplate({ title, description, children, saveStat
    </div>
 
    {/* ── MAIN CONTAINER ── */}
-   <div className={`flex-1 flex overflow-hidden print:p-0 print:bg-white print:overflow-visible relative z-10 ${previewMode === 'section' ? 'bg-slate-900 rounded-2xl shadow-2xl print:shadow-none print:rounded-none' : 'flex-col p-8 overflow-y-auto custom-scrollbar'}`}>
+   <div className={`flex-1 flex overflow-hidden print:p-0 print:bg-white print:overflow-visible relative z-10 ${previewMode === 'section' ? 'bg-slate-900 rounded-2xl shadow-2xl print:shadow-none print:rounded-none' : 'flex-col p-4 md:p-8 overflow-y-auto custom-scrollbar'}`}>
     
     {/* LEFT COLUMN: SECTION PREVIEW OR NORMAL VIEW */}
     <div className={`flex-1 flex flex-col min-w-0 print:border-none print:block ${previewMode === 'section' ? 'border-r border-slate-700' : ''}`}>

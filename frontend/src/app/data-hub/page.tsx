@@ -48,6 +48,11 @@ const TXT = {
   vi: "Đăng nhập bằng tài khoản thật để lưu dữ liệu. Tài khoản demo chỉ xem được.",
  },
  signIn: { en: "Sign in", vi: "Đăng nhập" },
+ netError: {
+  en: "Can't reach the server. Check your connection and try again.",
+  vi: "Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
+ },
+ retry: { en: "Try again", vi: "Thử lại" },
  dropTitle: { en: "Smart Data Dropzone", vi: "Thả dữ liệu" },
  dropHint: { en: "Drag Excel/CSV files here", vi: "Kéo thả file Excel/CSV vào đây" },
  pickFiles: { en: "Choose files", vi: "Chọn file" },
@@ -130,12 +135,14 @@ function checkIsAdminSession(): boolean {
  );
 }
 
+const NETWORK_ERR = 'network';
+
 async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
  const token = getToken();
  const res = await fetch(`${API_URL}${path}`, {
   ...init,
   headers: { ...(init.headers || {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
- });
+ }).catch(() => { throw Object.assign(new Error(NETWORK_ERR), { status: 0 }); }); // mất mạng/CORS: không để lộ "Failed to fetch"
  if (!res.ok) {
   const body = await res.json().catch(() => ({}));
   throw Object.assign(new Error(body.detail || `HTTP ${res.status}`), { status: res.status });
@@ -578,7 +585,18 @@ export default function DataHubPage() {
       </div>
      )}
      {error && (
-      <div className="mt-4 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 px-4 py-3 text-sm text-red-800 dark:text-red-200">{error}</div>
+      <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 px-4 py-3 text-sm text-red-800 dark:text-red-200">
+       <span className="flex-1 min-w-0">{error === NETWORK_ERR ? tr('netError') : error}</span>
+       {error === NETWORK_ERR && (
+        <button
+         type="button"
+         onClick={() => { setError(''); void refresh(); }}
+         className="shrink-0 rounded-lg border border-red-300 dark:border-red-400/40 px-3 py-1.5 font-semibold hover:bg-red-100 dark:hover:bg-red-500/20"
+        >
+         {tr('retry')}
+        </button>
+       )}
+      </div>
      )}
     </Card>
 

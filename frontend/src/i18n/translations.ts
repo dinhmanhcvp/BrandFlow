@@ -320,8 +320,10 @@ export const translations = {
  // === LANDING PAGE ===
  landing_nav: {
   services: { en: "AI Services", vi: "Dịch vụ AI" },
-  pricing: { en: "Pricing Tiers", vi: "Bảng giá (Tiers)" },
-  about: { en: "About Us", vi: "Về Chúng Tôi" },
+  pricing: { en: "Pricing", vi: "Bảng giá" },
+  about: { en: "About Us", vi: "Về chúng tôi" },
+  product: { en: "Product", vi: "Sản phẩm" },
+  process: { en: "How it works", vi: "Quy trình" },
   login: { en: "Login", vi: "Đăng nhập" },
   start_free: { en: "Start for free", vi: "Bắt đầu miễn phí" }
  },
@@ -331,7 +333,7 @@ export const translations = {
   title_2: { en: "Fully automated.", vi: "Hoàn toàn tự động." },
   desc: { en: "Every marketing strategy is vetted by the \"Math Engine\" to prevent financial hallucinations, ensuring your ad budget is strictly controlled by real data.", vi: "Mỗi chiến lược marketing đều được thẩm định bởi \"Math Engine\" chống ảo giác tài chính, đảm bảo ngân sách quảng cáo của bạn luôn được kiểm soát tuyệt đối bằng dữ liệu thực." },
   btn_start: { en: "ENTER SYSTEM", vi: "TRUY CẬP HỆ THỐNG" },
-  btn_demo: { en: "Budget Analysis", vi: "Phân tích ngân sách" }
+  btn_demo: { en: "See the real product", vi: "Xem sản phẩm thật" }
  },
  landing_pricing: {
   title: { en: "Solutions for Every Scale", vi: "Giải pháp cho mọi quy mô" },
@@ -345,7 +347,7 @@ export const translations = {
   tier1_f4: { en: "No advanced exports", vi: "Không bao gồm xuất file nâng cao" },
   tier1_cta: { en: "Start for free", vi: "Bắt đầu miễn phí" },
   
-  tier2_name: { en: "Pro (Gemini-style)", vi: "Đề Xuất (Pro)" },
+  tier2_name: { en: "Pro", vi: "Pro" },
   tier2_price: { en: "$19", vi: "499.000 VNĐ" },
   tier2_period: { en: "/month", vi: "/tháng" },
   tier2_desc: { en: "For Marketing professionals needing full automation.", vi: "Dành cho chuyên gia Marketing cần bộ công cụ tự động hóa toàn diện." },
@@ -405,7 +407,7 @@ export const translations = {
   s3_desc: { en: "Create consistent brand identity based on real data.", vi: "Sáng tạo nhận diện thương hiệu nhất quán dựa trên dữ liệu thật." },
   s4_title: { en: "Data & Strategy Controller", vi: "Data & Strategy Controller" },
   s4_desc: { en: "Real-time data and strategy analysis, zero emotion, zero bias.", vi: "Phân tích số liệu và chiến lược thời gian thực, không cảm tính, không bias." },
-  connect: { en: "Connect Agent", vi: "Kết nối AI Agent" }
+  connect: { en: "Open tool", vi: "Mở công cụ" }
  },
  
  landing_metrics: {

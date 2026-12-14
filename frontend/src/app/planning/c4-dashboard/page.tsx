@@ -60,7 +60,7 @@ export default function PageC4Dashboard() {
  return (
   <B2BPageTemplate
    saveStatus={saveStatus}
-   title="Execution Tracking & War-Room"
+   title="Theo dõi thực thi & phòng điều hành"
    description="Bảng điều khiển trực tiếp dành cho C-Level theo dõi hiệu quả thực thi Kế hoạch Marketing."
   >
    <div className="space-y-6">

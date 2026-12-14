@@ -92,7 +92,7 @@ const MENU_ITEMS = [
  { id: 'b2b', langKey: 'b2b.title', icon: Briefcase, href: '/planning', group: 'advanced', desc: { en: 'Marketing Plan', vi: 'Kế hoạch MKT' } },
  { id: 'dashboard', langKey: 'sidebar.dashboard', icon: LayoutDashboard, href: '/dashboard', group: 'advanced', desc: { en: 'Dashboards', vi: 'Bảng theo dõi' } },
  { id: 'data-hub', langKey: 'sidebar.data_hub', icon: Database, href: '/data-hub', group: 'advanced', desc: { en: 'Excel → AI-ready data', vi: 'Số hóa Excel cho AI' } },
- { id: 'agents', langKey: 'sidebar.agents', icon: Network, href: '/agents', group: 'system', desc: { en: 'Trợ lý AI Builder', vi: 'Xây Trợ lý AI' } },
+ { id: 'agents', langKey: 'sidebar.agents', icon: Network, href: '/agents', group: 'system', desc: { en: 'AI Agent Builder', vi: 'Xây Trợ lý AI' } },
  { id: 'assets', langKey: 'sidebar.assets', icon: FolderGit2, href: '/assets', group: 'system', desc: { en: 'Files', vi: 'Tài liệu' } },
  { id: 'settings', langKey: 'sidebar.settings', icon: Settings, href: '/settings', group: 'system', desc: { en: 'Config', vi: 'Cấu hình' } },
 ] as const;
@@ -114,7 +114,7 @@ function CollapsibleSection({ title, children, defaultOpen = false }: { title: s
  const [open, setOpen] = useState(defaultOpen);
  return (
   <div className="mb-1">
-   <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between text-[10px] uppercase font-bold text-linear-text-muted mb-1.5 px-1 py-1 hover:text-foreground transition-colors rounded">
+   <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between text-[11px] uppercase font-bold text-linear-text-muted mb-1.5 px-1 py-1 hover:text-foreground transition-colors rounded">
     <span className="truncate">{title}</span>
     <ChevronRight className={`w-3 h-3 shrink-0 transition-transform ${open ? 'rotate-90' : ''}`} />
    </button>
@@ -148,6 +148,14 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
   }
  }, []);
 
+ // Esc đóng ngăn kéo menu
+ React.useEffect(() => {
+  if (!isOpen) return;
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+  window.addEventListener('keydown', onKey);
+  return () => window.removeEventListener('keydown', onKey);
+ }, [isOpen, onClose]);
+
  return (
   <>
    {/* Overlay */}
@@ -159,6 +167,8 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
    </AnimatePresence>
 
    <motion.aside
+    inert={!isOpen}
+    aria-label={language === 'vi' ? 'Menu chính' : 'Main menu'}
     initial={{ x: "-100%" }}
     animate={{ x: isOpen ? 0 : "-100%" }}
     transition={{ type: "spring", bounce: 0, duration: 0.4 }}
@@ -172,7 +182,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
        Brand<span className="text-cyan-500">F</span>low
       </h2>
      </Link>
-     <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-linear-surface transition-colors text-linear-text-muted hover:text-foreground">
+     <button onClick={onClose} aria-label={language === 'vi' ? 'Đóng menu' : 'Close menu'} className="p-2 rounded-lg hover:bg-linear-surface transition-colors text-linear-text-muted hover:text-foreground">
       <PanelLeftClose className="w-4.5 h-4.5" />
      </button>
     </div>
@@ -180,14 +190,14 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
     {/* ─── Quick Actions — Hide for Admin ─── */}
     {!isAdmin && (
      <div className="px-4 pt-4 pb-2">
-      <div className="text-[9px] font-bold text-linear-text-muted uppercase tracking-widest mb-2 px-1">
+      <div className="text-[11px] font-bold text-linear-text-muted uppercase tracking-widest mb-2 px-1">
        {language === 'vi' ? 'Bắt đầu từ đây' : 'Start Here'}
       </div>
       <div className="flex gap-2">
        {QUICK_ACTIONS.map((qa, i) => (
         <Link key={i} href={qa.href} onClick={onClose} className={`flex-1 flex flex-col items-center p-2.5 rounded-xl border ${qa.bg} hover:scale-105 hover:shadow-lg transition-all duration-300`}>
          <qa.icon className={`w-4 h-4 ${qa.color} mb-1`} />
-         <span className={`text-[9px] font-bold ${qa.color}`}>{qa.label[language]}</span>
+         <span className={`text-[11px] font-bold ${qa.color}`}>{qa.label[language]}</span>
         </Link>
        ))}
       </div>
@@ -200,7 +210,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
      {isAdmin && (
       /* ADMIN ONLY NAVIGATION */
       <div className="mb-4 border-b border-linear-border/30 pb-4">
-       <h3 className="text-[9px] font-bold text-amber-500 uppercase tracking-widest px-3 mb-2">
+       <h3 className="text-[11px] font-bold text-amber-500 uppercase tracking-widest px-3 mb-2">
         {language === 'vi' ? 'Quản Trị Hệ Thống' : 'System Administration'}
        </h3>
        <ul className="space-y-0.5">
@@ -240,7 +250,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
      <>
        {/* Core Tools */}
        <div className="mb-4">
-        <h3 className="text-[9px] font-bold text-linear-text-muted uppercase tracking-widest px-3 mb-2">
+        <h3 className="text-[11px] font-bold text-linear-text-muted uppercase tracking-widest px-3 mb-2">
          {language === 'vi' ? 'Công cụ chính' : 'Core Tools'}
         </h3>
         <ul className="space-y-0.5">
@@ -260,7 +270,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
               <item.icon className={cn("w-4 h-4 mr-3 shrink-0 transition-transform group-hover:scale-110", active ? "text-cyan-700 dark:text-cyan-400 font-bold" : "text-linear-text-muted")} />
               <div className="flex-1 min-w-0 z-10">
                <div className="text-sm font-medium truncate">{t(item.langKey as TranslationKey)}</div>
-               <div className="text-[9px] text-linear-text-muted/60 truncate group-hover:text-linear-text-muted transition-colors">{item.desc[language]}</div>
+               <div className="text-xs text-linear-text-muted truncate">{item.desc[language]}</div>
               </div>
               {active && (
                <>
@@ -278,7 +288,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
 
        {/* Advanced — B2B Planning */}
        <div className="mb-4">
-        <h3 className="text-[9px] font-bold text-linear-text-muted uppercase tracking-widest px-3 mb-2">
+        <h3 className="text-[11px] font-bold text-linear-text-muted uppercase tracking-widest px-3 mb-2">
          {language === 'vi' ? 'Nâng cao' : 'Advanced'}
         </h3>
         <ul className="space-y-0.5">
@@ -298,7 +308,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
               <item.icon className={cn("w-4 h-4 mr-3 shrink-0 transition-transform group-hover:scale-110", active ? "text-cyan-700 dark:text-cyan-400 font-bold" : "text-linear-text-muted")} />
               <div className="flex-1 min-w-0 z-10">
                <div className="text-sm font-medium truncate">{t(item.langKey as TranslationKey)}</div>
-               <div className="text-[9px] text-linear-text-muted/60 truncate group-hover:text-linear-text-muted transition-colors">{item.desc[language]}</div>
+               <div className="text-xs text-linear-text-muted truncate">{item.desc[language]}</div>
               </div>
               {active && (
                <>
@@ -317,7 +327,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
                 {section.items.map(sub => (
                  <Link key={sub.id} href={sub.href} onClick={onClose}>
                   <div className={cn(
-                   "text-[11px] py-1.5 px-2.5 rounded-md transition-all duration-200 truncate mb-0.5 border border-transparent",
+                   "text-xs py-2 px-2.5 rounded-md transition-all duration-200 truncate mb-0.5 border border-transparent",
                    pathname === sub.href 
                     ? "bg-cyan-500/10 text-cyan-400 font-semibold border-cyan-500/20 shadow-[0_0_8px_rgba(6,182,212,0.1)]" 
                     : "text-linear-text-muted hover:text-foreground hover:bg-linear-surface"
@@ -339,7 +349,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
        {/* System */}
        <div className="mb-4">
         <button onClick={() => setShowSystem(!showSystem)}
-         className="flex items-center gap-1.5 text-[9px] font-bold text-linear-text-muted uppercase tracking-widest px-3 mb-2 hover:text-foreground transition-colors w-full"
+         className="flex items-center gap-1.5 text-[11px] font-bold text-linear-text-muted uppercase tracking-widest px-3 mb-2 hover:text-foreground transition-colors w-full"
         >
          <span>{language === 'vi' ? 'Hệ thống' : 'System'}</span>
          <ChevronRight className={`w-3 h-3 transition-transform ${showSystem ? 'rotate-90' : ''}`} />
@@ -373,19 +383,19 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
      {/* Resources link */}
      <Link href="/resources" onClick={onClose} className="flex items-center gap-2 px-3 py-2 bg-indigo-500/5 border border-indigo-500/10 rounded-lg hover:bg-indigo-500/10 transition-colors">
       <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
-      <span className="text-[11px] font-medium text-indigo-400">Masterclass Ebooks</span>
+      <span className="text-xs font-medium text-indigo-500 dark:text-indigo-400">{language === 'vi' ? 'Ebook Masterclass' : 'Masterclass Ebooks'}</span>
       <ArrowRight className="w-3 h-3 text-indigo-400/50 ml-auto" />
      </Link>
 
      {/* Compliance badges */}
      <div className="flex gap-2">
       <div className="flex-1 px-2 py-1.5 bg-emerald-500/5 border border-emerald-500/10 rounded-lg flex items-center gap-1.5">
-       <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-       <span className="text-[9px] font-bold text-emerald-500">SOC 2</span>
+       <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+       <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">SOC 2</span>
       </div>
       <div className="flex-1 px-2 py-1.5 bg-indigo-500/5 border border-indigo-500/10 rounded-lg flex items-center gap-1.5">
-       <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse shrink-0" />
-       <span className="text-[9px] font-bold text-indigo-500">Zero Retention</span>
+       <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+       <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Zero Retention</span>
       </div>
      </div>
     </div>

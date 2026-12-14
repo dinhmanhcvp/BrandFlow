@@ -18,14 +18,15 @@ export default function SystemIntro() {
   // Hold the "hello" screen for 2.5 seconds, then zoom out
   if (seen) return;
   sessionStorage.setItem(SEEN_KEY, '1');
+  // web chính chào ngắn (≈2 giây) để không chặn người vào xem; bản chè giữ nhịp chậm như cũ
   const zoomTimer = setTimeout(() => {
    setStage('zoom');
-  }, 2500);
+  }, IS_TEA ? 2500 : 900);
 
   const hideTimer = setTimeout(() => {
    playedThisLoad = true;
    setStage('hidden');
-  }, 4000);
+  }, IS_TEA ? 4000 : 1900);
 
   return () => {
    clearTimeout(zoomTimer);

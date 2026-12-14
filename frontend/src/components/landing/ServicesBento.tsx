@@ -1,20 +1,23 @@
 "use client";
 
 import React, { useRef, useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Search, Megaphone, PenTool, BarChart, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import SectionHead from './SectionHead';
 
 export default function ServicesBento() {
  const { t } = useLanguage();
 
+ // Mỗi trợ lý dẫn thẳng tới công cụ tương ứng trong app (trước đây nút "Kết nối" không dẫn đi đâu)
  const SERVICES = [
   {
    icon: Search,
    title: t('landing_services.s1_title'),
    description: t('landing_services.s1_desc'),
-   colSpan: "col-span-1 md:col-span-2",
-   accent: "text-cyan-400",
+   href: "/content-lab",
+   accent: "text-cyan-700 dark:text-cyan-400",
    accentBg: "bg-cyan-500/10 border-cyan-500/20",
    glowColor: "rgba(6,182,212,0.12)"
   },
@@ -22,8 +25,8 @@ export default function ServicesBento() {
    icon: Megaphone,
    title: t('landing_services.s2_title'),
    description: t('landing_services.s2_desc'),
-   colSpan: "col-span-1",
-   accent: "text-cyan-400",
+   href: "/planning/b3-budget",
+   accent: "text-cyan-700 dark:text-cyan-400",
    accentBg: "bg-cyan-500/10 border-cyan-500/20",
    glowColor: "rgba(6,182,212,0.12)"
   },
@@ -31,8 +34,8 @@ export default function ServicesBento() {
    icon: PenTool,
    title: t('landing_services.s3_title'),
    description: t('landing_services.s3_desc'),
-   colSpan: "col-span-1",
-   accent: "text-blue-400",
+   href: "/design-studio",
+   accent: "text-blue-700 dark:text-blue-400",
    accentBg: "bg-blue-500/10 border-blue-500/20",
    glowColor: "rgba(37,99,235,0.12)"
   },
@@ -40,57 +43,50 @@ export default function ServicesBento() {
    icon: BarChart,
    title: t('landing_services.s4_title'),
    description: t('landing_services.s4_desc'),
-   colSpan: "col-span-1 md:col-span-2",
-   accent: "text-blue-500",
+   href: "/data-hub",
+   accent: "text-blue-700 dark:text-blue-400",
    accentBg: "bg-blue-500/10 border-blue-500/20",
    glowColor: "rgba(37,99,235,0.12)"
   }
  ];
 
  return (
-  <section id="services" className="py-24 max-w-7xl mx-auto px-6">
-   <div className="mb-16">
-    <motion.div
-     initial={{ opacity: 0, y: 20 }}
-     whileInView={{ opacity: 1, y: 0 }}
-     viewport={{ once: true }}
-     transition={{ duration: 0.5 }}
-    >
-     <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-      {t('landing_services.title_1')} <span className="gradient-ai-text">{t('landing_services.title_2')}</span>
-     </h2>
-     <p className="text-linear-text-muted text-lg max-w-2xl">
-      {t('landing_services.desc')}
-     </p>
-    </motion.div>
-   </div>
+  <section id="services" className="max-w-7xl mx-auto px-6 py-14 md:py-20 scroll-mt-20">
+   <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.4 }}
+   >
+    <SectionHead
+     title={<>{t('landing_services.title_1')} <span className="gradient-ai-text">{t('landing_services.title_2')}</span></>}
+     desc={t('landing_services.desc')}
+    />
+   </motion.div>
 
-   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[minmax(250px,auto)]">
+   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
     {SERVICES.map((service, idx) => (
-     <motion.div 
+     <motion.div
       key={idx}
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: idx * 0.1 }}
-      className={service.colSpan}
+      transition={{ duration: 0.35, delay: idx * 0.06 }}
      >
-      <SpotlightCard className="h-full p-8 w-full" glowColor={service.glowColor}>
+      <SpotlightCard className="h-full w-full !p-6" glowColor={service.glowColor}>
        <div>
-        {/* Enhanced icon with glow hover */}
-        <div className={`w-12 h-12 rounded-xl ${service.accentBg} border flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-lg transition-all duration-300 shadow-sm`}>
-         <service.icon className={`w-6 h-6 ${service.accent}`} />
+        <div className={`w-11 h-11 rounded-xl ${service.accentBg} border flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-105`}>
+         <service.icon className={`w-5 h-5 ${service.accent}`} aria-hidden="true" />
         </div>
-        <h3 className="text-2xl font-bold text-foreground mb-3">{service.title}</h3>
-        <p className="text-linear-text-muted leading-relaxed relative z-10">{service.description}</p>
+        <h3 className="text-lg font-bold text-foreground mb-2 leading-snug">{service.title}</h3>
+        <p className="text-sm text-linear-text-muted leading-relaxed relative z-10">{service.description}</p>
        </div>
-       
-       {/* Enhanced CTA with arrow icon */}
-       <div className="mt-8 relative z-10 w-full flex items-center justify-start">
-        <span className={`text-xs font-bold ${service.accent} group-hover:text-cyan-400 transition-colors cursor-pointer flex items-center gap-1.5 uppercase tracking-wider`}>
-         {t('landing_services.connect')} 
-         <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </span>
+
+       <div className="mt-6">
+        <Link href={service.href} className={`inline-flex text-sm font-semibold ${service.accent} items-center gap-1.5 hover:underline underline-offset-4`}>
+         {t('landing_services.connect')}
+         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+        </Link>
        </div>
       </SpotlightCard>
      </motion.div>
@@ -111,7 +107,7 @@ function SpotlightCard({ children, className = "", glowColor = "rgba(6,182,212,0
 
   const div = divRef.current;
   const rect = div.getBoundingClientRect();
-  
+
   setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
  };
 

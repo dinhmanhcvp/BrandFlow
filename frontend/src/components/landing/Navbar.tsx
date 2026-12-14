@@ -7,6 +7,7 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import { BrandFlowLogo } from '@/components/brand/BrandFlowLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { IS_TEA } from '@/lib/siteVariant';
 
 export default function Navbar() {
  const { t, language, setLanguage, toggleLanguage } = useLanguage();
@@ -19,7 +20,12 @@ export default function Navbar() {
   return () => window.removeEventListener('scroll', onScroll);
  }, []);
 
+ // Bản chè không có khối sản phẩm/quy trình nên chỉ giữ ba mục cũ
  const navLinks = [
+  ...(IS_TEA ? [] : [
+   { href: '#san-pham', label: t('landing_nav.product') },
+   { href: '#quy-trinh', label: t('landing_nav.process') },
+  ]),
   { href: '#services', label: t('landing_nav.services') },
   { href: '#pricing', label: t('landing_nav.pricing') },
   { href: '#about', label: t('landing_nav.about') },
@@ -58,34 +64,33 @@ export default function Navbar() {
      </div>
 
      <div className="flex items-center space-x-3 sm:space-x-4">
-      <div className="hidden sm:flex bg-background/50 rounded-full p-1 border ultra-thin-border h-9 items-center">
-       <button 
+      {/* Chỉ dùng chữ EN/VI: emoji cờ không hiển thị trên Windows (ra "US"/"VN" nhỏ xíu) */}
+      <div role="group" aria-label="Language" className="hidden sm:flex bg-background/50 rounded-full p-1 border ultra-thin-border h-9 items-center">
+       <button
          onClick={() => setLanguage('en')}
-         className={`px-3 py-1.5 text-xs font-bold rounded-full transition-all flex items-center ${language === 'en' ? "bg-linear-surface text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
-        >🇺🇸 EN</button>
-        <button 
+         aria-pressed={language === 'en'}
+         className={`px-3 py-1.5 text-xs font-bold rounded-full transition-all flex items-center ${language === 'en' ? "bg-linear-surface text-cyan-700 dark:text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
+        >EN</button>
+        <button
          onClick={() => setLanguage('vi')}
-         className={`px-3 py-1.5 text-xs font-bold rounded-full transition-all flex items-center ${language === 'vi' ? "bg-linear-surface text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
-        >🇻🇳 VI</button>
+         aria-pressed={language === 'vi'}
+         className={`px-3 py-1.5 text-xs font-bold rounded-full transition-all flex items-center ${language === 'vi' ? "bg-linear-surface text-cyan-700 dark:text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
+        >VI</button>
       </div>
       <ThemeToggle />
       <Link href="/login" className="text-sm font-medium text-foreground hover:text-blue-600 transition-colors hidden sm:block">
        {t('landing_nav.login')}
       </Link>
-      <Link href="/login">
-       <motion.button 
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="hidden sm:flex items-center px-5 py-2.5 rounded-full gradient-ai-bg text-sm font-semibold btn-shine"
-       >
-        {t('landing_nav.start_free')} <ArrowRight className="w-4 h-4 ml-2" />
-       </motion.button>
+      <Link href="/login" className="hidden sm:flex items-center px-5 py-2.5 rounded-full gradient-ai-bg text-sm font-semibold btn-shine hover:-translate-y-0.5 transition-transform">
+       {t('landing_nav.start_free')} <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
       </Link>
 
       {/* Mobile menu button */}
-      <button 
+      <button
        onClick={() => setMobileOpen(!mobileOpen)}
-       className="md:hidden p-2 rounded-lg hover:bg-linear-surface transition-colors text-foreground"
+       aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+       aria-expanded={mobileOpen}
+       className="md:hidden p-2.5 rounded-lg hover:bg-linear-surface transition-colors text-foreground"
       >
        {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
@@ -114,14 +119,16 @@ export default function Navbar() {
        <div className="flex flex-col space-y-4">
         {/* Mobile Language Switcher */}
         <div className="flex bg-background/50 rounded-xl p-1 border ultra-thin-border mb-2">
-         <button 
+         <button
           onClick={() => setLanguage('en')}
-          className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center ${language === 'en' ? "bg-linear-surface text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
-         >🇺🇸 English</button>
-         <button 
+          aria-pressed={language === 'en'}
+          className={`flex-1 py-2.5 text-sm font-bold rounded-lg transition-all flex items-center justify-center ${language === 'en' ? "bg-linear-surface text-cyan-700 dark:text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
+         >English</button>
+         <button
           onClick={() => setLanguage('vi')}
-          className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center ${language === 'vi' ? "bg-linear-surface text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
-         >🇻🇳 Tiếng Việt</button>
+          aria-pressed={language === 'vi'}
+          className={`flex-1 py-2.5 text-sm font-bold rounded-lg transition-all flex items-center justify-center ${language === 'vi' ? "bg-linear-surface text-cyan-700 dark:text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
+         >Tiếng Việt</button>
         </div>
         {navLinks.map((link) => (
          <Link 
@@ -133,10 +140,8 @@ export default function Navbar() {
           {link.label}
          </Link>
         ))}
-        <Link href="/login" onClick={() => setMobileOpen(false)}>
-         <button className="w-full py-3 rounded-xl gradient-ai-bg text-sm font-semibold btn-shine mt-2">
-          {t('landing_nav.start_free')} <ArrowRight className="w-4 h-4 ml-1 inline" />
-         </button>
+        <Link href="/login" onClick={() => setMobileOpen(false)} className="w-full py-3 rounded-xl gradient-ai-bg text-sm font-semibold btn-shine mt-2 flex items-center justify-center gap-1.5">
+         {t('landing_nav.start_free')} <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
        </div>
       </motion.div>

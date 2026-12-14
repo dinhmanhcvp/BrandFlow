@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
+import SectionHead from './SectionHead';
 
 export default function PricingSection() {
  const { t } = useLanguage();
@@ -23,8 +24,7 @@ export default function PricingSection() {
    cta: t('landing_pricing.tier1_cta'),
    link: "/onboarding",
    popular: false,
-   accent: "text-slate-400",
-   checkColor: "text-slate-400"
+   checkColor: "text-slate-500 dark:text-slate-400"
   },
   {
    name: t('landing_pricing.tier2_name'),
@@ -41,8 +41,7 @@ export default function PricingSection() {
    cta: t('landing_pricing.tier2_cta'),
    link: "/onboarding",
    popular: true,
-   accent: "text-cyan-400",
-   checkColor: "text-cyan-400"
+   checkColor: "text-cyan-600 dark:text-cyan-400"
   },
   {
    name: t('landing_pricing.tier3_name'),
@@ -54,97 +53,82 @@ export default function PricingSection() {
     t('landing_pricing.tier3_f3'),
     t('landing_pricing.tier3_f4')
    ],
+   // gói tư vấn riêng: giá là chữ ("Tuỳ chọn") nên cỡ nhỏ hơn số tiền; liên hệ qua ô email ở chân trang
+   custom: true,
    cta: t('landing_pricing.tier3_cta'),
-   link: "#",
+   link: "#lien-he",
    popular: false,
-   accent: "text-indigo-400",
-   checkColor: "text-indigo-400"
+   checkColor: "text-indigo-600 dark:text-indigo-400"
   }
  ];
 
  return (
-  <section id="pricing" className="py-24 max-w-7xl mx-auto px-6 relative">
-   <div className="text-center mb-16">
-    <motion.div
-     initial={{ opacity: 0, y: 20 }}
-     whileInView={{ opacity: 1, y: 0 }}
-     viewport={{ once: true }}
-     transition={{ duration: 0.5 }}
-    >
-     <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-      {t('landing_pricing.title')}
-     </h2>
-     <p className="text-linear-text-muted text-lg max-w-2xl mx-auto">
-      {t('landing_pricing.desc')}
-     </p>
-    </motion.div>
-   </div>
+  <section id="pricing" className="py-14 md:py-20 max-w-7xl mx-auto px-6 relative scroll-mt-20">
+   <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.4 }}
+   >
+    <SectionHead center title={t('landing_pricing.title')} desc={t('landing_pricing.desc')} />
+   </motion.div>
 
-   <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+   <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
     {TIERS.map((tier, idx) => (
-     <motion.div 
+     <motion.div
       key={idx}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: idx * 0.1 }}
-      className={`bento-card flex flex-col transition-all duration-300 ${
-       tier.popular 
-        ? 'border-cyan-500/50 shadow-[0_0_40px_rgba(6,182,212,0.12)] relative md:scale-105 z-10 card-hover-lift' 
-        : 'hover:-translate-y-1 opacity-90 hover:opacity-100'
+      transition={{ duration: 0.4, delay: idx * 0.06 }}
+      // !overflow-visible: .bento-card cắt phần tràn nên nhãn "Khuyên dùng" (top -12px) từng bị mất nửa trên
+      className={`bento-card !p-6 lg:!p-7 flex flex-col ${
+       tier.popular
+        ? '!overflow-visible border-cyan-500/50 shadow-[0_0_40px_rgba(6,182,212,0.12)] relative z-10'
+        : ''
       }`}
      >
       {tier.popular && (
        <>
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-         <span className="bg-gradient-to-r from-blue-600 to-cyan-400 text-white text-[10px] font-bold uppercase tracking-wider py-1.5 px-4 rounded-full shadow-[0_0_15px_rgba(6,182,212,0.5)] whitespace-nowrap">
+         <span className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-semibold py-1 px-3.5 rounded-full shadow-[0_0_15px_rgba(6,182,212,0.4)] whitespace-nowrap">
           {t('landing_pricing.tier2_badge')}
          </span>
         </div>
         {/* Inner glow overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-transparent to-blue-500/3 pointer-events-none rounded-2xl" />
-        {/* Top accent line */}
-        <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent rounded-full" />
+        <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-transparent to-blue-500/3 pointer-events-none rounded-[inherit]" />
        </>
       )}
 
-      <div className="mb-8 relative z-10">
-       <h3 className={`text-xl font-bold mb-2 ${tier.popular ? 'text-foreground' : 'text-foreground/80'}`}>{tier.name}</h3>
-       <p className="text-sm text-linear-text-muted h-10">{tier.description}</p>
-      </div>
-      
-      <div className="mb-8 relative z-10">
-       <div className="flex items-end">
-        <span className={`text-4xl font-black ${tier.popular ? 'text-foreground' : 'text-foreground/80'}`}>{tier.price}</span>
-        {tier.period && <span className="text-linear-text-muted ml-1 mb-1">{tier.period}</span>}
-       </div>
+      <div className="mb-5 relative z-10">
+       <h3 className="text-lg font-bold mb-1.5 text-foreground">{tier.name}</h3>
+       <p className="text-sm text-linear-text-muted min-h-10">{tier.description}</p>
       </div>
 
-      {/* Feature list with grouped visual */}
-      <div className="relative z-10 mb-8 flex-1">
-       <div className="p-4 rounded-xl bg-linear-surface/30 border border-linear-border/30">
-        <ul className="space-y-3">
-         {tier.features.map((feat, i) => (
-          <li key={i} className="flex items-start">
-           <CheckCircle2 className={`w-4.5 h-4.5 mr-3 shrink-0 mt-0.5 ${tier.checkColor}`} />
-           <span className="text-sm text-linear-text-muted">{feat}</span>
-          </li>
-         ))}
-        </ul>
-       </div>
+      <div className="mb-5 relative z-10 flex items-baseline gap-1">
+       <span className={`${tier.custom ? 'text-3xl' : 'text-4xl'} font-bold tracking-tight text-foreground`}>{tier.price}</span>
+       {tier.period && <span className="text-linear-text-muted text-sm">{tier.period}</span>}
       </div>
 
-      <Link href={tier.link} className="w-full relative z-10">
-       <button 
-        className={`w-full py-3.5 rounded-xl font-semibold transition-all group overflow-hidden relative flex items-center justify-center gap-2 ${
-         tier.popular 
-         ? 'gradient-ai-bg shadow-lg shadow-cyan-500/20 text-white btn-shine' 
-         : 'bg-transparent border ultra-thin-border text-foreground hover:bg-linear-surface/80 hover:border-cyan-500/20'
-        }`}
-       >
-        <span className="relative z-10">{tier.cta}</span>
-        {tier.popular && <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />}
-       </button>
+      <ul className="relative z-10 mb-6 flex-1 space-y-2.5 list-none p-0 m-0 border-t ultra-thin-border pt-5">
+       {tier.features.map((feat, i) => (
+        <li key={i} className="flex items-start gap-2.5">
+         <CheckCircle2 className={`w-[18px] h-[18px] shrink-0 mt-0.5 ${tier.checkColor}`} aria-hidden="true" />
+         <span className="text-sm text-linear-text-muted leading-snug">{feat}</span>
+        </li>
+       ))}
+      </ul>
+
+      <Link
+       href={tier.link}
+       className={`w-full relative z-10 py-3 rounded-xl text-sm font-semibold transition-all group overflow-hidden flex items-center justify-center gap-2 ${
+        tier.popular
+        ? 'gradient-ai-bg shadow-lg shadow-cyan-500/20 text-white btn-shine'
+        : 'bg-transparent border ultra-thin-border text-foreground hover:bg-linear-surface/80 hover:border-cyan-500/30'
+       }`}
+      >
+       <span className="relative z-10">{tier.cta}</span>
+       {tier.popular && <ArrowRight className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" aria-hidden="true" />}
       </Link>
      </motion.div>
     ))}

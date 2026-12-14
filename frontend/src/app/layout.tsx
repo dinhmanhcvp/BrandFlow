@@ -21,8 +21,10 @@ const teaSans = Be_Vietnam_Pro({ variable: "--font-tea-sans", subsets: ["vietnam
 const teaSerif = Noto_Serif({ variable: "--font-tea-serif", subsets: ["vietnamese", "latin"], weight: ["500", "600", "700"], preload: false });
 
 export const metadata: Metadata = {
- title: IS_TEA ? "BrandFlow Thái Nguyên | Trợ lý marketing cho doanh nghiệp chè" : "BrandFlow | Multi-Trợ lý AI AI Marketing Platform",
- description: "An automated marketing team featuring detailed planning, brand identity creation, content generation, and financial risk warnings.",
+ title: IS_TEA ? "BrandFlow Thái Nguyên | Trợ lý marketing cho doanh nghiệp chè" : "BrandFlow | Đội trợ lý AI marketing cho doanh nghiệp B2B",
+ description: IS_TEA
+  ? "An automated marketing team featuring detailed planning, brand identity creation, content generation, and financial risk warnings."
+  : "Đội trợ lý AI marketing cho doanh nghiệp B2B: lập kế hoạch, nhận diện thương hiệu, nội dung và cảnh báo rủi ro tài chính, có Math Engine kiểm soát ngân sách.",
 };
 
 export default function RootLayout({
@@ -32,7 +34,7 @@ export default function RootLayout({
 }>) {
  return (
  <html
- lang="en"
+ lang={IS_TEA ? "en" : "vi"}
  className={`${inter.variable} ${spaceGrotesk.variable} ${teaSans.variable} ${teaSerif.variable}`}
  data-site={IS_TEA ? "tea" : undefined}
  suppressHydrationWarning

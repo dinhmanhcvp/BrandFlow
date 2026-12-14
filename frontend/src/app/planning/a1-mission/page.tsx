@@ -89,13 +89,13 @@ export default function PageA1Mission() {
     description={t('a1.desc' as TranslationKey) as string || "Xác định tuyên ngôn sứ mệnh cốt lõi, vai trò và các định hướng bao trùm cho doanh nghiệp."}
    >
     <div className="space-y-6">
-     <div className="flex justify-between items-center bg-linear-surface p-3 rounded-lg border border-linear-border">
+     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-linear-surface p-3 rounded-lg border border-linear-border">
       <InstructionAlert className="mb-0 border-0 flex-1">
        Bản tóm tắt định hướng, bao gồm 5 yếu tố: Vai trò, Định nghĩa kinh doanh, Mục đích, Năng lực, và Định hướng.
       </InstructionAlert>
       
       {/* Trạng thái Auto-Save DB */}
-      <div className="flex items-center space-x-2 px-4 py-1.5 bg-slate-50 dark:bg-slate-800/50 border border-linear-border rounded-full text-xs font-semibold shrink-0">
+      <div className="flex items-center space-x-2 px-4 py-1.5 bg-slate-50 dark:bg-slate-800/50 border border-linear-border rounded-full text-xs font-semibold shrink-0 self-start sm:self-auto">
        {saveStatus === 'saving' && <><Loader2 className="w-3.5 h-3.5 text-blue-500 animate-spin" /><span className="text-blue-600 dark:text-blue-400">Đang lưu lên DB...</span></>}
        {saveStatus === 'saved' && <><CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" /><span className="text-cyan-400">Đã lưu tự động</span></>}
        {saveStatus === 'idle' && <><Save className="w-3.5 h-3.5 text-linear-text-muted" /><span className="text-linear-text-muted">Sẵn sàng</span></>}
@@ -111,13 +111,13 @@ export default function PageA1Mission() {
          <label className="block text-sm font-semibold text-linear-text-muted mb-1.5 flex items-center">
           {localData?.role_rationale ? (
            <RationaleTooltip rationale={localData.role_rationale}>
-            <span>Vai trò của doanh nghiệp (Vai trò)</span>
+            <span>Vai trò của doanh nghiệp</span>
            </RationaleTooltip>
           ) : (
-           "Vai trò của doanh nghiệp (Vai trò)"
+           "Vai trò của doanh nghiệp"
           )}
          </label>
-         <input type="text" className="w-full px-4 py-2.5 bg-linear-surface/50 text-foreground border border-linear-border rounded-lg focus:bg-linear-surface focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" 
+         <textarea rows={1} className="w-full px-4 py-2.5 bg-linear-surface/50 text-foreground border border-linear-border rounded-lg focus:bg-linear-surface focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all resize-none [field-sizing:content]"
           value={localData?.role || ""} onChange={e => handleFieldChange('role', e.target.value)} />
         </div>
 
@@ -131,7 +131,7 @@ export default function PageA1Mission() {
            "Giá trị mang lại"
           )}
          </label>
-         <input type="text" className="w-full px-4 py-2.5 bg-linear-surface/50 text-foreground border border-linear-border rounded-lg focus:bg-linear-surface focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" 
+         <textarea rows={1} className="w-full px-4 py-2.5 bg-linear-surface/50 text-foreground border border-linear-border rounded-lg focus:bg-linear-surface focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all resize-none [field-sizing:content]"
           value={localData?.business_def || ""} onChange={e => handleFieldChange('business_def', e.target.value)} />
         </div>
 
@@ -145,7 +145,7 @@ export default function PageA1Mission() {
            "Mục đích (Brand Purpose)"
           )}
          </label>
-         <input type="text" className="w-full px-4 py-2.5 bg-linear-surface/50 text-foreground border border-linear-border rounded-lg focus:bg-linear-surface focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" 
+         <textarea rows={1} className="w-full px-4 py-2.5 bg-linear-surface/50 text-foreground border border-linear-border rounded-lg focus:bg-linear-surface focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all resize-none [field-sizing:content]"
           value={localData?.purpose || ""} onChange={e => handleFieldChange('purpose', e.target.value)} />
         </div>
 
@@ -189,7 +189,7 @@ export default function PageA1Mission() {
             <option value="never_do">Không bao giờ</option>
            </select>
 
-           <input type="text" className="flex-1 px-4 py-2.5 bg-linear-surface/50 text-foreground border border-linear-border rounded-lg focus:bg-linear-surface focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" 
+           <textarea rows={1} className="flex-1 min-w-0 px-4 py-2.5 bg-linear-surface/50 text-foreground border border-linear-border rounded-lg focus:bg-linear-surface focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all resize-none [field-sizing:content]"
             value={dir.text} onChange={(e) => handleDirectionChange(idx, dir.type, e.target.value)} />
            
            <div className="flex items-center mt-1">

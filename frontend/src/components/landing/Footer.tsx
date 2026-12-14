@@ -30,49 +30,58 @@ export default function Footer() {
      </div>
 
      {/* Links Columns */}
-     <div className="md:col-span-4 lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
-      <div>
-       <h4 className="font-bold text-foreground mb-4">{t('landing_footer.col1_title')}</h4>
-       <ul className="space-y-3 text-sm text-linear-text-muted">
-        <li><Link href="#features" className="hover:text-cyan-500 transition-colors">{t('landing_footer.col1_l1')}</Link></li>
-        <li><Link href="/login" className="hover:text-cyan-500 transition-colors">{t('landing_footer.col1_l2')}</Link></li>
-        <li><Link href="/planning/a1-mission" className="hover:text-cyan-500 transition-colors">{t('landing_footer.col1_l3')}</Link></li>
-        <li><Link href="#pricing" className="hover:text-cyan-500 transition-colors">{t('landing_footer.col1_l4')}</Link></li>
-       </ul>
-      </div>
-      <div>
-       <h4 className="font-bold text-foreground mb-4">{t('landing_footer.col2_title')}</h4>
-       <ul className="space-y-3 text-sm text-linear-text-muted">
-        <li><span className="hover:text-cyan-500 transition-colors cursor-pointer">{t('landing_footer.col2_l1')}</span></li>
-        <li><span className="hover:text-cyan-500 transition-colors cursor-pointer">{t('landing_footer.col2_l2')}</span></li>
-        <li><span className="hover:text-cyan-500 transition-colors cursor-pointer">{t('landing_footer.col2_l3')}</span></li>
-        <li><span className="hover:text-cyan-500 transition-colors cursor-pointer">{t('landing_footer.col2_l4')}</span></li>
-       </ul>
-      </div>
-      <div>
-       <h4 className="font-bold text-foreground mb-4">{t('landing_footer.col3_title')}</h4>
-       <ul className="space-y-3 text-sm text-linear-text-muted">
-        <li><span className="hover:text-cyan-500 transition-colors cursor-pointer">{t('landing_footer.col3_l1')}</span></li>
-        <li><span className="hover:text-cyan-500 transition-colors cursor-pointer">{t('landing_footer.col3_l2')}</span></li>
-        <li><span className="hover:text-cyan-500 transition-colors cursor-pointer">{t('landing_footer.col3_l3')}</span></li>
-        <li><span className="hover:text-cyan-500 transition-colors cursor-pointer">{t('landing_footer.col3_l4')}</span></li>
-       </ul>
-      </div>
-     </div>
+     <nav aria-label="Footer" className="md:col-span-4 lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
+      {/* Mục có đích đến thật thì là liên kết; mục chưa có trang thì là chữ thường (không còn span "bấm được" giả) */}
+      {[
+       { title: t('landing_footer.col1_title'), links: [
+        { label: t('landing_footer.col1_l1'), href: '/agents' },
+        { label: t('landing_footer.col1_l2'), href: '/login' },
+        { label: t('landing_footer.col1_l3'), href: '/planning/a1-mission' },
+        { label: t('landing_footer.col1_l4'), href: '#pricing' },
+       ] },
+       { title: t('landing_footer.col2_title'), links: [
+        { label: t('landing_footer.col2_l1'), href: '#pricing' },
+        { label: t('landing_footer.col2_l2'), href: '#services' },
+        { label: t('landing_footer.col2_l3'), href: '#pricing' },
+        { label: t('landing_footer.col2_l4'), href: '#san-pham' },
+       ] },
+       { title: t('landing_footer.col3_title'), links: [
+        { label: t('landing_footer.col3_l1'), href: '#about' },
+        { label: t('landing_footer.col3_l2') },
+        { label: t('landing_footer.col3_l3'), href: '#lien-he' },
+        { label: t('landing_footer.col3_l4') },
+       ] },
+      ].map((col) => (
+       <div key={col.title}>
+        <h4 className="font-semibold text-foreground mb-4">{col.title}</h4>
+        <ul className="space-y-3 text-sm text-linear-text-muted list-none p-0 m-0">
+         {col.links.map((l) => (
+          <li key={l.label}>
+           {l.href ? <Link href={l.href} className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">{l.label}</Link> : <span>{l.label}</span>}
+          </li>
+         ))}
+        </ul>
+       </div>
+      ))}
+     </nav>
 
      {/* Newsletter Column */}
-     <div className="md:col-span-4 lg:col-span-3">
-      <h4 className="font-bold text-foreground mb-4">{t('landing_footer.nl_title')}</h4>
+     <div id="lien-he" className="md:col-span-4 lg:col-span-3 scroll-mt-24">
+      <h4 className="font-semibold text-foreground mb-4">{t('landing_footer.nl_title')}</h4>
       <p className="text-sm text-linear-text-muted mb-4">{t('landing_footer.nl_desc')}</p>
       <form className="flex focus-within:ring-2 focus-within:ring-cyan-500/50 rounded-lg transition-all" onSubmit={(e) => e.preventDefault()}>
-       <input 
-        type="email" 
-        placeholder={t('landing_footer.nl_ph')} 
-        className="w-full bg-linear-surface border ultra-thin-border rounded-l-lg px-4 py-2 text-sm text-foreground focus:outline-none focus:border-transparent transition-colors"
+       <input
+        type="email"
+        name="email"
+        required
+        autoComplete="email"
+        aria-label={t('landing_footer.nl_ph')}
+        placeholder={t('landing_footer.nl_ph')}
+        className="w-full min-w-0 bg-linear-surface border ultra-thin-border rounded-l-lg px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-transparent transition-colors"
        />
-       <button 
-        type="submit" 
-        className="bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-r-lg text-sm font-bold transition-colors btn-shine shrink-0"
+       <button
+        type="submit"
+        className="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-r-lg text-sm font-semibold transition-colors btn-shine shrink-0"
        >
         {t('landing_footer.nl_btn')}
        </button>
@@ -83,20 +92,6 @@ export default function Footer() {
     {/* Bottom */}
     <div className="pt-8 border-t border-linear-border/30 flex flex-col md:flex-row items-center justify-between gap-4">
      <p className="text-linear-text-muted text-sm">{t('landing_footer.copyright')}</p>
-     <div className="flex gap-4">
-      <span className="w-8 h-8 rounded-full bg-linear-surface border ultra-thin-border flex items-center justify-center text-linear-text-muted hover:text-cyan-500 hover:border-cyan-500/50 hover:shadow-[0_0_10px_rgba(6,182,212,0.3)] transition-all cursor-pointer hover:-translate-y-1">
-       {/* x/twitter icon placeholder */}
-       <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
-      </span>
-      <span className="w-8 h-8 rounded-full bg-linear-surface border ultra-thin-border flex items-center justify-center text-linear-text-muted hover:text-cyan-500 hover:border-cyan-500/50 hover:shadow-[0_0_10px_rgba(6,182,212,0.3)] transition-all cursor-pointer hover:-translate-y-1">
-       {/* github icon placeholder */}
-       <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd"></path></svg>
-      </span>
-      <span className="w-8 h-8 rounded-full bg-linear-surface border ultra-thin-border flex items-center justify-center text-linear-text-muted hover:text-cyan-500 hover:border-cyan-500/50 hover:shadow-[0_0_10px_rgba(6,182,212,0.3)] transition-all cursor-pointer hover:-translate-y-1">
-       {/* linkedin icon placeholder */}
-       <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd"></path></svg>
-      </span>
-     </div>
     </div>
    </div>
   </footer>

@@ -296,7 +296,7 @@ export default function BoardroomDebate({
   // Safe area CSS classes when in vertical 9:16 showcase mode
   const showcaseSafeClass = isShowcase 
     ? 'px-6 md:px-16 pt-10 pb-16 max-w-[1080px] min-h-screen select-none' 
-    : 'px-4 md:px-8 py-6 max-w-7xl';
+    : 'px-4 md:px-8 pt-14 md:pt-6 pb-6 max-w-7xl'; // pt-14: chừa chỗ cho nhãn "Dữ liệu minh họa" ở góc phải trên màn hình hẹp
 
   return (
     <div 

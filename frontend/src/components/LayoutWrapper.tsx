@@ -141,13 +141,16 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
  return (
  <div className="flex flex-col text-foreground h-screen w-full relative overflow-hidden bg-slate-50 dark:bg-[#0B1120]">
   <SystemIntro />
-  {CommonBackground}
+  {/* Trong app: nền tĩnh dịu. Mạng node chuyển động chỉ giữ ở trang chủ, vì đường nối chạy dưới chữ làm khó đọc */}
+  {IS_TEA ? CommonBackground : AppBackground}
 
   {/* Global Header with Menu Button */}
   <header className="h-16 bg-white/70 dark:bg-[#0B1120]/40 backdrop-blur-xl border-b border-linear-border/50 z-40 flex items-center px-4 md:px-6 print-hide transition-colors duration-500 shadow-sm shrink-0 accent-line-bottom">
-   <button 
+   <button
     onClick={() => setIsSidebarOpen(true)}
-    className={`p-2 rounded-lg transition-all text-foreground focus:outline-none flex items-center justify-center border ${
+    aria-label={language === 'vi' ? 'Mở menu' : 'Open menu'}
+    aria-expanded={isSidebarOpen}
+    className={`p-2.5 rounded-lg transition-all text-foreground flex items-center justify-center border ${
      isSidebarOpen 
       ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-500' 
       : 'border-transparent hover:bg-linear-surface hover:border-linear-border'
@@ -161,15 +164,18 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
 
    <div className="ml-auto flex items-center gap-3">
     <ThemeToggle />
-    <div className="flex bg-background/50 rounded-lg p-1 border ultra-thin-border h-10 w-[120px]">
-     <button 
+    {/* Chỉ chữ EN/VI: emoji cờ hiện thành "US"/"VN" nhỏ xíu trên Windows */}
+    <div role="group" aria-label="Language" className="flex bg-background/50 rounded-lg p-1 border ultra-thin-border h-10 w-[104px]">
+     <button
       onClick={() => setLanguage('en')}
-      className={`flex-1 text-xs font-bold rounded-md transition-all flex items-center justify-center ${language === 'en' ? "bg-linear-surface text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
-     >🇺🇸 EN</button>
-     <button 
+      aria-pressed={language === 'en'}
+      className={`flex-1 text-xs font-bold rounded-md transition-all flex items-center justify-center ${language === 'en' ? "bg-linear-surface text-cyan-700 dark:text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
+     >EN</button>
+     <button
       onClick={() => setLanguage('vi')}
-      className={`flex-1 text-xs font-bold rounded-md transition-all flex items-center justify-center ${language === 'vi' ? "bg-linear-surface text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
-     >🇻🇳 VI</button>
+      aria-pressed={language === 'vi'}
+      className={`flex-1 text-xs font-bold rounded-md transition-all flex items-center justify-center ${language === 'vi' ? "bg-linear-surface text-cyan-700 dark:text-cyan-400 shadow-sm border border-cyan-500/20" : "text-linear-text-muted hover:text-foreground"}`}
+     >VI</button>
     </div>
    </div>
   </header>
@@ -183,3 +189,11 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
  </div>
  );
 }
+
+// Nền của khung app (web chính): hai quầng sáng tĩnh, không canvas chuyển động
+const AppBackground = (
+ <div className="print-hide pointer-events-none" aria-hidden="true">
+  <div className="fixed top-[-10%] left-[-10%] w-[700px] h-[700px] bg-cyan-400/10 dark:bg-cyan-500/10 rounded-full blur-[150px] z-0" />
+  <div className="fixed bottom-[-10%] right-[-10%] w-[700px] h-[700px] bg-blue-400/10 dark:bg-blue-600/10 rounded-full blur-[150px] z-0" />
+ </div>
+);

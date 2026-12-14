@@ -2,6 +2,7 @@
 
 import { IS_TEA } from '@/lib/siteVariant';
 import React from 'react';
+import Link from 'next/link';
 import { useMounted } from '@/hooks/useMounted';
 import { motion } from 'framer-motion';
 import { Activity, Target, Zap, TrendingUp, BarChart3, Bot, DollarSign, ArrowUpRight, ShieldCheck, Clock } from 'lucide-react';
@@ -54,25 +55,25 @@ export default function DashboardPage() {
      <div>
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-4 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-       <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">All Systems Nominal</span>
+       <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">{language === 'vi' ? 'Hệ thống hoạt động bình thường' : 'All systems nominal'}</span>
       </div>
       <div className="mb-3"><SampleBadge>{IS_TEA ? "Số liệu mẫu theo kế hoạch Chè Đồi Nắng · chưa nối dữ liệu bán hàng và quảng cáo thật" : "Số liệu mẫu theo kế hoạch Bếp Nhà Mộc · chưa nối dữ liệu bán hàng và quảng cáo thật"}</SampleBadge></div>
-      <h1 className="text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-950 via-slate-800 to-slate-700 dark:from-white dark:to-slate-400 font-heading tracking-tight mb-2">
-       Command Center
+      <h1 className="w-fit text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-950 via-slate-800 to-slate-700 dark:from-white dark:to-slate-400 font-heading tracking-tight mb-2">
+       {IS_TEA || language !== 'vi' ? 'Command Center' : 'Trung tâm điều hành'}
       </h1>
       <p className="text-slate-600 dark:text-slate-400 font-medium text-sm md:text-base">
        {language === 'vi' ? 'Tổng hợp toàn diện hoạt động kinh doanh, tài sản thương hiệu và hiệu suất Hệ thống AI.' : 'Comprehensive overview of business operations, brand assets, and AI Agent performance.'}
       </p>
      </div>
-     <div className="flex gap-3">
-      <button className="glassbox-card !px-5 !py-2.5 flex items-center gap-2 hover:bg-white/5 transition-colors group">
-       <BarChart3 className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
-       <span className="text-sm font-bold text-slate-200">{language === 'vi' ? 'Xuất Báo Cáo' : 'Export Report'}</span>
-      </button>
-      <button className="glassbox-card !px-5 !py-2.5 flex items-center gap-2 hover:bg-white/5 transition-colors group bg-blue-600/20 border-blue-500/30">
-       <Zap className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" />
-       <span className="text-sm font-bold text-slate-200">{language === 'vi' ? 'Tạo Chiến dịch Mới' : 'Create Campaign'}</span>
-      </button>
+     <div className="flex flex-wrap gap-3">
+      <Link href="/planning/d0-report" className="glassbox-card !px-5 !py-2.5 flex items-center gap-2 hover:bg-white/5 transition-colors group">
+       <BarChart3 className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors" />
+       <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{language === 'vi' ? 'Xuất Báo Cáo' : 'Export Report'}</span>
+      </Link>
+      <Link href="/workspace" className="glassbox-card !px-5 !py-2.5 flex items-center gap-2 hover:bg-white/5 transition-colors group bg-blue-600/20 border-blue-500/30">
+       <Zap className="w-4 h-4 text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform" />
+       <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{language === 'vi' ? 'Tạo Chiến dịch Mới' : 'Create Campaign'}</span>
+      </Link>
      </div>
     </div>
 
@@ -99,10 +100,8 @@ export default function DashboardPage() {
          <h3 className="text-3xl font-black text-slate-900 dark:text-white mb-1 tracking-tight">{stat.value}</h3>
          <p className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest mb-3">{stat.label}</p>
          <div className="flex items-center gap-2">
-          <span className="flex items-center text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-           <TrendingUp className="w-3 h-3 mr-1" /> {stat.trend.split(' ')[0]}
-          </span>
-          <span className="text-[11px] font-medium text-slate-500">{stat.trend.split(' ').slice(1).join(' ')}</span>
+          <TrendingUp className="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{stat.trend}</span>
          </div>
         </div>
        </motion.div>

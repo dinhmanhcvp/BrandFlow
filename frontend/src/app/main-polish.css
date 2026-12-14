@@ -1,0 +1,21 @@
+/* Chỉnh giao diện web chính (không đặt NEXT_PUBLIC_SITE_VARIANT). Nằm trong @layer base nên class tiện ích của Tailwind luôn thắng.
+   Quy tắc nào chỉ dành cho web chính thì gắn html:not([data-site="tea"]) để bản chè giữ nguyên. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* nav cố định cao 64–80px: mục tiêu của liên kết #neo không bị che */
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  /* Vòng focus bàn phím toàn cục (trước đây chỉ class .focus-ring ít dùng mới có) */
+  html:not([data-site="tea"]) :where(a, button, summary, [role="button"], [role="tab"], input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+  html:not([data-site="tea"]):not(.dark) :where(a, button, summary, [role="button"], [role="tab"], input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline-color: #0891b2;
+  }
+}

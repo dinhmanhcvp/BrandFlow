@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./main-polish.css";
 
 @theme {
   --color-background: var(--background);

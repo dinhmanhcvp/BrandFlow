@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Network, BatteryCharging, BrainCircuit, Activity, Settings2, Plus, Zap, ArrowRight, Trash2, MessageSquare, Bot, Loader2, X } from 'lucide-react';
+import { Network, BatteryCharging, BrainCircuit, Activity, Plus, Zap, ArrowRight, Trash2, MessageSquare, Bot, Loader2, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -68,6 +68,14 @@ export default function AgentsPage() {
   loadCustomAgents();
  }, []);
 
+ // Esc đóng hộp thoại hoạt động của trợ lý
+ useEffect(() => {
+  if (!selectedAgent) return;
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelectedAgent(null); };
+  window.addEventListener('keydown', onKey);
+  return () => window.removeEventListener('keydown', onKey);
+ }, [selectedAgent]);
+
  const loadCustomAgents = async () => {
   setIsLoading(true);
   
@@ -122,7 +130,7 @@ export default function AgentsPage() {
  return (
  <div className="w-full h-full overflow-y-auto">
  <div className="page-container max-w-6xl min-h-full">
- <div className="mb-8 flex justify-between items-end">
+ <div className="mb-8 flex flex-wrap justify-between items-end gap-4">
  <div>
  <h2 className="page-title flex items-center">
  <Network className="w-6 h-6 mr-3 text-cyan-600" />
@@ -130,11 +138,9 @@ export default function AgentsPage() {
  </h2>
  <p className="page-desc">{t('agents.desc')}</p>
  </div>
- <Link href="/agent-builder">
-  <button className="hidden md:flex items-center btn-primary gap-2">
-   <Plus className="w-4 h-4" /> Thuê Trợ lý mới
-   <ArrowRight className="w-4 h-4 opacity-70" />
-  </button>
+ <Link href="/agent-builder" className="inline-flex items-center btn-primary gap-2 whitespace-nowrap">
+  <Plus className="w-4 h-4" /> Thuê Trợ lý mới
+  <ArrowRight className="w-4 h-4 opacity-70" />
  </Link>
  </div>
  <AgentDesk agent="builder" state={isLoading ? 'thinking' : 'idle'} say="Bạn cần một trợ lý cho việc gì? Mô tả công việc, mình dựng trợ lý riêng chạy trên dữ liệu doanh nghiệp của bạn." />
@@ -143,7 +149,11 @@ export default function AgentsPage() {
  {allAgents.map((agent, i) => (
  <motion.div 
  key={agent.id}
+ role="button"
+ tabIndex={0}
+ aria-label={`${agent.name}: xem hoạt động`}
  onClick={() => setSelectedAgent(agent)}
+ onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setSelectedAgent(agent); } }}
  initial={{ opacity: 0, scale: 0.95 }}
  animate={{ opacity: 1, scale: 1 }}
  transition={{ delay: i * 0.07 }}
@@ -158,9 +168,9 @@ export default function AgentsPage() {
  <div className={`w-12 h-12 rounded-xl bg-background border border-linear-border flex items-center justify-center mr-4 shadow-sm`}>
  {agent.shape && agent.glyph ? <AgentGlyph shape={agent.shape} color={agent.glyph} size={40} label={agent.name} /> : <BrainCircuit className={`w-6 h-6 ${agent.iconColor}`} />}
  </div>
- <div>
+ <div className="min-w-0">
  <h3 className="text-lg font-bold text-foreground tracking-tight">{agent.name}</h3>
- <p className="text-xs font-semibold text-linear-text-muted uppercase tracking-widest">{agent.role}</p>
+ <p className="text-xs font-semibold text-linear-text-muted">{agent.role}</p>
  </div>
  </div>
  <div className="flex gap-1">
@@ -168,14 +178,12 @@ export default function AgentsPage() {
    <button 
     onClick={(e) => { e.stopPropagation(); handleDeleteAgent(agent.id); }}
     className="text-linear-text-muted hover:text-red-500 bg-background p-2 rounded-full hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
-    title="Xóa agent"
+    title="Xóa trợ lý"
+    aria-label={`Xóa ${agent.name}`}
    >
     <Trash2 className="w-4 h-4" />
    </button>
   )}
-  <button className="text-linear-text-muted hover:text-foreground bg-background p-2 rounded-full hover:bg-linear-surface/80 transition-colors">
-   <Settings2 className="w-4 h-4" />
-  </button>
  </div>
  </div>
 
@@ -190,9 +198,9 @@ export default function AgentsPage() {
  </div>
  </div>
  
- <div className="flex justify-between items-center text-xs">
+ <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
  <span className="bg-background border border-linear-border px-2 py-1 rounded-md text-linear-text-muted font-bold">Kỹ năng: {agent.skill}</span>
- <span className={`px-2 py-1 rounded-md font-bold flex items-center border ${agent.status === 'Hoạt động' ? 'text-blue-700 bg-blue-50 border-blue-200 dark:text-blue-400 dark:bg-blue-500/10 dark:border-blue-500/20' : agent.status === 'Đang xử lý' ? 'text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-400 dark:bg-amber-500/10 dark:border-amber-500/20 animate-pulse' : 'text-linear-text-muted bg-linear-surface/50 border-linear-border'}`}>
+ <span className={`px-2 py-1 rounded-md font-bold flex items-center whitespace-nowrap border ${agent.status === 'Hoạt động' ? 'text-blue-700 bg-blue-50 border-blue-200 dark:text-blue-400 dark:bg-blue-500/10 dark:border-blue-500/20' : agent.status === 'Đang xử lý' ? 'text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-400 dark:bg-amber-500/10 dark:border-amber-500/20 animate-pulse' : 'text-linear-text-muted bg-linear-surface/50 border-linear-border'}`}>
  {agent.status === 'Hoạt động' ? <Activity className="w-3 h-3 mr-1" /> : agent.status === 'Đang xử lý' ? <Zap className="w-3 h-3 mr-1" /> : null}
  {agent.status}
  </span>
@@ -211,7 +219,7 @@ export default function AgentsPage() {
  <Plus className="w-6 h-6 text-linear-text-muted" />
  </div>
  <p className="text-sm font-bold text-foreground">Mở khóa Trợ lý mới</p>
- <p className="text-xs font-semibold text-linear-text-muted mt-1 px-4">Tạo AI Trợ lý AI chuyên biệt với các công cụ Research, Data Analysis, và nhiều hơn nữa.</p>
+ <p className="text-xs font-semibold text-linear-text-muted mt-1 px-4">Tạo trợ lý AI chuyên biệt với công cụ nghiên cứu, phân tích dữ liệu và nhiều hơn nữa.</p>
  <div className="mt-3 flex items-center gap-1 text-xs font-bold text-cyan-500">
   Tạo Trợ lý AI <ArrowRight className="w-3 h-3" />
  </div>
@@ -223,7 +231,7 @@ export default function AgentsPage() {
  {/* Trợ lý AI Activity Modal */}
  <AnimatePresence>
   {selectedAgent && (
-   <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+   <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={selectedAgent.name}>
     <motion.div 
      initial={{ opacity: 0 }} 
      animate={{ opacity: 1 }} 
@@ -248,8 +256,9 @@ export default function AgentsPage() {
         <p className="text-xs text-linear-text-muted font-medium mt-0.5">{selectedAgent.role}</p>
        </div>
       </div>
-      <button 
+      <button
        onClick={() => setSelectedAgent(null)}
+       aria-label="Đóng"
        className="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500 transition-colors"
       >
        <X className="w-5 h-5" />
@@ -260,7 +269,7 @@ export default function AgentsPage() {
      <div className="flex-1 overflow-y-auto p-5 md:p-6 custom-scrollbar bg-slate-50/50 dark:bg-[#0B1120]">
       <div className="flex items-center justify-between mb-6">
        <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-        <Activity className="w-4 h-4 text-cyan-500" /> Chu trình đã chạy (Recent Cycles)
+        <Activity className="w-4 h-4 text-cyan-500" /> Chu trình đã chạy gần đây
        </h4>
        <div className="flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
         <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>

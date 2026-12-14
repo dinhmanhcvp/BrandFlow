@@ -27,7 +27,8 @@ const STAGE_TO_PIPELINE: Record<number, PipelineStage> = {
 };
 
 export default function WorkspaceFlow() {
- const { t } = useLanguage();
+ const { t, language } = useLanguage();
+ const vi = language === 'vi';
  const [currentStage, setCurrentStage] = useState(1);
  const [globalBudget, setGlobalBudget] = useState('100000000'); 
 
@@ -48,22 +49,23 @@ export default function WorkspaceFlow() {
    <div className="w-full bg-linear-surface/80 border-b border-linear-border backdrop-blur-lg px-4 md:px-6 py-2.5 flex items-center justify-between shrink-0 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] mt-12 md:mt-0 sticky top-0 z-50 transition-all duration-300">
     
     <div className="flex items-center gap-4">
-     <h1 className="font-bold text-foreground tracking-tight text-sm md:text-base">
-      Workspace Engine
+     <h1 className="font-bold text-foreground tracking-tight text-sm md:text-base whitespace-nowrap">
+      {vi ? 'Điều phối AI' : 'Workspace Engine'}
      </h1>
      <div className="hidden sm:flex items-center px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/50 shadow-sm transition-all duration-300 hover:shadow-md hover:bg-emerald-100/50 cursor-default">
       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-2 drop-shadow-[0_0_3px_rgba(16,185,129,0.5)]" />
-      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest">
-       Agents Active
+      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+       {vi ? 'Trợ lý đang hoạt động' : 'Agents active'}
       </span>
      </div>
 
      <button 
       onClick={() => window.location.href = '/onboarding'}
+      aria-label={vi ? 'Sửa đầu vào' : 'Edit input'}
       className="ml-2 px-2 md:px-3 py-1.5 rounded-lg border border-linear-border bg-linear-surface/80 hover:bg-linear-surface hover:text-cyan-500 transition-all text-xs font-bold text-linear-text-muted flex items-center justify-center"
      >
       <svg className="w-4 h-4 md:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
-      <span className="hidden md:inline">Edit Input</span>
+      <span className="hidden md:inline">{vi ? 'Sửa đầu vào' : 'Edit input'}</span>
      </button>
     </div>
 

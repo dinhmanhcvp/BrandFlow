@@ -68,13 +68,13 @@ export default function PlanningLayout({ children }: { children: React.ReactNode
      <div className="space-y-6">
       {PLAN_GROUPS.map((group, gIdx) => (
        <div key={gIdx} className="space-y-1.5">
-        <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-3 mb-2">{group.title}</h3>
+        <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-widest px-3 mb-2">{group.title}</h3>
         {group.items.map((section) => {
          const isActive = pathname.startsWith(section.path);
          const Icon = section.icon;
          
          return (
-          <Link key={section.id} href={section.path}>
+          <Link key={section.id} href={section.path} aria-current={isActive ? 'page' : undefined}>
            <div className={`
             flex items-center justify-between px-3 py-2.5 rounded-xl transition-all group relative overflow-hidden
             ${isActive ? 'bg-cyan-500/10 border border-cyan-500/20' : 'hover:bg-white/5 border border-transparent'}
@@ -116,11 +116,11 @@ export default function PlanningLayout({ children }: { children: React.ReactNode
         
         <div className="grid grid-cols-2 gap-2">
          <div className="bg-slate-800/80 rounded px-2 py-1.5">
-          <div className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Budget</div>
+          <div className="text-[11px] text-slate-400 uppercase tracking-wider mb-0.5">Budget</div>
           <div className="text-xs font-bold text-slate-200">{IS_TEA ? "14M · 6 tuần" : "35M · 6 tuần"}</div>
          </div>
          <div className="bg-slate-800/80 rounded px-2 py-1.5">
-          <div className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Hoàn vốn</div>
+          <div className="text-[11px] text-slate-400 uppercase tracking-wider mb-0.5">Hoàn vốn</div>
           <div className="text-xs font-bold text-emerald-400">{IS_TEA ? "Trước Tết" : "2–3 tháng"}</div>
          </div>
         </div>

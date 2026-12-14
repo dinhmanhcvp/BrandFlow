@@ -40,7 +40,8 @@ export default function LiveCommandCenter() {
 
  // Friendly Notification Logs with stable IDs
  useEffect(() => {
-  const logInterval = setInterval(() => {
+  // ghi dòng đầu ngay khi vào trang để khung tin không trống trong 2 giây đầu
+  const tick = () => {
    setLogs((prev) => {
     // Prevent accidental duplicates in strict mode / hot reload
     if (prev.length > 0 && prev[prev.length - 1].data.text === NOTIFICATIONS[logIndexRef.current].text) {
@@ -58,7 +59,9 @@ export default function LiveCommandCenter() {
     if (newLogs.length > 2) newLogs.shift();
     return newLogs;
    });
-  }, 2200);
+  };
+  tick();
+  const logInterval = setInterval(tick, 2200);
   return () => clearInterval(logInterval);
  }, [t]);
 
@@ -67,13 +70,13 @@ export default function LiveCommandCenter() {
    
    {/* Header */}
    <div className="flex items-center justify-between border-b border-linear-border/50 pb-4">
-    <div className="flex items-center gap-2">
-     <BrainCircuit className="w-5 h-5 text-cyan-500" />
-     <span className="font-bold text-sm tracking-widest text-foreground uppercase">{t('landing_live.agent_cortex')}</span>
+    <div className="flex items-center gap-2 min-w-0">
+     <BrainCircuit className="w-5 h-5 text-cyan-500 shrink-0" />
+     <span className="font-bold text-sm tracking-wide text-foreground">{t('landing_live.agent_cortex')}</span>
     </div>
-    <div className="flex items-center gap-1.5 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">
+    <div className="flex items-center gap-1.5 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30 shrink-0 whitespace-nowrap">
      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-     <span className="text-[10px] uppercase text-emerald-600 dark:text-emerald-400 font-bold tracking-wider">{t('landing_live.online')}</span>
+     <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">{t('landing_live.online')}</span>
     </div>
    </div>
 

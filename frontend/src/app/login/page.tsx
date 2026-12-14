@@ -245,7 +245,7 @@ function LoginForm() {
       <Hexagon className="w-7 h-7 text-white fill-white/20" />
      </motion.div>
      <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mb-2">
-      Welcome to BrandFlow
+      {language === 'vi' ? 'Chào mừng đến với BrandFlow' : 'Welcome to BrandFlow'}
      </h2>
      <p className="text-slate-500 dark:text-slate-400 text-sm">
       {isRegister ? (language === 'vi' ? 'Tạo tài khoản mới để bắt đầu' : 'Create an account to get started') : (language === 'vi' ? 'Đăng nhập để tiếp tục vào Workspace' : 'Sign in to access your Workspace')}
@@ -287,7 +287,7 @@ function LoginForm() {
         localStorage.removeItem('bf_doc_text');
         window.location.href = '/onboarding';
        }}
-       className="w-full flex items-center justify-center py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20 hover:scale-[1.01] transition-all cursor-pointer"
+       className="w-full flex items-center justify-center py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold shadow-md shadow-blue-500/20 hover:scale-[1.01] transition-all cursor-pointer"
       >
        {language === 'vi' ? 'Đăng nhập Admin (Onboarding)' : 'Admin Login (Onboarding)'}
       </button>
