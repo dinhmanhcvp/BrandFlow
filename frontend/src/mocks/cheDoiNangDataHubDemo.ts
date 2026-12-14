@@ -2,7 +2,7 @@
  * Kho dữ liệu demo (Data Hub) của hộ Chè Đồi Nắng — bản Thái Nguyên.
  * Cùng cấu trúc với bộ Bếp Nhà Mộc trong bepNhaMocDataHubDemo.ts; file đó chọn bộ này khi IS_TEA.
  *
- * Hộ giả định, số liệu mô phỏng nhưng khớp nhau ở mọi chỗ (hồ sơ docs/CheDoiNang_TomHaiLa.docx, dashboard, phòng họp):
+ * Hộ giả định, số liệu mô phỏng nhưng khớp nhau ở mọi chỗ (hồ sơ docs/CheDoiNang_BupAI.docx, dashboard, phòng họp):
  * - Doanh thu 01/01–30/11/2026: 2,256 tỷ; T11 = 232 triệu.
  * - Sản lượng chè khô bán ra 4.711 kg; thương lái 2.473 kg (52,5%) nhưng chỉ 34,4% doanh thu.
  * - Mua lại 60 ngày 18%; Gói 1 = 14 triệu / 6 tuần, đã chi 5,8 triệu (tem QR 3,5 + quảng cáo có mã đo 2,3).

@@ -1,5 +1,5 @@
 // Báo cáo D.0 (7Ps) cho hộ demo Chè Đồi Nắng; cùng cấu trúc DEMO_EXPERT_DATA trong ExecutiveReport.tsx.
-// Số liệu khớp docs/CheDoiNang_TomHaiLa.docx và TEA_P4_LEDGER (Gói 1 = 14 triệu / 6 tuần).
+// Số liệu khớp docs/CheDoiNang_BupAI.docx và TEA_P4_LEDGER (Gói 1 = 14 triệu / 6 tuần).
 export const TEA_EXPERT_DATA = {
   goal_setting: {
     mission_statement: 'Đưa Chè Đồi Nắng từ "chè Thái bán qua thương lái" thành cái tên khách quen gọi đúng: chè của nhà ông Thành ở Tân Cương, ba đời sao tay, mỗi túi ghi rõ lứa hái và ngày sao.',

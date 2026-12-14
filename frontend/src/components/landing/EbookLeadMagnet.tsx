@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, BookOpen, Star } from 'lucide-react';
 import { IS_TEA, BRAND } from '@/lib/siteVariant';
-import { TeaMark } from '@/components/brand/TeaMark';
+import { BrandFlowLogo } from '@/components/brand/BrandFlowLogo';
 
 const EBOOKS = [
  {
@@ -82,7 +82,7 @@ export default function EbookLeadMagnet() {
            <>
             <div className="absolute inset-2.5 rounded-r-xl rounded-l-sm border border-[#D9B25A]/55" />
             <div className="relative flex h-full flex-col items-center justify-between px-6 py-9 text-center">
-             <TeaMark className="h-9 w-9" />
+             <BrandFlowLogo className="h-10 w-10" />
              <div>
               <p className="font-heading text-2xl leading-tight text-[#F3E4B5]">{ebook.title}</p>
               <div className="mx-auto my-3 h-px w-10 bg-[#D9B25A]" />

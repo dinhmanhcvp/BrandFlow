@@ -21,14 +21,14 @@ const teaSans = Be_Vietnam_Pro({ variable: "--font-tea-sans", subsets: ["vietnam
 const teaSerif = Noto_Serif({ variable: "--font-tea-serif", subsets: ["vietnamese", "latin"], weight: ["500", "600", "700"], preload: false });
 
 export const metadata: Metadata = {
- title: IS_TEA ? `${BRAND} | Trợ lý marketing cho nhà chè Thái Nguyên` : "BrandFlow | Multi-Trợ lý AI AI Marketing Platform",
+ title: IS_TEA ? `${BRAND} | Trợ lý marketing AI cho nhà chè Thái Nguyên` : "BrandFlow | Multi-Trợ lý AI AI Marketing Platform",
  description: IS_TEA
   ? "Người trợ lý cho hộ chè Thái Nguyên: dựng tên và bao bì, viết bài từ chính mẻ chè nhà mình, nhắc khách mua lại qua Zalo, lập kế hoạch và theo dõi chi phí."
   : "An automated marketing team featuring detailed planning, brand identity creation, content generation, and financial risk warnings.",
  ...(IS_TEA && {
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   icons: { icon: "/tea/icon.svg", apple: "/tea/apple-touch-icon.png" },
-  openGraph: { title: `${BRAND} | Trợ lý marketing cho nhà chè Thái Nguyên`, description: "Chè nhà mình ngon, để khách nhớ tên nhà chè.", locale: "vi_VN", type: "website", images: [{ url: "/tea/og.png", width: 1200, height: 630, alt: `${BRAND}: hộp chè có tên` }] },
+  openGraph: { title: `${BRAND} | Trợ lý marketing AI cho nhà chè Thái Nguyên`, description: "Chè nhà mình ngon, để khách nhớ tên nhà chè.", locale: "vi_VN", type: "website", images: [{ url: "/tea/og.jpg", width: 1200, height: 630, alt: `${BRAND}: trợ lý marketing AI cho nhà chè Thái Nguyên` }] },
   twitter: { card: "summary_large_image" },
  }),
 };

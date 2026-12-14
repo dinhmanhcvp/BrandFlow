@@ -1,10 +1,10 @@
 "use client";
 
 // Phẩm cấp chè theo phần búp được hái + giá bán lẻ tham khảo (docs/ThaiNguyen_Tea_Research.md mục 5).
-// Băng chuyền ghim theo cuộn: mỗi phẩm cấp một hộp sơn mài 3D, tên phẩm cấp khổng lồ trượt phía sau, đếm 1/4.
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import type { TinView } from './three/teaScene';
+// Ảnh hộp chè là ảnh dựng 3D quang thực (Blender) của hộ mẫu Chè Đồi Nắng, đổi theo hạng được chọn.
+import React, { useState } from 'react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -15,112 +15,51 @@ const GRADES = [
   { key: 'moc-cau', name: 'Móc câu', pick: 4, price: '300 – 600 nghìn', note: 'Một tôm hai lá, cánh xoăn như lưỡi câu. Loại được mua nhiều nhất.', tier: 'Phổ biến', bg: ['#F6E7D6', '#E3BFA0'], glow: '#8A3A1E' },
   { key: 'che-bup', name: 'Chè búp', pick: 5, price: '180 – 350 nghìn', note: 'Búp và lá bánh tẻ. Vị đậm, hợp uống hằng ngày.', tier: 'Hằng ngày', bg: ['#F2E6CF', '#D9C29C'], glow: '#6B4A26' },
 ];
-
-function Shoot({ pick }: { pick: number }) {
-  // các phần từ đỉnh xuống: đinh, tôm, lá 1, lá 2, lá 3
-  const on = (k: number) => k < pick;
-  const fill = (k: number, base: string) => (on(k) ? base : '#D8D3C2');
-  return (
-    <svg viewBox="0 0 160 200" className="w-full h-full" aria-hidden="true">
-      <path d="M80 196 V40" stroke="#8A8F7E" strokeWidth="4" />
-      {/* lá 3 */}
-      <path d="M80 168 C50 160 26 172 18 192 C44 196 70 186 80 176Z" fill={fill(4, '#5E7D34')} />
-      {/* lá 2 */}
-      <path d="M80 130 C110 122 138 136 146 158 C118 162 90 150 80 140Z" fill={fill(3, '#6E8B3D')} />
-      {/* lá 1 */}
-      <path d="M80 96 C56 88 34 100 28 120 C52 124 74 112 80 104Z" fill={fill(2, '#86A64B')} />
-      {/* tôm */}
-      <path d="M80 34 C70 52 70 72 80 84 C90 72 90 52 80 34Z" fill={fill(1, '#A9C46A')} />
-      {/* đinh */}
-      <path d="M80 18 C76 24 76 32 80 38 C84 32 84 24 80 18Z" fill={fill(0, '#C7DB8D')} />
-      {pick > 0 && <path d={`M40 ${[30, 86, 116, 150, 186][pick - 1]} H122`} stroke="#B8892B" strokeWidth="2" strokeDasharray="4 4" />}
-    </svg>
-  );
-}
+const PARTS = ['Đinh', 'Tôm', 'Lá 1', 'Lá 2', 'Lá 3'];
 
 export default function TeaGrades() {
-  const ref = useRef<HTMLElement>(null), canvasRef = useRef<HTMLCanvasElement>(null), view = useRef<TinView | null>(null), nameRef = useRef<HTMLDivElement>(null);
-  const [i, setI] = useState(0), idx = useRef(0), spin = useRef(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-
-  useMotionValueEvent(scrollYProgress, 'change', p => {
-    const n = Math.min(GRADES.length - 1, Math.floor(p * GRADES.length)), local = p * GRADES.length - n;
-    if (nameRef.current) nameRef.current.style.transform = `translate3d(${(.5 - local) * 30}vw,0,0)`;
-    if (n !== idx.current) {
-      const dir = n > idx.current ? 1 : -1; idx.current = n; setI(n);
-      const v = view.current; if (!v) return;
-      // quay nhanh một vòng, đổi hộp ở giữa vòng quay để che lúc dựng vật liệu
-      spin.current += dir * Math.PI * 2; v.target.rotY = spin.current - .35; v.target.burst = .6;
-      setTimeout(() => { v.setGrade(GRADES[n].key); v.target.burst = .12; }, 260);
-    }
-  });
-
-  useEffect(() => {
-    let dead = false;
-    const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
-    if (!gl) return;
-    import('./three/teaScene').then(({ mountTin }) => {
-      if (dead || !canvasRef.current) return;
-      const mob = innerWidth < 820;
-      view.current = mountTin(canvasRef.current, GRADES[idx.current].key, { x: 0, y: mob ? -1.35 : -1.18, s: mob ? .66 : .98, rotY: -.35, rotX: .14, burst: .12, lid: .18, base: 1 });
-    });
-    return () => { dead = true; view.current?.dispose(); view.current = null; };
-  }, []);
-
-  const go = (n: number) => { const el = ref.current; if (!el) return; const span = el.offsetHeight - innerHeight; scrollTo({ top: el.offsetTop + span * (n + .5) / GRADES.length, behavior: 'smooth' }); };
+  const [i, setI] = useState(2);
   const g = GRADES[i];
-
   return (
-    <section ref={ref} className="relative h-[400vh]" aria-label="Phẩm cấp chè">
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {GRADES.map((x, k) => (
-          <div key={x.key} aria-hidden="true" className="absolute inset-0 transition-opacity duration-700" style={{ opacity: k === i ? 1 : 0, background: `radial-gradient(90% 80% at 50% 55%, ${x.bg[0]} 0%, ${x.bg[1]} 100%)` }} />
-        ))}
-        <div aria-hidden="true" className="absolute inset-0 opacity-[.14] mix-blend-multiply tea-grain" />
+    <section className="bg-[#F6F1E4] py-20 text-[#18261D] md:py-28">
+      <div className="mx-auto max-w-7xl px-6">
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .8, ease: EASE }} className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6E8B3D]">Phẩm cấp · hái tới đâu, giá tới đó</p>
+          <h2 className="mt-3 text-4xl font-semibold leading-[1.08] md:text-5xl [font-family:var(--font-tea-serif)]">Cùng một búp chè, bốn mức giá.</h2>
+        </motion.div>
 
-        {/* tên phẩm cấp khổng lồ, trượt sau hộp */}
-        <div ref={nameRef} aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none will-change-transform">
-          <AnimatePresence mode="wait">
-            <motion.span key={g.key} initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -60 }} transition={{ duration: .6, ease: EASE }}
-              className="whitespace-nowrap [font-family:var(--font-tea-serif)] font-semibold leading-none tracking-[-0.04em] text-[clamp(96px,21vw,360px)]"
-              style={{ color: 'transparent', WebkitTextStroke: `1.5px ${g.glow}40`, backgroundImage: `linear-gradient(180deg, ${g.glow}22, transparent 80%)`, WebkitBackgroundClip: 'text' }}>{g.name}</motion.span>
-          </AnimatePresence>
-        </div>
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+          <figure className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#DDE6C6] shadow-[0_40px_80px_-50px_rgba(16,38,26,.75)]">
+            {GRADES.map((x, k) => (
+              <Image key={x.key} src={`/tea/render/${x.key}.jpg`} alt={`Hộp chè ${x.name} của hộ Chè Đồi Nắng, chén nước chè và chè khô`} fill sizes="(max-width: 1024px) 100vw, 760px" priority={k === 2}
+                className={`object-cover transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
+            ))}
+            <figcaption className="absolute bottom-3 left-4 rounded-full bg-[#10261A]/60 px-3 py-1 text-[11px] text-[#F1F4E8] backdrop-blur">Ảnh dựng 3D minh hoạ</figcaption>
+          </figure>
 
-        <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-6 py-24 md:py-20">
-          <div className="flex items-start justify-between gap-6">
-            <div className="max-w-md">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6E8B3D]">Phẩm cấp · hái tới đâu, giá tới đó</p>
-              <h2 className="mt-3 text-3xl md:text-5xl font-semibold leading-[1.08] text-[#18261D]">Cùng một búp chè, bốn mức giá.</h2>
+          <div>
+            <div role="tablist" aria-label="Chọn hạng chè" className="grid grid-cols-2 gap-2">
+              {GRADES.map((x, k) => (
+                <button key={x.key} role="tab" aria-selected={k === i} onClick={() => setI(k)}
+                  className={`rounded-2xl border px-4 py-3 text-left transition-colors ${k === i ? 'border-[#1E4D2B] bg-[#1E4D2B] text-[#F6F1E4]' : 'border-[#CFC5A8] bg-[#FFFDF7] text-[#18261D] hover:border-[#1E4D2B]'}`}>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] opacity-75">{x.tier}</span>
+                  <span className="mt-0.5 block text-lg font-semibold">{x.name}</span>
+                </button>
+              ))}
             </div>
-            <p className="shrink-0 [font-family:var(--font-tea-serif)] text-[#18261D] tabular-nums"><span className="text-5xl md:text-7xl">{i + 1}</span><span className="text-xl text-[#18261D]/40"> / {GRADES.length}</span></p>
-          </div>
-
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <AnimatePresence mode="wait">
-              <motion.div key={g.key} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: .5, ease: EASE }}
-                className="flex max-w-md items-end gap-5 rounded-3xl border border-[#E2D9C3] bg-[#FFFDF7]/80 p-5 shadow-[0_30px_60px_-40px_rgba(30,77,43,.6)] backdrop-blur-md">
-                <div className="h-32 w-24 shrink-0"><Shoot pick={g.pick} /></div>
-                <div>
-                  <span className="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]" style={{ background: `${g.glow}26`, color: g.glow }}>{g.tier}</span>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[#3E4A40]">{g.note}</p>
-                  <p className="mt-3 text-sm text-[#5F6B5E]">Giá bán lẻ tham khảo <b className="[font-family:var(--font-tea-serif)] text-xl text-[#9A6F22]">{g.price}</b> / kg</p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-            <div className="flex flex-col items-start gap-3 md:items-end">
-              <div className="flex gap-2">
-                {GRADES.map((x, k) => (
-                  <button key={x.key} onClick={() => go(k)} aria-label={x.name} aria-current={k === i}
-                    className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${k === i ? 'border-[#1E4D2B] bg-[#1E4D2B] text-[#F6F1E4]' : 'border-[#1E4D2B]/25 bg-[#FFFDF7]/60 text-[#1E4D2B] hover:border-[#1E4D2B]/60'}`}>{x.name}</button>
+            <div className="mt-6" aria-live="polite">
+              <p className="text-sm text-[#5F6B5E]">Giá bán lẻ tham khảo <b className="text-xl text-[#9A6F22] [font-family:var(--font-tea-serif)]">{g.price}</b> / kg</p>
+              <p className="mt-3 text-[17px] leading-relaxed text-[#3E4A40]">{g.note}</p>
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#5F6B5E]">Phần được hái</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {PARTS.map((p, k) => (
+                  <span key={p} className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${k < g.pick ? 'border-[#1E4D2B] bg-[#E3EBD0] text-[#1E4D2B]' : 'border-[#DDD3B8] bg-transparent text-[#A9A58F] line-through'}`}>{p}</span>
                 ))}
               </div>
-              <p className="max-w-sm text-xs text-[#5F6B5E] md:text-right">Giá tham khảo từ ieem.vn, vitas.org.vn và các cửa hàng; khác nhau theo vùng, lứa và người bán. Phần tô màu là phần được hái.</p>
             </div>
           </div>
         </div>
+        <p className="mt-8 max-w-3xl text-xs text-[#5F6B5E]">Giá tham khảo từ ieem.vn, vitas.org.vn và các cửa hàng; khác nhau theo vùng, lứa và người bán.</p>
       </div>
     </section>
   );

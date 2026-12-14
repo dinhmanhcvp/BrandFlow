@@ -3,10 +3,8 @@
 import React from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { IS_TEA } from '@/lib/siteVariant';
-import { TeaMark } from './TeaMark';
 
 export function BrandFlowLogo({ className = "w-48 h-48" }: { className?: string }) {
- if (IS_TEA) return <TeaMark className={className} />;
  // Glow effect colors based on the theme request
  const ELECTRIC_BLUE = IS_TEA ? "#1E4D2B" : "#3B82F6";
  const NEON_CYAN = IS_TEA ? "#6E8B3D" : "#06B6D4";
@@ -85,7 +83,7 @@ export function BrandFlowLogo({ className = "w-48 h-48" }: { className?: string 
  return (
   <div className={`relative flex items-center justify-center ${className}`}>
    {/* Background glow */}
-   <div className="absolute inset-0 bg-blue-500/20 blur-[80px] rounded-full pointer-events-none" />
+   <div className={`absolute inset-0 blur-[80px] rounded-full pointer-events-none ${IS_TEA ? "bg-emerald-700/20" : "bg-blue-500/20"}`} />
    
    <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible">
     <defs>

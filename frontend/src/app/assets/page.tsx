@@ -16,7 +16,7 @@ const MOCK_FILES_BEP = [
 ];
 
 const MOCK_FILES_TEA = [
- { id: 1, name: "CheDoiNang_TomHaiLa.docx", size: "48 KB", type: "pdf", date: "Hồ sơ doanh nghiệp", href: "/docs/CheDoiNang_TomHaiLa.docx" },
+ { id: 1, name: "CheDoiNang_BupAI.docx", size: "48 KB", type: "pdf", date: "Hồ sơ doanh nghiệp", href: "/docs/CheDoiNang_BupAI.docx" },
  { id: 3, name: "logo.svg", size: "1 KB", type: "image", date: "Logo", href: "/assets/che-doi-nang/logo.svg" },
  { id: 4, name: "banner.svg", size: "3 KB", type: "image", date: "Minh hoạ đồi chè", href: "/assets/che-doi-nang/banner.svg" },
  { id: 5, name: "avatar.svg", size: "1 KB", type: "image", date: "Ảnh đại diện", href: "/assets/che-doi-nang/avatar.svg" },

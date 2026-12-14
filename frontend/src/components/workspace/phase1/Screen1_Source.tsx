@@ -5,7 +5,7 @@ import { IS_TEA, BRAND } from '@/lib/siteVariant';
 
 // Tài liệu mẫu của bản demo: bản Thái Nguyên dùng hồ sơ hộ chè
 const DEMO_DOC = IS_TEA
- ? { name: 'CheDoiNang_TomHaiLa.docx', url: '/docs/CheDoiNang_TomHaiLa.docx', size: '48 KB', meta: '9 chương · 40 bảng', brand: 'Chè Đồi Nắng', descVi: 'Hồ sơ hộ kinh doanh chè & quy chuẩn thương hiệu Chè Đồi Nắng (Tân Cương).', descEn: 'Business profile & brand guidelines of Chè Đồi Nắng tea household.' }
+ ? { name: 'CheDoiNang_BupAI.docx', url: '/docs/CheDoiNang_BupAI.docx', size: '48 KB', meta: '9 chương · 40 bảng', brand: 'Chè Đồi Nắng', descVi: 'Hồ sơ hộ kinh doanh chè & quy chuẩn thương hiệu Chè Đồi Nắng (Tân Cương).', descEn: 'Business profile & brand guidelines of Chè Đồi Nắng tea household.' }
  : { name: 'BepNhaMoc_BrandFlow.docx', url: '/docs/BepNhaMoc_BrandFlow.docx', size: '62 KB', meta: '9 chương · 36 bảng', brand: 'Bếp Nhà Mộc', descVi: 'Hồ sơ thương hiệu & Báo cáo chiến lược F&B Bếp Nhà Mộc.', descEn: 'Brand Identity & Strategic F&B Report for Bếp Nhà Mộc.' };
 
 const TEA_PREVIEW = `HỒ SƠ MẪU HỘ KINH DOANH CHÈ

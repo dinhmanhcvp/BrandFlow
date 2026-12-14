@@ -1,5 +1,5 @@
 // Dữ liệu demo theo từng màn hình cho bản Thái Nguyên (hộ Chè Đồi Nắng, mô phỏng).
-// Cùng câu chuyện với docs/CheDoiNang_TomHaiLa.docx: Gói 1 = 14 triệu / 6 tuần, 4 luồng 3,5 + 3 + 4,5 + 3.
+// Cùng câu chuyện với docs/CheDoiNang_BupAI.docx: Gói 1 = 14 triệu / 6 tuần, 4 luồng 3,5 + 3 + 4,5 + 3.
 
 export const TEA_BUDGET = 14000000;
 
@@ -279,19 +279,19 @@ export const TEA_P6_QUESTIONS = [
   {
     q: 'Công ty mình 40 người ở Cầu Giấy, đặt quà Tết in logo được không?',
     ans: 'Dạ được ạ. Nhà nhận hộp quà Tết in logo công ty từ 30 hộp: mỗi hộp 320k gồm móc câu 100g, nõn tôm 100g và thẻ kể chuyện đồi chè, có tem QR truy xuất từng mẻ.\n\nLò sao tay của nhà làm được khoảng 6 kg/ngày nên nhà chốt đơn trước 15/12 để kịp giao. Có hoá đơn, giao tận văn phòng ở Hà Nội.\n\nChị muốn nhà gửi 1 hộp mẫu trước không ạ?',
-    source: 'CheDoiNang_TomHaiLa.docx · Mục 7.1 (quà Tết) & 4.5 (CTA)',
+    source: 'CheDoiNang_BupAI.docx · Mục 7.1 (quà Tết) & 4.5 (CTA)',
     conf: 97.6,
   },
   {
     q: 'Chè nhà có pha màu không? Sao nước xanh thế?',
     ans: 'Dạ nhà không dùng phẩm màu hay hương liệu ạ. Nước xanh vàng là do búp non hái sáng và sao trong ngày.\n\nMỗi túi có tem QR, anh/chị quét là thấy lứa hái, ngày sao và người sao của đúng mẻ đó. Anh/chị pha nước 80–90°C, đừng dùng nước sôi già thì nước sẽ xanh và ngọt hậu hơn.',
-    source: 'CheDoiNang_TomHaiLa.docx · Mục 4.3 (viết đúng) & 4.8 (hình ảnh)',
+    source: 'CheDoiNang_BupAI.docx · Mục 4.3 (viết đúng) & 4.8 (hình ảnh)',
     conf: 98.8,
   },
   {
     q: 'Có giảm 50% cho đơn 5kg không nhà?',
     ans: 'Dạ nhà không giảm giá sâu ạ, tối đa 15% theo quy tắc của nhà. Với đơn 5 kg móc câu, nhà tặng thêm 2 túi 100g và miễn phí ship đi Hà Nội, Hải Phòng, Bắc Ninh.\n\nAnh/chị muốn lấy lứa thu vừa sao hay đợi lứa đông ạ?',
-    source: 'CheDoiNang_TomHaiLa.docx · Mục 4.6 (không giảm quá 15%) & 4.10',
+    source: 'CheDoiNang_BupAI.docx · Mục 4.6 (không giảm quá 15%) & 4.10',
     conf: 99.0,
   },
 ];
@@ -299,7 +299,7 @@ export const TEA_P6_QUESTIONS = [
 export const TEA_P6_FALLBACK = (text: string) => `Dạ nhà đã ghi nhận câu hỏi của anh/chị về "${text}".\n\nCâu này chưa có trong hồ sơ nhà, nên em chuyển cho chú Thành trả lời trực tiếp qua Zalo trong 2 giờ (7h–20h) để không trả lời sai ạ.`;
 
 export const TEA_P6_KNOWLEDGE = [
-  { name: 'CheDoiNang_TomHaiLa.docx', vectors: '40 bảng · 9 chương', accuracy: 'Nguồn gốc', status: 'Indexed & Ready', desc: 'Hồ sơ hộ, sản phẩm & bảng giá, 3 persona, lịch sử chiến dịch, kịch bản Tết' },
+  { name: 'CheDoiNang_BupAI.docx', vectors: '40 bảng · 9 chương', accuracy: 'Nguồn gốc', status: 'Indexed & Ready', desc: 'Hồ sơ hộ, sản phẩm & bảng giá, 3 persona, lịch sử chiến dịch, kịch bản Tết' },
   { name: 'quy_chuan_thuong_hieu (Mục 4)', vectors: '10 quy tắc', accuracy: 'Bắt buộc', status: 'Indexed & Ready', desc: 'Không "số 1/ngon nhất", không chê chè nơi khác, 1 CTA, luôn ghi lứa hái + ngày sao' },
   { name: 'lich_lua_hai_va_me_sao.csv', vectors: '38 mẻ', accuracy: 'Bắt buộc', status: 'Indexed & Ready', desc: 'Ngày hái, ngày sao, người sao, số cân của từng mẻ (nguồn của tem QR)' },
   { name: 'mau_tra_loi_zalo.txt', vectors: 'Mẫu nhắc chè', accuracy: 'Tham khảo', status: 'Indexed & Ready', desc: 'Xưng "nhà", giọng mộc, ân cần, không quảng cáo quá lời' },

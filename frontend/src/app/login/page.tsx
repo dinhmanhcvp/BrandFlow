@@ -1,7 +1,6 @@
 "use client";
 
 import { IS_TEA, BRAND } from '@/lib/siteVariant';
-import { TeaMark } from '@/components/brand/TeaMark';
 
 import React, { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -237,20 +236,14 @@ function LoginForm() {
     className="w-full max-w-[420px] relative z-10"
    >
     <div className="text-center mb-10 flex flex-col items-center">
-     {IS_TEA ? (
-      <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={{ duration: 0.5, delay: 0.1 }} className="mb-5 drop-shadow-[0_10px_16px_rgba(30,77,43,0.35)]">
-       <TeaMark className="w-16 h-16" />
-      </motion.div>
-     ) : (
      <motion.div
       initial={{ scale: 0.8 }}
       animate={{ scale: 1 }}
       transition={{ duration: 0.5, delay: 0.1 }}
-      className="w-14 h-14 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center mb-5 shadow-xl shadow-blue-500/20 ring-1 ring-white/10"
+      className={`w-14 h-14 bg-gradient-to-br rounded-2xl flex items-center justify-center mb-5 shadow-xl ring-1 ring-white/10 ${IS_TEA ? "from-[#1E4D2B] to-[#6E8B3D] shadow-emerald-900/20" : "from-blue-600 to-cyan-500 shadow-blue-500/20"}`}
      >
       <Hexagon className="w-7 h-7 text-white fill-white/20" />
      </motion.div>
-     )}
      <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mb-2">
       {IS_TEA ? `Chào mừng đến với ${BRAND}` : 'Welcome to BrandFlow'}
      </h2>

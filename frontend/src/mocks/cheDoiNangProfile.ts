@@ -1,5 +1,5 @@
 // Hồ sơ hộ chè "Chè Đồi Nắng" (Tân Cương, Thái Nguyên) — nhân vật demo của bản Thái Nguyên.
-// Viết theo docs/CheDoiNang_TomHaiLa.docx; cùng cấu trúc với bepNhaMocProfile.ts để mọi màn dùng chung.
+// Viết theo docs/CheDoiNang_BupAI.docx; cùng cấu trúc với bepNhaMocProfile.ts để mọi màn dùng chung.
 // Hộ kinh doanh giả định: mọi con số là số liệu mô phỏng.
 
 export const CDN_BRAND_DNA = {

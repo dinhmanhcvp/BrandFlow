@@ -13,7 +13,8 @@ import TeaRegions from '@/components/landing/tea/TeaRegions';
 import TeaCraft from '@/components/landing/tea/TeaCraft';
 import TeaGrades from '@/components/landing/tea/TeaGrades';
 import TeaSeasons from '@/components/landing/tea/TeaSeasons';
-import TeaMaterials from '@/components/landing/tea/TeaMaterials';
+import TeaProduct from '@/components/landing/tea/TeaProduct';
+import TeaCredits from '@/components/landing/tea/TeaCredits';
 import { IS_TEA } from '@/lib/siteVariant';
 
 export default function LandingPage() {
@@ -23,7 +24,7 @@ export default function LandingPage() {
 
       <main>
         {/* Bản Thái Nguyên: mở bằng câu chuyện hộ chè trước khi vào tính năng */}
-        {IS_TEA ? <><TeaHero /><TeaNumbers /><TeaRegions /><TeaCraft /><TeaGrades /><TeaMaterials /><TeaSeasons /><TeaStory /></> : <HeroSection />}
+        {IS_TEA ? <><TeaHero /><TeaNumbers /><TeaStory /><TeaProduct /><TeaCraft /><TeaGrades /><TeaRegions /><TeaSeasons /><TeaCredits /></> : <HeroSection />}
         <MetricsBanner />
 
         {/* Lead Magnet - Ebook Section */}
