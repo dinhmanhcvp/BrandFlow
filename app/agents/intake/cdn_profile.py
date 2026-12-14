@@ -1,6 +1,6 @@
 """Chè Đồi Nắng (hộ chè Tân Cương): hồ sơ mẫu cho bản Thái Nguyên, cùng vai trò với bnm_profile.py.
 
-Số liệu theo docs/CheDoiNang_BrandFlow.docx, cùng nội dung với frontend/src/mocks/cheDoiNangProfile.ts. Hộ giả định.
+Số liệu theo docs/CheDoiNang_TomHaiLa.docx, cùng nội dung với frontend/src/mocks/cheDoiNangProfile.ts. Hộ giả định.
 """
 import copy
 

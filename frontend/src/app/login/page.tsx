@@ -1,6 +1,7 @@
 "use client";
 
-import { IS_TEA } from '@/lib/siteVariant';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
+import { TeaMark } from '@/components/brand/TeaMark';
 
 import React, { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -236,6 +237,11 @@ function LoginForm() {
     className="w-full max-w-[420px] relative z-10"
    >
     <div className="text-center mb-10 flex flex-col items-center">
+     {IS_TEA ? (
+      <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={{ duration: 0.5, delay: 0.1 }} className="mb-5 drop-shadow-[0_10px_16px_rgba(30,77,43,0.35)]">
+       <TeaMark className="w-16 h-16" />
+      </motion.div>
+     ) : (
      <motion.div
       initial={{ scale: 0.8 }}
       animate={{ scale: 1 }}
@@ -244,8 +250,9 @@ function LoginForm() {
      >
       <Hexagon className="w-7 h-7 text-white fill-white/20" />
      </motion.div>
+     )}
      <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mb-2">
-      Welcome to BrandFlow
+      {IS_TEA ? `Chào mừng đến với ${BRAND}` : 'Welcome to BrandFlow'}
      </h2>
      <p className="text-slate-500 dark:text-slate-400 text-sm">
       {isRegister ? (language === 'vi' ? 'Tạo tài khoản mới để bắt đầu' : 'Create an account to get started') : (language === 'vi' ? 'Đăng nhập để tiếp tục vào Workspace' : 'Sign in to access your Workspace')}
@@ -475,7 +482,7 @@ function LoginForm() {
     </div>
 
     <p className="text-center text-xs text-slate-400 dark:text-slate-500 mt-8 font-medium">
-     © 2026 BrandFlow AI. Protected by Advanced SSL.
+     {IS_TEA ? `© 2026 ${BRAND}. Kết nối được mã hoá.` : '© 2026 BrandFlow AI. Protected by Advanced SSL.'}
     </p>
    </motion.div>
   </div>

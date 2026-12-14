@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useSyncExternalStore } from 'react';
-import { IS_TEA } from '@/lib/siteVariant';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
 
 // Chỉ chào một lần mỗi phiên trình duyệt: chuyển trang, đăng nhập hay tải lại trong buổi demo không hiện lại.
 const SEEN_KEY = 'brandflow_intro_seen';
@@ -73,7 +73,7 @@ export default function SystemIntro() {
        textShadow: "0 4px 20px rgba(255, 255, 255, 0.1)"
       }}
      >
-      BrandFlow
+      {BRAND}
      </h1>
      {IS_TEA && (
       // Bản Thái Nguyên: búp chè một tôm hai lá tự vẽ, kèm dòng địa danh

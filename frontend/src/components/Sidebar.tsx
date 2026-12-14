@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { BrandFlowLogo } from '@/components/brand/BrandFlowLogo';
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -169,7 +170,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
      <Link href="/" className="flex items-center hover:opacity-80 transition-opacity" onClick={onClose}>
       <BrandFlowLogo className="w-9 h-9 shrink-0" />
       <h2 className="text-lg font-bold tracking-tight text-foreground ml-2.5">
-       Brand<span className="text-cyan-500">F</span>low
+       <BrandWordmark />
       </h2>
      </Link>
      <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-linear-surface transition-colors text-linear-text-muted hover:text-foreground">

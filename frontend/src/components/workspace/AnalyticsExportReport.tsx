@@ -1,4 +1,5 @@
 import React from 'react';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Zap, TrendingUp, Users, Target, BarChart3, AlertTriangle, ArrowRight } from 'lucide-react';
 
@@ -178,7 +179,7 @@ export default function AnalyticsExportReport() {
     
     {/* Page footer */}
     <footer className="border-t-2 border-slate-900 pt-3 mt-auto flex justify-between items-center text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-     <span>BrandFlow AI Analytics Engine</span>
+     <span>{IS_TEA ? `${BRAND} · Báo cáo số liệu` : 'BrandFlow AI Analytics Engine'}</span>
      <span>Internal Use Only</span>
     </footer>
    </div>
@@ -250,7 +251,7 @@ export default function AnalyticsExportReport() {
     
     {/* Page footer */}
     <footer className="border-t-2 border-slate-900 pt-3 mt-auto flex justify-between items-center text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-     <span>BrandFlow AI Analytics Engine</span>
+     <span>{IS_TEA ? `${BRAND} · Báo cáo số liệu` : 'BrandFlow AI Analytics Engine'}</span>
      <span>Internal Use Only</span>
     </footer>
    </div>
@@ -312,7 +313,7 @@ export default function AnalyticsExportReport() {
 
     {/* Page footer */}
     <footer className="border-t-2 border-slate-900 pt-3 mt-auto flex justify-between items-center text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-     <span>BrandFlow AI Media Buyer</span>
+     <span>{IS_TEA ? `${BRAND} · Quảng cáo` : 'BrandFlow AI Media Buyer'}</span>
      <span>Page 3 / 3</span>
     </footer>
    </div>

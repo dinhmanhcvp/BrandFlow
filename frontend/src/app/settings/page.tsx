@@ -4,6 +4,7 @@ import React, { useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import { Settings, User, Key, CreditCard, Bell, Shield, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { IS_TEA } from '@/lib/siteVariant';
 import { TranslationKey } from '@/i18n/translations';
 import TwoFactorCard from '@/components/settings/TwoFactorCard';
 import { useFormStore } from '@/store/useFormStore';
@@ -89,7 +90,7 @@ export default function SettingsPage() {
  <div className="flex justify-between items-start mb-6">
  <div>
  <h4 className="text-lg font-bold text-foreground mb-1">Gói Tối ưu (Pro)</h4>
- <p className="text-sm text-cyan-600 font-bold">$99.00 / tháng</p>
+ <p className="text-sm text-cyan-600 font-bold">{IS_TEA ? '499.000đ / tháng' : '$99.00 / tháng'}</p>
  </div>
  <span className="px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700">Hoạt động</span>
  </div>

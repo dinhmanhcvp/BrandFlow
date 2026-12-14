@@ -1,5 +1,5 @@
 // Hồ sơ hộ chè "Chè Đồi Nắng" (Tân Cương, Thái Nguyên) — nhân vật demo của bản Thái Nguyên.
-// Viết theo docs/CheDoiNang_BrandFlow.docx; cùng cấu trúc với bepNhaMocProfile.ts để mọi màn dùng chung.
+// Viết theo docs/CheDoiNang_TomHaiLa.docx; cùng cấu trúc với bepNhaMocProfile.ts để mọi màn dùng chung.
 // Hộ kinh doanh giả định: mọi con số là số liệu mô phỏng.
 
 export const CDN_BRAND_DNA = {
@@ -10,7 +10,7 @@ export const CDN_BRAND_DNA = {
   brand_archetype: 'The Caregiver (Người giữ nghề) + The Sage (Người hiểu chè)',
   tone_of_voice: 'Mộc, chậm rãi, thật thà — như người làm chè mời khách ngồi uống một chén',
   core_usps: [
-    'Sao tay trên chảo gang, mẻ nhỏ 2–3 kg, ghi ngày sao trên từng túi',
+    'Sao tay trên chảo gang, mẻ nhỏ 2–3 kg búp tươi, ghi ngày sao trên từng túi',
     'Tem QR truy xuất từng lứa: đồi, ngày hái, ngày sao, người sao',
     'Nhắc chè theo lứa qua Zalo, giao tận nhà, đổi túi nếu khác vị',
   ],
@@ -129,7 +129,7 @@ Chè móc câu đặc biệt 600k/kg, đặt qua link trong bio.
 /** Phiên tranh luận dự phòng (khi API không trả lời) — chốt Gói 1: 14 triệu / 6 tuần, 4 luồng cộng đúng 14 triệu. */
 export const CDN_DEBATE_FALLBACK = {
   logs: [
-    { agent: 'STRATEGY', role: 'Trợ lý chiến lược', message: 'Mùa chè thu và Festival Trà là cơ hội lớn nhất năm. Đề xuất 25.000.000đ chạy quảng cáo diện rộng toàn miền Bắc và mời 3 KOL du lịch – ẩm thực về Tân Cương quay video, kỳ vọng 40.000 lượt tiếp cận.' },
+    { agent: 'STRATEGY', role: 'Trợ lý chiến lược', message: 'Mùa quà Tết là cơ hội lớn nhất năm. Đề xuất 25.000.000đ chạy quảng cáo diện rộng toàn miền Bắc và mời 3 KOL du lịch – ẩm thực về Tân Cương quay video, kỳ vọng 40.000 lượt tiếp cận.' },
     { agent: 'SYSTEM', role: 'Công cụ tính toán tài chính', message: 'CẢNH BÁO KIỂM TOÁN: 25.000.000đ vượt 11.000.000đ so với trần dòng tiền an toàn của hộ (14 triệu cho 6 tuần ≈ 10 triệu/tháng, trần trên của hồ sơ).' },
     { agent: 'FINANCE', role: 'Trợ lý tài chính', message: 'Bác bỏ kịch bản 25 triệu. Biên lãi ròng của Chè Đồi Nắng chỉ 11% và 52% sản lượng đang bán qua thương lái. Tiền phải đi vào việc giữ giá trị mỗi kg chè — tem truy xuất, khách quen — chứ không vào lượt xem. Trần 14.000.000đ.' },
     { agent: 'OPERATIONS', role: 'Trợ lý vận hành', message: 'Lò sao tay chỉ ra khoảng 6 kg chè móc câu khô mỗi ngày. Nếu quảng cáo đẩy 300 đơn/tuần sẽ thiếu hàng giữa chiến dịch. Giới hạn 40 đơn đặt trước mỗi tuần và chuẩn bị bao bì, tem QR trước 2 tuần.' },

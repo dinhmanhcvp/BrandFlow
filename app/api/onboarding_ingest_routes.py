@@ -285,7 +285,7 @@ async def onboarding_upload(
             
             if all_text:
                 if has_che_doi_nang:
-                    # hồ sơ hộ chè mẫu docs/CheDoiNang_BrandFlow.docx (bản Thái Nguyên)
+                    # hồ sơ hộ chè mẫu docs/CheDoiNang_TomHaiLa.docx (bản Thái Nguyên)
                     extracted_answers = cdn_intake()
                 elif has_bep_nha_moc:
                     # số liệu theo hồ sơ mẫu docs/BepNhaMoc_BrandFlow.docx (cùng nội dung với frontend/src/mocks/bepNhaMocProfile.ts)

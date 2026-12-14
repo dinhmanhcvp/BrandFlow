@@ -1,14 +1,14 @@
 import { create } from 'zustand';
 import { BEP_NHA_MOC_FORMS_MOCK as BEP_FORMS } from './bep_nha_moc_forms_mock';
 import { CHE_DOI_NANG_FORMS_MOCK } from './che_doi_nang_forms_mock';
-import { IS_TEA } from '@/lib/siteVariant';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import { TEA_MARKET_RESEARCH } from '@/mocks/teaScreens';
 const BEP_NHA_MOC_FORMS_MOCK = IS_TEA ? CHE_DOI_NANG_FORMS_MOCK : BEP_FORMS;
 import { BNM_BRAND_DNA, BNM_EXTRACTED_ANSWERS, BNM_INTAKE_ANALYSIS, DEMO_BRAND_NAME, isDemoSession } from '@/mocks/bepNhaMocProfile';
 import { CDN_DEBATE_FALLBACK } from '@/mocks/cheDoiNangProfile';
 import { apiBase } from '@/lib/landing/api';
 
-const PROJECT_NAME = "BrandFlow Strategy Plan";
+const PROJECT_NAME = IS_TEA ? `${BRAND} · Kế hoạch marketing` : "BrandFlow Strategy Plan";
 const API_URL = apiBase();
 
 // Hàm lấy User ID an toàn từ LocalStorage

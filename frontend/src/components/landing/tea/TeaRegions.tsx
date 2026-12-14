@@ -3,6 +3,7 @@
 // Bản đồ nổi 3D bốn vùng chè đặc sản (cách điệu, vị trí tương đối, không đúng tỉ lệ): đồi có luống chè, dãy Tam Đảo, sông Cầu.
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BRAND } from '@/lib/siteVariant';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -55,7 +56,7 @@ export default function TeaRegions() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }} className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6E8B3D]">Tứ đại danh trà</p>
           <h2 className="mt-4 text-4xl md:text-6xl font-semibold leading-[1.08] text-[#18261D]">Mỗi vùng đồi một vị chè.</h2>
-          <p className="mt-5 text-lg text-[#5F6B5E]">BrandFlow kể câu chuyện theo đúng vùng đồi của từng hộ — khách hiểu vì sao chè nhà bạn khác chè nhà bên.</p>
+          <p className="mt-5 text-lg text-[#5F6B5E]">{BRAND} kể câu chuyện theo đúng vùng đồi của từng hộ — khách hiểu vì sao chè nhà bạn khác chè nhà bên.</p>
         </motion.div>
 
         <div className="mt-14 grid lg:grid-cols-[1.25fr_1fr] gap-10 items-center">

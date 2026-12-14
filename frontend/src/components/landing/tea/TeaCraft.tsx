@@ -3,11 +3,12 @@
 // "Từ búp tới chén": 6 bước làm chè thủ công; bàn làm chè 3D bên trái (cành chè, nong tre, chảo gang, chén sứ) đổi theo bước đang cuộn tới.
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import { BRAND } from '@/lib/siteVariant';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const STEPS = [
-  { time: '5:30', title: 'Hái “một tôm hai lá”', body: 'Hái lúc sương còn trên lá. Chỉ lấy búp non và hai lá kề — tay hái quyết định nửa chất lượng mẻ chè.', tag: 'BrandFlow ghi: lứa hái, đồi, người hái' },
+  { time: '5:30', title: 'Hái “một tôm hai lá”', body: 'Hái lúc sương còn trên lá. Chỉ lấy búp non và hai lá kề — tay hái quyết định nửa chất lượng mẻ chè.', tag: `${BRAND} ghi: lứa hái, đồi, người hái` },
   { time: '8:00', title: 'Làm héo', body: 'Búp hái về phải làm trong ngày. Rải mỏng cho bớt nước, lá mềm lại để vò không gãy.', tag: 'Ảnh hậu trường cho bài “Một mẻ chè”' },
   { time: '9:00', title: 'Vò cho xoăn cánh', body: 'Vò tay hoặc vò máy nhỏ để cánh chè xoăn như lưỡi câu — từ đó có tên “móc câu”.', tag: 'Video 30 giây cho TikTok, Reels' },
   { time: '10:00', title: 'Sao suốt trên chảo gang', body: 'Sao và vò xen kẽ trên chảo gang, lửa củi. Thợ thử nhiệt bằng tay; người giỏi sao được khoảng nửa cân mỗi giờ.', tag: 'Tem QR ghi ngày sao, người sao' },
@@ -35,7 +36,7 @@ export default function TeaCraft() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }} className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6E8B3D]">Từ búp tới chén · một ngày của mẻ chè</p>
           <h2 className="mt-4 text-4xl md:text-6xl font-semibold leading-[1.08] text-[#18261D]">Mỗi bước làm chè là một câu chuyện khách muốn nghe.</h2>
-          <p className="mt-5 text-lg text-[#5F6B5E]">Người làm chè đã có sẵn nội dung — chỉ là chưa ai ghi lại. BrandFlow biến từng bước thành bài đăng, tem truy xuất và tin nhắn chăm khách.</p>
+          <p className="mt-5 text-lg text-[#5F6B5E]">Người làm chè đã có sẵn nội dung — chỉ là chưa ai ghi lại. {BRAND} biến từng bước thành bài đăng, tem truy xuất và tin nhắn chăm khách.</p>
         </motion.div>
 
         <div ref={ref} className="mt-16 grid md:grid-cols-[1fr_1.1fr] gap-10 md:gap-16">

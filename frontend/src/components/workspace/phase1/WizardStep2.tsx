@@ -2,6 +2,7 @@ import { Sparkles, Globe, ShieldCheck, Target, Award, BarChart3, Crosshair, Zap 
 import { useLanguage } from '@/contexts/LanguageContext';
 import { industryQuestions } from './industryQuestions';
 import { useFormStore } from '@/store/useFormStore';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
 import DynamicQuestionRenderer from './DynamicQuestionRenderer';
 
  export default function WizardStep2() {
@@ -54,7 +55,7 @@ import DynamicQuestionRenderer from './DynamicQuestionRenderer';
    <div className="mb-6 p-5 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl shadow-lg flex items-center gap-4 text-white">
     <Sparkles className="w-8 h-8 shrink-0" />
     <div>
-     <h3 className="font-black text-xl mb-1">BrandFlow Strategic Audit 2024</h3>
+     <h3 className="font-black text-xl mb-1">{IS_TEA ? `${BRAND} · Rà soát chiến lược` : 'BrandFlow Strategic Audit 2024'}</h3>
      <p className="text-sm text-blue-100">
       {language === 'vi' ? 'Hệ thống AI đã quét và phân tích sâu tài liệu của bạn theo mô hình Quản trị Chiến lược chuẩn xác.' : 'AI has deeply analyzed your documentation according to strategic governance frameworks.'}
      </p>

@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import AgentDesk from '@/components/agents/AgentDesk';
 import { apiBase } from '@/lib/landing/api';
-import { IS_TEA } from '@/lib/siteVariant';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import {
  DEMO_ASK_SUGGESTIONS,
  DEMO_INITIAL_UPLOAD_REPORTS,
@@ -40,8 +40,8 @@ type Bi = { en: string; vi: string };
 const TXT = {
  title: { en: "Data Hub", vi: "Kho Dữ liệu" },
  subtitle: {
-  en: "Drop hundreds of messy Excel/CSV files. BrandFlow cleans them, maps them to a standard model and lets AI agents query the numbers instead of guessing.",
-  vi: "Thả hàng trăm file Excel/CSV lộn xộn. BrandFlow tự làm sạch, ánh xạ về mô hình chuẩn và để AI truy vấn số liệu thay vì đoán.",
+  en: `Drop hundreds of messy Excel/CSV files. ${BRAND} cleans them, maps them to a standard model and lets AI agents query the numbers instead of guessing.`,
+  vi: `Thả hàng trăm file Excel/CSV lộn xộn. ${BRAND} tự làm sạch, ánh xạ về mô hình chuẩn và để AI truy vấn số liệu thay vì đoán.`,
  },
  loginNeeded: {
   en: "Sign in with a real account to store data. Demo accounts can only view.",

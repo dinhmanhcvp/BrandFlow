@@ -1,7 +1,7 @@
 import React from 'react';
 import { useFormStore } from '@/store/useFormStore';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { IS_TEA } from '@/lib/siteVariant';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import { TEA_EXPERT_DATA } from '@/mocks/teaExecutiveReport';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend } from 'recharts';
 import { Target, Briefcase, Zap, TrendingUp, ShieldAlert, BarChart3, Layers, MessageSquare, AlertTriangle, CheckCircle2, Globe, Crosshair, ArrowUpRight, Flame, Cpu, Compass } from 'lucide-react';
@@ -132,7 +132,7 @@ export default function ExecutiveReport() {
  const strategy = planData.strategy || DEMO_EXPERT_DATA.strategy;
  const tactics = planData.tactics || DEMO_EXPERT_DATA.tactics;
  const cfo = planData.cfo_risk || DEMO_EXPERT_DATA.cfo_risk;
- const brandName = brandDNA?.brand_name || wizardAnswers?.company_name || wizardAnswers?.industry || 'BrandFlow Client';
+ const brandName = brandDNA?.brand_name || wizardAnswers?.company_name || wizardAnswers?.industry || (IS_TEA ? 'Hộ chè' : 'BrandFlow Client');
  // Backend trả 2 trường này ở cấp ngoài cùng của plan (engine_adapters.final_plan)
  const trendOpportunities: string[] = planData.trend_opportunities || [];
  const marketSignals: MarketSignal[] = planData.market_signals || [];
@@ -330,7 +330,7 @@ export default function ExecutiveReport() {
      </div>
      
      <footer className="border-t border-slate-200 pt-4 mt-12 flex justify-between items-center text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-      <span>BrandFlow Strategic Report</span>
+      <span>{IS_TEA ? `${BRAND} · Kế hoạch marketing` : 'BrandFlow Strategic Report'}</span>
       <span>Page 1</span>
      </footer>
     </div>
@@ -468,7 +468,7 @@ export default function ExecutiveReport() {
      </div>
      
      <footer className="border-t border-slate-200 pt-4 mt-12 flex justify-between items-center text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-      <span>BrandFlow Strategic Report</span>
+      <span>{IS_TEA ? `${BRAND} · Kế hoạch marketing` : 'BrandFlow Strategic Report'}</span>
       <span>Page 2</span>
      </footer>
     </div>
@@ -608,7 +608,7 @@ export default function ExecutiveReport() {
      </div>
      
      <footer className="border-t border-slate-200 pt-4 mt-12 flex justify-between items-center text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-      <span>BrandFlow Strategic Report</span>
+      <span>{IS_TEA ? `${BRAND} · Kế hoạch marketing` : 'BrandFlow Strategic Report'}</span>
       <span>Page 3</span>
      </footer>
     </div>

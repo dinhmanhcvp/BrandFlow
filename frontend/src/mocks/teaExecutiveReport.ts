@@ -1,5 +1,5 @@
 // Báo cáo D.0 (7Ps) cho hộ demo Chè Đồi Nắng; cùng cấu trúc DEMO_EXPERT_DATA trong ExecutiveReport.tsx.
-// Số liệu khớp docs/CheDoiNang_BrandFlow.docx và TEA_P4_LEDGER (Gói 1 = 14 triệu / 6 tuần).
+// Số liệu khớp docs/CheDoiNang_TomHaiLa.docx và TEA_P4_LEDGER (Gói 1 = 14 triệu / 6 tuần).
 export const TEA_EXPERT_DATA = {
   goal_setting: {
     mission_statement: 'Đưa Chè Đồi Nắng từ "chè Thái bán qua thương lái" thành cái tên khách quen gọi đúng: chè của nhà ông Thành ở Tân Cương, ba đời sao tay, mỗi túi ghi rõ lứa hái và ngày sao.',
@@ -75,7 +75,7 @@ export const TEA_EXPERT_DATA = {
     task_ready_checklist: ['Chủ hộ duyệt mẫu hộp quà Tết và bảng giá theo số lượng', 'In 3.000 tem QR', 'Lịch đăng "Một mẻ chè" 3 bài/tuần', 'Mẫu tin nhắn nhắc chè trên Zalo', 'Đặt lịch hai buổi quay ở đồi và lò'],
   },
   cfo_risk: {
-    cfo_comment: 'Gói 1 chi 14 triệu trong 6 tuần, khoảng 9,3 triệu/tháng — trong trần 6–10 triệu của hồ sơ, chưa tới 5% doanh thu tháng. 64% ngân sách đi vào khoản đo được bằng mã riêng (quảng cáo, tem QR, Zalo). Không duyệt khoản thuê agency hay KOL vì chưa có số đo.',
+    cfo_comment: 'Gói 1 chi 14 triệu trong 6 tuần, khoảng 9,3 triệu/tháng — trong trần 6–10 triệu của hồ sơ, khoảng 4–5% doanh thu tháng. 8 trên 14 triệu (57%) đi vào các khoản đo được bằng mã riêng (quảng cáo, tem QR, Zalo). Không duyệt khoản thuê agency hay KOL vì chưa có số đo.',
     risk_assessment: [
       { risk_scenario: 'Đơn quà Tết dồn cuối tháng 12 vượt công suất lò.', trigger_point_metric: 'Đơn đã chốt vượt 6 kg/ngày theo lịch sao.', contingency_plan_b: 'Chốt đơn trước 15/12; đơn sau đó hẹn giao sau Tết hoặc dùng chè đã sao sẵn của lứa thu.' },
       { risk_scenario: 'Thời tiết làm lứa đông ít búp, thiếu chè móc câu.', trigger_point_metric: 'Sản lượng lứa đông thấp hơn 30% so với kế hoạch.', contingency_plan_b: 'Lấy thêm búp từ 11 hộ liên kết theo đúng chuẩn hái; ghi rõ trên tem QR.' },

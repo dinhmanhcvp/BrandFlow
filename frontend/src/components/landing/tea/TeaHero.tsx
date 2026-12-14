@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { motion, useScroll, useMotionValueEvent, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import type { TinTarget, TinView } from './three/teaScene';
+import { BRAND } from '@/lib/siteVariant';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -58,10 +59,10 @@ const vis = (b: { from: number; to: number }, p: number) => ss(b.from - .04, b.f
 
 // nỗi khó của hộ kinh doanh chè khi tự quảng bá (số liệu từ hộ mẫu Chè Đồi Nắng, hộ giả định)
 const PAINS = [
-  { k: 'Thương lái', v: 'Hơn nửa sản lượng bán qua thương lái dưới tên chung “chè Thái”, giá thấp hơn bán lẻ 20–30%.', pos: 'md:right-[4%] md:top-[13%] right-4 top-[40%]', r: 3 },
-  { k: 'Không người làm', v: 'Không ai làm marketing. Bài đăng lúc rảnh, ảnh điện thoại mờ lẫn ảnh lấy trên mạng.', pos: 'md:right-[7%] md:top-[46%] hidden md:block', r: -4 },
-  { k: 'Niềm tin', v: 'Khách mua online sợ chè tẩm màu, không biết tin hộ nào.', pos: 'md:left-[5%] md:top-[60%] left-4 top-[56%]', r: -2 },
-  { k: 'Khách quen', v: 'Số khách quen nằm trong sổ tay. Sau 60 ngày chỉ 18% quay lại mua.', pos: 'md:left-[23%] md:bottom-[5%] right-6 bottom-[6%]', r: 2 },
+  { k: 'Thương lái', v: 'Hơn nửa sản lượng bán qua thương lái dưới tên chung “chè Thái”, giá thấp hơn bán lẻ 20–30%.', pos: 'md:right-[4%] md:top-[13%] right-3 top-[47%]', r: 3 },
+  { k: 'Không người làm', v: 'Không ai làm marketing. Bài đăng lúc rảnh, ảnh điện thoại mờ lẫn ảnh lấy trên mạng.', pos: 'md:right-[10%] md:top-[46%] hidden md:block', r: -4 },
+  { k: 'Niềm tin', v: 'Khách mua online sợ chè tẩm màu, không biết tin hộ nào.', pos: 'md:left-[5%] md:top-[60%] left-3 top-[67%]', r: -2 },
+  { k: 'Khách quen', v: 'Số khách quen nằm trong sổ tay. Sau 60 ngày chỉ 18% quay lại mua.', pos: 'md:left-[23%] md:bottom-[5%] hidden md:block', r: 2 },
   { k: 'Ba nơi bán', v: 'Đơn Zalo, Facebook, Shopee ghi ba chỗ. Cận Tết thiếu người đóng hộp.', pos: 'md:right-[24%] md:bottom-[4%] hidden md:block', r: -3 },
   { k: 'Chi phí', v: 'Thuê agency thì đắt, tự học chạy quảng cáo thì không có thời gian.', pos: 'md:right-[29%] md:top-[7%] hidden md:block', r: 1.5 },
 ];
@@ -195,11 +196,11 @@ export default function TeaHero() {
                 ))}</span>
               </h1>
               <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: 1.5, ease: EASE }} className="mt-6 max-w-lg text-base md:text-lg leading-relaxed text-[#3E4A40]">
-                Hộ chè không thiếu chè ngon. Thiếu thời gian, thiếu người làm marketing, và thiếu một cái tên để khách nhớ. BrandFlow làm phần đó, để nhà mình chỉ lo đồi và lò.
+                Hộ chè không thiếu chè ngon. Thiếu thời gian, thiếu người làm marketing, và thiếu một cái tên để khách nhớ. {BRAND} làm phần đó, để nhà mình chỉ lo đồi và lò.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: 1.75, ease: EASE }} className="mt-8 flex flex-wrap gap-4">
                 <Link href="/login" className="group inline-flex items-center gap-3 rounded-full bg-[#1E4D2B] px-7 py-4 text-base font-semibold text-[#F6F1E4] shadow-[0_18px_40px_-18px_rgba(30,77,43,.8)] transition-transform hover:-translate-y-0.5">
-                  Xem hộ Chè Đồi Nắng dùng BrandFlow <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Xem hộ Chè Đồi Nắng dùng {BRAND} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <a href="#ba-canh" className="inline-flex items-center gap-2 rounded-full border border-[#1E4D2B]/30 bg-[#FFFDF7]/70 px-7 py-4 text-base font-semibold text-[#1E4D2B] hover:bg-[#FFFDF7]">Những nỗi khó chúng tôi hiểu</a>
               </motion.div>
@@ -209,7 +210,7 @@ export default function TeaHero() {
 
         {/* nhịp 1: những mảnh giấy ghi nỗi khó, rải quanh hộp chè trơn */}
         {PAINS.map((x, i) => (
-          <div key={x.k} ref={el => { painRefs.current[i] = el; }} style={{ opacity: 0 }} className={`absolute z-10 w-[min(78vw,270px)] pointer-events-none will-change-transform ${x.pos}`}>
+          <div key={x.k} ref={el => { painRefs.current[i] = el; }} style={{ opacity: 0 }} className={`absolute z-10 w-[min(64vw,270px)] md:w-[min(78vw,270px)] pointer-events-none will-change-transform ${x.pos}`}>
             <div className="relative rounded-[3px] bg-[#F3EEDD] px-4 pb-4 pt-5 text-[#2A2A24] shadow-[0_30px_50px_-24px_rgba(30,77,43,.55)]" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 25px, rgba(43,58,140,.13) 25px 26px)' }}>
               <span aria-hidden="true" className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[-2deg] bg-[#E9DFC4]/80 shadow-sm" />
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A82418]">{x.k}</p>
@@ -221,9 +222,9 @@ export default function TeaHero() {
         {/* nhịp 1–4: chú giải ngắn */}
         {[
           { h: 'Chè ngon mà vô danh là nỗi khó chung của hộ nhỏ.', p: 'Đây là chuyện của hộ chè mẫu Đồi Nắng — và của rất nhiều hộ kinh doanh nhỏ lẻ khác: làm giỏi nghề, nhưng không ai làm thương hiệu cho mình.', pos: 'items-start pt-[13vh] md:pt-[16vh]', w: 'max-w-sm', foot: 'Số liệu từ hộ chè mẫu Đồi Nắng (hộ giả định, dựng theo khảo sát vùng chè Tân Cương).' },
-          { h: 'Một buổi trò chuyện, hộp chè có tên.', p: 'BrandFlow nghe chuyện nhà chè rồi dựng tên, màu, chất liệu, giọng nói — sơn mài, giấy dó, triện son — và khoác lên chính hộp chè của bạn.', pos: 'items-end pb-[12vh]', w: 'max-w-md' },
+          { h: 'Một buổi trò chuyện, hộp chè có tên.', p: `${BRAND} nghe chuyện nhà chè rồi dựng tên, màu, chất liệu, giọng nói — sơn mài, giấy dó, triện son — và khoác lên chính hộp chè của bạn.`, pos: 'items-end pb-[12vh]', w: 'max-w-md' },
           { h: 'Khách hết sợ chè tẩm màu.', p: 'Tem in ngày sao, lứa hái, người sao từ nhật ký lò. Khách quét mã là thấy đồi chè thật — thứ hàng chợ không giả được.', pos: 'items-end md:items-center pb-[10vh] md:pb-0', w: 'max-w-md' },
-          { h: 'Khách nhớ tên nhà, rồi quay lại.', p: 'BrandFlow nhắc chè theo lứa qua Zalo, viết bài từ chính mẻ chè nhà bạn trước 9 giờ sáng, gom đơn ba nơi về một chỗ. Nhà mình chỉ lo đồi và lò.', pos: 'items-end md:items-center pb-[9vh] md:pb-0', w: 'max-w-xl', cta: true },
+          { h: 'Khách nhớ tên nhà, rồi quay lại.', p: `${BRAND} nhắc chè theo lứa qua Zalo, viết bài từ chính mẻ chè nhà bạn trước 9 giờ sáng, gom đơn ba nơi về một chỗ. Nhà mình chỉ lo đồi và lò.`, pos: 'items-end md:items-center pb-[9vh] md:pb-0', w: 'max-w-xl', cta: true },
         ].map((c, i) => (
           <div key={i} ref={el => { copyRefs.current[i + 1] = el; }} style={{ opacity: 0 }} className={`absolute inset-0 z-10 flex pointer-events-none ${c.pos}`}>
             <div className="mx-auto w-full max-w-7xl px-6">

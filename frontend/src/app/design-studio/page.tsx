@@ -710,7 +710,7 @@ export default function DesignStudioPage() {
   <div className="w-full h-[100vh] flex flex-col overflow-hidden relative z-10 py-5 px-5 lg:px-6">
    
    {/* HEADER */}
-   <div className="mb-4 flex items-center justify-between shrink-0">
+   <div className={`mb-4 flex justify-between shrink-0 ${IS_TEA ? 'flex-col items-start gap-3 md:flex-row md:items-center' : 'items-center'}`}>
     <div className="flex items-center space-x-3 text-foreground">
      <div className="w-11 h-11 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 backdrop-blur-md rounded-2xl flex items-center justify-center border border-cyan-500/20 shadow-lg shadow-cyan-500/5">
       <Palette className="w-5 h-5 text-cyan-500" />
@@ -722,7 +722,7 @@ export default function DesignStudioPage() {
     </div>
     
     {/* TABS */}
-    <div className="flex bg-linear-surface border border-linear-border rounded-xl p-1 gap-0.5">
+    <div className={`flex bg-linear-surface border border-linear-border rounded-xl p-1 gap-0.5 ${IS_TEA ? 'max-w-full overflow-x-auto no-scrollbar [&>button]:shrink-0 [&>button]:whitespace-nowrap' : ''}`}>
       <button onClick={() => setActiveTab('visuals')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 ${activeTab === 'visuals' ? 'bg-cyan-500 text-white shadow-md shadow-cyan-500/20' : 'text-linear-text-muted hover:text-foreground hover:bg-white/5'}`}>
        <ImageIcon className="w-3.5 h-3.5" /> Visuals
       </button>

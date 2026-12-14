@@ -3,6 +3,7 @@
 // Vòng 12 tháng của cây chè, ghép với lịch nội dung BrandFlow đề xuất cho hộ chè.
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BRAND } from '@/lib/siteVariant';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -155,7 +156,7 @@ export default function TeaSeasons() {
                 <p className="mt-2 text-[17px] leading-relaxed text-[#18261D]">{s.tea}</p>
               </div>
               <div className="rounded-3xl bg-[#1E4D2B] p-6 text-[#F6F1E4]">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E8BE5C]">BrandFlow lên kế hoạch</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E8BE5C]">{BRAND} lên kế hoạch</p>
                 <p className="mt-2 text-[17px] leading-relaxed">{s.plan}</p>
               </div>
             </motion.div>

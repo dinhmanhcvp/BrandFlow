@@ -1,6 +1,6 @@
 "use client";
 
-import { IS_TEA } from '@/lib/siteVariant';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -164,7 +164,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 dark:bg-purple-950/60 border border-purple-300 dark:border-purple-700/60 text-xs font-black uppercase tracking-widest text-purple-800 dark:text-purple-300 mb-2.5">
             <Palette className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-            Studio Thiết Kế & Sáng Tạo Nội Dung Đa Kênh · BrandFlow
+            Studio Thiết Kế & Sáng Tạo Nội Dung Đa Kênh · {BRAND}
           </div>
           <h1 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
             Creative & Content Studio
@@ -261,7 +261,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
                       </span>
                     </div>
                     <span className="text-[10px] text-slate-500 font-medium">
-                      Hôm nay lúc 10:45 · Được tài trợ bởi BrandFlow
+                      Hôm nay lúc 10:45 · Được tài trợ bởi {BRAND}
                     </span>
                   </div>
                 </div>
@@ -546,7 +546,7 @@ Nếu chị muốn, bếp gửi 5 suất để cả nhóm ăn thử trước.`,
                 {IS_TEA ? "Kịch Bản Chụp Ảnh Thật Ở Đồi & Lò Sao" : "Prompt Kỹ Thuật Sinh Ảnh Món Ăn (AI Food Photography Prompt)"}
               </h3>
               <p className="text-xs text-slate-400">
-                {IS_TEA ? "Luật thương hiệu cấm ảnh AI của chè: BrandFlow soạn shot list để nhà tự chụp bằng điện thoại." : "Tối ưu cho Midjourney v6 & Flux Pro để tạo ảnh thực đơn chuẩn ánh sáng mộc mạc không bị giả."}
+                {IS_TEA ? `Luật thương hiệu cấm ảnh AI của chè: ${BRAND} soạn shot list để nhà tự chụp bằng điện thoại.` : "Tối ưu cho Midjourney v6 & Flux Pro để tạo ảnh thực đơn chuẩn ánh sáng mộc mạc không bị giả."}
               </p>
             </div>
           </div>

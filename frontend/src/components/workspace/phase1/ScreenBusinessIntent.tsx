@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Wallet, Lightbulb, ArrowRight, Target, Clock, ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
-import { IS_TEA } from '@/lib/siteVariant';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import { DEMO_BRAND_NAME } from '@/mocks/bepNhaMocProfile';
 const PKG1_BUDGET = IS_TEA ? 14_000_000 : 35_000_000;
 const PKG2_BUDGET = IS_TEA ? 16_000_000 : 22_000_000;
@@ -69,7 +69,7 @@ export default function ScreenBusinessIntent({ onNext }: { onNext: () => void })
       </span>
      </div>
      <h2 className="text-3xl md:text-4xl font-black text-foreground tracking-tight mb-3">
-      {language === 'vi' ? 'Bạn cần BrandFlow ' : 'How can BrandFlow '}
+      {language === 'vi' ? `Bạn cần ${BRAND} ` : `How can ${BRAND} `}
       <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600">
        {language === 'vi' ? 'giúp gì?' : 'help you?'}
       </span>

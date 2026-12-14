@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
 import B2BPageTemplate from '@/components/b2b/B2BPageTemplate';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormStore } from '@/store/useFormStore';
@@ -36,6 +37,8 @@ const QUICK_FEEDBACKS = [
  { icon: Lightbulb, label: 'Đề xuất bổ sung', type: 'comment' as const },
 ];
 
+const AI_NAME = IS_TEA ? BRAND : 'BrandFlow AI'; // tên người trả lời trong khung góp ý
+
 export default function MarketingPlanReport() {
  const { language } = useLanguage();
  const { brandDNA, wizardAnswers } = useFormStore();
@@ -45,7 +48,7 @@ export default function MarketingPlanReport() {
  const [feedbacks, setFeedbacks] = useState<FeedbackItem[]>([
   {
    id: '1',
-   author: 'BrandFlow AI',
+   author: AI_NAME,
    role: 'CMO',
    text: 'Bản báo cáo đã được sinh tự động từ kết quả phỏng vấn Brand DNA và phiên tranh biện đa chiều giữa các AI Trợ lý AI (CMO, CFO, COO, CEO). Mời bạn review từng section và để lại nhận xét.',
    timestamp: new Date(),
@@ -78,7 +81,7 @@ export default function MarketingPlanReport() {
    setTimeout(() => {
     const aiReply: FeedbackItem = {
      id: (Date.now() + 1).toString(),
-     author: 'BrandFlow AI',
+     author: AI_NAME,
      role: 'CMO',
      text: type === 'revision'
       ? 'Đã ghi nhận yêu cầu điều chỉnh. Hệ thống sẽ tái phân tích và cập nhật section tương ứng trong vòng vài phút. Bạn sẽ nhận được notification khi hoàn tất.'
@@ -155,14 +158,14 @@ export default function MarketingPlanReport() {
             ? 'bg-emerald-500/5 border-emerald-500/20'
             : fb.type === 'revision'
             ? 'bg-amber-500/5 border-amber-500/20'
-            : fb.role === 'CMO' && fb.author === 'BrandFlow AI'
+            : fb.role === 'CMO' && fb.author === AI_NAME
             ? 'bg-blue-500/5 border-blue-500/20'
             : 'bg-linear-surface border-linear-border/50'
           }`}
          >
           <div className="flex items-center justify-between mb-1.5">
            <div className="flex items-center gap-1.5">
-            {fb.author === 'BrandFlow AI' ? (
+            {fb.author === AI_NAME ? (
              <BrainCircuit className="w-3.5 h-3.5 text-blue-500" />
             ) : (
              <User className="w-3.5 h-3.5 text-linear-text-muted" />
@@ -191,7 +194,7 @@ export default function MarketingPlanReport() {
          <div className="p-3 rounded-xl border border-blue-500/20 bg-blue-500/5 animate-pulse">
           <div className="flex items-center gap-1.5">
            <BrainCircuit className="w-3.5 h-3.5 text-blue-500 animate-spin" />
-           <span className="text-xs font-bold text-blue-500">BrandFlow AI đang phản hồi...</span>
+           <span className="text-xs font-bold text-blue-500">{AI_NAME} đang phản hồi...</span>
           </div>
          </div>
         )}

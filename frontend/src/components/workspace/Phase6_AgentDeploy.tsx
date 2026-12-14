@@ -1,6 +1,6 @@
 "use client";
 
-import { IS_TEA } from '@/lib/siteVariant';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -135,7 +135,7 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700/60 text-xs font-black uppercase tracking-widest text-emerald-800 dark:text-emerald-300 mb-2.5">
             <Cpu className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            Trung Tâm Triển Khai & Điều Phối Trợ Lý AI · BrandFlow
+            Trung Tâm Triển Khai & Điều Phối Trợ Lý AI · {BRAND}
           </div>
           <h1 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
             Đóng Gói & Triển Khai Trợ Lý AI Doanh Nghiệp (Mộc Assistant)
@@ -170,8 +170,8 @@ export default function Phase6_AgentDeploy({ onNext, onBack }: { onNext: () => v
         
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider block mb-1">Kiến Trúc Mô Hình</span>
-          <span className="text-sm font-black text-slate-900 dark:text-white font-mono truncate">BrandFlow-Llama3-F&B</span>
-          <span className="text-[10px] text-emerald-600 font-bold mt-1">✓ Fine-tuned chuyên sâu</span>
+          <span className="text-sm font-black text-slate-900 dark:text-white font-mono truncate">{IS_TEA ? `${BRAND} · Trợ lý nhà chè` : 'BrandFlow-Llama3-F&B'}</span>
+          <span className="text-[10px] text-emerald-600 font-bold mt-1">{IS_TEA ? '✓ Đọc từ hồ sơ riêng của nhà chè' : '✓ Fine-tuned chuyên sâu'}</span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">

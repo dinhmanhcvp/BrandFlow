@@ -1,5 +1,6 @@
 "use client";
 
+import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState } from 'react';
 import Phase2_Debate from './Phase2_Debate';
 import Phase3_Tactics from './Phase3_Tactics';
@@ -38,7 +39,7 @@ export default function WorkspaceFlow() {
  const pipelineStage: PipelineStage = STAGE_TO_PIPELINE[currentStage] || 1;
 
  return (
-  <div className="flex flex-col h-full w-full bg-background relative overflow-hidden z-0">
+  <div className={`flex flex-col h-full w-full ${IS_TEA ? "bg-transparent" : "bg-background"} relative overflow-hidden z-0`}>
    <div className="absolute inset-0 bg-[url('/img/grid.svg')] opacity-[0.02] dark:opacity-[0.05] z-0 pointer-events-none" />
    <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-500/5 dark:bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
    <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />

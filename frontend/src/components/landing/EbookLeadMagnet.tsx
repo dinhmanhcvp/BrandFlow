@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, BookOpen, Star } from 'lucide-react';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
+import { TeaMark } from '@/components/brand/TeaMark';
 
 const EBOOKS = [
  {
@@ -74,8 +76,22 @@ export default function EbookLeadMagnet() {
          {/* Ebook Cover - Clean Image Only */}
          <div 
           className="absolute inset-0 bg-slate-900 dark:bg-[#1a2744] rounded-r-2xl rounded-l-md shadow-[15px_15px_40px_rgba(0,0,0,0.15)] dark:shadow-[15px_15px_40px_rgba(0,0,0,0.5),inset_2px_0_10px_rgba(255,255,255,0.1)] overflow-hidden bg-contain bg-no-repeat bg-center transition-all duration-300"
-          style={{ backgroundImage: `url('${ebook.cover}')` }}
+          style={IS_TEA ? { background: 'linear-gradient(155deg, #2A6A3C 0%, #1E4D2B 55%, #143520 100%)' } : { backgroundImage: `url('${ebook.cover}')` }}
          >
+          {IS_TEA && (
+           <>
+            <div className="absolute inset-2.5 rounded-r-xl rounded-l-sm border border-[#D9B25A]/55" />
+            <div className="relative flex h-full flex-col items-center justify-between px-6 py-9 text-center">
+             <TeaMark className="h-9 w-9" />
+             <div>
+              <p className="font-heading text-2xl leading-tight text-[#F3E4B5]">{ebook.title}</p>
+              <div className="mx-auto my-3 h-px w-10 bg-[#D9B25A]" />
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#E9DFC4]/80">Cẩm nang thực chiến</p>
+             </div>
+             <span className="text-[10px] uppercase tracking-[0.3em] text-[#D9B25A]">{BRAND}</span>
+            </div>
+           </>
+          )}
           {/* Spine */}
           <div className="absolute top-0 bottom-0 left-0 w-1.5 bg-gradient-to-r from-slate-950/80 to-slate-800/20 shadow-[inset_-1px_0_2px_rgba(0,0,0,0.5)] z-10" />
          </div>

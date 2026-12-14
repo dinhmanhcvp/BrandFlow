@@ -1,6 +1,6 @@
 "use client";
 
-import { IS_TEA } from '@/lib/siteVariant';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Download, CheckCircle, FileBarChart, Presentation, Mail, RefreshCw } from 'lucide-react';
@@ -45,8 +45,8 @@ export default function Phase7_Report({ onExport, onBack }: { onExport: () => vo
     <h2 className="text-4xl font-black text-slate-900 dark:text-white mb-4">{language === 'vi' ? 'Kế Hoạch Tổng Thể Đã Sẵn Sàng' : 'Master Plan Generated'}</h2>
     <p className="text-lg text-slate-600 dark:text-slate-400 mb-12 font-medium">
      {language === 'vi'
-      ? `BrandFlow đã phân tích Brand DNA của ${IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'}, tranh luận chiến lược, mô hình hóa tài chính, tạo bộ nhận diện và triển khai trợ lý AI riêng cho ${IS_TEA ? 'hộ chè' : 'doanh nghiệp'}.`
-      : `BrandFlow has successfully analyzed ${IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'}'s DNA, debated strategy, modeled financials, created brand assets, and deployed your custom AI agent.`}
+      ? `${BRAND} đã phân tích Brand DNA của ${IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'}, tranh luận chiến lược, mô hình hóa tài chính, tạo bộ nhận diện và triển khai trợ lý AI riêng cho ${IS_TEA ? 'hộ chè' : 'doanh nghiệp'}.`
+      : `${BRAND} has successfully analyzed ${IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'}'s DNA, debated strategy, modeled financials, created brand assets, and deployed your custom AI agent.`}
     </p>
 
     
@@ -89,11 +89,11 @@ export default function Phase7_Report({ onExport, onBack }: { onExport: () => vo
      <motion.div 
       initial={{y: 20, opacity: 0}} animate={step >= 3 ? {y: 0, opacity: 1} : {}} transition={{delay: 0.2}}
       onClick={() => {
-       const subject = encodeURIComponent(`Kế hoạch marketing ${IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'} - BrandFlow`);
+       const subject = encodeURIComponent(`Kế hoạch marketing ${IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'} - ${BRAND}`);
        const lines = [
         'Kính gửi Ban điều hành,',
         '',
-        IS_TEA ? 'BrandFlow đã hoàn tất kế hoạch marketing cho Chè Đồi Nắng: ngân sách 14.000.000đ đã được kiểm toán, lộ trình 6 tuần và trợ lý Zalo của nhà chè sẵn sàng triển khai.' : 'BrandFlow đã hoàn tất kế hoạch marketing cho Bếp Nhà Mộc: ngân sách 35.000.000đ đã được kiểm toán, lộ trình 8 tuần và Mộc Assistant sẵn sàng triển khai.',
+        IS_TEA ? `${BRAND} đã hoàn tất kế hoạch marketing cho Chè Đồi Nắng: ngân sách 14.000.000đ đã được kiểm toán, lộ trình 6 tuần và trợ lý Zalo của nhà chè sẵn sàng triển khai.` : 'BrandFlow đã hoàn tất kế hoạch marketing cho Bếp Nhà Mộc: ngân sách 35.000.000đ đã được kiểm toán, lộ trình 8 tuần và Mộc Assistant sẵn sàng triển khai.',
         '',
         `Xem báo cáo: ${window.location.origin}/planning/d0-report`,
        ];

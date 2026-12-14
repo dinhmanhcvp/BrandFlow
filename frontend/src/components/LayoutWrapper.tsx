@@ -10,7 +10,8 @@ import NodeNetworkCanvas from "./landing/NodeNetworkCanvas";
 import SystemIntro from "./landing/SystemIntro";
 import { useFormStore } from "@/store/useFormStore";
 import { IS_TEA } from "@/lib/siteVariant";
-import { TeaHills } from "@/components/brand/TeaHills";
+import { BrandWordmark } from "@/components/brand/BrandWordmark";
+import { TeaBackdrop } from "@/components/brand/TeaBackdrop";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
  const pathname = usePathname();
@@ -21,11 +22,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
  const isPublicRoute = isLandingPage || isLoginPage || isOnePager;
 
  const CommonBackground = IS_TEA ? (
-  // Bản Thái Nguyên: luống chè theo đường đồng mức thay mạng lưới node + đốm glow
-  <div className="print-hide fixed inset-x-0 bottom-0 h-[38vh] z-0 pointer-events-none opacity-60 dark:opacity-30">
-   <TeaHills className="w-full h-full" />
-   <div className="tea-mist absolute left-[-30%] top-[18%] w-[160%] h-24" style={{ background: "radial-gradient(ellipse at center, rgba(255,253,247,0.9) 0%, rgba(255,253,247,0.4) 40%, transparent 70%)", filter: "blur(12px)" }} />
-  </div>
+  // Bản Thái Nguyên: đồi chè buổi sáng thay mạng lưới node + đốm glow
+  <div className="print-hide"><TeaBackdrop /></div>
  ) : (
 
   <div className="print-hide">
@@ -116,7 +114,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   return (
    <div className="relative min-h-screen w-full overflow-x-clip text-foreground bg-slate-50 dark:bg-[#0B1120]">
     <SystemIntro />
-    {CommonBackground}
+    {/* Trang chủ bản chè: chữ nằm trực tiếp trên nền nên đồi chè chỉ làm nền mờ */}
+    {IS_TEA ? <div className="print-hide"><TeaBackdrop className="opacity-30" /></div> : CommonBackground}
     <main className="relative z-10 w-full h-full">{children}</main>
    </div>
   );
@@ -127,7 +126,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   return (
    <main className="w-full h-full min-h-screen">
     <SystemIntro />
-    {children}
+    {IS_TEA && <div className="print-hide"><TeaBackdrop /></div>}
+    <div className="relative z-10">{children}</div>
    </main>
   );
  }
@@ -156,7 +156,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     <Menu className="w-6 h-6" />
    </button>
    <div className="ml-4 font-bold text-xl tracking-tight hidden sm:block">
-    Brand<span className="text-cyan-500">F</span>low
+    <BrandWordmark />
    </div>
 
    <div className="ml-auto flex items-center gap-3">

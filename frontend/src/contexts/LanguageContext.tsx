@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useSyncExternalStore, ReactNode } from 'react';
 import { useMounted } from '@/hooks/useMounted';
+import { brandify } from '@/lib/siteVariant';
 
 const LANG_KEY = 'brandflow-lang', LANG_EVENT = 'brandflow-lang';
 const readLang = (): 'en' | 'vi' => (localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'vi');
@@ -42,11 +43,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
  cur = cur[k];
  }
  if (cur && cur[language] !== undefined) {
- return cur[language];
+ return brandify(cur[language]);
  }
  // Fallback to en if vi is missing
  if (cur && cur['en'] !== undefined) {
- return cur['en'];
+ return brandify(cur['en']);
  }
  return key;
  };

@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { BrandFlowLogo } from '../brand/BrandFlowLogo';
+import { BrandWordmark } from '../brand/BrandWordmark';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export default function Footer() {
@@ -21,7 +22,7 @@ export default function Footer() {
       <Link href="/" className="flex items-center gap-3 mb-6 group">
        <BrandFlowLogo className="w-12 h-12 group-hover:scale-110 transition-transform duration-300" />
        <span className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-cyan-500">
-        Brand<span className="text-cyan-500">F</span>low
+        <BrandWordmark />
        </span>
       </Link>
       <p className="text-linear-text-muted text-sm leading-relaxed max-w-xs mb-8">

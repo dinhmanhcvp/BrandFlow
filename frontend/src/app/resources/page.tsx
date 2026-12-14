@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { IS_TEA } from '@/lib/siteVariant';
+import { BRAND, IS_TEA } from '@/lib/siteVariant';
 import { BookOpen, Download, ArrowRight, Sparkles, FileText, CheckCircle2, GraduationCap, Target, Brain, TrendingUp, BarChart3, Lightbulb, Star, ChevronDown, ChevronUp, Award, Briefcase, Users } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -302,21 +302,21 @@ export default function ResourcesPage() {
        icon: Target,
        title: 'Framework > Lý thuyết',
        bad: 'Ebook thường: "Branding là rất quan trọng..."',
-       good: 'BrandFlow: "Đây là Brand DNA Canvas. Điền 6 ô này. Ví dụ: The Coffee House điền như thế này..."',
+       good: `${BRAND}: "Đây là Brand DNA Canvas. Điền 6 ô này. Ví dụ: The Coffee House điền như thế này..."`,
        color: IS_TEA ? '#9A4A2A' : '#6366F1'
       },
       {
        icon: BarChart3,
        title: 'Số liệu > Câu chung chung',
        bad: 'Ebook thường: "AI giúp tăng hiệu quả marketing"',
-       good: 'BrandFlow: "ROI trung bình khi dùng AI content: 2.3x. Cách tính: AIME Score = (Output Quality × Speed) / Cost"',
+       good: `${BRAND}: "ROI trung bình khi dùng AI content: 2.3x. Cách tính: AIME Score = (Output Quality × Speed) / Cost"`,
        color: IS_TEA ? '#9A6F22' : '#EC4899'
       },
       {
        icon: Briefcase,
        title: 'Case VN > Case Harvard',
        bad: 'Ebook thường: "Nike đã xây dựng brand bằng storytelling..."',
-       good: 'BrandFlow: "Highlands Coffee thắng Starbucks tại VN bằng chiến lược gì? Phân tích 5 yếu tố và budget thực tế"',
+       good: `${BRAND}: "Highlands Coffee thắng Starbucks tại VN bằng chiến lược gì? Phân tích 5 yếu tố và budget thực tế"`,
        color: IS_TEA ? '#3E6A33' : '#10B981'
       },
      ].map((item, i) => (
@@ -331,7 +331,7 @@ export default function ResourcesPage() {
          <p className="text-[11px] text-slate-500 italic">{item.bad}</p>
         </div>
         <div className="p-2.5 bg-emerald-500/5 border border-emerald-500/10 rounded-lg">
-         <div className="text-[9px] text-emerald-400 font-bold uppercase mb-1">✅ BrandFlow</div>
+         <div className="text-[9px] text-emerald-400 font-bold uppercase mb-1">✅ {BRAND}</div>
          <p className="text-[11px] text-slate-300">{item.good}</p>
         </div>
        </div>
@@ -346,7 +346,7 @@ export default function ResourcesPage() {
      <Brain className="w-10 h-10 text-indigo-400 mx-auto mb-4" />
      <h3 className="text-xl font-black text-white mb-2">Muốn AI áp dụng kiến thức này tự động?</h3>
      <p className="text-sm text-slate-400 max-w-xl mx-auto mb-6">
-      BrandFlow AI đã học toàn bộ frameworks trong 3 cuốn ebook. Khi bạn dùng hệ thống, 
+      {BRAND} AI đã học toàn bộ frameworks trong 3 cuốn ebook. Khi bạn dùng hệ thống, 
       AI sẽ tự động áp dụng Brand DNA Canvas, Malcolm McDonald Framework, và AIME Score vào chiến lược của bạn.
      </p>
      <a href="/onboarding" className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-sm rounded-xl transition-colors shadow-lg shadow-indigo-500/25">

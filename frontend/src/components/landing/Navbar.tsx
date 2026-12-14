@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { BrandFlowLogo } from '@/components/brand/BrandFlowLogo';
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -41,7 +42,7 @@ export default function Navbar() {
      <Link href="/" className="flex items-center space-x-3 group">
       <BrandFlowLogo className={`transition-all duration-500 ${scrolled ? 'w-8 h-8' : 'w-10 h-10'}`} />
       <span className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-cyan-500">
-       Brand<span className="text-cyan-500">F</span>low
+       <BrandWordmark />
       </span>
      </Link>
   

@@ -4,6 +4,7 @@
 // lơ lửng trong không gian 3D, trôi theo cuộn và nghiêng theo chuột — bộ nhận diện BrandFlow dựng cho hộ chè.
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useReducedMotion, type MotionValue } from 'framer-motion';
+import { BRAND } from '@/lib/siteVariant';
 
 const noise = (f: string, o = 3, extra = '') => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='${o}' stitchTiles='stitch'/%3E${extra}%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 const GOLD = 'linear-gradient(115deg,#8C6A2A 0%,#E9CF86 22%,#B88E3E 42%,#F3DD9A 62%,#9C7631 100%)';
@@ -70,7 +71,7 @@ export default function TeaMaterials() {
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6E8B3D]">Chất liệu nhận diện</p>
           <h2 className="mt-4 text-4xl md:text-6xl font-semibold leading-[1.06] text-[#18261D]">Chè thượng hạng phải <span className="italic text-[#9A6F22]">sờ</span> được là sang.</h2>
-          <p className="mt-5 text-lg text-[#5F6B5E]">BrandFlow không dựng logo trên nền trắng. Bộ nhận diện của hộ chè được dựng từ chất liệu thật của nghề Việt — sơn mài, giấy dó, triện son, mộc bản — rồi dùng nhất quán trên hộp, tem, bài đăng và trang giới thiệu.</p>
+          <p className="mt-5 text-lg text-[#5F6B5E]">{BRAND} không dựng logo trên nền trắng. Bộ nhận diện của hộ chè được dựng từ chất liệu thật của nghề Việt — sơn mài, giấy dó, triện son, mộc bản — rồi dùng nhất quán trên hộp, tem, bài đăng và trang giới thiệu.</p>
         </div>
         <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 md:gap-x-14 md:gap-y-4 [perspective:1400px]">
           {SWATCHES.map(s => <Card key={s.k} s={s} progress={scrollYProgress} mx={mx} my={my} reduce={reduce} />)}

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { BRAND } from '@/lib/siteVariant';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -21,7 +22,7 @@ const SCENES = [
     no: '02', place: 'Bên lò sao', big: '3', unit: 'thế hệ sao tay',
     title: 'Tay nghề có, câu chuyện chưa ai kể.',
     body: 'Mỗi mẻ chè sao 3 lượt trên chảo gang từ 5 giờ sáng. Nhưng nhà không có ai làm marketing — trang Facebook đăng lúc rảnh, ảnh chụp vội, không lịch, không đo.',
-    art: 'pan', photo: '/demo/photos/cdn/sao-chao.jpg',
+    art: 'pan', photo: null as string | null, // chưa có ảnh lò sao của Thái Nguyên có giấy phép: dùng bản vẽ thay vì ảnh vùng khác
   },
   {
     no: '03', place: 'Trong chén của khách', big: '18%', unit: 'khách quay lại',
@@ -140,17 +141,19 @@ export default function TeaStory() {
               className={`grid md:grid-cols-2 gap-10 md:gap-16 items-center ${i % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
               <div className="relative">
                 <div className="relative aspect-[16/10] rounded-3xl overflow-hidden border border-[#E2D9C3] shadow-[0_30px_60px_-46px_rgba(30,77,43,.55)]">
-                  <Image src={s.photo} alt="" fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover [filter:sepia(.16)_saturate(.92)]" />
+                  {s.photo
+                    ? <Image src={s.photo} alt="" fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover [filter:sepia(.16)_saturate(.92)]" />
+                    : <div className="absolute inset-0 bg-gradient-to-b from-[#F7EFD9] to-[#E9EDD5]"><Art kind={s.art} /></div>}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#18261D]/55 via-transparent to-[#18261D]/10" aria-hidden="true" />
                   <div className="tea-grain pointer-events-none absolute inset-0 opacity-50 mix-blend-multiply" aria-hidden="true" />
                   <span className="absolute left-5 top-4 rounded-full bg-[#FFFDF7]/90 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#1E4D2B]">Cảnh {s.no} · {s.place}</span>
                 </div>
                 {/* bản vẽ ghim góc ảnh: điều ảnh không nói được */}
-                <motion.div initial={{ opacity: 0, y: 20, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: i % 2 ? -2.5 : 2.5 }} viewport={{ once: true }} transition={{ duration: .8, delay: .3, ease: EASE }}
+                {s.photo && <motion.div initial={{ opacity: 0, y: 20, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: i % 2 ? -2.5 : 2.5 }} viewport={{ once: true }} transition={{ duration: .8, delay: .3, ease: EASE }}
                   className={`absolute -bottom-8 w-[52%] overflow-hidden rounded-2xl border border-[#E2D9C3] bg-gradient-to-b from-[#F7EFD9] to-[#E9EDD5] shadow-[0_24px_40px_-20px_rgba(24,38,29,.55)] ${i % 2 ? '-left-4 md:-left-8' : '-right-4 md:-right-8'}`}>
                   <div className="aspect-[16/10]"><Art kind={s.art} /></div>
                   <span className="absolute left-2 top-1.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#9A6F22]">bản vẽ</span>
-                </motion.div>
+                </motion.div>}
               </div>
               <div>
                 <p className="flex items-baseline gap-3">
@@ -172,13 +175,13 @@ export default function TeaStory() {
               <path key={r} d={`M0 ${80 + r * 20} C300 ${30 + r * 20} 600 ${40 + r * 20} 900 ${80 + r * 18} C1020 ${96 + r * 18} 1120 ${84 + r * 18} 1200 ${80 + r * 18}`} fill="none" stroke="#F6F1E4" strokeWidth="2" strokeDasharray="1 9" strokeLinecap="round" />
             ))}
           </svg>
-          <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-[#E8BE5C]">BrandFlow ghép ba cảnh lại</p>
+          <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-[#E8BE5C]">{BRAND} ghép ba cảnh lại</p>
           <p className="relative mt-5 text-3xl md:text-5xl font-semibold leading-tight text-[#F6F1E4] [font-family:var(--font-tea-serif)]">Từ đồi chè tới chén chè, <br className="hidden md:block" />mỗi túi chè mang theo tên người làm ra nó.</p>
           <Link href="/login" className="relative mt-10 inline-flex items-center gap-3 rounded-full bg-[#E8BE5C] px-7 py-4 font-semibold text-[#18261D] transition-transform hover:-translate-y-0.5">
             Xem bản demo hộ Chè Đồi Nắng <ArrowRight className="w-4 h-4" />
           </Link>
           <p className="relative mt-6 text-xs text-[#DDE5D6]/80">Số liệu trong ba cảnh là của hộ demo Chè Đồi Nắng (mô phỏng), không phải số thống kê của tỉnh.</p>
-          <p className="relative mt-2 text-[11px] text-[#DDE5D6]/60">Ảnh minh hoạ từ Wikimedia Commons: Bacthai20 (CC0), Gerd Eichmann (CC BY-SA 4.0), Robert Donovan (CC BY 2.0).</p>
+          <p className="relative mt-2 text-[11px] text-[#DDE5D6]/60">Ảnh minh hoạ từ Wikimedia Commons: Bacthai20 (CC0) và Robert Donovan (CC BY 2.0). Cảnh 02 là bản vẽ.</p>
         </motion.div>
       </div>
     </section>

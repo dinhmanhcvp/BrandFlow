@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
 import { Lightbulb, Info, X, Sparkles, BookOpen, Quote } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
@@ -72,7 +73,7 @@ export function RationaleTooltip({ rationale, type = 'rationale', children }: Ra
       
       <div className="bg-black/40 p-3 text-center text-xs text-slate-500 border-t border-white/5 flex items-center justify-center gap-2">
        {isSource ? <Quote className="w-3 h-3 text-amber-500/50" /> : <Sparkles className="w-3 h-3 text-emerald-500/50" />}
-       Powered by BrandFlow Strategic AI
+       {IS_TEA ? `Gợi ý từ ${BRAND}` : 'Powered by BrandFlow Strategic AI'}
       </div>
      </motion.div>
     </div>,

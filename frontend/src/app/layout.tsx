@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, Be_Vietnam_Pro, Noto_Serif } from "next/font/google";
-import { IS_TEA } from "@/lib/siteVariant";
+import { IS_TEA, BRAND } from "@/lib/siteVariant";
 import "./globals.css";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -21,8 +21,16 @@ const teaSans = Be_Vietnam_Pro({ variable: "--font-tea-sans", subsets: ["vietnam
 const teaSerif = Noto_Serif({ variable: "--font-tea-serif", subsets: ["vietnamese", "latin"], weight: ["500", "600", "700"], preload: false });
 
 export const metadata: Metadata = {
- title: IS_TEA ? "BrandFlow Thái Nguyên | Trợ lý marketing cho doanh nghiệp chè" : "BrandFlow | Multi-Trợ lý AI AI Marketing Platform",
- description: "An automated marketing team featuring detailed planning, brand identity creation, content generation, and financial risk warnings.",
+ title: IS_TEA ? `${BRAND} | Trợ lý marketing cho nhà chè Thái Nguyên` : "BrandFlow | Multi-Trợ lý AI AI Marketing Platform",
+ description: IS_TEA
+  ? "Người trợ lý cho hộ chè Thái Nguyên: dựng tên và bao bì, viết bài từ chính mẻ chè nhà mình, nhắc khách mua lại qua Zalo, lập kế hoạch và theo dõi chi phí."
+  : "An automated marketing team featuring detailed planning, brand identity creation, content generation, and financial risk warnings.",
+ ...(IS_TEA && {
+  metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  icons: { icon: "/tea/icon.svg", apple: "/tea/apple-touch-icon.png" },
+  openGraph: { title: `${BRAND} | Trợ lý marketing cho nhà chè Thái Nguyên`, description: "Chè nhà mình ngon, để khách nhớ tên nhà chè.", locale: "vi_VN", type: "website", images: [{ url: "/tea/og.png", width: 1200, height: 630, alt: `${BRAND}: hộp chè có tên` }] },
+  twitter: { card: "summary_large_image" },
+ }),
 };
 
 export default function RootLayout({
@@ -32,7 +40,7 @@ export default function RootLayout({
 }>) {
  return (
  <html
- lang="en"
+ lang={IS_TEA ? "vi" : "en"}
  className={`${inter.variable} ${spaceGrotesk.variable} ${teaSans.variable} ${teaSerif.variable}`}
  data-site={IS_TEA ? "tea" : undefined}
  suppressHydrationWarning

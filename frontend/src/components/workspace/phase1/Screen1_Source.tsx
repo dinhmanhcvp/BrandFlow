@@ -1,15 +1,15 @@
 "use client";
 
 import { BNM_EXTRACTED_ANSWERS, BNM_INTAKE_ANALYSIS } from '@/mocks/bepNhaMocProfile';
-import { IS_TEA } from '@/lib/siteVariant';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
 
 // Tài liệu mẫu của bản demo: bản Thái Nguyên dùng hồ sơ hộ chè
 const DEMO_DOC = IS_TEA
- ? { name: 'CheDoiNang_BrandFlow.docx', url: '/docs/CheDoiNang_BrandFlow.docx', size: '48 KB', meta: '9 chương · 40 bảng', brand: 'Chè Đồi Nắng', descVi: 'Hồ sơ hộ kinh doanh chè & quy chuẩn thương hiệu Chè Đồi Nắng (Tân Cương).', descEn: 'Business profile & brand guidelines of Chè Đồi Nắng tea household.' }
+ ? { name: 'CheDoiNang_TomHaiLa.docx', url: '/docs/CheDoiNang_TomHaiLa.docx', size: '48 KB', meta: '9 chương · 40 bảng', brand: 'Chè Đồi Nắng', descVi: 'Hồ sơ hộ kinh doanh chè & quy chuẩn thương hiệu Chè Đồi Nắng (Tân Cương).', descEn: 'Business profile & brand guidelines of Chè Đồi Nắng tea household.' }
  : { name: 'BepNhaMoc_BrandFlow.docx', url: '/docs/BepNhaMoc_BrandFlow.docx', size: '62 KB', meta: '9 chương · 36 bảng', brand: 'Bếp Nhà Mộc', descVi: 'Hồ sơ thương hiệu & Báo cáo chiến lược F&B Bếp Nhà Mộc.', descEn: 'Brand Identity & Strategic F&B Report for Bếp Nhà Mộc.' };
 
-const TEA_PREVIEW = `HỒ SƠ MÔ PHỎNG HỘ KINH DOANH CHÈ
-dành cho kiểm thử hệ thống BrandFlow
+const TEA_PREVIEW = `HỒ SƠ MẪU HỘ KINH DOANH CHÈ
+dành cho việc dùng thử ${BRAND}
 Thương hiệu mô phỏng: Chè Đồi Nắng
 Hộ sản xuất chè · xóm Nam Đồng, xã Tân Cương, Thái Nguyên · 3 thế hệ · 2,4 ha + 11 hộ liên kết
 
@@ -21,7 +21,7 @@ Mục Lục Nội Dung
 5. Customer Personas / Chân dung khách hàng mục tiêu
 6. Lịch sử chiến dịch
 7. Kịch bản Tết "Quà Tết có tên người làm chè"
-8. Bộ dữ liệu đầu vào khuyến nghị cho BrandFlow
+8. Bộ dữ liệu đầu vào khuyến nghị cho ${BRAND}
 9. Tóm tắt cuối cùng
 
 1.5 Mục tiêu kinh doanh
@@ -502,7 +502,7 @@ export default function Screen1_Source({ onNext }: { onNext: (path: 'wizard' | '
    setUploadStatus('success');
    
    const mockExtractedAnswers = {
-    "Tên doanh nghiệp": "BrandFlow Enterprise (Mock)",
+    "Tên doanh nghiệp": IS_TEA ? "Chè Đồi Nắng (hồ sơ mẫu)" : "BrandFlow Enterprise (Mock)",
     "Mô hình kinh doanh": "SaaS B2B - Mô hình Thuê bao (Subscription)",
     "Khách hàng mục tiêu": "Cấp quản lý C-Level, Giám đốc Marketing (30-50 tuổi) tại các doanh nghiệp SME & Tập đoàn",
     "Thực trạng Pain Points": "Quá trình lập kế hoạch Marketing thủ công, rời rạc. Khó đo lường ROI. Tốc độ ra quyết định chậm do phân mảnh dữ liệu.",

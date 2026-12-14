@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
 import { HelpCircle, BookOpen, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
@@ -71,7 +72,7 @@ export function EducationTooltip({ title, concept, explanation, example, childre
       </div>
       
       <div className="bg-black/40 p-3 text-center text-xs text-slate-500 border-t border-white/5">
-       BrandFlow Academy - Nâng tầm tư duy chiến lược
+       {IS_TEA ? `${BRAND} · Góc học nghề` : 'BrandFlow Academy - Nâng tầm tư duy chiến lược'}
       </div>
      </motion.div>
     </div>,

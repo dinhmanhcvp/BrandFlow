@@ -1,6 +1,6 @@
 "use client";
 
-import { IS_TEA } from '@/lib/siteVariant';
+import { IS_TEA, BRAND } from '@/lib/siteVariant';
 import React, { useState, useEffect, useRef, useMemo, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
@@ -300,7 +300,7 @@ export default function BoardroomDebate({
 
   return (
     <div 
-      className={`w-full h-full flex flex-col bg-slate-50 dark:bg-[#0B1120] text-slate-900 dark:text-white transition-colors duration-300 relative overflow-x-hidden ${isShowcase ? 'overflow-y-hidden' : 'overflow-y-auto'}`}
+      className={`w-full h-full flex flex-col ${IS_TEA ? 'bg-transparent' : 'bg-slate-50 dark:bg-[#0B1120]'} text-slate-900 dark:text-white transition-colors duration-300 relative overflow-x-hidden ${isShowcase ? 'overflow-y-hidden' : 'overflow-y-auto'}`}
       onClick={registerTouchActivity}
       onTouchStart={registerTouchActivity}
     >
@@ -832,7 +832,7 @@ export default function BoardroomDebate({
                   Quét mã để xem Hồ sơ chiến lược trên di động
                 </span>
                 <span className="text-[10px] text-slate-500">
-                  Hệ thống AI BrandFlow · ĐHBK Hà Nội 70 Năm
+                  {IS_TEA ? `${BRAND} · Nhà chè Thái Nguyên` : 'Hệ thống AI BrandFlow · ĐHBK Hà Nội 70 Năm'}
                 </span>
               </div>
             </div>
