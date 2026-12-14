@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandFlowLogo } from '@/components/brand/BrandFlowLogo';
 import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { IS_TEA, BRAND } from '@/lib/siteVariant';
 
@@ -76,13 +77,9 @@ export default function SystemIntro() {
       {BRAND}
      </h1>
      {IS_TEA && (
-      // Bản Thái Nguyên: búp chè một tôm hai lá tự vẽ, kèm dòng địa danh
+      // Bản Thái Nguyên: logo BrandFlow đổi màu xanh chè, kèm dòng địa danh
       <>
-       <svg viewBox="0 0 120 120" className="order-first w-24 h-24 mb-4" aria-hidden="true">
-        <path d="M60 108 C60 84 60 52 60 18 C70 32 70 48 60 62" fill="none" stroke="#1E4D2B" strokeWidth="3" strokeLinecap="round" strokeDasharray="200" strokeDashoffset="200" style={{ animation: 'teaDraw 1.6s ease-out forwards' }} />
-        <path d="M60 92 C40 90 30 74 30 56 C46 58 58 72 60 92 Z" fill="#6E8B3D" style={{ opacity: 0, animation: 'fadeIn 1s ease-out 0.9s forwards' }} />
-        <path d="M60 80 C80 78 90 62 90 44 C74 46 62 60 60 80 Z" fill="#B8892B" style={{ opacity: 0, animation: 'fadeIn 1s ease-out 1.2s forwards' }} />
-       </svg>
+       <BrandFlowLogo className="order-first mb-4 h-24 w-24" />
        <p className="mt-4 text-sm sm:text-base font-semibold uppercase tracking-[0.3em] text-[#6E8B3D]" style={{ opacity: 0, animation: 'fadeIn 1.2s ease-out 1s forwards' }}>
         Thái Nguyên · Đệ nhất danh trà
        </p>
@@ -92,7 +89,6 @@ export default function SystemIntro() {
    </div>
 
    <style dangerouslySetInnerHTML={{__html: `
-    @keyframes teaDraw { to { stroke-dashoffset: 0; } }
     @keyframes fadeIn {
      0% { opacity: 0; transform: scale(0.95); filter: blur(10px); }
      100% { opacity: 1; transform: scale(1); filter: blur(0px); }
