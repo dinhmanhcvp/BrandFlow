@@ -8,8 +8,8 @@ import type { PackView } from './packScene';
 
 // giới hạn ký tự khớp LIMITS trong app/agents/packaging.py
 const L = { grade_name: 12, tier: 14, weight: 8, header: 44, brand: 22, batch: 18, back: 64, care: 64, ring: 70 } as const;
-const COLOR_NAMES: Record<keyof PackConcept['colors'], string> = { lacquer: 'Thân hộp', lacquer2: 'Loang sơn', paper: 'Giấy nhãn', ink: 'Mực in', seal: 'Triện' };
-const serifFont = () => getComputedStyle(document.documentElement).getPropertyValue('--font-tea-serif').trim() || 'Georgia, serif';
+const COLOR_NAMES: Record<keyof PackConcept['colors'], string> = { lacquer: 'Thân hộp', lacquer2: 'Nền sáng', paper: 'Đai vàng', ink: 'Chữ nhỏ', seal: 'Ép kim' };
+const displayFont = () => getComputedStyle(document.documentElement).getPropertyValue('--font-tea-display').trim() || 'Georgia, serif';
 
 const Field = ({ label, value, max, onChange }: { label: string; value: string; max: number; onChange: (v: string) => void }) => (
   <label className="flex flex-col gap-1 text-[12px]">
@@ -69,16 +69,16 @@ export default function PackagingStudio({ dna }: { dna: Record<string, unknown> 
     try {
       const P = await import('./printSheet'), name = `bao-bi-${c.id.toLowerCase()}`;
       if (kind === 'mockup') {
-        P.download(P.mockup(v.snapshot(1400), c, serifFont()).toDataURL('image/png'), `${name}-mockup.png`);
+        P.download(P.mockup(v.snapshot(1400), c, displayFont()).toDataURL('image/png'), `${name}-mockup.png`);
       } else {
-        const sheet = P.dieline(art.label, art.lid, c, serifFont());
+        const sheet = P.dieline(art, c, displayFont());
         if (kind === 'pdf') await P.dielinePdf(sheet, `${name}-file-in.pdf`);
         else P.download(sheet.toDataURL('image/png'), `${name}-file-in.png`);
       }
     } finally { setBusy(null); }
   };
 
-  if (!hydrated || (!concepts && !error)) return <Panel className="p-8 flex items-center gap-3 text-sm text-linear-text-muted"><Spinner />Trợ lý đang đọc Brand DNA và phác ba phương án nhãn hộp…</Panel>;
+  if (!hydrated || (!concepts && !error)) return <Panel className="p-8 flex items-center gap-3 text-sm text-linear-text-muted"><Spinner />Trợ lý đang đọc Brand DNA và phác ba phương án hộp quà…</Panel>;
   if (!concepts || !c) return <Panel className="p-6 text-sm"><p className="text-red-400 mb-3">{error}</p><GhostButton onClick={load}>Thử lại</GhostButton></Panel>;
 
   return (
@@ -86,7 +86,7 @@ export default function PackagingStudio({ dna }: { dna: Record<string, unknown> 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[12px] text-linear-text-muted">
           {isDemoReplay(brief?.brand_name) && <><span className="font-semibold text-amber-500">Phiên demo</span> · phương án đã ghi cho {brief?.brand_name}. </>}
-          Hộp thiếc tròn Ø80 mm · trợ lý viết nhãn từ Brand DNA, bạn sửa chữ và màu, hộp 3D cập nhật theo.
+          Hộp quà giấy cứng 230 × 170 × 50 mm · trợ lý viết chữ từ Brand DNA, bạn sửa chữ và màu, hộp 3D cập nhật theo.
         </p>
         <GhostButton onClick={load}>Phác lại phương án</GhostButton>
       </div>
@@ -106,7 +106,7 @@ export default function PackagingStudio({ dna }: { dna: Record<string, unknown> 
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <Panel className="xl:col-span-7 p-3 flex flex-col gap-3">
-          <div className="relative aspect-[4/3] rounded-lg overflow-hidden" style={{ background: 'radial-gradient(circle at 50% 40%, #FBF6EA 0%, #E9DEC6 70%, #D9CBAE 100%)' }}>
+          <div className="relative aspect-[4/3] rounded-lg overflow-hidden" style={{ background: 'radial-gradient(circle at 50% 36%, #FFFDF4 0%, #EEF2DA 62%, #D3DDB4 100%)' }}>
             <canvas ref={canvas} data-testid="pack-canvas" className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing touch-none" />
             <span className="absolute left-3 bottom-2 text-[11px] text-[#5B4F36]/70">Kéo để xoay · bản dựng 3D, màu in thật cần in thử</span>
           </div>
@@ -115,13 +115,13 @@ export default function PackagingStudio({ dna }: { dna: Record<string, unknown> 
             <GhostButton onClick={() => exportFile('pdf')} disabled={!!busy}>{busy === 'pdf' ? 'Đang tạo PDF…' : 'Tải file in (PDF)'}</GhostButton>
             <GhostButton onClick={() => exportFile('mockup')} disabled={!!busy}>{busy === 'mockup' ? 'Đang chụp…' : 'Tải ảnh mockup đăng bán'}</GhostButton>
           </div>
-          <p className="text-[11.5px] text-linear-text-muted">File in: A4 ngang 300 dpi, nhãn quấn 251,3 × 43,2 mm kèm 5 mm dán chồng, nắp Ø80 mm, tràn lề 3 mm, đường cắt và dấu cắt. Đo lại hộp thật với nhà in trước khi in.</p>
+          <p className="text-[11.5px] text-linear-text-muted">File in: A3 ngang 300 dpi, nắp hộp trải phẳng tỉ lệ 1:1, tràn lề 3 mm, có đường cắt, đường gấp, tai dán. In thử và đo lại với nhà in trước khi in số lượng lớn.</p>
         </Panel>
 
         <Panel className="xl:col-span-5 p-4 flex flex-col gap-3">
-          <Label>Chữ trên nhãn · phương án {c.id}</Label>
+          <Label>Chữ trên hộp · phương án {c.id}</Label>
           <div className="grid grid-cols-3 gap-2">
-            <Field label="Tên sản phẩm" value={c.grade_name} max={L.grade_name} onChange={v => upd({ grade_name: v })} />
+            <Field label="Tên trên băng rôn" value={c.grade_name} max={L.grade_name} onChange={v => upd({ grade_name: v })} />
             <Field label="Hạng" value={c.tier} max={L.tier} onChange={v => upd({ tier: v })} />
             <Field label="Khối lượng" value={c.weight} max={L.weight} onChange={v => upd({ weight: v })} />
           </div>
@@ -129,19 +129,19 @@ export default function PackagingStudio({ dna }: { dna: Record<string, unknown> 
             <Field label="Tên thương hiệu" value={c.brand} max={L.brand} onChange={v => upd({ brand: v })} />
             <Field label="Lứa / năm (để trống nếu chưa rõ)" value={c.batch} max={L.batch} onChange={v => upd({ batch: v })} />
           </div>
-          <Field label="Dòng trên cùng" value={c.header} max={L.header} onChange={v => upd({ header: v })} />
+          <Field label="Dòng dưới mặt trước" value={c.header} max={L.header} onChange={v => upd({ header: v })} />
           <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 items-center text-[12px] text-linear-text-muted">
-            <span>Triện</span><div className="grid grid-cols-2 gap-2">{c.seal.map((w, i) => <Small key={i} label={`Chữ triện ${i + 1}`} value={w} max={5} onChange={v => upd({ seal: at(c.seal, i, v) })} />)}</div>
-            <span>Chữ dọc</span><div className="grid grid-cols-4 gap-2">{c.side.map((w, i) => <Small key={i} label={`Chữ dọc ${i + 1}`} value={w} max={6} onChange={v => upd({ side: at(c.side, i, v) })} />)}</div>
+            <span>Huy hiệu</span><div className="grid grid-cols-2 gap-2">{c.seal.map((w, i) => <Small key={i} label={`Chữ huy hiệu ${i + 1}`} value={w} max={5} onChange={v => upd({ seal: at(c.seal, i, v) })} />)}</div>
+            <span>Mặt hông</span><div className="grid grid-cols-4 gap-2">{c.side.map((w, i) => <Small key={i} label={`Chữ mặt hông ${i + 1}`} value={w} max={6} onChange={v => upd({ side: at(c.side, i, v) })} />)}</div>
           </div>
           <div>
-            <p className="text-[12px] text-linear-text-muted mb-1">Ô lý lịch (mặt bên)</p>
+            <p className="text-[12px] text-linear-text-muted mb-1">Lý lịch chè (cạnh dưới và mặt sau)</p>
             <div className="grid grid-cols-[2fr_3fr] gap-2">{c.rows.map((r, i) => [
               <Small key={`k${i}`} label={`Nhãn dòng ${i + 1}`} value={r[0]} max={12} onChange={v => upd({ rows: at(c.rows, i, [v, r[1]]) })} />,
               <Small key={`v${i}`} label={`Giá trị dòng ${i + 1}`} value={r[1]} max={24} onChange={v => upd({ rows: at(c.rows, i, [r[0], v]) })} />,
             ])}</div>
           </div>
-          <Field label="Vòng chữ trên nắp" value={c.ring} max={L.ring} onChange={v => upd({ ring: v })} />
+          <Field label="Chữ ở cạnh trên" value={c.ring} max={L.ring} onChange={v => upd({ ring: v })} />
           <Field label="Mặt sau" value={c.back} max={L.back} onChange={v => upd({ back: v })} />
           <Field label="Bảo quản" value={c.care} max={L.care} onChange={v => upd({ care: v })} />
           <div>

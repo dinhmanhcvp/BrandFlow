@@ -123,7 +123,7 @@ export default function DailyContentPage() {
          {generatedContent}
         </div>
         <div className="w-full aspect-video bg-slate-100 dark:bg-[#18191A] flex items-center justify-center mt-2 border-y border-slate-200 dark:border-slate-800 overflow-hidden relative">
-         {isBepNhaMoc ? <img src={DEMO_ASSETS.banner} className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-8 h-8 text-slate-300 dark:text-slate-700" />}
+         {isBepNhaMoc ? <img src={DEMO_ASSETS.post} className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-8 h-8 text-slate-300 dark:text-slate-700" />}
         </div>
         <div className="px-4 py-2">
          <div className="flex justify-between items-center text-[13px] text-[#65676B] dark:text-[#B0B3B8] border-b border-slate-200 dark:border-slate-700 pb-2">
@@ -161,7 +161,7 @@ export default function DailyContentPage() {
        <MoreHorizontal className="w-5 h-5 text-black dark:text-white" />
       </div>
       <div className="w-full aspect-square bg-slate-100 dark:bg-slate-900 flex items-center justify-center shrink-0 overflow-hidden relative">
-       {isBepNhaMoc ? <img src={DEMO_ASSETS.banner} className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-10 h-10 text-slate-300 dark:text-slate-700" />}
+       {isBepNhaMoc ? <img src={DEMO_ASSETS.post} className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-10 h-10 text-slate-300 dark:text-slate-700" />}
       </div>
       <div className="flex-1 flex flex-col pt-2 bg-white dark:bg-black">
        <div className="px-3 py-1 flex justify-between items-center text-black dark:text-white shrink-0">
@@ -196,7 +196,7 @@ export default function DailyContentPage() {
       
       {/* Full Screen Video area */}
       <div className="absolute inset-0 bg-[#121212] flex items-center justify-center overflow-hidden">
-       {isBepNhaMoc && <img src={DEMO_ASSETS.banner} className="absolute inset-0 w-full h-full object-cover opacity-60" alt="Video background" />}
+       {isBepNhaMoc && <img src={DEMO_ASSETS.reel} className="absolute inset-0 w-full h-full object-cover opacity-60" alt="Video background" />}
        <Play className="w-16 h-16 text-white/20 fill-white/20 relative z-10" />
       </div>
 
@@ -265,7 +265,7 @@ export default function DailyContentPage() {
         {generatedContent}
        </div>
        <div className="w-full aspect-video bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden relative shrink-0">
-        {isBepNhaMoc ? <img src={DEMO_ASSETS.banner} className="w-full h-full object-cover" alt="Post content" /> : <div className="w-full h-full flex items-center justify-center"><ImageIcon className="w-8 h-8 text-slate-300" /></div>}
+        {isBepNhaMoc ? <img src={DEMO_ASSETS.post} className="w-full h-full object-cover" alt="Post content" /> : <div className="w-full h-full flex items-center justify-center"><ImageIcon className="w-8 h-8 text-slate-300" /></div>}
        </div>
        <div className="px-4 py-2 shrink-0">
         <div className="flex justify-between items-center text-[12px] text-[#666666] dark:text-[#E9E5DF] border-b border-slate-200 dark:border-slate-800 pb-2">
@@ -307,8 +307,8 @@ export default function DailyContentPage() {
       <div className="flex-1 p-3 overflow-y-auto no-scrollbar flex flex-col gap-3 pb-10 bg-[#E2E8F0] dark:bg-[#1E1E1E]">
        <div className="text-center text-[11px] font-bold text-slate-400 my-2 px-3 py-1 bg-slate-200/50 dark:bg-slate-800/50 rounded-full self-center">10:45 Hôm nay</div>
        <div className="bg-white dark:bg-[#2C2C2C] rounded-[18px] overflow-hidden shadow-sm border border-slate-200/50 dark:border-slate-700 max-w-[88%] self-start relative">
-        <div className="w-full aspect-[4/3] bg-slate-100 dark:bg-slate-800 flex items-center justify-center relative">
-         <ImageIcon className="w-10 h-10 text-slate-300 dark:text-slate-600" />
+        <div className={`w-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center relative ${IS_TEA ? 'aspect-video' : 'aspect-[4/3]'}`}>
+         {IS_TEA && isBepNhaMoc ? <img src={DEMO_ASSETS.post} className="w-full h-full object-cover" alt="Post content" /> : <ImageIcon className="w-10 h-10 text-slate-300 dark:text-slate-600" />}
          <div className="absolute bottom-2 left-2 bg-black/50 text-white px-2 py-0.5 rounded text-[11px] font-semibold backdrop-blur-sm">Zalo Broadcast</div>
         </div>
         <div className="p-3.5 text-[15px] text-black dark:text-white whitespace-pre-wrap leading-relaxed">

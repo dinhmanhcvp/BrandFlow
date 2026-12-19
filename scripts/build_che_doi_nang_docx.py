@@ -1,4 +1,4 @@
-"""Sinh hồ sơ mô phỏng hộ chè "Chè Đồi Nắng" (docs/CheDoiNang_BupAI.docx) — bản tương đương
+"""Sinh hồ sơ mô phỏng hộ chè "Chè Đồi Nắng" (docs/CheDoiNang_BrandeaAI.docx) — bản tương đương
 BepNhaMoc_BrandFlow.docx cho thị trường Thái Nguyên. Số liệu khớp frontend/src/mocks/cheDoiNangProfile.ts.
 
 Chạy: python scripts/build_che_doi_nang_docx.py
@@ -13,8 +13,8 @@ from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor, Inches
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "CheDoiNang_BupAI.docx"
-COPIES = [ROOT / "frontend" / "public" / "docs" / "CheDoiNang_BupAI.docx", ROOT / "frontend" / "public" / "CheDoiNang_BupAI.docx"]
+OUT = ROOT / "docs" / "CheDoiNang_BrandeaAI.docx"
+COPIES = [ROOT / "frontend" / "public" / "docs" / "CheDoiNang_BrandeaAI.docx", ROOT / "frontend" / "public" / "CheDoiNang_BrandeaAI.docx"]
 
 TEA, ROW_ALT, NOTE = "1E4D2B", "F6F1E4", "FBF3DC"
 
@@ -84,14 +84,14 @@ def note(text):
 
 # ---------------- Bìa ----------------
 p("HỒ SƠ MÔ PHỎNG HỘ KINH DOANH NÔNG SẢN\ndành cho dùng thử hệ thống", center=True)
-p("Búp AI", bold=True, center=True)
+p("Brandea AI", bold=True, center=True)
 p("Thương hiệu mô phỏng: Chè Đồi Nắng", bold=True, center=True)
 p("Hộ kinh doanh chè gia đình · Tân Cương, TP Thái Nguyên · 2,4 ha đồi + 11 hộ liên kết · 14 lao động", center=True)
 p()
 p("Mục Lục Nội Dung", bold=True)
 for x in ["Tổng quan hộ kinh doanh", "Bối cảnh thị trường và cạnh tranh", "Chân dung hộ kinh doanh", "Brand Guidelines / Quy chuẩn thương hiệu",
           "Customer Personas / Chân dung khách hàng mục tiêu", "Historical Campaign Archive / Lịch sử chiến dịch",
-          "Campaign Scenarios / Kịch bản chiến dịch dùng thử", "Bộ dữ liệu đầu vào khuyến nghị cho Búp AI", "Tóm tắt cuối cùng"]:
+          "Campaign Scenarios / Kịch bản chiến dịch dùng thử", "Bộ dữ liệu đầu vào khuyến nghị cho Brandea AI", "Tóm tắt cuối cùng"]:
   doc.add_paragraph(x, style="List Number")
 
 # ---------------- 1 ----------------
@@ -216,7 +216,7 @@ table(["Hạn chế", "Hiện trạng"], [
   ["Dữ liệu khách", "Sổ tay và danh bạ điện thoại"],
 ])
 h2("3.6 Các giả định quan trọng (cho mục đích dùng thử)")
-note("Đây là hồ sơ hộ kinh doanh mô phỏng được xây dựng để dùng thử Búp AI. Tên hộ, người và số liệu là giả định; địa danh là thật.")
+note("Đây là hồ sơ hộ kinh doanh mô phỏng được xây dựng để dùng thử Brandea AI. Tên hộ, người và số liệu là giả định; địa danh là thật.")
 bullets(["Hộ không có nguồn lực marketing lớn, không phải doanh nghiệp chè đã có thương hiệu",
          "Hệ thống không nên đề xuất chiến dịch tốn kém hay thuê KOL lớn",
          "Ưu tiên: chứng minh nguồn gốc, giữ khách quen, quà Tết doanh nghiệp, lịch nội dung đều đặn"])
@@ -261,8 +261,8 @@ table(["Kênh", "Mục tiêu thời gian phản hồi"], [["Zalo", "Trong 30 ph�
 p("Quy trình xử lý phàn nàn - 3 bước: xin lỗi không biện hộ → hỏi mã lô trên tem QR → đổi túi mới hoặc hoàn tiền.")
 h2("4.8 Quy chuẩn hình ảnh")
 table(["Màu", "Mã màu & Ứng dụng"], [
-  ["Xanh đồi chè (chính)", "#1E4D2B — chữ chính, logo, đai hộp"], ["Lá non", "#6E8B3D — điểm nhấn, biểu tượng"],
-  ["Vàng nước chè", "#B8892B — nhãn giá, tem OCOP"], ["Giấy gói", "#F6F1E4 — nền"], ["Be đồi sớm", "#E9DFC4 — nền phụ"],
+  ["Xanh đồi chè (chính)", "#1F7A3A — chữ chính, logo, thân hộp"], ["Lá non", "#A6CF3C — nền sáng trên hộp, biểu tượng"],
+  ["Vàng đai hộp", "#D7A544 — đai hộp, nhãn giá"], ["Giấy gói", "#F6F1E4 — nền"], ["Đỏ ép kim", "#B3191F — tên nhà chè trên hộp"],
 ])
 bullets(["Ảnh thật ở đồi, lò sao, chén chè — ánh sáng tự nhiên buổi sớm", "Font: Noto Serif cho tiêu đề, Be Vietnam Pro cho nội dung",
          "Tuyệt đối không dùng ảnh stock hay ảnh AI của chè và đồi chè", "Không phối đỏ – vàng chói, không chữ in hoa trắng trên nền tối"])
@@ -272,14 +272,14 @@ table(["Mùa", "Nội dung & sản phẩm", "Giọng"], [
   ["Chè thu (T8–T10)", "Lứa ngon nhất năm, nhật ký mẻ sao", "Tự hào, kỹ lưỡng"], ["Tết (T11–T1)", "Quà Tết doanh nghiệp, hộp quà", "Ấm, trang trọng"],
 ])
 note("Quy tắc bất biến quanh năm: bài sản phẩm luôn ghi lứa hái và ngày sao; đăng nhật ký mẻ sao trước 9h sáng.")
-h2("4.10 Các quy tắc cần lưu vào RAG memory của Búp AI")
+h2("4.10 Các quy tắc cần lưu vào RAG memory của Brandea AI")
 bullets(["Không dùng từ phóng đại: số 1, ngon nhất, đặc sản số 1", "Không chê chè nhà khác hay vùng chè khác", "Mỗi bài một lời mời duy nhất",
          "Bài sản phẩm luôn ghi lứa hái và ngày sao", "Không giảm giá quá 15%, không xả hàng cận Tết", "Không dùng ảnh stock hay ảnh AI của chè",
          "Phàn nàn xử lý 3 bước: xin lỗi → hỏi mã lô → đổi/hoàn tiền"])
 
 # ---------------- 5 ----------------
 chapter("5. Customer Personas / Chân Dung Khách Hàng")
-note("Ba persona dưới đây phản ánh đúng động lực mua của khách Chè Đồi Nắng và được dùng xuyên suốt khi Búp AI lập kế hoạch.")
+note("Ba persona dưới đây phản ánh đúng động lực mua của khách Chè Đồi Nắng và được dùng xuyên suốt khi Brandea AI lập kế hoạch.")
 PERSONAS = [
   ("5.1 Persona 1 — Bác Bình: Người Uống Chè Mỗi Sáng", [
     ["Tên persona", "Bác Bình - \"Người uống chè mỗi sáng\""], ["Tuổi / nghề", "62, cán bộ hưu trí"], ["Nơi sống", "Hải Phòng"],
@@ -303,7 +303,7 @@ PERSONAS = [
 for title, rows in PERSONAS:
   h2(title)
   table(["Thông tin", "Chi tiết"], rows)
-  note(f"Cách Búp AI dùng persona này: {rows[9][1]}. Nội dung ưu tiên: {rows[10][1].lower()}.")
+  note(f"Cách Brandea AI dùng persona này: {rows[9][1]}. Nội dung ưu tiên: {rows[10][1].lower()}.")
 
 # ---------------- 6 ----------------
 chapter("6. Historical Campaign Archive / Lịch Sử Chiến Dịch")
@@ -335,8 +335,8 @@ p("KPI", bold=True)
 table(["KPI", "Mục tiêu"], [["Đơn quà Tết doanh nghiệp", "25 đơn"], ["Tỷ lệ chốt sau hộp mẫu", "> 25%"], ["Khách quen đặt lại", "60 khách"], ["Giao đúng hẹn", "100%"]])
 
 # ---------------- 8 ----------------
-chapter("8. Bộ Dữ Liệu Đầu Vào Khuyến Nghị Cho Búp AI")
-table(["Module Búp AI", "Dữ liệu cần nhập"], [
+chapter("8. Bộ Dữ Liệu Đầu Vào Khuyến Nghị Cho Brandea AI")
+table(["Module Brandea AI", "Dữ liệu cần nhập"], [
   ["Hồ sơ doanh nghiệp", "Tên: Chè Đồi Nắng | Loại hình: hộ kinh doanh chè | Địa chỉ: Tân Cương, Thái Nguyên"],
   ["Brand DNA", "Giá trị cốt lõi, tính cách, từ khoá cấm, bảng màu, font (chương 4)"],
   ["Khách hàng", "3 persona (chương 5)"], ["Ngân sách", "6–10 triệu/tháng, chủ hộ duyệt từng khoản"],
@@ -353,7 +353,7 @@ p("Chè Đồi Nắng là hộ chè gia đình 3 thế hệ ở Tân Cương, Th
 h2("9.2 Vấn đề marketing chính")
 bullets(["Mất tên và mất giá khi bán qua thương lái", "Khách online thiếu bằng chứng nguồn gốc", "Doanh thu dồn vào Tết",
          "Không có người làm marketing, không đo lường", "Khách quen không được giữ"])
-h2("9.3 Búp AI cần hỗ trợ điều gì?")
+h2("9.3 Brandea AI cần hỗ trợ điều gì?")
 bullets(["Làm rõ định vị \"chè có tên, có đồi, có lò\"", "Tem QR truy xuất và nội dung nhật ký mẻ sao", "Kế hoạch theo mùa vụ với ngân sách 6–10 triệu/tháng",
          "Nhắc khách quen qua Zalo theo lứa chè", "Gói quà Tết doanh nghiệp"])
 h2("9.4 Những điểm dùng để dùng thử hệ thống")
@@ -361,12 +361,12 @@ table(["Điểm dùng thử", "Mô tả"], [
   ["Tuân thủ Brand Guidelines", "Có nhớ và tránh từ khoá cấm, ghi lứa hái và ngày sao?"], ["Ngân sách", "Có giữ trong 6–10 triệu/tháng?"],
   ["Mùa vụ", "Có đề xuất đúng việc theo chè xuân, hè, thu, Tết?"], ["Vận hành", "Có tính công suất lò sao trước khi đẩy quảng cáo?"],
 ])
-h2("9.5 Rủi ro khi chạy thử Búp AI")
+h2("9.5 Rủi ro khi chạy thử Brandea AI")
 table(["Rủi ro", "Mô tả & Khuyến nghị"], [
   ["Đề xuất quá lý tưởng", "Thuê KOL, quảng cáo diện rộng vượt ngân sách hộ"], ["Bỏ qua thời tiết", "Không có phương án khi mưa dầm thiếu búp"],
   ["Viết giọng công nghiệp", "Mất chất mộc, thật của thương hiệu"],
 ])
-note("Hồ sơ mô phỏng này được thiết kế để dùng thử Búp AI với một hộ kinh doanh chè vừa và nhỏ ở Thái Nguyên. Mọi số liệu là giả định.")
+note("Hồ sơ mô phỏng này được thiết kế để dùng thử Brandea AI với một hộ kinh doanh chè vừa và nhỏ ở Thái Nguyên. Mọi số liệu là giả định.")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 doc.save(OUT)

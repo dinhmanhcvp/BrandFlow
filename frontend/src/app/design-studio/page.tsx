@@ -744,7 +744,7 @@ export default function DesignStudioPage() {
    {/* tab Landing có màn riêng khi chưa có DNA: không lặp cảnh báo, nhường chỗ cho trang đang dựng */}
    {activeTab !== 'landing' && <DNAContextBanner />}
 
-   <AgentDesk agent="designer" state={loading ? 'thinking' : 'idle'} say={activeTab === 'packaging' ? 'Mình thiết kế nhãn hộp thiếc từ Brand DNA: ba phương án, bạn sửa chữ và màu, rồi tải file in và ảnh mockup.' : activeTab === 'landing' ? 'Mình dựng landing page từ Brand DNA của bạn: mỗi thương hiệu một bộ gen thị giác riêng.' : 'Mình lo nhận diện và ấn phẩm: logo, bảng màu, case study và slide thương hiệu.'} />
+   <AgentDesk agent="designer" state={loading ? 'thinking' : 'idle'} say={activeTab === 'packaging' ? 'Mình thiết kế hộp quà từ Brand DNA: ba phương án, bạn sửa chữ và màu, rồi tải file in và ảnh mockup.' : activeTab === 'landing' ? 'Mình dựng landing page từ Brand DNA của bạn: mỗi thương hiệu một bộ gen thị giác riêng.' : 'Mình lo nhận diện và ấn phẩm: logo, bảng màu, case study và slide thương hiệu.'} />
    {activeTab === 'landing' ? <LandingStudio dna={{ brandDNA, intakeAnalysis, wizardAnswers, extractedAnswers }} /> : activeTab === 'packaging' ? <PackagingStudio dna={{ brandDNA, intakeAnalysis, wizardAnswers, extractedAnswers }} /> : (
    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 pb-2">
     

@@ -19,11 +19,11 @@ def test_bad_concept_fails_gate():
   c = _demo()
   bad = c.concepts[0]
   bad.grade_name = "Một cái tên quá dài cho nhãn"
-  bad.colors.ink = "#C0B8A0"  # mực nhạt trên giấy sáng: không đọc được
+  bad.colors.ink = "#C0B8A0"  # chữ nhạt trên nền sáng: không đọc được
   bad.seal = ["Một"]
   errs = check(c)
   assert any("grade_name" in e for e in errs)
   assert any("tương phản" in e for e in errs)
-  assert any("triện" in e for e in errs)
+  assert any("huy hiệu" in e for e in errs)
   c.concepts.pop()
   assert any("đúng 3" in e for e in check(c))

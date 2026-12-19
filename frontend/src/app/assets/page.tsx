@@ -16,10 +16,10 @@ const MOCK_FILES_BEP = [
 ];
 
 const MOCK_FILES_TEA = [
- { id: 1, name: "CheDoiNang_BupAI.docx", size: "48 KB", type: "pdf", date: "Hồ sơ doanh nghiệp", href: "/docs/CheDoiNang_BupAI.docx" },
- { id: 3, name: "logo.svg", size: "1 KB", type: "image", date: "Logo", href: "/assets/che-doi-nang/logo.svg" },
- { id: 4, name: "banner.svg", size: "3 KB", type: "image", date: "Minh hoạ đồi chè", href: "/assets/che-doi-nang/banner.svg" },
- { id: 5, name: "avatar.svg", size: "1 KB", type: "image", date: "Ảnh đại diện", href: "/assets/che-doi-nang/avatar.svg" },
+ { id: 1, name: "CheDoiNang_BrandeaAI.docx", size: "48 KB", type: "pdf", date: "Hồ sơ doanh nghiệp", href: "/docs/CheDoiNang_BrandeaAI.docx" },
+ { id: 3, name: "logo.png", size: "142 KB", type: "image", date: "Logo", href: "/assets/che-doi-nang/logo.png" },
+ { id: 4, name: "banner.jpg", size: "265 KB", type: "image", date: "Minh hoạ đồi chè", href: "/assets/che-doi-nang/banner.jpg" },
+ { id: 5, name: "avatar.jpg", size: "42 KB", type: "image", date: "Ảnh đại diện", href: "/assets/che-doi-nang/avatar.jpg" },
 ];
 
 const MOCK_FILES = IS_TEA ? MOCK_FILES_TEA : MOCK_FILES_BEP;

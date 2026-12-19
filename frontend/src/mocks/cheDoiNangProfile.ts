@@ -1,5 +1,5 @@
 // Hồ sơ hộ chè "Chè Đồi Nắng" (Tân Cương, Thái Nguyên) — nhân vật demo của bản Thái Nguyên.
-// Viết theo docs/CheDoiNang_BupAI.docx; cùng cấu trúc với bepNhaMocProfile.ts để mọi màn dùng chung.
+// Viết theo docs/CheDoiNang_BrandeaAI.docx; cùng cấu trúc với bepNhaMocProfile.ts để mọi màn dùng chung.
 // Hộ kinh doanh giả định: mọi con số là số liệu mô phỏng.
 
 export const CDN_BRAND_DNA = {
@@ -15,7 +15,7 @@ export const CDN_BRAND_DNA = {
     'Nhắc chè theo lứa qua Zalo, giao tận nhà, đổi túi nếu khác vị',
   ],
   target_audience: 'Người uống chè hằng ngày ở Hà Nội, Hải Phòng, Bắc Ninh; công ty mua quà Tết cho đối tác; khách trẻ tìm trải nghiệm hái chè ở Tân Cương',
-  color_palette: ['#1E4D2B', '#E9DFC4', '#6E8B3D', '#B8892B', '#F6F1E4'],
+  color_palette: ['#1F7A3A', '#B3191F', '#A6CF3C', '#D7A544', '#F6F1E4'],
   strict_rules: [
     'Không dùng từ phóng đại: số 1, ngon nhất, đặc sản số 1',
     'Không chê chè nhà khác hay vùng chè khác',
@@ -70,7 +70,7 @@ export const CDN_INTAKE_ANALYSIS = {
   },
   visual_brand_dna: {
     visual_archetype: 'Mộc, sáng, có hơi sương — đồi chè buổi sớm, chảo gang, chén sứ trắng, nước chè vàng sánh',
-    primary_colors: ['#1E4D2B', '#B8892B', '#6E8B3D', '#F6F1E4'],
+    primary_colors: ['#1F7A3A', '#D7A544', '#A6CF3C', '#F6F1E4'],
     typography_style: 'Serif Noto Serif cho tiêu đề, Sans Be Vietnam Pro cho nội dung, tối đa 2 font',
     moodboard_keywords: ['Sương sớm trên đồi', 'Chảo gang sao chè', 'Chén sứ trắng', 'Nước chè vàng sánh', 'Bàn tay hái một tôm hai lá'],
   },

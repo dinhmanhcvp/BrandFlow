@@ -1,5 +1,5 @@
 // Báo cáo D.0 (7Ps) cho hộ demo Chè Đồi Nắng; cùng cấu trúc DEMO_EXPERT_DATA trong ExecutiveReport.tsx.
-// Số liệu khớp docs/CheDoiNang_BupAI.docx và TEA_P4_LEDGER (Gói 1 = 14 triệu / 6 tuần).
+// Số liệu khớp docs/CheDoiNang_BrandeaAI.docx và TEA_P4_LEDGER (Gói 1 = 14 triệu / 6 tuần).
 export const TEA_EXPERT_DATA = {
   goal_setting: {
     mission_statement: 'Đưa Chè Đồi Nắng từ "chè Thái bán qua thương lái" thành cái tên khách quen gọi đúng: chè của nhà ông Thành ở Tân Cương, ba đời sao tay, mỗi túi ghi rõ lứa hái và ngày sao.',
@@ -67,7 +67,7 @@ export const TEA_EXPERT_DATA = {
       { p_name: 'Price', action_bullet: 'Giữ giá móc câu 600k/kg; không giảm quá 15%, tặng thêm túi 100g hoặc miễn ship cho đơn lớn.', kpi: 'Biên lợi nhuận ròng ≥ 15%.', budget_vnd: 0, budget_allocation_percent: 0.0, moscow_tag: 'MUST_HAVE' },
       { p_name: 'Promotion', action_bullet: 'FB/Zalo Ads nhắm người 35–60 tuổi ở Hà Nội, Hải Phòng, Bắc Ninh (3 triệu); ảnh thật cho gian hàng Shopee (1,5 triệu).', kpi: 'Chi phí/đơn < 60k; 300 khách Zalo mới.', budget_vnd: 4500000, budget_allocation_percent: 32.1, moscow_tag: 'MUST_HAVE' },
       { p_name: 'Place', action_bullet: 'Tem QR truy xuất trên mọi túi 100g, 200g và hộp quà; mỗi mẻ một mã.', kpi: '25% khách quét mã.', budget_vnd: 1500000, budget_allocation_percent: 10.7, moscow_tag: 'MUST_HAVE' },
-      { p_name: 'Physical Evid.', action_bullet: 'Hai buổi quay ở đồi và lò sao: 6 video ngắn, 40 ảnh thật; bảng màu xanh đồi chè #1E4D2B, vàng nước chè #B8892B.', kpi: '12 bài "Một mẻ chè" đúng lịch.', budget_vnd: 3000000, budget_allocation_percent: 21.4, moscow_tag: 'SHOULD_HAVE' },
+      { p_name: 'Physical Evid.', action_bullet: 'Hai buổi quay ở đồi và lò sao: 6 video ngắn, 40 ảnh thật; bảng màu xanh đồi chè #1F7A3A, vàng nước chè #B8892B.', kpi: '12 bài "Một mẻ chè" đúng lịch.', budget_vnd: 3000000, budget_allocation_percent: 21.4, moscow_tag: 'SHOULD_HAVE' },
       { p_name: 'Process', action_bullet: 'Zalo OA, sổ khách hàng ghi ngày mua; thẻ nhắc chè trong túi; Zalo nhắn khách sau ~45 ngày kèm lứa mới.', kpi: 'Mua lại 60 ngày: 18% → 30%.', budget_vnd: 2000000, budget_allocation_percent: 14.3, moscow_tag: 'MUST_HAVE' },
       { p_name: 'People', action_bullet: 'Chủ hộ duyệt bài; con gái (Hà) trả lời Zalo trong 2 giờ, theo mẫu trả lời của trợ lý.', kpi: '100% tin nhắn được trả lời trong 2 giờ.', budget_vnd: 0, budget_allocation_percent: 0.0, moscow_tag: 'COULD_HAVE' },
     ],

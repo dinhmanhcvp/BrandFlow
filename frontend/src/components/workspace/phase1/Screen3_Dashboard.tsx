@@ -2,7 +2,7 @@
 
 import { IS_TEA } from '@/lib/siteVariant';
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { animate, motion } from 'framer-motion';
 import { Target, Zap, Shield, ChevronRight, Activity, ArrowUpRight, Check, AlertTriangle, AlertCircle, EyeOff, Lightbulb, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { clsx, type ClassValue } from 'clsx';
@@ -14,6 +14,41 @@ function cn(...inputs: ClassValue[]) {
 }
 
 import { useFormStore } from '@/store/useFormStore';
+
+// Thẻ điểm của bản chè: điểm tin cậy, điểm nghẽn và việc nên làm, số lấy từ hồ sơ hộ mẫu (mocks/cheDoiNangProfile.ts)
+const TEA_GAPS = [
+ { value: '52%', label: 'sản lượng bán qua thương lái, giá thấp hơn 20–30%' },
+ { value: '11%', label: 'biên lãi ròng, ba năm trước là 15%' },
+ { value: '3 nơi', label: 'ghi đơn hàng, không ai theo dõi khách mua lại' },
+];
+const TEA_TODO = ['Dán tem ghi lứa hái, ngày sao lên mọi túi chè', 'Kẹp thẻ nhắc chè, mời khách đặt lại qua Zalo', 'Đăng nhật ký mẻ sao trước 9 giờ sáng'];
+
+function TeaScoreCard({ score, summary, vi }: { score: number; summary: string; vi: boolean }) {
+ const [n, setN] = useState(0);
+ useEffect(() => { const a = animate(0, score, { duration: 2, ease: 'easeOut', onUpdate: (v) => setN(Math.round(v)) }); return () => a.stop(); }, [score]);
+ return (
+ <motion.div data-testid="tea-score" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+  className="md:col-span-3 grid gap-8 rounded-3xl border border-[#D8CFB2] bg-[#FFFDF7] p-8 text-[#18261D] shadow-[0_30px_60px_-45px_rgba(16,38,26,.6)] md:grid-cols-[auto_1fr]">
+  <div className="relative mx-auto flex h-48 w-48 items-center justify-center">
+   <svg viewBox="0 0 192 192" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+    <circle cx="96" cy="96" r="86" fill="none" stroke="#E6E2CC" strokeWidth="12" />
+    <motion.circle cx="96" cy="96" r="86" fill="none" stroke="#1F7A3A" strokeWidth="12" strokeLinecap="round" strokeDasharray="540" initial={{ strokeDashoffset: 540 }} animate={{ strokeDashoffset: 540 - 5.4 * score }} transition={{ duration: 2, ease: 'easeOut' }} />
+   </svg>
+   <p className="text-center"><span className="block text-6xl font-black tabular-nums text-[#1E4D2B]">{n}</span><span className="text-sm font-semibold text-[#5F6B5E]">{vi ? 'Điểm tin cậy' : 'Trust score'}</span></p>
+  </div>
+  <div>
+   <h3 className="text-3xl font-bold [font-family:var(--font-tea-serif)]">Chè Đồi Nắng <span className="font-normal text-[#5F6B5E]">· {vi ? 'Hộ chè Tân Cương' : 'Tan Cuong tea household'}</span></h3>
+   <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#3E4A40]">{summary}</p>
+   <div className="mt-6 grid gap-6 lg:grid-cols-2">
+    <section><h4 className="text-sm font-bold text-[#B3191F]">{vi ? 'Điểm nghẽn' : 'Bottlenecks'}</h4>
+     <ul className="mt-2 divide-y divide-[#EDE6CF]">{TEA_GAPS.map((g) => <li key={g.value} className="flex items-baseline gap-4 py-2"><b className="w-20 shrink-0 text-2xl tabular-nums text-[#B3191F]">{g.value}</b><span className="text-sm text-[#3E4A40]">{g.label}</span></li>)}</ul></section>
+    <section><h4 className="text-sm font-bold text-[#1F7A3A]">{vi ? 'Việc nên làm' : 'Next steps'}</h4>
+     <ul className="mt-2 divide-y divide-[#EDE6CF]">{TEA_TODO.map((t) => <li key={t} className="flex items-center gap-3 py-2.5 text-sm text-[#18261D]"><CheckCircle2 className="h-5 w-5 shrink-0 text-[#1F7A3A]" />{t}</li>)}</ul></section>
+   </div>
+  </div>
+ </motion.div>
+ );
+}
 
 export default function Screen3_Dashboard({ onGoToHub, onGoToNext }: { onGoToHub: () => void, onGoToNext: () => void }) {
  const { t, language } = useLanguage();
@@ -150,6 +185,7 @@ export default function Screen3_Dashboard({ onGoToHub, onGoToNext }: { onGoToHub
 
  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
  {/* Module 1: Sức Khỏe Thương hiệu (Hero Scorecard) */}
+ {IS_TEA ? <TeaScoreCard score={trustScore} summary={competitivePositioning} vi={language === 'vi'} /> : (
  <motion.div 
  initial={{ opacity: 0, y: 20 }}
  animate={{ opacity: 1, y: 0 }}
@@ -193,7 +229,7 @@ export default function Screen3_Dashboard({ onGoToHub, onGoToNext }: { onGoToHub
  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4 gap-3">
  <div>
  <h3 className="text-[11px] font-bold text-cyan-400 uppercase tracking-widest mb-1">{language === 'vi' ? 'Thực trạng Doanh thu & Cạnh tranh' : 'Revenue & Market Reality'}</h3>
- <h4 className="text-2xl md:text-3xl font-black text-white tracking-tight">{IS_TEA ? 'Chè Đồi Nắng' : 'Bếp Nhà Mộc'} <span className="text-slate-500 font-normal">| {IS_TEA ? 'Hộ chè Tân Cương' : 'Corporate F&B'}</span></h4>
+ <h4 className="text-2xl md:text-3xl font-black text-white tracking-tight">Bếp Nhà Mộc <span className="text-slate-500 font-normal">| Corporate F&B</span></h4>
  </div>
  <div className="px-4 py-1.5 bg-red-500/10 border border-red-500/30 text-red-400 text-[10px] font-black uppercase tracking-wider rounded-full flex items-center gap-2 shrink-0">
  <Activity className="w-3.5 h-3.5" /> High Risk
@@ -221,6 +257,7 @@ export default function Screen3_Dashboard({ onGoToHub, onGoToNext }: { onGoToHub
  </div>
  </div>
  </motion.div>
+ )}
 
  {/* Module 2: Visual Brand DNA */}
  <motion.div 

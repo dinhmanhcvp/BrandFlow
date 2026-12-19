@@ -83,7 +83,7 @@ export async function* streamBuild(body: { brief: DnaBrief; decisions: DecisionM
   if (carry.trim()) yield* parseSse('\n\n', carry).events;
 }
 
-// Bao bì Studio: ba phương án nhãn hộp thiếc tròn từ Brand DNA (app/agents/packaging.py)
+// Bao bì Studio: ba phương án hộp quà từ Brand DNA (app/agents/packaging.py)
 export type PackColors = { lacquer: string; lacquer2: string; paper: string; ink: string; seal: string };
 export type PackConcept = {
   id: string; name: string; idea: string; grade_name: string; tier: string; weight: string; header: string; brand: string;

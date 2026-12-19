@@ -142,7 +142,7 @@ export const BNM_SAMPLE_POSTS = IS_TEA ? CDN_SAMPLE_POSTS : BNM_SAMPLE_POSTS_BEP
 /** Tên doanh nghiệp demo đang dùng — cho các câu chữ cần nhắc tên. */
 export const DEMO_BRAND_NAME = BNM_BRAND_DNA.brand_name;
 
-// Ảnh thương hiệu dùng trong demo: tea dùng minh hoạ SVG (luật thương hiệu: không ảnh stock/AI)
+// Ảnh thương hiệu dùng trong demo. post: ảnh kèm bài đăng; reel: nền video dọc
 export const DEMO_ASSETS = IS_TEA
-  ? { logo: '/assets/che-doi-nang/logo.svg', banner: '/assets/che-doi-nang/banner.svg', avatar: '/assets/che-doi-nang/avatar.svg' }
-  : { logo: '/assets/bep-nha-moc/logo.jpg', banner: '/assets/bep-nha-moc/banner.jpg', avatar: '/assets/bep-nha-moc/avatar.jpg' };
+  ? { logo: '/assets/che-doi-nang/logo.png', banner: '/assets/che-doi-nang/banner.jpg', avatar: '/assets/che-doi-nang/avatar.jpg', post: '/tea/render/moc-cau.jpg', reel: '/assets/che-doi-nang/reel.jpg' }
+  : { logo: '/assets/bep-nha-moc/logo.jpg', banner: '/assets/bep-nha-moc/banner.jpg', avatar: '/assets/bep-nha-moc/avatar.jpg', post: '/assets/bep-nha-moc/banner.jpg', reel: '/assets/bep-nha-moc/banner.jpg' };

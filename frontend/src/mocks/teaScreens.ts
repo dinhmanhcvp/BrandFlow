@@ -1,5 +1,5 @@
 // Dữ liệu demo theo từng màn hình cho bản Thái Nguyên (hộ Chè Đồi Nắng, mô phỏng).
-// Cùng câu chuyện với docs/CheDoiNang_BupAI.docx: Gói 1 = 14 triệu / 6 tuần, 4 luồng 3,5 + 3 + 4,5 + 3.
+// Cùng câu chuyện với docs/CheDoiNang_BrandeaAI.docx: Gói 1 = 14 triệu / 6 tuần, 4 luồng 3,5 + 3 + 4,5 + 3.
 
 export const TEA_BUDGET = 14000000;
 
@@ -43,10 +43,10 @@ export const TEA_P3_CONTENT = {
 
 export const TEA_P3_DESIGN = {
   colors: [
-    { hex: '#1E4D2B', name: 'Xanh đồi chè', usage: 'Text chính, logo, nền tối' },
-    { hex: '#B8892B', name: 'Vàng nước chè', usage: 'CTA, nhãn giá, điểm nhấn' },
-    { hex: '#E9DFC4', name: 'Giấy dó', usage: 'Nền ấm, thẻ, bao bì' },
-    { hex: '#6E8B3D', name: 'Lá chè non', usage: 'Nhãn lứa hái, theo mùa' },
+    { hex: '#1F7A3A', name: 'Xanh đồi chè', usage: 'Text chính, logo, nền tối' },
+    { hex: '#D7A544', name: 'Vàng đai hộp', usage: 'CTA, nhãn giá, điểm nhấn' },
+    { hex: '#B3191F', name: 'Đỏ ép kim', usage: 'Tên nhà chè trên hộp, tem, dấu nhấn' },
+    { hex: '#A6CF3C', name: 'Lá chè non', usage: 'Nhãn lứa hái, theo mùa' },
   ],
   typography: {
     heading: 'Noto Serif (Serif) — tiêu đề, tên sản phẩm, thẻ kể chuyện.',
@@ -184,10 +184,10 @@ export const TEA_P4_CHART = [
 
 // ── Phase 5: Creative ──
 export const TEA_P5_PALETTE = [
-  { name: 'Xanh đồi chè', enName: 'Tea Hill Green', hex: '#1E4D2B', role: 'Màu chính (Primary)', usage: 'Text chính, logo, nền tối của bao bì', rgb: 'RGB(30, 77, 43)', bgClass: 'bg-[#1E4D2B]' },
-  { name: 'Vàng nước chè', enName: 'Tea Liquor Gold', hex: '#B8892B', role: 'Màu nhấn (Accent)', usage: 'CTA, nhãn giá, tem lứa hái', rgb: 'RGB(184, 137, 43)', bgClass: 'bg-[#B8892B]' },
-  { name: 'Lá chè non', enName: 'Young Leaf', hex: '#6E8B3D', role: 'Màu hỗ trợ (Support)', usage: 'Nhãn theo vụ, biểu tượng búp chè', rgb: 'RGB(110, 139, 61)', bgClass: 'bg-[#6E8B3D]' },
-  { name: 'Giấy dó', enName: 'Do Paper', hex: '#E9DFC4', role: 'Nền phụ (Warm Surface)', usage: 'Thẻ kể chuyện, hộp quà, panel', rgb: 'RGB(233, 223, 196)', bgClass: 'bg-[#E9DFC4]' },
+  { name: 'Xanh đồi chè', enName: 'Tea Hill Green', hex: '#1F7A3A', role: 'Màu chính (Primary)', usage: 'Text chính, logo, nền tối của bao bì', rgb: 'RGB(31, 122, 58)', bgClass: 'bg-[#1F7A3A]' },
+  { name: 'Vàng đai hộp', enName: 'Strap Gold', hex: '#D7A544', role: 'Màu nhấn (Accent)', usage: 'CTA, nhãn giá, tem lứa hái', rgb: 'RGB(215, 165, 68)', bgClass: 'bg-[#D7A544]' },
+  { name: 'Lá chè non', enName: 'Young Leaf', hex: '#A6CF3C', role: 'Màu hỗ trợ (Support)', usage: 'Nhãn theo vụ, biểu tượng búp chè', rgb: 'RGB(166, 207, 60)', bgClass: 'bg-[#A6CF3C]' },
+  { name: 'Đỏ ép kim', enName: 'Foil Red', hex: '#B3191F', role: 'Màu dấu ấn (Signature)', usage: 'Tên nhà chè trên hộp, băng rôn hạng chè', rgb: 'RGB(179, 25, 31)', bgClass: 'bg-[#B3191F]' },
   { name: 'Trắng sương', enName: 'Morning Mist', hex: '#F6F1E4', role: 'Nền cơ bản (Surface Light)', usage: 'Nền bài đăng, nền website', rgb: 'RGB(246, 241, 228)', bgClass: 'bg-[#F6F1E4]' },
 ];
 
@@ -266,7 +266,7 @@ export const TEA_P5_PACKAGING = [
     detail: 'Thẻ 9×5,5 cm: mặt trước cách pha 80–90°C, 3–5 g cho 150–200 ml; mặt sau mời lưu Zalo nhà để được báo lứa mới.',
     features: ['Pha đúng thì chè ngon hơn', 'QR lưu Zalo nhà chè', 'Không giảm giá, tặng thêm khi đặt lại'] },
   { title: 'Hộp quà Tết in logo doanh nghiệp', subtitle: 'Từ 30 hộp, chốt trước 15/12', tag: 'Quà có câu chuyện',
-    detail: 'Hộp giấy cứng màu xanh đồi chè, đai giấy dó, thẻ kể chuyện ba thế hệ làm chè. Logo doanh nghiệp in nhũ vàng nước chè.',
+    detail: 'Hộp quà giấy cứng màu xanh đồi chè, đai vàng hoa văn, thẻ kể chuyện ba thế hệ làm chè. Logo doanh nghiệp in nhũ vàng nước chè.',
     features: ['Theo bảng màu thương hiệu', 'Giới hạn theo công suất lò', 'Có hoá đơn'] },
 ];
 
@@ -279,19 +279,19 @@ export const TEA_P6_QUESTIONS = [
   {
     q: 'Công ty mình 40 người ở Cầu Giấy, đặt quà Tết in logo được không?',
     ans: 'Dạ được ạ. Nhà nhận hộp quà Tết in logo công ty từ 30 hộp: mỗi hộp 320k gồm móc câu 100g, nõn tôm 100g và thẻ kể chuyện đồi chè, có tem QR truy xuất từng mẻ.\n\nLò sao tay của nhà làm được khoảng 6 kg/ngày nên nhà chốt đơn trước 15/12 để kịp giao. Có hoá đơn, giao tận văn phòng ở Hà Nội.\n\nChị muốn nhà gửi 1 hộp mẫu trước không ạ?',
-    source: 'CheDoiNang_BupAI.docx · Mục 7.1 (quà Tết) & 4.5 (CTA)',
+    source: 'CheDoiNang_BrandeaAI.docx · Mục 7.1 (quà Tết) & 4.5 (CTA)',
     conf: 97.6,
   },
   {
     q: 'Chè nhà có pha màu không? Sao nước xanh thế?',
     ans: 'Dạ nhà không dùng phẩm màu hay hương liệu ạ. Nước xanh vàng là do búp non hái sáng và sao trong ngày.\n\nMỗi túi có tem QR, anh/chị quét là thấy lứa hái, ngày sao và người sao của đúng mẻ đó. Anh/chị pha nước 80–90°C, đừng dùng nước sôi già thì nước sẽ xanh và ngọt hậu hơn.',
-    source: 'CheDoiNang_BupAI.docx · Mục 4.3 (viết đúng) & 4.8 (hình ảnh)',
+    source: 'CheDoiNang_BrandeaAI.docx · Mục 4.3 (viết đúng) & 4.8 (hình ảnh)',
     conf: 98.8,
   },
   {
     q: 'Có giảm 50% cho đơn 5kg không nhà?',
     ans: 'Dạ nhà không giảm giá sâu ạ, tối đa 15% theo quy tắc của nhà. Với đơn 5 kg móc câu, nhà tặng thêm 2 túi 100g và miễn phí ship đi Hà Nội, Hải Phòng, Bắc Ninh.\n\nAnh/chị muốn lấy lứa thu vừa sao hay đợi lứa đông ạ?',
-    source: 'CheDoiNang_BupAI.docx · Mục 4.6 (không giảm quá 15%) & 4.10',
+    source: 'CheDoiNang_BrandeaAI.docx · Mục 4.6 (không giảm quá 15%) & 4.10',
     conf: 99.0,
   },
 ];
@@ -299,7 +299,7 @@ export const TEA_P6_QUESTIONS = [
 export const TEA_P6_FALLBACK = (text: string) => `Dạ nhà đã ghi nhận câu hỏi của anh/chị về "${text}".\n\nCâu này chưa có trong hồ sơ nhà, nên em chuyển cho chú Thành trả lời trực tiếp qua Zalo trong 2 giờ (7h–20h) để không trả lời sai ạ.`;
 
 export const TEA_P6_KNOWLEDGE = [
-  { name: 'CheDoiNang_BupAI.docx', vectors: '40 bảng · 9 chương', accuracy: 'Nguồn gốc', status: 'Indexed & Ready', desc: 'Hồ sơ hộ, sản phẩm & bảng giá, 3 persona, lịch sử chiến dịch, kịch bản Tết' },
+  { name: 'CheDoiNang_BrandeaAI.docx', vectors: '40 bảng · 9 chương', accuracy: 'Nguồn gốc', status: 'Indexed & Ready', desc: 'Hồ sơ hộ, sản phẩm & bảng giá, 3 persona, lịch sử chiến dịch, kịch bản Tết' },
   { name: 'quy_chuan_thuong_hieu (Mục 4)', vectors: '10 quy tắc', accuracy: 'Bắt buộc', status: 'Indexed & Ready', desc: 'Không "số 1/ngon nhất", không chê chè nơi khác, 1 CTA, luôn ghi lứa hái + ngày sao' },
   { name: 'lich_lua_hai_va_me_sao.csv', vectors: '38 mẻ', accuracy: 'Bắt buộc', status: 'Indexed & Ready', desc: 'Ngày hái, ngày sao, người sao, số cân của từng mẻ (nguồn của tem QR)' },
   { name: 'mau_tra_loi_zalo.txt', vectors: 'Mẫu nhắc chè', accuracy: 'Tham khảo', status: 'Indexed & Ready', desc: 'Xưng "nhà", giọng mộc, ân cần, không quảng cáo quá lời' },
@@ -313,34 +313,34 @@ export const TEA_P6_GUARDRAILS = [
 
 // ── Design Studio ──
 export const TEA_DS_ASSETS = {
-  logo_url: '/assets/che-doi-nang/logo.svg',
-  banner_url: '/assets/che-doi-nang/banner.svg',
-  avatar_url: '/assets/che-doi-nang/avatar.svg',
+  logo_url: '/assets/che-doi-nang/logo.png',
+  banner_url: '/assets/che-doi-nang/banner.jpg',
+  avatar_url: '/assets/che-doi-nang/avatar.jpg',
   color_palette: [
-    { hex: '#1E4D2B', name: 'Xanh đồi chè (Chính)' },
-    { hex: '#B8892B', name: 'Vàng nước chè (Nhấn)' },
-    { hex: '#6E8B3D', name: 'Lá chè non (Hỗ trợ)' },
+    { hex: '#1F7A3A', name: 'Xanh đồi chè (Chính)' },
+    { hex: '#D7A544', name: 'Vàng đai hộp (Nhấn)' },
+    { hex: '#A6CF3C', name: 'Lá chè non (Hỗ trợ)' },
     { hex: '#F6F1E4', name: 'Trắng sương (Nền)' },
   ],
   typography: { heading: 'Noto Serif, serif', body: 'Be Vietnam Pro, sans-serif' },
 };
 
 export const TEA_DS_BLOCKS = [
-  { type: 'HeroBlock', title: 'Chè Đồi Nắng', subtitle: 'Chè Tân Cương ba đời sao tay — mỗi túi ghi lứa hái và ngày sao', image_url: TEA_DS_ASSETS.banner_url, primary_color: '#1E4D2B' },
-  { type: 'MissionBlock', headline: 'Từ "chè Thái" chung chung đến tên một nhà làm chè', body_text: 'Hơn nửa sản lượng của nhà đi qua thương lái và ra chợ dưới tên chung. Bộ nhận diện này giúp khách gọi đúng tên Chè Đồi Nắng: cùng một giọng kể, một bảng màu, một cách chụp đồi và lò trên mọi bài đăng, túi chè và hộp quà.', accent_color: '#1E4D2B', features: [
+  { type: 'HeroBlock', title: 'Chè Đồi Nắng', subtitle: 'Chè Tân Cương ba đời sao tay — mỗi túi ghi lứa hái và ngày sao', image_url: TEA_DS_ASSETS.banner_url, primary_color: '#1F7A3A' },
+  { type: 'MissionBlock', headline: 'Từ "chè Thái" chung chung đến tên một nhà làm chè', body_text: 'Hơn nửa sản lượng của nhà đi qua thương lái và ra chợ dưới tên chung. Bộ nhận diện này giúp khách gọi đúng tên Chè Đồi Nắng: cùng một giọng kể, một bảng màu, một cách chụp đồi và lò trên mọi bài đăng, túi chè và hộp quà.', accent_color: '#1F7A3A', features: [
     { title: 'Sao tay trên chảo gang', desc: 'Ba thế hệ sao chè bằng lửa củi; mỗi mẻ sao 3 lượt, ghi tên người sao.' },
     { title: 'Biết rõ từng lứa hái', desc: 'Tem QR ghi ngày hái, ngày sao và đồi chè của từng mẻ.' },
   ]},
-  { type: 'StatsBlock', headline: 'Chè Đồi Nắng hôm nay', background_color: '#1E4D2B', accent_color: '#F6F1E4', stats: [
+  { type: 'StatsBlock', headline: 'Chè Đồi Nắng hôm nay', background_color: '#1F7A3A', accent_color: '#F6F1E4', stats: [
     { value: '3', label: 'Thế hệ làm chè' },
     { value: '2,4 ha', label: 'Đồi chè nhà + 11 hộ liên kết' },
     { value: '2', label: 'Lò sao tay' },
     { value: 'OCOP 3★', label: 'Đang làm hồ sơ 4 sao' },
   ]},
-  { type: 'PaletteBlock', colors: ['#1E4D2B', '#B8892B', '#6E8B3D', '#E9DFC4', '#F6F1E4'], description: 'Xanh đồi chè cho chữ và logo, vàng nước chè cho nhãn giá và lời kêu gọi, lá chè non cho nhãn theo vụ, giấy dó và trắng sương làm nền.' },
+  { type: 'PaletteBlock', colors: ['#1F7A3A', '#D7A544', '#A6CF3C', '#B3191F', '#F6F1E4'], description: 'Xanh đồi chè cho chữ và logo, vàng đai hộp cho nhãn giá và lời kêu gọi, lá chè non cho nhãn theo vụ, đỏ ép kim cho tên nhà chè, trắng sương làm nền.' },
   { type: 'TypographyBlock', heading_font: 'Noto Serif', body_font: 'Be Vietnam Pro', rationale: 'Serif có dấu tiếng Việt đẹp cho tên sản phẩm và thẻ kể chuyện; sans cho nội dung, đọc rõ trên Zalo và điện thoại.' },
-  { type: 'BeforeAfterBlock', headline: 'Hình ảnh: từ ảnh chụp vội đến câu chuyện một mẻ chè', before_text: 'Ảnh túi chè trên nền gạch, chụp lúc rảnh, không ghi lứa hái, mỗi bài một kiểu chữ.', after_text: 'Đồi lúc sương sớm, tay đảo chè trên chảo gang, chén chè nước xanh; sản phẩm trên nền giấy dó, luôn ghi lứa hái và ngày sao.', accent_color: '#6E8B3D' },
-  { type: 'TestimonialBlock', quote: 'Kể như bác chủ hộ bên ấm chè — mộc, thật, không quảng cáo quá lời.', author: 'Câu định vị giọng nói', role: 'Quy chuẩn thương hiệu Chè Đồi Nắng', background_color: '#F6F1E4', text_color: '#1E4D2B' },
+  { type: 'BeforeAfterBlock', headline: 'Hình ảnh: từ ảnh chụp vội đến câu chuyện một mẻ chè', before_text: 'Ảnh túi chè trên nền gạch, chụp lúc rảnh, không ghi lứa hái, mỗi bài một kiểu chữ.', after_text: 'Đồi lúc sương sớm, tay đảo chè trên chảo gang, chén chè nước xanh; sản phẩm trên nền giấy dó, luôn ghi lứa hái và ngày sao.', accent_color: '#A6CF3C' },
+  { type: 'TestimonialBlock', quote: 'Kể như bác chủ hộ bên ấm chè — mộc, thật, không quảng cáo quá lời.', author: 'Câu định vị giọng nói', role: 'Quy chuẩn thương hiệu Chè Đồi Nắng', background_color: '#F6F1E4', text_color: '#1F7A3A' },
   { type: 'GalleryBlock', screen_url: TEA_DS_ASSETS.banner_url, app_name: 'Ảnh đồi và lò thật — không dùng ảnh stock hay ảnh AI' },
 ];
 
@@ -376,7 +376,7 @@ export const TEA_CL_REPORT = {
   vibe_analysis: 'Nội dung mạnh nhất là cảnh làm thật: tiếng chè xào trên chảo gang, khói lò, tay hái lúc sương sớm. Khách tin vì thấy quy trình, không vì tính từ.',
   vibe_and_tone: 'Mộc, chậm rãi, ân cần — như bác chủ hộ kể chuyện bên ấm chè.',
   visual_style: 'Đồi sương sớm & lò sao',
-  visual_colors: ['Xanh đồi chè #1E4D2B', 'Vàng nước chè #B8892B', 'Trắng sương #F6F1E4'],
+  visual_colors: ['Xanh đồi chè #1F7A3A', 'Vàng đai hộp #D7A544', 'Trắng sương #F6F1E4'],
   visual_analysis: 'Ánh sáng sớm, ngược sáng trên đồi; cận cảnh búp "một tôm hai lá" và chén chè nước xanh vàng. Nền tre, gỗ, giấy dó.',
   copywriting_hooks: ['Mở bằng giờ và việc thật: "5h30, sương còn trên lá…".', 'Ghi rõ lứa hái, ngày sao, số cân của mẻ.', 'Một CTA duy nhất: "Nhắn Zalo nhà để đặt".'],
   target_audience: [

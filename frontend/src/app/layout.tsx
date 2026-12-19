@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, Be_Vietnam_Pro, Noto_Serif } from "next/font/google";
+import { Inter, Space_Grotesk, Be_Vietnam_Pro, Noto_Serif, Philosopher } from "next/font/google";
 import { IS_TEA, BRAND } from "@/lib/siteVariant";
 import "./globals.css";
 import LayoutWrapper from "@/components/LayoutWrapper";
@@ -19,6 +19,7 @@ const spaceGrotesk = Space_Grotesk({
 // Font của bản "Chè Thái Nguyên": không preload, chỉ tải khi html[data-site=tea] dùng tới
 const teaSans = Be_Vietnam_Pro({ variable: "--font-tea-sans", subsets: ["vietnamese", "latin"], weight: ["400", "500", "600", "700", "800"], preload: false });
 const teaSerif = Noto_Serif({ variable: "--font-tea-serif", subsets: ["vietnamese", "latin"], weight: ["500", "600", "700"], preload: false });
+const teaDisplay = Philosopher({ variable: "--font-tea-display", subsets: ["vietnamese", "latin"], weight: "700", preload: false }); // chữ ép kim trên hộp chè
 
 export const metadata: Metadata = {
  title: IS_TEA ? `${BRAND} | Trợ lý marketing AI cho nhà chè Thái Nguyên` : "BrandFlow | Multi-Trợ lý AI AI Marketing Platform",
@@ -41,7 +42,7 @@ export default function RootLayout({
  return (
  <html
  lang={IS_TEA ? "vi" : "en"}
- className={`${inter.variable} ${spaceGrotesk.variable} ${teaSans.variable} ${teaSerif.variable}`}
+ className={`${inter.variable} ${spaceGrotesk.variable} ${teaSans.variable} ${teaSerif.variable} ${teaDisplay.variable}`}
  data-site={IS_TEA ? "tea" : undefined}
  suppressHydrationWarning
  >

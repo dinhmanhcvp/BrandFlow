@@ -1,6 +1,6 @@
 """Chè Đồi Nắng (hộ chè Tân Cương): hồ sơ mẫu cho bản Thái Nguyên, cùng vai trò với bnm_profile.py.
 
-Số liệu theo docs/CheDoiNang_BupAI.docx, cùng nội dung với frontend/src/mocks/cheDoiNangProfile.ts. Hộ giả định.
+Số liệu theo docs/CheDoiNang_BrandeaAI.docx, cùng nội dung với frontend/src/mocks/cheDoiNangProfile.ts. Hộ giả định.
 """
 import copy
 
@@ -34,9 +34,9 @@ CDN_INTAKE = {
   "visual_brand_dna": {
     "visual_archetype": "Mộc, sáng, có hơi sương — đồi chè buổi sớm, chảo gang, chén sứ trắng, nước chè vàng sánh",
     "primary_colors": [
-      "#1E4D2B",
-      "#B8892B",
-      "#6E8B3D",
+      "#1F7A3A",
+      "#D7A544",
+      "#A6CF3C",
       "#F6F1E4"
     ],
     "typography_style": "Serif Noto Serif cho tiêu đề, Sans Be Vietnam Pro cho nội dung, tối đa 2 font",
@@ -72,10 +72,10 @@ CDN_BRAND_DNA = {
   ],
   "target_audience": "Người uống chè hằng ngày ở Hà Nội, Hải Phòng, Bắc Ninh; công ty mua quà Tết cho đối tác; khách trẻ tìm trải nghiệm hái chè ở Tân Cương",
   "color_palette": [
-    "#1E4D2B",
-    "#E9DFC4",
-    "#6E8B3D",
-    "#B8892B",
+    "#1F7A3A",
+    "#B3191F",
+    "#A6CF3C",
+    "#D7A544",
     "#F6F1E4"
   ],
   "strict_rules": [

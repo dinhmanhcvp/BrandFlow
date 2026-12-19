@@ -2,8 +2,8 @@
  "concepts": [
   {
    "id": "A",
-   "name": "Sơn mài đêm Tân Cương",
-   "idea": "Xanh rêu sơn mài và ép kim: chè đặc biệt của hộ sao tay, đủ sang để làm quà mà vẫn nói rõ đồi nào, ai sao.",
+   "name": "Xanh đồi Tân Cương",
+   "idea": "Nền xanh lá chè chuyển vàng nắng, đồi bậc thang, đai vàng: nhìn từ xa đã biết chè Tân Cương, lại gần thấy tên nhà làm.",
    "grade_name": "Nõn Tôm",
    "tier": "Đặc biệt",
    "weight": "100g",
@@ -42,21 +42,21 @@
    "care": "Bảo quản nơi khô, tránh nắng  ·  Đậy kín sau khi dùng",
    "ring": "CHÈ ĐỒI NẮNG  ·  SAO TAY CHẢO GANG  ·  TÂN CƯƠNG  ·  THÁI NGUYÊN  ·  ",
    "colors": {
-    "lacquer": "#0B2316",
-    "lacquer2": "#1C3A26",
-    "paper": "#F0E8D2",
-    "ink": "#14261A",
-    "seal": "#B0281C"
+    "lacquer": "#2F8F46",
+    "lacquer2": "#A6CF3C",
+    "paper": "#D7A544",
+    "ink": "#7E1416",
+    "seal": "#B3191F"
    }
   },
   {
    "id": "B",
-   "name": "Quà Tết son đỏ",
-   "idea": "Đỏ son và vàng cho mùa quà Tết doanh nghiệp: hộp đặt cạnh hộp quà khác vẫn nổi, tem lý lịch giúp người nhận biết chè từ đâu.",
+   "name": "Đỏ quà Tết",
+   "idea": "Đỏ và vàng cho mùa quà Tết doanh nghiệp: đặt cạnh hộp quà khác vẫn nổi, mặt sau có lý lịch để người nhận biết chè từ đâu.",
    "grade_name": "Móc Câu",
-   "tier": "Quà Tết",
+   "tier": "Hộp quà",
    "weight": "200g",
-   "header": "QUÀ TẾT  ·  CHÈ TÂN CƯƠNG SAO TAY",
+   "header": "QUÀ TẾT  ·  TÂN CƯƠNG  ·  THÁI NGUYÊN",
    "brand": "Chè Đồi Nắng",
    "seal": [
     "Đồi",
@@ -91,17 +91,17 @@
    "care": "Bảo quản nơi khô, tránh nắng  ·  Đậy kín sau khi dùng",
    "ring": "QUÀ TẾT  ·  CHÈ ĐỒI NẮNG  ·  SAO TAY  ·  TÂN CƯƠNG  ·  ",
    "colors": {
-    "lacquer": "#4A110B",
-    "lacquer2": "#7A2416",
-    "paper": "#F3E7C9",
-    "ink": "#2A1610",
-    "seal": "#1E4D2B"
+    "lacquer": "#9E1420",
+    "lacquer2": "#C92A28",
+    "paper": "#DDAF4E",
+    "ink": "#FFF3D0",
+    "seal": "#FFE3A0"
    }
   },
   {
    "id": "C",
-   "name": "Chén chè mỗi sáng",
-   "idea": "Nâu gỗ mộc mạc cho chè búp uống hằng ngày: giá dễ chịu, nhãn nói thẳng vùng chè và cách làm, khách quen mua lại không cần nghĩ.",
+   "name": "Lục đậm mỗi ngày",
+   "idea": "Xanh đậm trầm cho chè búp uống hằng ngày: ít màu, dễ in, khách quen nhìn đai vàng là nhận ra.",
    "grade_name": "Chè Búp",
    "tier": "Hằng ngày",
    "weight": "500g",
@@ -140,11 +140,11 @@
    "care": "Bảo quản nơi khô, tránh nắng  ·  Đậy kín sau khi dùng",
    "ring": "CHÈ ĐỒI NẮNG  ·  CHÉN CHÈ MỖI SÁNG  ·  TÂN CƯƠNG  ·  ",
    "colors": {
-    "lacquer": "#2E1E10",
-    "lacquer2": "#4E3520",
-    "paper": "#EDE3C8",
-    "ink": "#241A10",
-    "seal": "#A82418"
+    "lacquer": "#0E3D30",
+    "lacquer2": "#2A7152",
+    "paper": "#CFA04A",
+    "ink": "#F3E6BE",
+    "seal": "#F0CF7E"
    }
   }
  ],
